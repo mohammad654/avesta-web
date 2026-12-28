@@ -20,7 +20,7 @@
     "colAction": "Book",
     "pricingNote": "All prices exclude 21% BTW. Fixed scope and price agreed in writing before we start.",
     "ctaBandHeading": "Ready to start with {name}?",
-    "ctaBandBody": "A 20-minute call to understand your product, then a written scope with a fixed price and a date. No obligation.",
+    "ctaBandBody": "A 20-minute call to understand your product, then a written scope with a fixed price and a date.",
     "ctaBandSecondary": "See all services"
   },
   "needs": ["Access", "A contact person", "Written permission to scan"],
