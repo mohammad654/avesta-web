@@ -1,0 +1,23 @@
+{
+  "_why": "Broken on purpose. tests/e2e/content-schema.spec.ts checks that the build-time schema check names each of these five faults. Never load this file in the app.",
+  "id": "broken-page",
+  "seo": {
+    "title": "A page with five faults | Avesta Tech",
+    "path": "/broken-page",
+    "headline": "Avesta Tech"
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "heading": "The hero has no sub",
+      "ctas": [{ "label": "Talk to us", "href": "/contact", "variant": "primary-gold" }]
+    },
+    {
+      "kind": "accordion",
+      "id": "faq",
+      "heading": "A kind that does not exist",
+      "faqIds": ["G1"]
+    }
+  ]
+}
