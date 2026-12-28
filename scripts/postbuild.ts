@@ -16,6 +16,7 @@ const steps: [string, string[]][] = [
   ['build-headers.ts', []],
   ['check-budgets.ts', []],
   ['check-copy-rules.ts', []],
+  ['check-links.ts', []],
   ['check-placeholders.ts', strict ? ['--strict'] : []],
 ];
 for (const [script, args] of steps) {
