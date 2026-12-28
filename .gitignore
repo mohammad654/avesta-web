@@ -52,3 +52,5 @@ Thumbs.db
 # Go-live run (local only)
 /go-live/
 AVESTA-GO-LIVE.md
+# Knowledge graph (local only)
+/graphify-out/
