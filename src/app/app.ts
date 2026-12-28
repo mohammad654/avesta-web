@@ -1,5 +1,11 @@
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Injector,
+  afterNextRender,
+  inject,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, skip } from 'rxjs';
@@ -79,7 +85,10 @@ export class App {
     const language = inject(APP_LANGUAGE);
     doc.documentElement.setAttribute('lang', language.code);
     doc.documentElement.setAttribute('dir', language.dir);
-    // After client-side navigation, move focus to the new page so screen readers start there.
+    // After client-side navigation, move focus to the heading of the page just opened, so a
+    // screen reader reads its name first. The heading is only focusable by script (tabindex -1),
+    // so it never joins the tab order. A page whose heading is still deferred falls back to <main>.
+    const injector = inject(Injector);
     inject(Router)
       .events.pipe(
         filter((e) => e instanceof NavigationEnd),
@@ -87,8 +96,16 @@ export class App {
         takeUntilDestroyed(),
       )
       .subscribe((e) => {
-        if (!e.urlAfterRedirects.includes('#'))
-          doc.getElementById('main')?.focus({ preventScroll: true });
+        if (e.urlAfterRedirects.includes('#')) return;
+        afterNextRender(
+          () => {
+            const target =
+              doc.querySelector<HTMLElement>('main#main h1') ?? doc.getElementById('main');
+            target?.setAttribute('tabindex', '-1');
+            target?.focus({ preventScroll: true });
+          },
+          { injector },
+        );
       });
   }
 }

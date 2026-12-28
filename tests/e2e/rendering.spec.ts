@@ -312,8 +312,8 @@ for (const lang of LANGS) {
     await page.waitForLoadState('networkidle');
     const before = await headState(page);
 
-    const navigations: string[] = [];
-    page.on('framenavigated', (frame) => navigations.push(frame.url()));
+    // A marker that only survives if the document is never reloaded.
+    await page.evaluate(() => ((window as unknown as { kept?: true }).kept = true));
     await page.locator(`header nav.nav a[href="${to}"]`).click();
     await expect(page).toHaveURL(new RegExp(`${to.replace(/\//g, '\\/')}$`));
     await expect(page.locator('h1')).toHaveText(/\S/);
@@ -337,7 +337,10 @@ for (const lang of LANGS) {
     // Focus starts at the heading of the page just opened, not back at the top of the document.
     const heading = page.locator('main#main h1');
     await expect(heading).toBeFocused();
-    expect(navigations, 'this must be a client-side hop, not a document load').toEqual([]);
+    expect(
+      await page.evaluate(() => (window as unknown as { kept?: true }).kept),
+      'this must be a client-side hop, not a document load',
+    ).toBe(true);
   });
 
   test(`the language switch loads a fresh document in ${lang}`, async ({ page }) => {
