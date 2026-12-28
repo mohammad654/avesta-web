@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input, signal } from '@an
 import { RouterLink } from '@angular/router';
 import { ReportFinding, SampleReportCopy, Severity } from '../../../core/content/content.models';
 import { fill } from '../../../core/content/format';
+import { injectLocalUrl } from '../../../core/i18n/route-map';
 import { IconComponent } from '../../../shared/ui/icon.component';
 
 const SEV_LABEL: Record<Severity, 'sevCritical' | 'sevHigh' | 'sevMedium' | 'sevLow' | 'sevInfo'> =
@@ -24,6 +25,8 @@ const EXPLORER = new Set(['ISO27001', 'IEC62443', 'CRA']);
 })
 export class FindingsTableComponent {
   readonly findings = input.required<readonly ReportFinding[]>();
+  /** The standards explorer in the page's own language. */
+  protected readonly standardsPath = injectLocalUrl()('/product/standards');
   readonly copy = input.required<SampleReportCopy>();
   readonly sortLabel = input.required<string>();
   protected readonly open = signal<ReadonlySet<string>>(new Set());

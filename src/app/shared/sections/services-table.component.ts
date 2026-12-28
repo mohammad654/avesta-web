@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { CONTENT_PROVIDER } from '../../core/content/content-provider.token';
+import { injectLocalUrl } from '../../core/i18n/route-map';
 import { Cta } from '../../core/content/content.models';
 import { CtaComponent } from '../ui/cta.component';
 import { InlineTextComponent } from '../ui/inline-text.component';
@@ -51,6 +52,7 @@ import { PriceTagComponent } from '../ui/price-tag.component';
 })
 export class ServicesTableComponent {
   private readonly content = inject(CONTENT_PROVIDER);
+  private readonly localUrl = injectLocalUrl();
   readonly showNote = input(true);
   protected readonly labels = computed(() => this.content.serviceLabels());
   protected readonly rows = computed(() =>
@@ -58,7 +60,7 @@ export class ServicesTableComponent {
       service,
       cta: {
         label: this.labels().book,
-        href: '/contact',
+        href: this.localUrl('/contact'),
         variant: 'ghost',
         ariaLabel: `${this.labels().book}: ${service.name}`,
       } satisfies Cta,

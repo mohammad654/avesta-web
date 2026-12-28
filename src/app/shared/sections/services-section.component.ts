@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { CONTENT_PROVIDER } from '../../core/content/content-provider.token';
 import { ServicesSection } from '../../core/content/content.models';
 import { fill } from '../../core/content/format';
+import { injectLocalUrl } from '../../core/i18n/route-map';
 import { PreloadOnHoverDirective } from '../../core/routing/preload-on-hover.directive';
 import { InlineTextComponent } from '../ui/inline-text.component';
 import { PriceTagComponent } from '../ui/price-tag.component';
@@ -58,8 +59,9 @@ import { ServicesTableComponent } from './services-table.component';
       <app-section-heading [sectionId]="s.id" [heading]="s.heading" />
       @if (s.layout === 'cards') {
         <ul class="plain-list grid grid--3">
-          @for (service of services(); track service.slug) {
-            @let href = service.href ?? '/services/' + service.slug;
+          @for (item of services(); track item.service.slug) {
+            @let service = item.service;
+            @let href = item.href;
             <li class="card card--interactive">
               <h3>
                 <a
@@ -83,7 +85,14 @@ import { ServicesTableComponent } from './services-table.component';
 export class ServicesSectionComponent {
   readonly section = input.required<ServicesSection>();
   private readonly content = inject(CONTENT_PROVIDER);
-  protected readonly services = computed(() => this.content.services());
+  private readonly localUrl = injectLocalUrl();
+  /** Each card's link, already in the page's language. */
+  protected readonly services = computed(() =>
+    this.content.services().map((service) => ({
+      service,
+      href: this.localUrl(service.href ?? `/services/${service.slug}`),
+    })),
+  );
 
   protected detailsLabel(name: string): string {
     return fill(this.content.serviceLabels().details, { name });

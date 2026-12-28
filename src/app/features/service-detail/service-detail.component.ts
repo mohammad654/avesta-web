@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { CONTENT_PROVIDER } from '../../core/content/content-provider.token';
 import { Cta, CtaBandSection, Service } from '../../core/content/content.models';
 import { fill } from '../../core/content/format';
+import { injectLocalUrl } from '../../core/i18n/route-map';
 import { CtaBandSectionComponent } from '../../shared/sections/cta-band-section.component';
 import { FaqSectionComponent } from '../../shared/sections/faq-section.component';
 import { SectionComponent } from '../../shared/sections/section.component';
@@ -27,18 +28,23 @@ import { PriceTagComponent } from '../../shared/ui/price-tag.component';
 export class ServiceDetailComponent {
   readonly service = input.required<Service>();
   private readonly content = inject(CONTENT_PROVIDER);
+  private readonly localUrl = injectLocalUrl();
   protected readonly labels = computed(() => this.content.serviceLabels());
   protected readonly excl = this.content.chrome().microcopy.excludingVat;
 
   protected readonly book = computed<Cta>(() => ({
     label: this.labels().book,
-    href: `/contact?topic=${this.topic()}`,
+    href: this.localUrl(`/contact?topic=${this.topic()}`),
     variant: 'primary',
   }));
 
   protected readonly related = computed<Cta[]>(() => [
-    { label: this.labels().relatedProduct, href: '/product', variant: 'link' },
-    { label: this.labels().relatedChecker, href: '/cra-readiness', variant: 'link' },
+    { label: this.labels().relatedProduct, href: this.localUrl('/product'), variant: 'link' },
+    {
+      label: this.labels().relatedChecker,
+      href: this.localUrl('/cra-readiness'),
+      variant: 'link',
+    },
   ]);
 
   protected readonly faq = computed(() =>
@@ -61,7 +67,11 @@ export class ServiceDetailComponent {
     body: this.labels().ctaBandBody,
     ctas: [
       this.book(),
-      { label: this.labels().ctaBandSecondary, href: '/services', variant: 'ghost' },
+      {
+        label: this.labels().ctaBandSecondary,
+        href: this.localUrl('/services'),
+        variant: 'ghost',
+      },
     ],
   }));
 
