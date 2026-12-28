@@ -277,7 +277,7 @@ for (const lang of LANGS) {
   });
 }
 
-test('the /websites and /ai aliases are 301 host rules in both languages', () => {
+test('the /websites and /ai aliases are 301 host rules in both languages', async ({ request }) => {
   const rules = readFileSync(join(DIST, '_redirects'), 'utf8');
   for (const alias of ['/websites', '/ai', '/nl/websites', '/nl/ai']) {
     const rule = rules.split('\n').find((line) => line.startsWith(`${alias} `));
@@ -288,6 +288,10 @@ test('the /websites and /ai aliases are 301 host rules in both languages', () =>
       existsSync(distFileFor(target!)),
       `${alias} points at ${target}, which is not built`,
     ).toBe(true);
+    // The rule as the host applies it: a real 301 before any JavaScript runs.
+    const response = await request.get(alias, { maxRedirects: 0 });
+    expect(response.status(), `${alias} must answer 301`).toBe(301);
+    expect(response.headers()['location']).toBe(target);
   }
   expect(rules, 'www redirects to the apex').toContain(
     `https://www.avestatech.nl/* ${ORIGIN}/:splat 301!`,

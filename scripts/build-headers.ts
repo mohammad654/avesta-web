@@ -12,6 +12,7 @@ import {
   DIST,
   LANGS,
   SiteJson,
+  aliases,
   domain,
   htmlFiles,
   readJson,
@@ -79,13 +80,18 @@ writeFileSync(join(DIST, '_headers'), headers);
 // (go-live phase i18n). The only language rule is which 404 page a wrong URL gets.
 const host = domain();
 const canonical = host.includes('[') ? '' : `https://www.${host}/* https://${host}/:splat 301!\n`;
+// Short URLs that were never pages (/websites, /ai), from content/route-map.json. They come
+// before the catch-all 404 rule, which the host applies first-match-wins.
+const short = aliases()
+  .map(({ from, to }) => `${from} ${to} 301!\n`)
+  .join('');
 const notFound = LANGS.filter((l) => l.prefix)
   .map((l) => `${l.prefix}/* ${l.prefix}/404.html 404\n`)
   .join('');
-const redirects = `${canonical}${notFound}`;
+const redirects = `${canonical}${short}${notFound}`;
 writeFileSync(join(DIST, '_redirects'), redirects);
 console.log(
   `_headers written (${hashes.size} inline script hash(es)); _redirects: ` +
     `${canonical ? 'www → apex' : 'www rule waits for [DOMAIN]'}, ` +
-    `${LANGS.filter((l) => l.prefix).length} localized 404 rule(s)`,
+    `${aliases().length} alias 301(s), ${LANGS.filter((l) => l.prefix).length} localized 404 rule(s)`,
 );

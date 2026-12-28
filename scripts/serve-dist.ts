@@ -1,6 +1,7 @@
 /**
- * Local static server that behaves like the CDN: clean URLs, 404.html with status 404, the
- * _headers rules, and Brotli/gzip. Used for e2e tests and Lighthouse. PORT (default 4300).
+ * Local static server that behaves like the CDN: clean URLs, the _redirects 301 rules, 404.html
+ * with status 404, the _headers rules, and Brotli/gzip. Used for e2e tests and Lighthouse.
+ * PORT (default 4300).
  */
 import { createServer } from 'node:http';
 import { existsSync, readFileSync, statSync } from 'node:fs';
@@ -58,6 +59,26 @@ function rules(): [RegExp, [string, string][]][] {
   return out;
 }
 
+/**
+ * The 301 rules from _redirects, so the alias URLs answer here the way the host answers them.
+ * Rules with an absolute `from` (www → apex) belong to the host and cannot be tested on
+ * localhost; the `404` rules are handled by `notFoundPage`.
+ */
+function redirectFor(urlPath: string): string | undefined {
+  const file = join(DIST, '_redirects');
+  if (!existsSync(file)) return undefined;
+  for (const line of readFileSync(file, 'utf8').split('\n')) {
+    const [from, to, code] = line.trim().split(/\s+/);
+    if (!from || !to || code !== '301!' || !from.startsWith('/')) continue;
+    if (from.endsWith('/*')) {
+      const base = from.slice(0, -2);
+      if (urlPath.startsWith(`${base}/`))
+        return to.replace(':splat', urlPath.slice(base.length + 1));
+    } else if (urlPath === from) return to;
+  }
+  return undefined;
+}
+
 /** The 404 page of the language the URL belongs to, as `_redirects` tells the CDN to serve. */
 function notFoundPage(urlPath: string): string {
   const lang = LANGS.find((l) => l.prefix && urlPath.startsWith(`${l.prefix}/`));
@@ -79,6 +100,13 @@ function resolveFile(urlPath: string): { file: string; status: number } {
 const port = Number(process.env['PORT'] ?? 4300);
 createServer((req, res) => {
   const url = new URL(req.url ?? '/', 'http://localhost');
+  const target = redirectFor(url.pathname);
+  if (target) {
+    res.statusCode = 301;
+    res.setHeader('Location', target + url.search);
+    res.end();
+    return;
+  }
   const { file, status } = resolveFile(url.pathname);
   const ext = extname(file);
   let body: Buffer = readFileSync(file);

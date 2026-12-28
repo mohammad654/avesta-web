@@ -44,11 +44,22 @@ export function domain(): string {
 /** `content/route-map.json`: the one table that pairs an English URL with its twin. */
 interface RouteMapJson {
   pages: { en: string; nl: string }[];
+  aliases: { from: string; to: string }[];
   patterns: { en: string; nl: string; slugs: Record<string, string> }[];
 }
 
 function routeMap(): RouteMapJson {
   return readJson<RouteMapJson>(join(CONTENT, 'route-map.json'));
+}
+
+/** Short URLs that are not pages: the host 301s them to the page they mean, per language. */
+export function aliases(): { from: string; to: string }[] {
+  return LANGS.flatMap(({ code }) =>
+    routeMap().aliases.map(({ from, to }) => ({
+      from: pathIn(from, code),
+      to: pathIn(to, code),
+    })),
+  );
 }
 
 /** Every language this build publishes, in the order the switch shows them. */
