@@ -1,20 +1,57 @@
+import { DEFAULT_LOCALE, Locale, languageFor } from '../i18n/locale';
 import { Price } from './content.models';
 
-const NUMBER = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 2 });
+const NUMBER = new Map<Locale, Intl.NumberFormat>();
 
-/** Brief 1.6: "EUR 1,500" in tables, "€1,500" in body copy. Null when not yet priced. */
+function numberFormat(locale: Locale): Intl.NumberFormat {
+  let format = NUMBER.get(locale);
+  if (!format) {
+    format = new Intl.NumberFormat(languageFor(locale).intl, { maximumFractionDigits: 2 });
+    NUMBER.set(locale, format);
+  }
+  return format;
+}
+
+/**
+ * Brief 1.6: "EUR 1,500" in tables, "€1,500" in body copy. Null when not yet priced.
+ * Dutch groups with a dot and puts a space after the symbol ("€ 1.500"), as Dutch readers
+ * expect; the locale decides, so no page mixes the two. Pure.
+ */
 export function formatAmount(
   amount: number | null,
   style: 'table' | 'body' = 'body',
+  locale: Locale = DEFAULT_LOCALE,
 ): string | null {
   if (amount === null || !Number.isFinite(amount)) return null;
-  const n = NUMBER.format(amount);
-  return style === 'table' ? `EUR ${n}` : `€${n}`;
+  const n = numberFormat(locale).format(amount);
+  if (style === 'table') return `EUR ${n}`;
+  return locale === 'en' ? `€${n}` : `€ ${n}`;
 }
 
-export function formatPrice(price: Price, style: 'table' | 'body' = 'body'): string | null {
+export function formatPrice(
+  price: Price,
+  style: 'table' | 'body' = 'body',
+  locale: Locale = DEFAULT_LOCALE,
+): string | null {
   if (price.display) return price.display;
-  return formatAmount(price.amount, style);
+  return formatAmount(price.amount, style, locale);
+}
+
+const DATE = new Map<Locale, Intl.DateTimeFormat>();
+
+/** A date in the page's language: "28 December 2026" / "28 december 2026". Pure. */
+export function formatDate(iso: string, locale: Locale = DEFAULT_LOCALE): string {
+  let format = DATE.get(locale);
+  if (!format) {
+    format = new Intl.DateTimeFormat(languageFor(locale).intl, {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    });
+    DATE.set(locale, format);
+  }
+  const parsed = new Date(iso);
+  return Number.isNaN(parsed.getTime()) ? iso : format.format(parsed);
 }
 
 /** Replaces {name} tokens in a template string. Pure. */

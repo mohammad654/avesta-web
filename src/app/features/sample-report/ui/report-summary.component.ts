@@ -1,14 +1,9 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { SampleReport, SampleReportCopy } from '../../../core/content/content.models';
+import { formatDate } from '../../../core/content/format';
+import { APP_LOCALE } from '../../../core/i18n/locale';
 import { CodeBlockComponent } from '../../../shared/ui/code-block.component';
 import { IconComponent } from '../../../shared/ui/icon.component';
-
-const DATE = new Intl.DateTimeFormat('en-GB', {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
 
 /** Summary card, "Don't trust us. Check it." verify box and the downloads list. */
 @Component({
@@ -33,11 +28,11 @@ const DATE = new Intl.DateTimeFormat('en-GB', {
           </div>
           <div class="summary__wide">
             <dt>{{ l.verdict }}</dt>
-            <dd>{{ r.verdict }}</dd>
+            <dd lang="en">{{ r.verdict }}</dd>
           </div>
           <div>
             <dt>{{ l.project }}</dt>
-            <dd>{{ r.project }}</dd>
+            <dd lang="en">{{ r.project }}</dd>
           </div>
           <div>
             <dt>{{ l.findings }}</dt>
@@ -73,7 +68,8 @@ const DATE = new Intl.DateTimeFormat('en-GB', {
 export class ReportSummaryComponent {
   readonly report = input.required<SampleReport>();
   readonly copy = input.required<SampleReportCopy>();
-  protected readonly scanned = computed(() => DATE.format(new Date(this.report().started)));
+  private readonly locale = inject(APP_LOCALE);
+  protected readonly scanned = computed(() => formatDate(this.report().started, this.locale));
   protected readonly fingerprint = computed(() => {
     const f = this.report().fingerprint_sha256;
     return `${f.slice(0, 8)}…${f.slice(-6)}`;
