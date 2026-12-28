@@ -7,13 +7,21 @@ import { parseHref } from '../routing/href';
 import { CtaComponent } from '../../shared/ui/cta.component';
 import { InlineTextComponent } from '../../shared/ui/inline-text.component';
 import { PhTagComponent } from '../../shared/ui/ph-tag.component';
+import { LanguageSwitchComponent } from './language-switch.component';
 import { injectScrollToTop } from './scroll-to-top';
 import { WordmarkComponent } from './wordmark.component';
 
 @Component({
   selector: 'app-footer',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, CtaComponent, InlineTextComponent, PhTagComponent, WordmarkComponent],
+  imports: [
+    RouterLink,
+    CtaComponent,
+    InlineTextComponent,
+    LanguageSwitchComponent,
+    PhTagComponent,
+    WordmarkComponent,
+  ],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss',
 })

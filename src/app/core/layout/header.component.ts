@@ -13,9 +13,11 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/ro
 import { filter } from 'rxjs';
 import { CONTENT_PROVIDER } from '../content/content-provider.token';
 import { fill } from '../content/format';
+import { injectLocalUrl } from '../i18n/route-map';
 import { PreloadOnHoverDirective } from '../routing/preload-on-hover.directive';
 import { CtaComponent } from '../../shared/ui/cta.component';
 import { IconComponent } from '../../shared/ui/icon.component';
+import { LanguageSwitchComponent } from './language-switch.component';
 import { MobileMenuComponent } from './mobile-menu.component';
 import { WordmarkComponent } from './wordmark.component';
 
@@ -28,6 +30,7 @@ import { WordmarkComponent } from './wordmark.component';
     PreloadOnHoverDirective,
     CtaComponent,
     IconComponent,
+    LanguageSwitchComponent,
     MobileMenuComponent,
     WordmarkComponent,
   ],
@@ -42,6 +45,9 @@ export class HeaderComponent {
   private readonly content = inject(CONTENT_PROVIDER);
   protected readonly nav = this.content.chrome().nav;
   protected readonly homeLabel = this.content.chrome().microcopy.homeLogoAlt;
+  protected readonly languageAria = this.content.chrome().microcopy.languageAria;
+  /** Home in the page's own language: `/` in English, `/nl/` in Dutch. */
+  protected readonly homePath = injectLocalUrl()('/');
   protected readonly solid = signal(false);
   protected readonly openDropdown = signal<string | null>(null);
   protected readonly menuOpen = signal(false);

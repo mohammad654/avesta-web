@@ -35,8 +35,13 @@
   display: none;
 }
 
+/* Always rendered, at every width: the language switch must be in the delivered HTML. */
+.header__lang {
+  margin-inline-start: auto;
+  font-size: 0.8125rem;
+}
+
 .header__menu-btn {
-  margin-left: auto;
   color: var(--color-cream);
 }
 
@@ -44,6 +49,10 @@
   .nav {
     display: block;
     margin-inline: auto;
+  }
+
+  .header__lang {
+    margin-inline-start: 0;
   }
 
   .header__ctas {
@@ -105,7 +114,7 @@
 .nav__sub {
   position: absolute;
   top: 100%;
-  left: 0;
+  inset-inline-start: 0;
   min-width: 15rem;
   margin: 0;
   padding: var(--space-2);

@@ -3,12 +3,13 @@ import { CONTENT_PROVIDER } from '../content/content-provider.token';
 import { parseHref } from '../routing/href';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { PhTagComponent } from '../../shared/ui/ph-tag.component';
+import { LanguageSwitchComponent } from './language-switch.component';
 
-/** Thin bar above the header: email, location, language switch (NL disabled until Phase 2). */
+/** Thin bar above the header: email, location and the language switch. */
 @Component({
   selector: 'app-utility-bar',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [IconComponent, PhTagComponent],
+  imports: [IconComponent, LanguageSwitchComponent, PhTagComponent],
   // A labelled landmark, so screen-reader users can find or skip it like the header and footer.
   host: { role: 'complementary', '[attr.aria-label]': 'bar.label' },
   styles: `
@@ -57,21 +58,6 @@ import { PhTagComponent } from '../../shared/ui/ph-tag.component';
       text-decoration-color: var(--color-gold);
       text-underline-offset: 3px;
     }
-    .lang {
-      gap: 0;
-    }
-    .lang li + li::before {
-      content: '/';
-      margin: 0 var(--space-2);
-      color: var(--color-line-on-dark);
-    }
-    .lang [aria-current] {
-      color: var(--color-cream);
-      font-weight: 600;
-    }
-    .lang [aria-disabled] {
-      opacity: 0.7;
-    }
     @media (max-width: 767px) {
       .location {
         display: none;
@@ -95,23 +81,7 @@ import { PhTagComponent } from '../../shared/ui/ph-tag.component';
           <span>{{ bar.location }}</span>
         </li>
       </ul>
-      <ul class="lang" [attr.aria-label]="languageLabel">
-        @for (lang of languages; track lang.label) {
-          <li>
-            @if (lang.active) {
-              <span aria-current="true" [attr.lang]="lang.lang">
-                <span aria-hidden="true">{{ lang.short }}</span>
-                <span class="visually-hidden">{{ lang.label }}</span>
-              </span>
-            } @else {
-              <span aria-disabled="true" [attr.lang]="lang.lang" [attr.title]="lang.label">
-                <span aria-hidden="true">{{ lang.short }}</span>
-                <span class="visually-hidden">{{ lang.label }}</span>
-              </span>
-            }
-          </li>
-        }
-      </ul>
+      <app-language-switch [label]="languageLabel" [compact]="true" />
     </div>
   `,
 })
@@ -119,7 +89,6 @@ export class UtilityBarComponent {
   private readonly content = inject(CONTENT_PROVIDER);
   protected readonly site = this.content.site();
   protected readonly bar = this.content.chrome().utilityBar;
-  protected readonly languages = this.content.chrome().footer.languages;
   protected readonly languageLabel = this.content.chrome().footer.languageLabel;
   protected readonly email = parseHref(`mailto:${this.site.email}`);
 }

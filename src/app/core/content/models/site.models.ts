@@ -45,8 +45,7 @@ export interface SiteContent {
     bottom: string;
     legal: { label: string; href: string }[];
     social: { label: string; href: string }[];
-    /** `short` is the visible code (EN/NL); `lang` the BCP 47 tag for the label. */
-    languages: { label: string; active: boolean; short: string; lang: string }[];
+    /** Heading above the language switch; the languages themselves come from `LANGUAGES`. */
     languageLabel: string;
     disclaimer: string;
     backToTop: string;
@@ -81,5 +80,7 @@ export interface SiteContent {
     reportVerdicts: string;
     reportSignature: string;
     reportRow: string;
+    /** Accessible name of the language switch in the header. */
+    languageAria: string;
   };
 }

@@ -282,20 +282,6 @@
       }
     ],
     "languageLabel": "Language",
-    "languages": [
-      {
-        "label": "English",
-        "active": true,
-        "short": "EN",
-        "lang": "en"
-      },
-      {
-        "label": "Nederlands (coming soon)",
-        "active": false,
-        "short": "NL",
-        "lang": "nl"
-      }
-    ],
     "disclaimer": "Avesta Proof produces audit-ready evidence. Certification is issued only by accredited bodies.",
     "backToTop": "Back to top",
     "logoAlt": "Avesta Tech"
@@ -338,6 +324,7 @@
     "reportVerdicts": "Verdict per control",
     "reportSignature": "Ed25519 signature",
     "reportRow": "{standard}: {counts}",
-    "breadcrumbLabel": "Breadcrumb"
+    "breadcrumbLabel": "Breadcrumb",
+    "languageAria": "Language"
   }
 }
