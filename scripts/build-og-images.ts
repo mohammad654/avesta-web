@@ -1,7 +1,9 @@
 /**
  * One Open Graph image per page (brief 5.2): 1200×630, navy, gold sun mark, Cinzel page title,
- * cream subtitle. Rendered with headless Chrome (Playwright, system Chrome channel).
- * `--brand` also writes public/apple-touch-icon.png and public/assets/brand/avesta-logo-512.png.
+ * cream subtitle. Rendered with headless Chrome (Playwright, system Chrome channel). Noindex
+ * pages get one too: their head still carries an `og:image`, and a card that 404s is worse than
+ * a card nobody indexes. `--brand` also writes public/favicon-32.png, public/apple-touch-icon.png
+ * and public/assets/brand/avesta-logo-512.png.
  */
 import { mkdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -52,6 +54,7 @@ const tab = await context.newPage();
 if (process.argv.includes('--brand')) {
   mkdirSync(join(ROOT, 'public/assets/brand'), { recursive: true });
   for (const [size, out] of [
+    [32, 'public/favicon-32.png'],
     [180, 'public/apple-touch-icon.png'],
     [512, 'public/assets/brand/avesta-logo-512.png'],
   ] as const) {
@@ -67,7 +70,7 @@ if (process.argv.includes('--brand')) {
 
 mkdirSync(join(DIST, 'og'), { recursive: true });
 let count = 0;
-for (const route of routes().filter((r) => !r.noindex)) {
+for (const route of routes()) {
   await tab.setContent(page(route.heading, route.sub), { waitUntil: 'load' });
   await tab.evaluate(() => document.fonts.ready);
   const out = join(DIST, 'og', `${slugFor(route.path)}.png`);
