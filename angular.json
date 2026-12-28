@@ -71,12 +71,18 @@
                 },
                 "fonts": false
               },
-              "subresourceIntegrity": false
+              "subresourceIntegrity": false,
+              "define": {
+                "DEV_ROUTES": "false"
+              }
             },
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": true,
+              "define": {
+                "DEV_ROUTES": "true"
+              }
             }
           },
           "defaultConfiguration": "production"

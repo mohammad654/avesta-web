@@ -1,4 +1,3 @@
-import { isDevMode } from '@angular/core';
 import { Routes } from '@angular/router';
 import { LANGUAGES } from './core/i18n/locale';
 import { pageResolver, serviceResolver } from './core/seo/seo.resolver';
@@ -51,7 +50,7 @@ const translated: Routes = LANGUAGES.filter((l) => l.prefix).map((l) => ({
 export const routes: Routes = [
   ...translated,
   ...pageTree(),
-  ...(isDevMode()
+  ...(DEV_ROUTES
     ? [
         {
           path: 'dev/ui',
