@@ -9,6 +9,7 @@ import {
   allExpectedRoutes,
   distFileFor,
   expectedRoutes,
+  langOf,
   pathIn,
   publishedRoutes,
   readContent,
@@ -316,7 +317,12 @@ test('the host rules hold no language redirect', () => {
   const redirects = join(DIST, '_redirects');
   const rules = existsSync(redirects) ? readFileSync(redirects, 'utf8') : '';
   for (const line of rules.split('\n').filter(Boolean)) {
-    expect(line, 'a language redirect would trap visitors').toMatch(/(404|www\.)/);
+    const [from, to] = line.trim().split(/\s+/);
+    // The www -> apex rule keeps the path, so it cannot change language.
+    if (from!.startsWith('https://www.')) continue;
+    // Every other rule must land in the language it started in: no rule may move a visitor
+    // between languages, which is what a redirect by browser language or IP would do.
+    expect(langOf(to!), `${line} would move a visitor out of their language`).toBe(langOf(from!));
   }
 });
 // 8. Dutch number and date formatting on Dutch pages, English on English pages.
