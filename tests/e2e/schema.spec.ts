@@ -112,7 +112,7 @@ function references(value: unknown, into = new Set<string>()): Set<string> {
 }
 
 test('the site built the pages this check reads', () => {
-  // 26 routes x 2 languages. The two 404 routes are each written twice — as `/404/index.html`
+  // 25 routes x 2 languages. The 404 route is written twice per language — as `/404/index.html`
   // for a client-side hop and as `404.html` for the host's own error page — so 52 files hold
   // 48 indexable pages.
   expect(PAGES.length, 'prerendered pages').toBe(52);
