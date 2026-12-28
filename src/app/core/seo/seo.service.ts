@@ -2,6 +2,8 @@ import { DOCUMENT } from '@angular/common';
 import { Injectable, inject, signal } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { CONTENT_PROVIDER } from '../content/content-provider.token';
+import { APP_LANGUAGE, DEFAULT_LOCALE } from '../i18n/locale';
+import { alternates, pathIn } from '../i18n/route-map';
 import { Page, Seo, Service } from '../content/content.models';
 import { toPlainText } from '../content/inline-markup';
 import {
@@ -28,6 +30,7 @@ export class SeoService {
   private readonly meta = inject(Meta);
   private readonly doc = inject(DOCUMENT);
   private readonly content = inject(CONTENT_PROVIDER);
+  private readonly language = inject(APP_LANGUAGE);
   private readonly trailState = signal<readonly Crumb[]>([]);
   /** The current page's breadcrumb trail, set with the head tags (empty on Home and 404). */
   readonly trail = this.trailState.asReadonly();
@@ -54,6 +57,7 @@ export class SeoService {
       seo,
       this.content.chrome().microcopy.breadcrumbHome,
       ogTitle(seo),
+      pathIn('/', this.language.code as 'en' | 'nl'),
     );
     this.trailState.set(trail);
     if (trail.length) blocks.push(breadcrumbList(site, trail));
@@ -66,7 +70,7 @@ export class SeoService {
   private apply(seo: Seo, h1: string, jsonLd: JsonLd[]): void {
     const site = this.content.site();
     const url = absoluteUrl(site, seo.path);
-    const slug = seo.path === '/' ? 'home' : seo.path.slice(1).replace(/\//g, '-');
+    const slug = ogSlug(seo.path);
     const image = seo.ogImage ?? `${origin(site)}/og/${slug}.png`;
     const description = toPlainText(seo.description);
 
@@ -81,9 +85,16 @@ export class SeoService {
     this.setProperty('og:url', url);
     this.setProperty('og:image', image);
     this.setProperty('og:image:alt', seo.ogImageAlt ?? `Avesta Tech: ${toPlainText(h1)}`);
+    this.setProperty('og:locale', this.language.ogLocale);
     this.setLink('canonical', url);
-    this.setLink('alternate', url, 'en');
-    this.setLink('alternate', url, 'x-default');
+    // One hreflang per language, pointing at the twin page from content/route-map.json, plus
+    // x-default on the English page: the reciprocal set Google asks for.
+    for (const { language, path } of alternates(seo.path)) {
+      this.setLink('alternate', absoluteUrl(site, path), language.code);
+      if (language.code === DEFAULT_LOCALE) {
+        this.setLink('alternate', absoluteUrl(site, path), 'x-default');
+      }
+    }
     this.setJsonLd(seo.noindex ? [] : jsonLd);
   }
 
@@ -119,6 +130,12 @@ export class SeoService {
       this.doc.head.appendChild(script);
     }
   }
+}
+
+/** `/` → "home", `/nl/` → "nl", `/product/standards` → "product-standards". */
+function ogSlug(path: string): string {
+  const clean = path.replace(/\/+$/, '');
+  return clean ? clean.slice(1).replace(/\//g, '-') : 'home';
 }
 
 function ogTitle(seo: Seo): string {

@@ -40,7 +40,17 @@ describe('SeoService (brief 5.2, 5.3)', () => {
     expect(h.querySelector('link[rel=canonical]')!.getAttribute('href')).toBe(
       'https://[DOMAIN]/pricing',
     );
-    expect(h.querySelectorAll('link[rel=alternate]')).toHaveLength(2);
+    // One hreflang per language plus x-default, each pointing at the twin page.
+    expect(
+      [...h.querySelectorAll('link[rel=alternate]')].map((l) => [
+        l.getAttribute('hreflang'),
+        l.getAttribute('href'),
+      ]),
+    ).toEqual([
+      ['en', 'https://[DOMAIN]/pricing'],
+      ['x-default', 'https://[DOMAIN]/pricing'],
+      ['nl', 'https://[DOMAIN]/nl/pricing'],
+    ]);
     expect(h.querySelector('meta[property="og:title"]')!.getAttribute('content')).toBe(
       'Pricing per product, not per developer',
     );

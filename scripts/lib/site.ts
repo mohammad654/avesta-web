@@ -20,6 +20,8 @@ export interface RouteEntry {
   source: string;
   noindex: boolean;
   priority: number;
+  /** BCP 47 code of the language this route is published in. */
+  lang: string;
 }
 
 export function readJson<T>(file: string): T {
@@ -39,6 +41,53 @@ export function domain(): string {
   return resolveValues(readJson<SiteJson>(join(CONTENT, 'site.json')).settings.domain);
 }
 
+/** `content/route-map.json`: the one table that pairs an English URL with its twin. */
+interface RouteMapJson {
+  pages: { en: string; nl: string }[];
+  patterns: { en: string; nl: string; slugs: Record<string, string> }[];
+}
+
+function routeMap(): RouteMapJson {
+  return readJson<RouteMapJson>(join(CONTENT, 'route-map.json'));
+}
+
+/** Every language this build publishes, in the order the switch shows them. */
+export const LANGS = [
+  { code: 'en', prefix: '' },
+  { code: 'nl', prefix: '/nl' },
+] as const;
+
+function tidy(path: string): string {
+  return path.replace(/\/+$/, '') || '/';
+}
+
+/**
+ * The same page in another language, straight from `content/route-map.json`, so the sitemap's
+ * hreflang links and the app's `<link rel="alternate">` can never disagree.
+ */
+export function pathIn(path: string, lang: 'en' | 'nl'): string {
+  const map = routeMap();
+  const bare = tidy(path);
+  const row = map.pages.find((p) => tidy(p.en) === bare || tidy(p.nl) === bare);
+  if (row) return row[lang];
+  for (const pattern of map.patterns) {
+    for (const side of ['en', 'nl'] as const) {
+      const base = tidy(pattern[side]);
+      if (!bare.startsWith(`${base}/`)) continue;
+      const slug = bare.slice(base.length + 1);
+      const en = side === 'en' ? slug : (reverseSlug(pattern.slugs, slug) ?? slug);
+      const out = lang === 'en' ? en : (pattern.slugs[en] ?? en);
+      return `${tidy(pattern[lang])}/${out}`;
+    }
+  }
+  const prefix = LANGS.find((l) => l.code === lang)?.prefix ?? '';
+  return `${prefix}${bare === '/' ? '' : bare}` || '/';
+}
+
+function reverseSlug(slugs: Record<string, string>, slug: string): string | undefined {
+  return Object.entries(slugs).find(([, nl]) => nl === slug)?.[0];
+}
+
 interface PageJson {
   enabled?: boolean;
   seo: { title: string; path: string; noindex?: boolean; priority?: number };
@@ -56,42 +105,49 @@ interface ServicesJson {
   }[];
 }
 
-/** Every route from the content files (brief 2.1): pages plus service slugs. */
+/** Every route from the content files (brief 2.1): pages plus service slugs, in every language. */
 export function routes(): RouteEntry[] {
-  const pagesDir = join(CONTENT, 'pages');
-  const pages = readdirSync(pagesDir)
-    .filter((f) => f.endsWith('.json'))
-    .map((f) => ({ file: join(pagesDir, f), page: readJson<PageJson>(join(pagesDir, f)) }))
-    .filter(({ page }) => page.enabled !== false)
-    .map(({ file, page }) => {
-      const hero = page.sections.find((s) => s.kind === 'hero');
-      return {
-        path: page.seo.path,
-        title: page.seo.title,
-        heading: hero?.heading ?? page.seo.title,
-        sub: hero?.sub ?? '',
-        source: file,
-        noindex: page.seo.noindex === true,
-        priority: page.seo.priority ?? 0.5,
-      };
-    });
-  const services = readJson<ServicesJson>(join(CONTENT, 'services.json'))
-    .services.filter((s) => !s.href && s.enabled !== false)
-    .map((s) => ({
-      path: s.seo.path,
-      title: s.seo.title,
-      heading: s.name,
-      sub: s.promise,
-      source: join(CONTENT, 'services.json'),
-      noindex: false,
-      priority: s.seo.priority ?? 0.8,
-    }));
-  return [...pages, ...services].sort((a, b) => a.path.localeCompare(b.path));
+  const all = LANGS.flatMap(({ code }) => {
+    const pagesDir = join(ROOT, code === 'en' ? 'content/pages' : `content/${code}/pages`);
+    const servicesFile = join(CONTENT, code === 'en' ? 'services.json' : `${code}/services.json`);
+    const pages = readdirSync(pagesDir)
+      .filter((f) => f.endsWith('.json'))
+      .map((f) => ({ file: join(pagesDir, f), page: readJson<PageJson>(join(pagesDir, f)) }))
+      .filter(({ page }) => page.enabled !== false)
+      .map(({ file, page }) => {
+        const hero = page.sections.find((s) => s.kind === 'hero');
+        return {
+          path: page.seo.path,
+          title: page.seo.title,
+          heading: hero?.heading ?? page.seo.title,
+          sub: hero?.sub ?? '',
+          source: file,
+          noindex: page.seo.noindex === true,
+          priority: page.seo.priority ?? 0.5,
+          lang: code,
+        };
+      });
+    const services = readJson<ServicesJson>(servicesFile)
+      .services.filter((s) => !s.href && s.enabled !== false)
+      .map((s) => ({
+        path: s.seo.path,
+        title: s.seo.title,
+        heading: s.name,
+        sub: s.promise,
+        source: servicesFile,
+        noindex: false,
+        priority: s.seo.priority ?? 0.8,
+        lang: code,
+      }));
+    return [...pages, ...services];
+  });
+  return all.sort((a, b) => a.path.localeCompare(b.path));
 }
 
-/** cra-readiness → "cra-readiness"; "/" → "home" (OG image file names). */
+/** cra-readiness → "cra-readiness"; "/" → "home"; "/nl/" → "nl" (OG image file names). */
 export function slugFor(path: string): string {
-  return path === '/' ? 'home' : path.slice(1).replace(/\//g, '-');
+  const clean = tidy(path);
+  return clean === '/' ? 'home' : clean.slice(1).replace(/\//g, '-');
 }
 
 /** Last commit date of a file (ISO date), or today when it is not committed yet. */

@@ -6,7 +6,7 @@ import { createServer } from 'node:http';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { brotliCompressSync, gzipSync } from 'node:zlib';
-import { DIST } from './lib/site';
+import { DIST, LANGS } from './lib/site';
 
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
@@ -58,6 +58,13 @@ function rules(): [RegExp, [string, string][]][] {
   return out;
 }
 
+/** The 404 page of the language the URL belongs to, as `_redirects` tells the CDN to serve. */
+function notFoundPage(urlPath: string): string {
+  const lang = LANGS.find((l) => l.prefix && urlPath.startsWith(`${l.prefix}/`));
+  const localized = lang ? join(DIST, `${lang.prefix.slice(1)}/404.html`) : '';
+  return localized && existsSync(localized) ? localized : join(DIST, '404.html');
+}
+
 function resolveFile(urlPath: string): { file: string; status: number } {
   const clean = normalize(decodeURIComponent(urlPath)).replace(/^(\.\.[/\\])+/, '');
   const candidates = [
@@ -66,7 +73,7 @@ function resolveFile(urlPath: string): { file: string; status: number } {
     join(DIST, `${clean}.html`),
   ];
   const hit = candidates.find((c) => c.startsWith(DIST) && existsSync(c) && statSync(c).isFile());
-  return hit ? { file: hit, status: 200 } : { file: join(DIST, '404.html'), status: 404 };
+  return hit ? { file: hit, status: 200 } : { file: notFoundPage(urlPath), status: 404 };
 }
 
 const port = Number(process.env['PORT'] ?? 4300);

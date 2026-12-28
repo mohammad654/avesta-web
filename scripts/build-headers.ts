@@ -7,7 +7,16 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import { CONTENT, DIST, SiteJson, domain, htmlFiles, readJson, resolveValues } from './lib/site';
+import {
+  CONTENT,
+  DIST,
+  LANGS,
+  SiteJson,
+  domain,
+  htmlFiles,
+  readJson,
+  resolveValues,
+} from './lib/site';
 
 const hashes = new Set<string>();
 for (const file of htmlFiles()) {
@@ -66,9 +75,17 @@ const headers = `/*
 writeFileSync(join(DIST, '_headers'), headers);
 
 // One canonical host: www → apex, permanent (HTTP → HTTPS is enforced by HSTS and the host).
+// No language redirect: a Dutch visitor who opens an English URL gets the English page
+// (go-live phase i18n). The only language rule is which 404 page a wrong URL gets.
 const host = domain();
-const redirects = host.includes('[') ? '' : `https://www.${host}/* https://${host}/:splat 301!\n`;
+const canonical = host.includes('[') ? '' : `https://www.${host}/* https://${host}/:splat 301!\n`;
+const notFound = LANGS.filter((l) => l.prefix)
+  .map((l) => `${l.prefix}/* ${l.prefix}/404.html 404\n`)
+  .join('');
+const redirects = `${canonical}${notFound}`;
 writeFileSync(join(DIST, '_redirects'), redirects);
 console.log(
-  `_headers written (${hashes.size} inline script hash(es)); _redirects ${redirects ? 'written' : 'empty until [DOMAIN] is set'}`,
+  `_headers written (${hashes.size} inline script hash(es)); _redirects: ` +
+    `${canonical ? 'www → apex' : 'www rule waits for [DOMAIN]'}, ` +
+    `${LANGS.filter((l) => l.prefix).length} localized 404 rule(s)`,
 );

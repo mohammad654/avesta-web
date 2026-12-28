@@ -1,6 +1,7 @@
 import { FaqItem, Service, SiteSettings } from '../content/content.models';
 import { toPlainText } from '../content/inline-markup';
 import { hasPlaceholder } from '../content/placeholders';
+import { LANGUAGES } from '../i18n/locale';
 
 /** Brief 5.3. Pure builders; `sanitizeJsonLd` drops any property still holding a placeholder. */
 export type JsonLd = Record<string, unknown>;
@@ -11,8 +12,16 @@ export function origin(site: SiteSettings): string {
   return `https://${site.domain}`;
 }
 
+/**
+ * A language's home page keeps its trailing slash (`/nl/`), so the canonical URL, the hreflang
+ * links and the sitemap all spell it the way `content/route-map.json` does. Every other path
+ * loses a trailing slash.
+ */
 export function absoluteUrl(site: SiteSettings, path: string): string {
-  return path === '/' ? `${origin(site)}/` : `${origin(site)}${path.replace(/\/+$/, '')}`;
+  const clean = path.replace(/\/+$/, '');
+  if (!clean) return `${origin(site)}/`;
+  const languageHome = LANGUAGES.some((language) => language.prefix === clean);
+  return `${origin(site)}${clean}${languageHome ? '/' : ''}`;
 }
 
 export function organizationGraph(site: SiteSettings): JsonLd {
