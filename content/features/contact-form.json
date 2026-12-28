@@ -53,6 +53,10 @@
   "success": "Thank you. Your message is with us and we will reply within one working day.",
   "error": "That did not go through. Please try again, or email us at [EMAIL].",
   "errorSummary": "Please fix these fields:",
+  "noScript": {
+    "text": "This form needs JavaScript to send. Call or message us instead and we will pick it up there.",
+    "linkLabel": "Message us on WhatsApp"
+  },
   "errors": {
     "name": "Please enter your name.",
     "email": "Please enter a valid email address.",

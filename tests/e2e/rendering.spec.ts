@@ -195,9 +195,7 @@ test.describe('with JavaScript off', () => {
     await expect(page.locator('form.contact__form')).toBeVisible();
     const fallback = page.locator('.contact__no-js');
     await expect(fallback, 'a visible note that the form needs JavaScript').toBeVisible();
-    await expect(fallback.locator('a[href^="mailto:"], a[href^="https://wa.me"]')).not.toHaveCount(
-      0,
-    );
+    await expect(fallback.locator('a[href^="mailto:"], a[href^="https://wa.me"]')).toHaveCount(1);
   });
 
   test('the pipeline shows the text of every step without JavaScript', async ({ page }) => {
@@ -210,6 +208,13 @@ test.describe('with JavaScript off', () => {
       await expect(bodies.nth(i), `step ${i + 1} is unreadable without JavaScript`).toBeVisible();
     }
   });
+});
+
+test('the contact form hides its no-JavaScript note when it can send', async ({ page }) => {
+  await page.goto('/contact');
+  await page.locator('form.contact__form').scrollIntoViewIfNeeded();
+  await expect(page.locator('.contact__no-js')).toBeHidden();
+  await expect(page.getByRole('button', { name: /Send message|Verstuur/ })).toBeEnabled();
 });
 
 // ---------------------------------------------------------------------------
