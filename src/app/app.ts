@@ -32,7 +32,7 @@ import { WhatsappButtonComponent } from './core/layout/whatsapp-button.component
       <router-outlet />
     </main>
     <app-footer />
-    <div class="floating-actions">
+    <div class="floating-actions" role="complementary">
       <app-back-to-top />
       <app-whatsapp-button />
     </div>
