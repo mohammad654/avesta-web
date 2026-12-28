@@ -1,0 +1,251 @@
+{
+  "nlReview": "[NL_REVIEW] Dutch chrome written during the go-live run. Mohammad: read every line and confirm the wording before launch.",
+  "utilityBar": {
+    "label": "Contact",
+    "emailLabel": "E-mail:",
+    "location": "Utrecht, Nederland"
+  },
+  "whatsapp": {
+    "label": "Chat via WhatsApp",
+    "newTabHint": "(opent in een nieuw tabblad)",
+    "message": "Hoi Avesta Tech, ik heb een vraag."
+  },
+  "nav": {
+    "label": "Hoofdmenu",
+    "menu": "Menu",
+    "close": "Menu sluiten",
+    "submenu": "Pagina's onder {label}",
+    "items": [
+      {
+        "label": "Product",
+        "href": "/nl/product",
+        "children": [
+          {
+            "label": "Avesta Proof",
+            "href": "/nl/product"
+          },
+          {
+            "label": "Voorbeeldrapport",
+            "href": "/nl/product/sample-report"
+          },
+          {
+            "label": "Normenverkenner",
+            "href": "/nl/product/standards"
+          },
+          {
+            "label": "Hoe het werkt",
+            "href": "/nl/how-it-works"
+          }
+        ]
+      },
+      {
+        "label": "Diensten",
+        "href": "/nl/services",
+        "children": [
+          {
+            "label": "CRA-readinessscan",
+            "href": "/nl/services/cra-readiness-scan"
+          },
+          {
+            "label": "Kwaliteitsscan",
+            "href": "/nl/services/quality-scan"
+          },
+          {
+            "label": "Testsuite in een week",
+            "href": "/nl/services/test-suite-in-a-week"
+          },
+          {
+            "label": "Keep-it-green",
+            "href": "/nl/services/keep-it-green"
+          },
+          {
+            "label": "Toegankelijkheidsaudit",
+            "href": "/nl/services/accessibility-audit"
+          },
+          {
+            "label": "AI-assistenten testen",
+            "href": "/nl/services/ai-assistant-testing"
+          }
+        ]
+      },
+      {
+        "label": "Tarieven",
+        "href": "/nl/pricing"
+      },
+      {
+        "label": "Vertrouwen",
+        "href": "/nl/trust"
+      },
+      {
+        "label": "Over Avesta",
+        "href": "/nl/about",
+        "children": [
+          {
+            "label": "Over Avesta",
+            "href": "/nl/about"
+          },
+          {
+            "label": "Freelance engineering",
+            "href": "/nl/freelance"
+          }
+        ]
+      }
+    ],
+    "ctas": [
+      {
+        "label": "CRA-check",
+        "href": "/nl/cra-readiness",
+        "variant": "ghost"
+      },
+      {
+        "label": "Plan een gesprek",
+        "href": "/nl/contact",
+        "variant": "primary"
+      }
+    ]
+  },
+  "footer": {
+    "brandLine": "Bewijs, geen beloftes. Softwarekwaliteit, security en testautomatisering uit Utrecht.",
+    "ctas": [
+      {
+        "label": "Plan een gesprek",
+        "href": "/nl/contact",
+        "variant": "primary"
+      }
+    ],
+    "columns": [
+      {
+        "heading": "Product en diensten",
+        "links": [
+          {
+            "label": "Avesta Proof",
+            "href": "/nl/product"
+          },
+          {
+            "label": "Voorbeeldrapport",
+            "href": "/nl/product/sample-report"
+          },
+          {
+            "label": "Normenverkenner",
+            "href": "/nl/product/standards"
+          },
+          {
+            "label": "CRA-readinesscheck",
+            "href": "/nl/cra-readiness"
+          },
+          {
+            "label": "Diensten",
+            "href": "/nl/services"
+          },
+          {
+            "label": "Tarieven",
+            "href": "/nl/pricing"
+          }
+        ]
+      },
+      {
+        "heading": "Bedrijf",
+        "links": [
+          {
+            "label": "Over Avesta",
+            "href": "/nl/about"
+          },
+          {
+            "label": "Freelance",
+            "href": "/nl/freelance"
+          },
+          {
+            "label": "Vertrouwen",
+            "href": "/nl/trust"
+          },
+          {
+            "label": "Contact",
+            "href": "/nl/contact"
+          },
+          {
+            "label": "Kwetsbaarheid melden",
+            "href": "/nl/legal/disclosure"
+          }
+        ]
+      }
+    ],
+    "bottom": "© 2026 Avesta Tech · KvK [KVK_NUMBER] · BTW [BTW_NUMBER] · Utrecht, Nederland",
+    "legal": [
+      {
+        "label": "Privacy",
+        "href": "/nl/legal/privacy"
+      },
+      {
+        "label": "Voorwaarden",
+        "href": "/nl/legal/terms"
+      },
+      {
+        "label": "Cookies",
+        "href": "/nl/legal/cookies"
+      },
+      {
+        "label": "Colofon",
+        "href": "/nl/legal/imprint"
+      },
+      {
+        "label": "Toegankelijkheid",
+        "href": "/nl/legal/accessibility"
+      }
+    ],
+    "social": [
+      {
+        "label": "LinkedIn",
+        "href": "[LINKEDIN_URL]"
+      },
+      {
+        "label": "GitHub",
+        "href": "[GITHUB_URL]"
+      }
+    ],
+    "languageLabel": "Taal",
+    "disclaimer": "Avesta Proof levert bewijs dat klaar is voor een audit. Certificering geven alleen geaccrediteerde instanties af.",
+    "backToTop": "Terug naar boven",
+    "logoAlt": "Avesta Tech"
+  },
+  "microcopy": {
+    "skipLink": "Naar de inhoud",
+    "craFootnote": "Data en bedragen: laat ze door een jurist controleren.",
+    "evidenceDisclaimer": "Avesta Proof levert bewijs dat klaar is voor een audit. Certificering geven alleen geaccrediteerde instanties af.",
+    "demoBadge": "Demodata",
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd",
+    "copyLabel": "Commando kopiëren",
+    "comingSoon": "Komt [ROADMAP_DATE]",
+    "loading": "Laden…",
+    "homeLogoAlt": "Avesta Tech, naar de homepage",
+    "breadcrumbHome": "Home",
+    "breadcrumbLabel": "Kruimelpad",
+    "exampleTag": "Voorbeeld",
+    "excludingVat": "excl. btw",
+    "contactUs": "Neem contact op",
+    "perHour": "/ uur",
+    "perMonth": "/ maand",
+    "fixed": "vast",
+    "reportScore": "Score",
+    "reportGrade": "Cijfer",
+    "reportFindings": "{count} bevindingen",
+    "faqFootnoteAria": "Voetnoot",
+    "tableTopic": "Onderwerp",
+    "reportStandards": {
+      "ISO27001": "ISO/IEC 27001",
+      "IEC62443": "IEC 62443-4-1",
+      "CRA": "EU-CRA"
+    },
+    "reportStatuses": {
+      "pass": "Voldoet",
+      "partial": "Deels",
+      "warn": "Let op",
+      "fail": "Voldoet niet",
+      "not-assessed": "Niet beoordeeld"
+    },
+    "reportVerdicts": "Oordeel per maatregel",
+    "reportSignature": "Ed25519-handtekening",
+    "reportRow": "{standard}: {counts}",
+    "languageAria": "Taal"
+  }
+}

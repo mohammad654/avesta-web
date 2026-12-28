@@ -1,0 +1,189 @@
+{
+  "id": "product",
+  "nlReview": "[NL_REVIEW] Dutch product page written during the go-live run. Mohammad: confirm the wording.",
+  "seo": {
+    "title": "Avesta Proof: bewijs voor CRA, ISO 27001 en IEC 62443 | Avesta Tech",
+    "description": "Avesta Proof koppelt je scanresultaten aan drie normen, zet actief misbruikte CVE's vooraan en ondertekent elk rapport. Lokaal eerst. Je code blijft bij jou.",
+    "path": "/nl/product",
+    "breadcrumb": "Avesta Proof",
+    "priority": 0.9,
+    "schema": ["softwareApplication"]
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "eyebrow": "Avesta Proof",
+      "heading": "Maak van codescans bewijs voor je audit.",
+      "sub": "Avesta Proof scant een repository, koppelt wat het vindt aan ISO/IEC 27001, IEC 62443-4-1 en de EU Cyber Resilience Act, en levert een ondertekend rapport waarin knoeien opvalt, met een oplossing bij elke bevinding. Je code blijft op je eigen machine.",
+      "ctas": [
+        { "label": "Plan een demo", "href": "/nl/contact?topic=demo", "variant": "primary" },
+        {
+          "label": "Open het voorbeeldrapport",
+          "href": "/nl/product/sample-report",
+          "variant": "ghost"
+        }
+      ]
+    },
+    {
+      "kind": "comparison",
+      "id": "comparison",
+      "heading": "Wat een gewone scanner je geeft, en wat Avesta Proof je geeft.",
+      "caption": "Een gewone scanner naast Avesta Proof",
+      "columns": ["Gewone scanner", "Avesta Proof"],
+      "rows": [
+        {
+          "label": "Uitkomst",
+          "a": "Een lijst met bevindingen",
+          "b": "Bevindingen plus een oordeel per maatregel voor drie normen"
+        },
+        {
+          "label": "Prioriteit",
+          "a": "Alleen de ernst",
+          "b": "Actief misbruikt eerst (CISA KEV), dan de kans (EPSS), dan de ernst"
+        },
+        {
+          "label": "Vertrouwen",
+          "a": "Een pdf die iedereen kan aanpassen",
+          "b": "Met Ed25519 ondertekend rapport en een scangeschiedenis met hashketen, offline te controleren"
+        },
+        {
+          "label": "Handmatig bewijs",
+          "a": "Valt erbuiten",
+          "b": "Verklaringen zoals pentests en dreigingsmodellen, met een einddatum"
+        },
+        {
+          "label": "Uitzonderingen",
+          "a": "Verborgen onderdrukkingen",
+          "b": "Geaccepteerde risico's met reden, fiatteur en einddatum, zichtbaar in het rapport"
+        },
+        {
+          "label": "CRA",
+          "a": "Een blogpost",
+          "b": "Concept technisch dossier (bijlage VII), SBOM, klok op de sleuteldata, controle op de ondersteuningsperiode"
+        },
+        {
+          "label": "Verkoop",
+          "a": "n.v.t.",
+          "b": "Vertrouwensverklaring van één pagina plus badge voor klanten"
+        },
+        {
+          "label": "Eerlijkheid",
+          "a": "Groen als een tool ontbreekt",
+          "b": "Een overgeslagen tool zet zijn maatregelen op deels, nooit stilletjes op voldoet"
+        }
+      ]
+    },
+    {
+      "kind": "featureRows",
+      "id": "features",
+      "rows": [
+        {
+          "heading": "Elke week een oordeel per norm.",
+          "body": "Voldoet, deels, let op, voldoet niet of niet beoordeeld voor elke gekoppelde maatregel. Elke bevinding noemt het bestand, de regel en de oplossing. Draai het op elke pull request en wekelijks volgens schema, want er komen nieuwe CVE's bij ook als je code niet verandert.",
+          "icon": "check"
+        },
+        {
+          "heading": "Weet wat aanvallers vandaag gebruiken.",
+          "body": "Avesta Proof legt elke kwetsbaarheid in een dependency naast de CISA-catalogus van bekend misbruikte kwetsbaarheden en de EPSS-score van FIRST. Je ziet de handvol die nu telt, niet een muur van rood.",
+          "icon": "alert"
+        },
+        {
+          "heading": "Bewijs dat een auditor kan natrekken zonder jou te geloven.",
+          "body": "Elk rapport heeft een SHA-256-vingerafdruk en een Ed25519-handtekening. Elke scan verwijst naar de vorige in een ledger. Verwijder of wijzig een oude scan en de ketting breekt. Je auditor controleert het met één commando, offline.",
+          "icon": "lock"
+        },
+        {
+          "heading": "Handmatig bewijs dat zichzelf eerlijk houdt.",
+          "body": "Leg je pentest, dreigingsmodel of ontwerpreview vast als verklaring met een geldigheidsduur. Loopt die af, dan kleurt de maatregel rood. Geaccepteerde risico's hebben een reden, een fiatteur en een einddatum nodig, en komen terug zodra die datum voorbij is.",
+          "icon": "clock"
+        },
+        {
+          "heading": "Je technisch dossier voor de CRA, uit echte data.",
+          "body": "Avesta Proof stelt de technische documentatie op volgens de indeling van bijlage VII van de verordening, maakt een CycloneDX 1.5-SBOM, telt af naar de sleuteldata van de CRA en controleert de ondersteuningsperiode die je opgeeft. Je team maakt het concept af en beoordeelt het; wij doen nooit alsof een concept het eindstuk is.",
+          "icon": "file"
+        },
+        {
+          "heading": "Beantwoord security-vragenlijsten in minuten.",
+          "body": "Deel een vertrouwensverklaring van één pagina en een badge met je klanten. Die laten je huidige oordeel zien en verwijzen naar het bewijs dat je zelf wilt publiceren.",
+          "icon": "badge"
+        },
+        {
+          "heading": "Lokaal eerst, met opzet.",
+          "body": "De scan draait in je eigen CI of op een machine zonder netwerk. Broncode blijft bij jou. Alleen ondertekende resultaten gaan de deur uit.",
+          "icon": "server"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "what-runs",
+      "heading": "Wat er draait",
+      "caption": "De scanners die Avesta Proof draait en wat elk van ze vindt",
+      "hideCaption": true,
+      "columns": ["Scanner", "Vindt"],
+      "rows": [
+        ["Semgrep", "Kwetsbaarheden in code in veel talen, met offline regels meegeleverd"],
+        ["Bandit", "Securityproblemen in Python"],
+        ["cppcheck", "Geheugen- en logicafouten in C en C++"],
+        ["Lizard", "Complexiteit, functielengte, aantal parameters"],
+        ["Trivy", "CVE's in dependencies, verkeerd ingestelde containers en infrastructuur"],
+        ["Gitleaks", "Secrets die in de code staan"],
+        ["Coverage", "Zijn er tests, en hoeveel dekken ze"],
+        [
+          "Hygiëne",
+          "SECURITY.md, SBOM, CI, lockbestanden, updates van dependencies, licentie, CODEOWNERS, .env-bestanden"
+        ]
+      ],
+      "note": "Een scanner die niet van toepassing is (bijvoorbeeld omdat er geen C-bestanden zijn) krijgt niet-van-toepassing en telt niet tegen je."
+    },
+    {
+      "kind": "richText",
+      "id": "outputs",
+      "tone": "navy",
+      "heading": "Zeven uitkomsten uit één run.",
+      "paragraphs": [
+        "HTML-rapport · ondertekende JSON · SARIF voor code scanning in GitHub en GitLab · CycloneDX-SBOM · vertrouwensverklaring · badge · concept technisch dossier voor de CRA. Pdf op verzoek."
+      ]
+    },
+    {
+      "kind": "feature",
+      "id": "standards-explorer",
+      "feature": "standards",
+      "heading": "Verken de maatregelen die we koppelen."
+    },
+    {
+      "kind": "disclosure",
+      "id": "limits",
+      "heading": "Wat Avesta Proof niet doet.",
+      "items": [
+        "De koppelingen tussen maatregelen zijn indicatief. Laat ze door een expert naast de huidige normtekst leggen.",
+        "Geautomatiseerde tools missen ontwerpfouten en fouten in de bedrijfslogica. Combineer ze met dreigingsmodellen en pentests; onze diensten helpen daarbij.",
+        "SBOM-ondersteuning vandaag: lockbestanden van Python, npm en Cargo. Maven, Gradle, Go, yarn, pnpm en NuGet staan op de planning.",
+        "Er is nog geen dashboard in de cloud. De ondertekende JSON en de ledger zijn jouw data."
+      ]
+    },
+    {
+      "kind": "faq",
+      "id": "faq",
+      "heading": "Veelgestelde vragen",
+      "faqIds": ["G2", "G3", "G7", "G8"]
+    },
+    {
+      "kind": "ctaBand",
+      "id": "cta",
+      "tone": "navy",
+      "heading": "Zie het op je eigen code.",
+      "body": "Plan een demo van 30 minuten, of begin met een CRA-readinessscan voor een vaste prijs.",
+      "ctas": [
+        { "label": "Plan een demo", "href": "/nl/contact?topic=demo", "variant": "primary" },
+        {
+          "label": "CRA-readinessscan",
+          "href": "/nl/services/cra-readiness-scan",
+          "variant": "ghost"
+        }
+      ]
+    }
+  ]
+}

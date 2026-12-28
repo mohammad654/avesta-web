@@ -1,0 +1,60 @@
+{
+  "id": "legal-disclosure",
+  "nlReview": "[NL_REVIEW] Dutch disclosure policy written during the go-live run. Mohammad: have a lawyer read this page.",
+  "seo": {
+    "title": "Beleid voor het melden van kwetsbaarheden | Avesta Tech",
+    "description": "Hoe je een kwetsbaarheid in Avesta Proof of op deze website meldt, wat wij daar tegenover zetten, en wat onderzoek te goeder trouw niet mag doen.",
+    "path": "/nl/legal/disclosure",
+    "breadcrumb": "Kwetsbaarheid melden",
+    "priority": 0.2
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "Beleid voor het melden van kwetsbaarheden",
+      "sub": "We doen zelf wat we verkopen. Vind je een securityprobleem, laat het ons weten.",
+      "ctas": []
+    },
+    {
+      "kind": "richText",
+      "id": "review",
+      "paragraphs": ["[LEGAL_REVIEW]"]
+    },
+    {
+      "kind": "richText",
+      "id": "s1",
+      "heading": "Waar dit over gaat",
+      "paragraphs": ["Deze website en Avesta Proof."]
+    },
+    {
+      "kind": "richText",
+      "id": "s2",
+      "heading": "Zo meld je het",
+      "paragraphs": [
+        "Mail [SECURITY_EMAIL] met een beschrijving van het probleem, de stappen om het na te doen en de impact die je verwacht. Onze contactgegevens staan ook in [/.well-known/security.txt](/.well-known/security.txt)."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "s3",
+      "heading": "Wat wij beloven",
+      "paragraphs": [
+        "We bevestigen je melding binnen [RESPONSE_DAYS] werkdagen en houden je op de hoogte tot het is opgelost.",
+        "We ondernemen geen juridische stappen tegen onderzoek te goeder trouw dat dit beleid volgt.",
+        "We noemen onderzoekers die genoemd willen worden."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "s4",
+      "heading": "Wat je niet moet doen",
+      "paragraphs": [
+        "Vernietig, wijzig of download geen gegevens die niet van jou zijn.",
+        "Voer geen denial-of-servicetests uit.",
+        "Gebruik geen social engineering, phishing of fysieke aanvallen."
+      ]
+    }
+  ]
+}

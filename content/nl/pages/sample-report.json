@@ -1,0 +1,37 @@
+{
+  "id": "sample-report",
+  "nlReview": "[NL_REVIEW] Dutch sample-report page written during the go-live run. The report data itself stays English: it is the product's own evidence output, synced from the Avesta Proof repository.",
+  "seo": {
+    "title": "Voorbeeldrapport met securitybewijs | Avesta Proof",
+    "description": "Bekijk een echt Avesta Proof-rapport op een demoproject: bevindingen, oordelen per maatregel, SBOM en een handtekening die je zelf kunt controleren. Filter op norm.",
+    "path": "/nl/product/sample-report",
+    "breadcrumb": "Voorbeeldrapport",
+    "parent": { "name": "Avesta Proof", "path": "/nl/product" },
+    "priority": 0.8,
+    "ogImageAlt": "Samenvatting van een Avesta Proof-rapport met score 68, cijfer C en 10 bevindingen op een demoproject"
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "Een echt rapport, op een demoproject.",
+      "sub": "Dit is wat Avesta Proof oplevert voor \"Demo Controller\", een klein testproject dat we hebben gebouwd om het formaat te laten zien. Filter de bevindingen, open een maatregel, controleer de handtekening.",
+      "ctas": []
+    },
+    { "kind": "feature", "id": "report", "feature": "sampleReport" },
+    {
+      "kind": "richText",
+      "id": "next",
+      "centered": true,
+      "paragraphs": [],
+      "ctas": [
+        {
+          "label": "Krijg een rapport op je eigen code",
+          "href": "/nl/services/cra-readiness-scan",
+          "variant": "primary"
+        }
+      ]
+    }
+  ]
+}

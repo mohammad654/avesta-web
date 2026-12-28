@@ -1,0 +1,75 @@
+{
+  "id": "trust",
+  "nlReview": "[NL_REVIEW] Dutch trust page written during the go-live run. Mohammad: confirm the wording.",
+  "seo": {
+    "title": "Vertrouwen en security bij Avesta Tech",
+    "description": "Hoe Avesta omgaat met je code, met onze ondertekensleutels en met je gegevens. Scannen op je eigen machine, controleerbare handtekeningen en een openbaar meldbeleid.",
+    "path": "/nl/trust",
+    "breadcrumb": "Vertrouwen",
+    "priority": 0.7
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "Een tool voor regelgeving moet zelf te vertrouwen zijn.",
+      "sub": "We vragen je ons bewijs te vertrouwen, dus laten we het onze zien. Zo gaan we om met je code, met onze sleutels en met je gegevens.",
+      "ctas": []
+    },
+    {
+      "kind": "featureRows",
+      "id": "sections",
+      "rows": [
+        {
+          "heading": "Je code blijft bij jou.",
+          "body": "Avesta Proof draait in je eigen CI of op je eigen machine, ook op machines zonder netwerk. We hebben geen kopie van je broncode nodig. Alleen ondertekende resultaten verlaten je omgeving, en alleen als jij ze opstuurt.",
+          "icon": "server"
+        },
+        {
+          "heading": "Bewijs dat iedereen kan natrekken.",
+          "body": "Elk rapport heeft een SHA-256-vingerafdruk en een Ed25519-handtekening. Scans hangen aan elkaar in een hashketen. Controleren kan offline met de publieke sleutel, zodat je auditor ons niet hoeft te geloven.",
+          "icon": "check"
+        },
+        {
+          "heading": "Sleutels.",
+          "body": "Privésleutels voor ondertekening staan op bestandsrechten voor alleen de eigenaar (0600). Voor productie raden we aan ze in een KMS of HSM te bewaren; ingebouwde ondersteuning daarvoor staat op onze planning.",
+          "icon": "key"
+        },
+        {
+          "heading": "We scannen onszelf.",
+          "body": "Avesta Proof draait in CI op zijn eigen code. We publiceren onze eigen SBOM en een SECURITY.md. Onze eigen vertrouwensverklaring: [LINK_OWN_TRUST_STATEMENT].",
+          "icon": "refresh"
+        },
+        {
+          "heading": "Onze planning naar sterker bewijs.",
+          "body": "Ondertekende releases · een onafhankelijke pentest van Avesta Proof · ondersteuning voor sleutels in een KMS of HSM. Status per onderdeel: [TRUST_ROADMAP_STATUS]. Tot ze klaar zijn noemen we dit plannen.",
+          "icon": "flag"
+        },
+        {
+          "heading": "Je gegevens.",
+          "body": "We verwerken alleen wat nodig is om de dienst te leveren. Gegevens en bevindingen van klanten bewaren we [RETENTION_PERIOD] en verwijderen we op verzoek. Een verwerkersovereenkomst tekenen we op verzoek. Alle details staan in de [privacyverklaring](/nl/legal/privacy).",
+          "icon": "file"
+        },
+        {
+          "heading": "Meld een kwetsbaarheid.",
+          "body": "Een securityprobleem gevonden in Avesta Proof of op deze site? Mail [SECURITY_EMAIL]. We reageren binnen [RESPONSE_DAYS] werkdagen en noemen onderzoekers die genoemd willen worden. Lees ons [meldbeleid](/nl/legal/disclosure) en [/.well-known/security.txt](/.well-known/security.txt).",
+          "icon": "alert"
+        },
+        {
+          "heading": "Wat we niet beweren.",
+          "body": "Avesta levert auditklaar bewijs. We certificeren geen producten en geven geen juridisch advies. Certificering geven geaccrediteerde instanties af; juridische vragen horen bij je jurist.",
+          "icon": "shield"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Download onze vertrouwensverklaring",
+          "href": "[LINK_OWN_TRUST_STATEMENT]",
+          "variant": "primary"
+        },
+        { "label": "Lees het meldbeleid", "href": "/nl/legal/disclosure", "variant": "ghost" }
+      ]
+    }
+  ]
+}

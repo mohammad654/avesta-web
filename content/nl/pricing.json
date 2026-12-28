@@ -1,0 +1,85 @@
+{
+  "nlReview": "[NL_REVIEW] Dutch pricing labels and plan copy written during the go-live run. Mohammad: confirm the plan names and the wording.",
+  "annualDiscount": "[ANNUAL_DISCOUNT]",
+  "businessThreshold": 3,
+  "thresholdFlag": "[CONFIRM_THRESHOLD]",
+  "plans": [
+    {
+      "id": "community",
+      "name": "Community",
+      "for": "Ontwikkelaars",
+      "includes": [{ "text": "Commandoregeltool" }, { "text": "Lokale rapporten" }],
+      "monthly": null,
+      "yearly": null,
+      "placeholder": "[PRICE_COMMUNITY]",
+      "cta": { "label": "Aan de slag", "href": "/nl/contact?topic=demo", "variant": "ghost" }
+    },
+    {
+      "id": "team",
+      "name": "Team",
+      "for": "Eén product",
+      "includes": [
+        { "text": "Ondertekend bewijs" },
+        { "text": "Concept technisch dossier voor de CRA" },
+        { "text": "Vertrouwenspagina" },
+        { "text": "Archief met geschiedenis", "comingSoon": true },
+        { "text": "E-mailmeldingen bij nieuw misbruikte CVE's", "comingSoon": true }
+      ],
+      "monthly": null,
+      "yearly": null,
+      "placeholder": "[PRICE_TEAM]",
+      "unitLabel": "per product / maand",
+      "highlighted": true,
+      "highlightLabel": "Hier beginnen de meeste teams",
+      "cta": { "label": "Plan een demo", "href": "/nl/contact?topic=demo", "variant": "primary" }
+    },
+    {
+      "id": "business",
+      "name": "Business",
+      "for": "Tot 10 producten",
+      "includes": [
+        { "text": "Alles uit Team" },
+        { "text": "Dashboard over je portfolio", "comingSoon": true },
+        { "text": "Portaal voor je auditor", "comingSoon": true },
+        { "text": "Plug-ins" },
+        { "text": "SSO", "comingSoon": true }
+      ],
+      "monthly": null,
+      "yearly": null,
+      "placeholder": "[PRICE_BUSINESS]",
+      "cta": { "label": "Plan een demo", "href": "/nl/contact?topic=demo", "variant": "ghost" }
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "for": "Veel producten",
+      "includes": [
+        { "text": "Bundel voor machines zonder netwerk" },
+        { "text": "Eigen maatregelen" },
+        { "text": "Support-SLA" }
+      ],
+      "monthly": null,
+      "yearly": null,
+      "cta": { "label": "Neem contact op", "href": "/nl/contact", "variant": "ghost" }
+    }
+  ],
+  "labels": {
+    "billingLegend": "Facturering",
+    "monthly": "Per maand",
+    "yearly": "Per jaar",
+    "save": "Bespaar {discount}",
+    "viewLabel": "Prijslijst",
+    "plansTab": "Avesta Proof-pakketten",
+    "servicesTab": "Diensten",
+    "for": "Voor",
+    "includes": "Inbegrepen",
+    "billedYearly": "per jaar gefactureerd, EUR {amount}",
+    "perMonthShort": "/ maand",
+    "calculatorHeading": "Per product",
+    "calculatorLabel": "Aantal producten",
+    "calculatorTotal": "Team-pakket × {count}: {total} / maand",
+    "calculatorContact": "Team-pakket × {count}: neem contact op",
+    "calculatorSuggest": "Boven {threshold} producten past het Business-pakket meestal beter.",
+    "announce": "Prijzen {billing} worden getoond"
+  }
+}

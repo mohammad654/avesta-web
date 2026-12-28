@@ -1,0 +1,296 @@
+{
+  "id": "home",
+  "nlReview": "[NL_REVIEW] Dutch home page written during the go-live run. Mohammad: confirm the wording, especially the closing line and the hero.",
+  "seo": {
+    "title": "Avesta Tech | Auditklaar bewijs voor veilige software",
+    "description": "Maak van je codescans en tests ondertekend, auditklaar bewijs voor ISO 27001, IEC 62443 en de EU Cyber Resilience Act. Softwarekwaliteit en testen uit Utrecht.",
+    "path": "/nl/",
+    "priority": 1
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "eyebrow": "Softwarekwaliteit · Security · CRA-readiness",
+      "heading": "Bewijs, geen beloftes.",
+      "sub": "Avesta Tech maakt van je codescans en tests auditklaar bewijs voor ISO/IEC 27001, IEC 62443-4-1 en de EU Cyber Resilience Act. Ondertekend, controleerbaar, en met een oplossing bij elke bevinding.",
+      "ctas": [
+        {
+          "label": "Doe de gratis CRA-check",
+          "href": "/nl/cra-readiness",
+          "variant": "primary"
+        },
+        {
+          "label": "Bekijk een voorbeeldrapport",
+          "href": "/nl/product/sample-report",
+          "variant": "ghost"
+        }
+      ],
+      "micro": "8 vragen · 3 minuten · geen account nodig. Je code blijft op je eigen machines.",
+      "visual": "reportCard"
+    },
+    {
+      "kind": "stats",
+      "id": "at-a-glance",
+      "heading": "Avesta Proof in cijfers",
+      "hideHeading": true,
+      "items": [
+        {
+          "value": 3,
+          "label": "normen in één scan"
+        },
+        {
+          "value": 8,
+          "label": "scanners in elke run"
+        },
+        {
+          "value": 7,
+          "label": "uitkomsten uit één run"
+        },
+        {
+          "value": 1,
+          "label": "commando waarmee je auditor het offline natrekt"
+        }
+      ]
+    },
+    {
+      "kind": "featureGrid",
+      "id": "problem",
+      "heading": "De regels zijn er al. Je scanner geeft je nog altijd alleen een lijst.",
+      "columns": 3,
+      "items": [
+        {
+          "title": "De CRA is van kracht",
+          "body": "De meldplicht onder de EU Cyber Resilience Act geldt sinds 11 september 2026. De rest geldt vanaf 11 december 2027.*",
+          "icon": "clock"
+        },
+        {
+          "title": "Een lijst is geen bewijs",
+          "body": "Scanners voor ontwikkelaars sommen bugs op. Ze beantwoorden de vraag van de auditor niet: \"Kun je dat aantonen?\"",
+          "icon": "list"
+        },
+        {
+          "title": "Rapporten verouderen",
+          "body": "Het antwoord van een adviseur kost veel en is een maand later achterhaald. Je product verandert gewoon door.",
+          "icon": "refresh"
+        }
+      ],
+      "footnote": "* Data en bedragen: laat ze door een jurist controleren.",
+      "layout": "strip"
+    },
+    {
+      "kind": "imagePair",
+      "id": "two-doors",
+      "heading": "Eén bedrijf. Twee manieren om met ons te werken.",
+      "items": [
+        {
+          "media": {
+            "kind": "image",
+            "webp": "/assets/img/avesta-proof-sample-report-summary.webp",
+            "avif": "/assets/img/avesta-proof-sample-report-summary.avif",
+            "alt": "Samenvatting van een Avesta Proof-rapport met score 68, cijfer C en 10 bevindingen op een demoproject",
+            "width": 1000,
+            "height": 1000
+          },
+          "eyebrow": "Avesta Proof",
+          "title": "De bewijsmotor voor softwareregelgeving.",
+          "body": "Scan een repository en krijg een oordeel per maatregel in drie normen, een ondertekend rapport, een SBOM en een concept technisch dossier voor de CRA. Elke week, in je eigen CI.",
+          "cta": {
+            "label": "Ontdek Avesta Proof",
+            "href": "/nl/product",
+            "variant": "primary"
+          }
+        },
+        {
+          "media": {
+            "kind": "timeline",
+            "label": "Zo werken we samen",
+            "steps": [
+              {
+                "text": "Een gesprek van 20 minuten om je product te leren kennen."
+              },
+              {
+                "text": "Een schriftelijke scope met een vaste prijs en een datum."
+              },
+              {
+                "text": "Het werk, met halverwege een korte update."
+              },
+              {
+                "text": "Oplevering en samen een doorloop."
+              },
+              {
+                "text": "Optioneel: we houden je bewijs elke maand actueel.",
+                "optional": true
+              }
+            ]
+          },
+          "eyebrow": "Engineering-diensten",
+          "title": "Degelijk werk, netjes afgeleverd, voor een vaste prijs.",
+          "body": "Readinessscans, testautomatisering, toegankelijkheidsaudits en het testen van AI-assistenten, geleverd door engineers die software voor hightech machines hebben gebouwd.",
+          "cta": {
+            "label": "Bekijk onze diensten",
+            "href": "/nl/services",
+            "variant": "ghost"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "steps",
+      "id": "mini-pipeline",
+      "tone": "navy",
+      "heading": "Van commit naar bewijs in vier stappen.",
+      "steps": [
+        {
+          "title": "Scannen.",
+          "body": "Acht scanners kijken naar code, dependencies, secrets, complexiteit, tests en de hygiëne van je repository."
+        },
+        {
+          "title": "Prioriteren.",
+          "body": "Bevindingen die aanvallers nu actief misbruiken (CISA KEV) gaan voorop, daarna de kans (EPSS), daarna de ernst."
+        },
+        {
+          "title": "Koppelen.",
+          "body": "Elke bevinding hangt aan de maatregelen die ze raakt in ISO/IEC 27001, IEC 62443-4-1 en de CRA."
+        },
+        {
+          "title": "Aantonen.",
+          "body": "Het rapport wordt ondertekend en vastgelegd in een geschiedenis waarin knoeien meteen opvalt, en die je auditor offline kan natrekken."
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Bekijk hoe het werkt",
+          "href": "/nl/how-it-works",
+          "variant": "ghost"
+        }
+      ]
+    },
+    {
+      "kind": "featureGrid",
+      "id": "features",
+      "heading": "Alles waar een auditor om vraagt. Niets wat hij maar moet geloven.",
+      "columns": 3,
+      "items": [
+        {
+          "title": "Oordeel per maatregel",
+          "body": "Voldoet, deels, let op of voldoet niet voor elke gekoppelde maatregel, met de precieze oplossing per bevinding.",
+          "icon": "check"
+        },
+        {
+          "title": "Prioriteit op echt misbruik",
+          "body": "\"Deze 2 van je 140 bevindingen worden op dit moment in aanvallen gebruikt.\" Daar begin je.",
+          "tag": "Voorbeeld",
+          "icon": "alert"
+        },
+        {
+          "title": "Ondertekend en geketend",
+          "body": "Ed25519-handtekeningen en een ledger met hashketen. Pas een oud rapport aan en de controle valt om.",
+          "icon": "lock"
+        },
+        {
+          "title": "Bewijs met een einddatum",
+          "body": "Pentests, dreigingsmodellen en geaccepteerde risico's krijgen een einddatum, zodat niets stilletjes veroudert.",
+          "icon": "clock"
+        },
+        {
+          "title": "Technisch dossier voor de CRA",
+          "body": "Een concept volgens de indeling van bijlage VII, opgebouwd uit echte scandata, plus een CycloneDX-SBOM.",
+          "icon": "file"
+        },
+        {
+          "title": "Vertrouwenspagina en badge",
+          "body": "Een vertrouwensverklaring van één pagina, zodat je security-vragenlijsten van klanten sneller beantwoordt.",
+          "icon": "badge"
+        }
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "honesty",
+      "tone": "navy",
+      "centered": true,
+      "heading": "We laten liever \"deels\" zien dan dat we doen alsof.",
+      "paragraphs": [
+        "Draaide een scanner niet, dan staan de maatregelen die hij dekt op deels, nooit stilletjes op voldoet. Is een handmatige controle verlopen, dan kleurt die rood. Een auditor ziet zo welke delen van het rapport een tool onderbouwt en welke nog op een mens wachten."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "standards-strip",
+      "centered": true,
+      "heading": "Drie normen. Eén scan.",
+      "paragraphs": [
+        "ISO/IEC 27001:2022 bijlage A · IEC 62443-4-1 · EU Cyber Resilience Act (Verordening (EU) 2024/2847)"
+      ],
+      "ctas": [
+        {
+          "label": "Open de normenverkenner",
+          "href": "/nl/product/standards",
+          "variant": "ghost"
+        }
+      ],
+      "note": "De koppelingen zijn indicatief en worden tegen de huidige normtekst nagelopen. Avesta levert auditklaar bewijs; certificering komt van geaccrediteerde instanties."
+    },
+    {
+      "kind": "list",
+      "id": "who-for",
+      "heading": "Gemaakt voor teams die gereguleerde software uitbrengen.",
+      "items": [
+        {
+          "title": "Makers van verbonden producten.",
+          "body": "Industriële IoT, gebouwautomatisering, energie, medische apparatuur en toeleveranciers in de automotive die met de CRA en IEC 62443 te maken krijgen."
+        },
+        {
+          "title": "B2B-softwarebedrijven.",
+          "body": "Beantwoord bewijsverzoeken rond ISO 27001 van grote klanten zonder twee weken paniek."
+        },
+        {
+          "title": "Adviesbureaus en auditpartners.",
+          "body": "Eén herhaalbaar bewijsinstrument voor al je klanten."
+        }
+      ]
+    },
+    {
+      "kind": "faq",
+      "id": "faq",
+      "heading": "Veelgestelde vragen",
+      "faqIds": ["G1", "G2", "G3", "G4", "G5", "G6"]
+    },
+    {
+      "kind": "testimonials",
+      "id": "testimonials",
+      "heading": "Wat klanten zeggen",
+      "items": []
+    },
+    {
+      "kind": "ctaBand",
+      "id": "cta",
+      "tone": "navy",
+      "heading": "Begin met een CRA-readinessscan.",
+      "body": "Eén scan, één concept technisch dossier, één uur met een engineer die je langs de gaten loopt. Vaste prijs, binnen een paar dagen klaar.",
+      "ctas": [
+        {
+          "label": "Plan een readinessscan",
+          "href": "/nl/contact?topic=cra-scan",
+          "variant": "primary"
+        },
+        {
+          "label": "Probeer eerst de gratis check",
+          "href": "/nl/cra-readiness",
+          "variant": "ghost"
+        }
+      ],
+      "priceOf": "cra-readiness-scan",
+      "priceTemplate": "Prijs: {price} excl. btw."
+    },
+    {
+      "kind": "closingLine",
+      "id": "closing",
+      "tone": "quiet",
+      "line": "Hoi allemaal, tijd voor een frisse neus!",
+      "support": "Breng het uit, toon het aan, en stap dan naar buiten. Je bewijs werkt gewoon door."
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "legal-privacy",
+  "nlReview": "[NL_REVIEW] Dutch privacy policy written during the go-live run. Mohammad: have a lawyer read this page.",
+  "seo": {
+    "title": "Privacyverklaring | Avesta Tech",
+    "description": "Hoe Avesta Tech persoonsgegevens verzamelt, gebruikt en beschermt onder de AVG: wat we verzamelen, waarom, hoe lang we het bewaren en welke rechten je hebt.",
+    "path": "/nl/legal/privacy",
+    "breadcrumb": "Privacyverklaring",
+    "priority": 0.2
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "Privacyverklaring",
+      "sub": "Hoe we omgaan met persoonsgegevens onder de Algemene verordening gegevensbescherming (AVG).",
+      "ctas": []
+    },
+    {
+      "kind": "richText",
+      "id": "review",
+      "paragraphs": ["[LEGAL_REVIEW]"]
+    },
+    {
+      "kind": "richText",
+      "id": "s1",
+      "heading": "Wie verantwoordelijk is",
+      "paragraphs": [
+        "De verwerkingsverantwoordelijke is Avesta Tech, KvK [KVK_NUMBER], [BUSINESS_ADDRESS], Utrecht, Nederland. E-mail: [EMAIL]."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "s2",
+      "heading": "Wat we verzamelen",
+      "paragraphs": [
+        "Contactformulier: je naam, zakelijke e-mailadres, bedrijf (optioneel), de dienst waarin je geïnteresseerd bent en je bericht.",
+        "CRA-readinesscheck: je antwoorden blijven in je eigen browser. We krijgen ze alleen als je kiest voor \"Mail mij dit resultaat\"; dan ontvangen we je e-mailadres en je antwoorden.",
+        "Een gesprek plannen: de gegevens die je invult in ons planhulpmiddel ([BOOKING_URL]).",
+        "Statistieken: standaard gebruikt deze website geen statistieken en plaatst ze geen trackingcookies. Welk hulpmiddel we gebruiken, als we er een gebruiken: [ANALYTICS_TOOL]."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "s3",
+      "heading": "Waarom we het gebruiken en op welke grondslag",
+      "paragraphs": [
+        "Om je vraag te beantwoorden en een offerte voor te bereiden: stappen op jouw verzoek vóór een overeenkomst, en ons gerechtvaardigd belang om zakelijke vragen te beantwoorden (artikel 6, lid 1, onder b en f, AVG).",
+        "Om een dienst te leveren die je hebt besteld: uitvoering van een overeenkomst (artikel 6, lid 1, onder b, AVG).",
+        "Om onze administratie bij te houden: wettelijke verplichting (artikel 6, lid 1, onder c, AVG)."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "s4",
+      "heading": "Hoe lang we het bewaren",
+      "paragraphs": [
+        "Vragen die niet tot werk leiden, en gegevens en bevindingen van klanten: [RETENTION_PERIOD], tenzij je ons vraagt ze eerder te verwijderen. Facturen en administratie: zolang de Nederlandse belastingwet dat vraagt."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "s5",
+      "heading": "Verwerkers",
+      "paragraphs": [
+        "We gebruiken deze verwerkers, elk met een verwerkersovereenkomst: [PROCESSORS_LIST]."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "s6",
+      "heading": "Doorgifte buiten de EER",
+      "paragraphs": [
+        "We kiezen bij voorkeur verwerkers binnen de Europese Economische Ruimte. Gaan gegevens daarbuiten, dan steunen we op een adequaatheidsbesluit of op standaardcontractbepalingen, en noemen we het onder Verwerkers."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "s7",
+      "heading": "Je rechten",
+      "paragraphs": [
+        "Je kunt inzage, correctie of verwijdering van je persoonsgegevens vragen, of een kopie ervan (dataportabiliteit), en je kunt bezwaar maken tegen de verwerking. Mail [EMAIL]. We antwoorden binnen een maand."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "s8",
+      "heading": "Klachten",
+      "paragraphs": [
+        "Ben je niet tevreden over hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens (autoriteitpersoonsgegevens.nl)."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "s9",
+      "heading": "Contact",
+      "paragraphs": ["Vragen over deze verklaring: [EMAIL]. Securityproblemen: [SECURITY_EMAIL]."]
+    }
+  ]
+}

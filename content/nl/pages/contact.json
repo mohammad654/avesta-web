@@ -1,0 +1,22 @@
+{
+  "id": "contact",
+  "nlReview": "[NL_REVIEW] Dutch contact page written during the go-live run. Mohammad: confirm the wording.",
+  "seo": {
+    "title": "Contact met Avesta Tech | Plan een gesprek",
+    "description": "Vertel ons over je product en wat je moet kunnen aantonen. Plan een gesprek of stuur een bericht; je hoort binnen één werkdag van ons.",
+    "path": "/nl/contact",
+    "breadcrumb": "Contact",
+    "priority": 0.7
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "Laten we het over je product hebben.",
+      "sub": "Vertel ons wat je bouwt en wat je moet kunnen aantonen. Je hoort binnen één werkdag van ons [CONFIRM_RESPONSE_TIME].",
+      "ctas": []
+    },
+    { "kind": "feature", "id": "form", "feature": "contactForm" }
+  ]
+}

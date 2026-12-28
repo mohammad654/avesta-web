@@ -1,0 +1,96 @@
+{
+  "id": "legal-terms",
+  "nlReview": "[NL_REVIEW] Dutch terms written during the go-live run. Mohammad: have a lawyer read this page.",
+  "seo": {
+    "title": "Algemene voorwaarden | Avesta Tech",
+    "description": "De voorwaarden bij offertes, diensten met een vaste prijs en Avesta Proof: scope, betaling, toestemming om te scannen, geheimhouding en aansprakelijkheid.",
+    "path": "/nl/legal/terms",
+    "breadcrumb": "Algemene voorwaarden",
+    "priority": 0.2
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "Algemene voorwaarden",
+      "sub": "De voorwaarden die gelden als je met Avesta Tech werkt.",
+      "ctas": []
+    },
+    {
+      "kind": "richText",
+      "id": "review",
+      "paragraphs": ["[LEGAL_REVIEW]"]
+    },
+    {
+      "kind": "richText",
+      "id": "s1",
+      "heading": "Waarop deze voorwaarden gelden",
+      "paragraphs": [
+        "Deze voorwaarden gelden voor elke offerte, overeenkomst en dienst van Avesta Tech, KvK [KVK_NUMBER], inclusief abonnementen op Avesta Proof en engineering-diensten met een vaste prijs."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "s2",
+      "heading": "Offertes en vaste prijzen",
+      "paragraphs": [
+        "Elke dienst heeft een schriftelijke scope, een vaste prijs en een opleverdatum, die we schriftelijk afspreken voordat we beginnen. Werk buiten de afgesproken scope vraagt om een nieuwe schriftelijke afspraak. Alle prijzen zijn exclusief 21% btw."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "s3",
+      "heading": "Betaling",
+      "paragraphs": ["Betalingstermijn: [PAYMENT_TERMS]."]
+    },
+    {
+      "kind": "richText",
+      "id": "s4",
+      "heading": "Toestemming om te scannen",
+      "paragraphs": [
+        "We scannen of testen alleen systemen en code waarvoor je ons schriftelijk toestemming hebt gegeven, en alleen binnen de afgesproken scope. Je bevestigt dat je die toestemming mag geven."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "s5",
+      "heading": "Geheimhouding",
+      "paragraphs": [
+        "We houden je code, bevindingen en bedrijfsinformatie geheim en gebruiken ze alleen om de dienst te leveren. Avesta Proof draait in jouw omgeving; wij zien resultaten, geen broncode, tenzij je die zelf deelt."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "s6",
+      "heading": "Intellectueel eigendom",
+      "paragraphs": [
+        "Zodra er is betaald, mag je alles gebruiken wat we voor je hebben gemaakt (rapporten, testsuites, configuratie en documentatie). Avesta Proof zelf, onze tools en onze algemene kennis blijven van ons."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "s7",
+      "heading": "Auditklaar bewijs, geen certificering",
+      "paragraphs": [
+        "Avesta levert auditklaar bewijs. We certificeren geen producten, nemen geen conformiteitsbesluiten en geven geen juridisch advies. Certificering geven alleen geaccrediteerde instanties af; juridische vragen horen bij je jurist."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "s8",
+      "heading": "Aansprakelijkheid",
+      "paragraphs": [
+        "Onze aansprakelijkheid is beperkt tot [LIABILITY_CAP], behalve bij opzet of grove schuld."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "s9",
+      "heading": "Toepasselijk recht",
+      "paragraphs": [
+        "Nederlands recht is van toepassing. Geschillen gaan naar de bevoegde rechter in Utrecht [CONFIRM_FORUM]."
+      ]
+    }
+  ]
+}

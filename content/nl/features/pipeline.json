@@ -1,0 +1,52 @@
+{
+  "nlReview": "[NL_REVIEW] Dutch pipeline copy written during the go-live run. Mohammad: confirm the step names.",
+  "labels": {
+    "pause": "Pauzeren",
+    "play": "Afspelen",
+    "kev": "KEV",
+    "diagramLabel": "De acht stappen van commit naar bewijs. Kies een stap om te lezen wat er gebeurt.",
+    "step": "Stap {n}"
+  },
+  "steps": [
+    {
+      "node": "Scannen",
+      "title": "Scannen.",
+      "body": "De scanners draaien in je eigen repository en schrijven gestructureerde resultaten weg. Er wordt niets geüpload."
+    },
+    {
+      "node": "Opschonen",
+      "title": "Opschonen.",
+      "body": "Dubbele bevindingen worden samengevoegd en elke bevinding krijgt een vast kenmerk, zodat \"nieuw\" en \"opgelost\" iets betekenen."
+    },
+    {
+      "node": "Verrijken",
+      "title": "Verrijken.",
+      "body": "Elke kwetsbaarheid gaat langs CISA KEV en FIRST EPSS. Wat misbruikt wordt, gaat voorop."
+    },
+    {
+      "node": "Besluiten",
+      "title": "Je besluiten toepassen.",
+      "body": "Geaccepteerde risico's en verlopen verklaringen worden toegepast, zichtbaar in het rapport."
+    },
+    {
+      "node": "Koppelen",
+      "title": "Koppelen aan maatregelen.",
+      "body": "Bevindingen krijgen de maatregelen uit ISO/IEC 27001, IEC 62443-4-1 en de CRA die ze raken, en elke maatregel krijgt een oordeel."
+    },
+    {
+      "node": "Scoren",
+      "title": "Scoren.",
+      "body": "100 min punten per ernst, met een grens zodat 500 lichte bevindingen niet zwaarder wegen dan één kritieke. Cijfer A tot F."
+    },
+    {
+      "node": "Tekenen en ketenen",
+      "title": "Ondertekenen en ketenen.",
+      "body": "Het rapport krijgt een vingerafdruk, wordt ondertekend met Ed25519 en gekoppeld aan de vorige scan in de ledger."
+    },
+    {
+      "node": "Publiceren",
+      "title": "Publiceren.",
+      "body": "HTML, JSON, SARIF, SBOM, vertrouwensverklaring, badge en CRA-dossier. Je CI kan de build laten falen op bevindingen met hoge ernst."
+    }
+  ]
+}

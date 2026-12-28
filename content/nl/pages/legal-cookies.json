@@ -1,0 +1,50 @@
+{
+  "id": "legal-cookies",
+  "nlReview": "[NL_REVIEW] Dutch cookie policy written during the go-live run. Mohammad: have a lawyer read this page.",
+  "seo": {
+    "title": "Cookiebeleid | Avesta Tech",
+    "description": "Deze website plaatst standaard geen trackingcookies. Lees welke opslag we gebruiken, waarom je geen cookiebanner ziet en wat er verandert als dat ooit verandert.",
+    "path": "/nl/legal/cookies",
+    "breadcrumb": "Cookiebeleid",
+    "priority": 0.2
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "Cookiebeleid",
+      "sub": "Deze website plaatst geen trackingcookies.",
+      "ctas": []
+    },
+    {
+      "kind": "richText",
+      "id": "review",
+      "paragraphs": ["[LEGAL_REVIEW]"]
+    },
+    {
+      "kind": "richText",
+      "id": "s1",
+      "heading": "Wat we gebruiken",
+      "paragraphs": [
+        "Standaard plaatst deze site geen trackingcookies en geen advertentiecookies. Instellingen die je kiest, zoals maand- of jaarprijzen, staan in het webadres en niet in een cookie. Je antwoorden in de CRA-readinesscheck blijven in je eigen browser."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "s2",
+      "heading": "Statistieken",
+      "paragraphs": [
+        "Welk hulpmiddel voor statistieken we gebruiken, als we er een gebruiken: [ANALYTICS_TOOL]. Gebruiken we privacyvriendelijke statistieken, dan werken die zonder cookies en zonder persoonlijke profielen, en is een cookiebanner niet nodig."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "s3",
+      "heading": "Als dit verandert",
+      "paragraphs": [
+        "Voegen we ooit een niet-noodzakelijke cookie toe, dan vragen we je eerst om toestemming met een banner waarop \"Accepteren\" en \"Weigeren\" even goed zichtbaar zijn, en passen we deze pagina aan."
+      ]
+    }
+  ]
+}

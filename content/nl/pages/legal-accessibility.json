@@ -1,0 +1,56 @@
+{
+  "id": "legal-accessibility",
+  "nlReview": "[NL_REVIEW] Dutch accessibility statement written during the go-live run. Mohammad: have a lawyer read this page.",
+  "seo": {
+    "title": "Toegankelijkheidsverklaring | Avesta Tech",
+    "description": "Avesta Tech streeft op deze website naar WCAG 2.2 AA. Lees hoe we op toegankelijkheid testen, welke beperkingen we kennen en hoe je een drempel meldt.",
+    "path": "/nl/legal/accessibility",
+    "breadcrumb": "Toegankelijkheidsverklaring",
+    "priority": 0.2
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "Toegankelijkheidsverklaring",
+      "sub": "We willen dat iedereen deze website kan gebruiken.",
+      "ctas": []
+    },
+    {
+      "kind": "richText",
+      "id": "review",
+      "paragraphs": ["[LEGAL_REVIEW]"]
+    },
+    {
+      "kind": "richText",
+      "id": "s1",
+      "heading": "Ons doel",
+      "paragraphs": [
+        "Deze website streeft naar WCAG 2.2 niveau AA, en haalt ten minste WCAG 2.1 niveau AA."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "s2",
+      "heading": "Hoe we testen",
+      "paragraphs": [
+        "Geautomatiseerde toegankelijkheidscontroles met axe-core draaien op elke pagina in onze buildpipeline. Handmatige controles met alleen een toetsenbord en met schermlezers (NVDA met Firefox, VoiceOver met Safari) op de homepage, de CRA-readinesscheck, het voorbeeldrapport en de contactpagina horen bij onze releasechecklist."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "s3",
+      "heading": "Meld een drempel",
+      "paragraphs": [
+        "Werkt er iets niet voor je? Mail [EMAIL], dan helpen we je en lossen we het op."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "s4",
+      "heading": "Datum",
+      "paragraphs": ["Deze verklaring is voor het laatst nagelopen op [A11Y_STATEMENT_DATE]."]
+    }
+  ]
+}
