@@ -4,7 +4,11 @@
     @for (row of bars; track $index) {
       <div class="farenji__row">
         @for (b of row; track $index) {
-          <span class="farenji__bar" [style.left.%]="b.left" [style.width.%]="b.width"></span>
+          <span
+            class="farenji__bar"
+            [style.inset-inline-start.%]="b.start"
+            [style.width.%]="b.width"
+          ></span>
         }
       </div>
     }
@@ -14,8 +18,8 @@
     <div class="sheet__head">
       <div>
         <span class="badge">{{ micro.demoBadge }}</span>
-        <p class="sheet__project">{{ r.project }}</p>
-        <p class="sheet__verdict">{{ r.verdict }}</p>
+        <p class="sheet__project" lang="en">{{ r.project }}</p>
+        <p class="sheet__verdict" lang="en">{{ r.verdict }}</p>
       </div>
       <dl class="sheet__score">
         <div>

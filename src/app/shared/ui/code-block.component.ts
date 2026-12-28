@@ -29,6 +29,7 @@ interface CodeLine {
       <span class="visually-hidden" aria-live="polite">{{ copied() ? micro.copied : '' }}</span>
       <pre
         tabindex="0"
+        lang="en"
         [attr.aria-label]="label()"
       ><code>@for (line of lines(); track $index) {<span>{{ line.code }}</span>@if (line.comment) {<span class="code__comment">{{ line.comment }}</span>}{{ '
 ' }}}</code></pre>
