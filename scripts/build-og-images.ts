@@ -27,9 +27,8 @@ function firstSentence(text: string): string {
 
 function page(title: string, sub: string): string {
   return `<!doctype html><html><head><meta charset="utf-8"><style>
-    @font-face{font-family:Cinzel;src:url(${font('cinzel-latin-700-normal.woff2')});font-weight:700}
-    @font-face{font-family:Cinzel;src:url(${font('cinzel-latin-500-normal.woff2')});font-weight:500}
-    @font-face{font-family:Plex;src:url(${font('ibm-plex-sans-latin-400-normal.woff2')})}
+    @font-face{font-family:Cinzel;src:url(${font('cinzel-latin-wght-normal.woff2')});font-weight:500 700}
+    @font-face{font-family:Plex;src:url(${font('ibm-plex-sans-latin-wght-normal.woff2')});font-weight:400 600}
     @font-face{font-family:Grotesk;src:url(${font('space-grotesk-latin-500-normal.woff2')})}
     html,body{margin:0;width:1200px;height:630px;background:#0E1A33;color:#FAF7F0;overflow:hidden}
     .wrap{position:relative;height:100%;padding:72px 88px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}

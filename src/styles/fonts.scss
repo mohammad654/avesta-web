@@ -1,11 +1,12 @@
-// Self-hosted, Latin subset, font-display: swap (brief 6.1). Cinzel 700 and Plex Sans 400 are
-// preloaded in index.html. Fallback faces use size-adjust so the swap does not shift layout.
+// Self-hosted, subset to the unicode-range below by scripts/copy-fonts.ts, font-display: swap
+// (brief 6.1). Cinzel and Plex Sans are variable and preloaded in index.html. Fallback faces
+// use size-adjust so the swap does not shift layout.
 
 @mixin face($family, $file, $weight) {
   @font-face {
     font-family: $family;
     font-style: normal;
-    font-weight: $weight;
+    font-weight: $weight; // a range: these are variable fonts, cut to the weights we use
     font-display: swap;
     src: url('/assets/fonts/#{$file}') format('woff2');
     unicode-range:
@@ -14,11 +15,8 @@
   }
 }
 
-@include face('Cinzel', 'cinzel-latin-500-normal.woff2', 500);
-@include face('Cinzel', 'cinzel-latin-700-normal.woff2', 700);
-@include face('IBM Plex Sans', 'ibm-plex-sans-latin-400-normal.woff2', 400);
-@include face('IBM Plex Sans', 'ibm-plex-sans-latin-500-normal.woff2', 500);
-@include face('IBM Plex Sans', 'ibm-plex-sans-latin-600-normal.woff2', 600);
+@include face('Cinzel', 'cinzel-latin-wght-normal.woff2', 500 700);
+@include face('IBM Plex Sans', 'ibm-plex-sans-latin-wght-normal.woff2', 400 600);
 @include face('IBM Plex Mono', 'ibm-plex-mono-latin-400-normal.woff2', 400);
 @include face('Space Grotesk', 'space-grotesk-latin-500-normal.woff2', 500);
 
