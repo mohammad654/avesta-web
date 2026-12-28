@@ -1,7 +1,7 @@
 {
   "id": "sample-report",
   "seo": {
-    "title": "Sample security evidence report | Avesta Proof",
+    "title": "Sample evidence report from Avesta Proof | Avesta Tech",
     "description": "Explore a real Avesta Proof report on a demo project: findings, control verdicts, SBOM and a signature you can verify yourself. Filter by standard.",
     "path": "/product/sample-report",
     "breadcrumb": "Sample report",

@@ -2,8 +2,8 @@
   "id": "home",
   "nlReview": "[NL_REVIEW] Dutch home page written during the go-live run. Mohammad: confirm the wording, especially the closing line and the hero.",
   "seo": {
-    "title": "Avesta Tech | Auditklaar bewijs voor veilige software",
-    "description": "Maak van je codescans en tests ondertekend, auditklaar bewijs voor ISO 27001, IEC 62443 en de EU Cyber Resilience Act. Softwarekwaliteit en testen uit Utrecht.",
+    "title": "Auditklaar bewijs voor veilige software | Avesta Tech",
+    "description": "Maak van je codescans ondertekend, auditklaar bewijs voor ISO 27001, IEC 62443 en de Cyber Resilience Act. Softwarekwaliteit en testen uit Utrecht.",
     "path": "/nl/",
     "priority": 1
   },

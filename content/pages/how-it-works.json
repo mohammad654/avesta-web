@@ -1,7 +1,7 @@
 {
   "id": "how-it-works",
   "seo": {
-    "title": "How Avesta Proof turns scans into evidence | Avesta Tech",
+    "title": "How Avesta Proof works, step by step | Avesta Tech",
     "description": "From commit to signed evidence in eight steps: scan, enrich with CISA KEV and EPSS, map to controls, score, sign, chain and publish.",
     "path": "/how-it-works",
     "breadcrumb": "How it works",

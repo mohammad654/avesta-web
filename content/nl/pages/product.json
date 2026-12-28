@@ -2,8 +2,8 @@
   "id": "product",
   "nlReview": "[NL_REVIEW] Dutch product page written during the go-live run. Mohammad: confirm the wording.",
   "seo": {
-    "title": "Avesta Proof: bewijs voor CRA, ISO 27001 en IEC 62443 | Avesta Tech",
-    "description": "Avesta Proof koppelt je scanresultaten aan drie normen, zet actief misbruikte CVE's vooraan en ondertekent elk rapport. Lokaal eerst. Je code blijft bij jou.",
+    "title": "Avesta Proof: bewijs voor CRA en ISO 27001 | Avesta Tech",
+    "description": "Avesta Proof koppelt je scanresultaten aan drie normen, zet actief misbruikte CVE's vooraan en ondertekent elk rapport. Je code blijft bij jou.",
     "path": "/nl/product",
     "breadcrumb": "Avesta Proof",
     "priority": 0.9,

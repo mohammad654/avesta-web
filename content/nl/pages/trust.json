@@ -2,8 +2,8 @@
   "id": "trust",
   "nlReview": "[NL_REVIEW] Dutch trust page written during the go-live run. Mohammad: confirm the wording.",
   "seo": {
-    "title": "Vertrouwen en security bij Avesta Tech",
-    "description": "Hoe Avesta omgaat met je code, met onze ondertekensleutels en met je gegevens. Scannen op je eigen machine, controleerbare handtekeningen en een openbaar meldbeleid.",
+    "title": "Vertrouwen en security: zo werken we | Avesta Tech",
+    "description": "Hoe Avesta omgaat met je code, met onze ondertekensleutels en met je gegevens: scannen op je eigen machine, controleerbare handtekeningen, open meldbeleid.",
     "path": "/nl/trust",
     "breadcrumb": "Vertrouwen",
     "priority": 0.7

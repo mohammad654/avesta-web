@@ -2,8 +2,8 @@
   "id": "legal-cookies",
   "nlReview": "[NL_REVIEW] Dutch cookie policy written during the go-live run. Mohammad: have a lawyer read this page.",
   "seo": {
-    "title": "Cookiebeleid | Avesta Tech",
-    "description": "Deze website plaatst standaard geen trackingcookies. Lees welke opslag we gebruiken, waarom je geen cookiebanner ziet en wat er verandert als dat ooit verandert.",
+    "title": "Cookiebeleid en lokale opslag | Avesta Tech",
+    "description": "Deze website plaatst standaard geen trackingcookies. Lees welke opslag we gebruiken, waarom je geen cookiebanner ziet en wat er verandert als dat wijzigt.",
     "path": "/nl/legal/cookies",
     "breadcrumb": "Cookiebeleid",
     "priority": 0.2

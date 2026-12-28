@@ -127,7 +127,7 @@
       },
       "faqIds": ["G3", "G4", "G5", "G6", "P3", "P4"],
       "seo": {
-        "title": "Code quality & test audit, fixed price | Avesta Tech",
+        "title": "Code quality audit, fixed price | Avesta Tech",
         "description": "A five-day audit of your code, tests and CI: security issues, flaky tests, coverage and complexity, with a prioritised fix list and debrief.",
         "path": "/services/quality-scan",
         "breadcrumb": "Quality Scan",
@@ -182,7 +182,7 @@
       },
       "faqIds": ["G6", "P3", "P4"],
       "seo": {
-        "title": "Playwright & pytest test suite in a week | Avesta Tech",
+        "title": "Test suite in a week: Playwright or pytest | Avesta Tech",
         "description": "Get a working Playwright or pytest test suite for your app or API, running in your CI pipeline, with a handover for your team. Fixed price.",
         "path": "/services/test-suite-in-a-week",
         "breadcrumb": "Test suite in a week",
@@ -345,7 +345,7 @@
       },
       "faqIds": ["G6", "P3", "P4"],
       "seo": {
-        "title": "AI chatbot testing in Dutch, English & Arabic | Avesta Tech",
+        "title": "AI chatbot testing in Dutch and English | Avesta Tech",
         "description": "Test your AI assistant for wrong answers, unsafe replies and data leaks in Dutch, English, Arabic and Turkish. Get a reusable test set.",
         "path": "/services/ai-assistant-testing",
         "breadcrumb": "AI assistant testing",

@@ -72,7 +72,7 @@
       "faqIds": ["C1", "C3", "C4", "G3", "P4"],
       "seo": {
         "title": "CRA-readinessscan voor softwaremakers | Avesta Tech",
-        "description": "Eén scan, een concept technisch dossier voor de CRA, een SBOM en een uur doornemen. Weet welke gaten de Cyber Resilience Act laat zien en in welke volgorde je ze dicht.",
+        "description": "Eén scan, een concept technisch dossier voor de CRA, een SBOM en een uur doornemen. Weet welke gaten de Cyber Resilience Act laat zien.",
         "path": "/nl/services/cra-readiness-scan",
         "breadcrumb": "CRA-readinessscan",
         "parent": {
@@ -128,8 +128,8 @@
       },
       "faqIds": ["G3", "G4", "G5", "G6", "P3", "P4"],
       "seo": {
-        "title": "Audit van codekwaliteit en tests, vaste prijs | Avesta Tech",
-        "description": "Een audit van vijf dagen op je code, tests en CI: securityproblemen, wisselvallige tests, dekking en complexiteit, met een lijst op volgorde en een nabespreking.",
+        "title": "Audit codekwaliteit en tests, vaste prijs | Avesta Tech",
+        "description": "Een audit van vijf dagen op je code, tests en CI: securityproblemen, wisselvallige tests, dekking en complexiteit, met een lijst op volgorde.",
         "path": "/nl/services/quality-scan",
         "breadcrumb": "Kwaliteitsscan",
         "parent": {
@@ -183,7 +183,7 @@
       },
       "faqIds": ["G6", "P3", "P4"],
       "seo": {
-        "title": "Testsuite in Playwright of pytest in een week | Avesta Tech",
+        "title": "Testsuite in een week: Playwright of pytest | Avesta Tech",
         "description": "Krijg een werkende testsuite in Playwright of pytest voor je app of API, draaiend in je eigen CI-pipeline, met een overdracht voor je team. Vaste prijs.",
         "path": "/nl/services/test-suite-in-a-week",
         "breadcrumb": "Testsuite in een week",
@@ -235,7 +235,7 @@
       },
       "faqIds": ["G6", "P3", "P4", "P5"],
       "seo": {
-        "title": "Onderhoudsabonnement voor je testsuite | Avesta Tech",
+        "title": "Onderhoud van je testsuite, elke maand | Avesta Tech",
         "description": "We houden je testsuite elke maand groen: wisselvallige tests verholpen, tests aangepast als je app verandert, en een maandelijks kwaliteitsrapport.",
         "path": "/nl/services/keep-it-green",
         "breadcrumb": "Keep-it-green",
@@ -346,7 +346,7 @@
       },
       "faqIds": ["G6", "P3", "P4"],
       "seo": {
-        "title": "AI-chatbots testen in het Nederlands, Engels en Arabisch | Avesta Tech",
+        "title": "AI-chatbots testen in het Nederlands | Avesta Tech",
         "description": "Test je AI-assistent op verkeerde antwoorden, onveilige reacties en datalekken in het Nederlands, Engels, Arabisch en Turks. Met een herbruikbare testset.",
         "path": "/nl/services/ai-assistant-testing",
         "breadcrumb": "AI-assistenten testen",

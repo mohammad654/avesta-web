@@ -2,8 +2,8 @@
   "id": "about",
   "nlReview": "[NL_REVIEW] Dutch about page written during the go-live run. Mohammad: confirm the wording, the founder paragraphs and the quote.",
   "seo": {
-    "title": "Over Avesta Tech, Utrecht | Softwarekwaliteit en security",
-    "description": "Avesta Tech helpt engineers aantonen wat ze al goed doen. Maak kennis met het bedrijf en met oprichter Mohammad Ali Shikhi, testautomatiseringsengineer in Utrecht.",
+    "title": "Softwarekwaliteit en security in Utrecht | Avesta Tech",
+    "description": "Avesta Tech helpt engineers aantonen wat ze al goed doen. Maak kennis met het bedrijf en met oprichter Mohammad Ali Shikhi, testengineer in Utrecht.",
     "path": "/nl/about",
     "breadcrumb": "Over Avesta",
     "priority": 0.7,

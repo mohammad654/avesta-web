@@ -1,8 +1,8 @@
 {
   "id": "not-found",
   "seo": {
-    "title": "Page not found | Avesta Tech",
-    "description": "The link may be old or mistyped. Let's get you back on track.",
+    "title": "Page not found (404) | Avesta Tech",
+    "description": "The link may be old or mistyped. Start again from the home page, the services or the contact page, and you will get where you were going.",
     "path": "/404",
     "noindex": true
   },

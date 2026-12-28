@@ -2,8 +2,8 @@
   "id": "services",
   "nlReview": "[NL_REVIEW] Dutch services page written during the go-live run. Mohammad: confirm the wording.",
   "seo": {
-    "title": "Diensten voor softwaretesten en kwaliteit | Avesta Tech",
-    "description": "CRA-readinessscans, audits op codekwaliteit, testautomatisering, toegankelijkheidsaudits en het testen van AI-chatbots, voor een vaste prijs. Heldere scope, heldere prijs.",
+    "title": "Softwaretesten en kwaliteit: diensten | Avesta Tech",
+    "description": "CRA-readinessscans, audits op codekwaliteit, testautomatisering, toegankelijkheidsaudits en het testen van AI-chatbots, voor een vaste prijs.",
     "path": "/nl/services",
     "breadcrumb": "Diensten",
     "priority": 0.9
