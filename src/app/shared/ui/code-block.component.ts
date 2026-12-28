@@ -1,7 +1,18 @@
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  computed,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { CONTENT_PROVIDER } from '../../core/content/content-provider.token';
 import { IconComponent } from './icon.component';
+
+/** How long the button says "Copied" before it goes back to "Copy". */
+const COPIED_MS = 2000;
 
 interface CodeLine {
   code: string;
@@ -42,6 +53,12 @@ export class CodeBlockComponent {
   protected readonly micro = inject(CONTENT_PROVIDER).chrome().microcopy;
   protected readonly copied = signal(false);
   private readonly doc = inject(DOCUMENT);
+  /** Clears the "Copied" label again; cancelled on destroy so no timer outlives the component. */
+  private resetTimer: ReturnType<typeof setTimeout> | undefined;
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.resetTimer));
+  }
 
   protected readonly lines = computed<CodeLine[]>(() =>
     this.code()
@@ -59,7 +76,8 @@ export class CodeBlockComponent {
     try {
       await this.doc.defaultView?.navigator.clipboard.writeText(this.code());
       this.copied.set(true);
-      setTimeout(() => this.copied.set(false), 2000);
+      clearTimeout(this.resetTimer);
+      this.resetTimer = setTimeout(() => this.copied.set(false), COPIED_MS);
     } catch {
       this.copied.set(false);
     }
