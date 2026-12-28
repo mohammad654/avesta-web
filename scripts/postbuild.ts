@@ -1,6 +1,6 @@
 /**
- * Runs after `ng build`: 404 page, sitemap, robots, security.txt, OG images, headers, then the
- * checks. Environment:
+ * Runs after `ng build`: the no-JavaScript fallback, 404 page, sitemap, robots, security.txt, OG
+ * images, headers, then the checks. Environment:
  *   STRICT_PLACEHOLDERS=true  fail on any [PLACEHOLDER] left in the output (production deploys)
  *   STAGING=1                 noindex robots.txt and X-Robots-Tag (preview deploys)
  */
@@ -9,6 +9,8 @@ import { join } from 'node:path';
 
 const strict = process.env['STRICT_PLACEHOLDERS'] === 'true';
 const steps: [string, string[]][] = [
+  // Before build-404.ts: the 404 copies must carry the repaired fallback too.
+  ['fix-noscript.ts', []],
   ['build-404.ts', []],
   ['build-sitemap.ts', []],
   ['build-security-txt.ts', []],
