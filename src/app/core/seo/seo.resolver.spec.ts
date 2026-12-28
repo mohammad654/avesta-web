@@ -58,6 +58,12 @@ describe('route resolvers', () => {
     );
   });
 
+  it('names the page when a known page id has no content file', async () => {
+    await expect(run(() => pageResolver(route({ pageId: 'home' }, {}), state))).rejects.toThrow(
+      'No content for page "home"',
+    );
+  });
+
   it('resolves a service and writes its Service JSON-LD', async () => {
     const result = await run(() => serviceResolver(route({}, { slug: 'quality-scan' }), state));
     expect(result).toMatchObject({ name: 'Quality Scan' });
