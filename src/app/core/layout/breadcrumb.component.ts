@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CONTENT_PROVIDER } from '../content/content-provider.token';
-import { SeoService } from '../seo/seo.service';
+import { BREADCRUMB_TRAIL } from '../seo/breadcrumb-trail.token';
 
 /** Visible breadcrumb on inner pages; same trail as the BreadcrumbList JSON-LD. */
 @Component({
@@ -55,12 +55,12 @@ import { SeoService } from '../seo/seo.service';
     }
   `,
   template: `
-    @let trail = seo.trail();
-    @if (trail.length) {
+    @let crumbs = trail();
+    @if (crumbs.length) {
       <nav [attr.aria-label]="label">
         <div class="container">
           <ol>
-            @for (crumb of trail; track crumb.path; let last = $last) {
+            @for (crumb of crumbs; track crumb.path; let last = $last) {
               <li>
                 @if (last) {
                   <span aria-current="page">{{ crumb.name }}</span>
@@ -76,6 +76,6 @@ import { SeoService } from '../seo/seo.service';
   `,
 })
 export class BreadcrumbComponent {
-  protected readonly seo = inject(SeoService);
+  protected readonly trail = inject(BREADCRUMB_TRAIL);
   protected readonly label = inject(CONTENT_PROVIDER).chrome().microcopy.breadcrumbLabel;
 }
