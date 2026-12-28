@@ -36,7 +36,11 @@ interface ServicesFile {
 
 const services = readContent<ServicesFile>('services.json');
 const site = readContent<{ placeholders: Record<string, string> }>('site.json');
-const detailServices = services.services.filter((s) => !s.href && s.enabled !== false);
+/** The same service list per language: English at `/`, Dutch at `/nl/`. */
+const serviceSets = [
+  { prefix: '', file: services },
+  { prefix: '/nl', file: readContent<ServicesFile>('nl/services.json') },
+];
 
 /** The visible text of every rendered page, keyed by route. */
 function pages(): Map<string, string> {
@@ -45,41 +49,43 @@ function pages(): Map<string, string> {
   );
 }
 
-test('every enabled service page has all nine sections (prompt 4)', () => {
-  const l = services.labels;
+test('every enabled service page has all nine sections (prompt 4), in both languages', () => {
   const rendered = pages();
   const gaps: string[] = [];
-  for (const service of detailServices) {
-    const path = `/services/${service.slug}`;
-    const text = rendered.get(path);
-    if (!text) {
-      gaps.push(`${path}: not rendered`);
-      continue;
+  for (const { prefix, file } of serviceSets) {
+    const l = file.labels;
+    for (const service of file.services.filter((s) => !s.href && s.enabled !== false)) {
+      const path = `${prefix}/services/${service.slug}`;
+      const text = rendered.get(path);
+      if (!text) {
+        gaps.push(`${path}: not rendered`);
+        continue;
+      }
+      const monthly = text.includes(l['deliverablesMonthly']!);
+      const sections: [string, boolean][] = [
+        ['1 hero', text.includes(service.name)],
+        ['2 who it is for', text.includes(l['whoFor']!) && service.whoFor.length >= 3],
+        ['3 what you get', monthly || text.includes(l['deliverables']!)],
+        ['4 how it runs', text.includes(l['steps']!) && service.steps.length >= 3],
+        ['5 what we need from you', text.includes(l['needs']!)],
+        ['6 price', text.includes(l['price']!)],
+        ['7 related', text.includes(l['related']!)],
+        ['8 faq', text.includes(l['faq']!) && service.faqIds.length >= 3],
+        ['9 cta band', text.includes(l['ctaBandBody']!)],
+      ];
+      for (const [name, present] of sections) if (!present) gaps.push(`${path}: no ${name}`);
     }
-    const monthly = text.includes(l['deliverablesMonthly']!);
-    const sections: [string, boolean][] = [
-      ['1 hero', text.includes(service.name)],
-      ['2 who it is for', text.includes(l['whoFor']!) && service.whoFor.length >= 3],
-      ['3 what you get', monthly || text.includes(l['deliverables']!)],
-      ['4 how it runs', text.includes(l['steps']!) && service.steps.length >= 3],
-      ['5 what we need from you', text.includes(l['needs']!)],
-      ['6 price', text.includes(l['price']!)],
-      ['7 related', text.includes(l['related']!)],
-      ['8 faq', text.includes(l['faq']!) && service.faqIds.length >= 3],
-      ['9 cta band', text.includes(l['ctaBandBody']!)],
-    ];
-    for (const [name, present] of sections) if (!present) gaps.push(`${path}: no ${name}`);
   }
   expect(gaps, 'missing service sections').toEqual([]);
 });
 
 test('the fresh-air closing line appears exactly once per language, on Home', () => {
   const line = "Hi, everyone, it's time to get some fresh air!";
-  const dutch = 'Zo, iedereen, tijd voor een frisse neus!';
+  const dutch = 'Hoi allemaal, tijd voor een frisse neus!';
   const found = [...pages()].flatMap(([path, text]) =>
     Array(text.split(line).length - 1 + (text.split(dutch).length - 1)).fill(path),
   );
-  expect(found, 'pages carrying the closing line').toEqual(['/']);
+  expect(found.sort(), 'pages carrying the closing line').toEqual(['/', '/nl']);
 });
 
 test('no page claims Avesta Proof is certified or compliant', () => {

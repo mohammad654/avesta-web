@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { publishedRoutes } from './routes';
+import { langOf, publishedRoutes } from './routes';
 
 /** Checks the prerendered HTML as delivered (no JavaScript), brief 5.1–5.6 and 8.3. */
 const titles = new Set<string>();
@@ -16,7 +16,7 @@ for (const path of publishedRoutes()) {
     expect(descriptions.has(description), `duplicate description`).toBe(false);
     titles.add(title);
     descriptions.add(description);
-    expect(html).toContain('<html lang="en"');
+    expect(html).toContain(`<html lang="${langOf(path)}"`);
     expect(html).toMatch(/<link rel="canonical" href="https:\/\/[^"]+">/);
     for (const tag of [
       'og:title',
@@ -31,7 +31,7 @@ for (const path of publishedRoutes()) {
     }
     expect(html).toContain('name="twitter:card" content="summary_large_image"');
     expect(html).toContain('"@type":"Organization"');
-    if (path !== '/') expect(html).toContain('"@type":"BreadcrumbList"');
+    if (path !== '/' && path !== '/nl/') expect(html).toContain('"@type":"BreadcrumbList"');
     for (const block of html.matchAll(
       /<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g,
     )) {

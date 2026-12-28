@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('CRA checker: full keyboard run-through to a result', async ({ page }) => {
-  await page.goto('/cra-readiness');
+  await page.goto('/cra-readiness', { waitUntil: 'networkidle' }); // the feature hydrates on interaction
   await page.getByRole('button', { name: 'Start the check' }).click();
   await expect(page.locator('#cra-progress-label')).toHaveText('Question 1 of 8');
   for (let q = 1; q <= 8; q++) {
