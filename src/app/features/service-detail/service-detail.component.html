@@ -82,6 +82,8 @@
   @if (faq(); as faqSection) {
     <app-faq-section [section]="faqSection" />
   }
+
+  <app-cta-band-section [section]="ctaBand()" />
 } @placeholder {
   <div class="details-placeholder"></div>
 }

@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { CONTENT_PROVIDER } from '../../core/content/content-provider.token';
-import { Cta, Service } from '../../core/content/content.models';
+import { Cta, CtaBandSection, Service } from '../../core/content/content.models';
+import { fill } from '../../core/content/format';
+import { CtaBandSectionComponent } from '../../shared/sections/cta-band-section.component';
 import { FaqSectionComponent } from '../../shared/sections/faq-section.component';
 import { SectionComponent } from '../../shared/sections/section.component';
 import { CtaComponent } from '../../shared/ui/cta.component';
@@ -14,6 +16,7 @@ import { PriceTagComponent } from '../../shared/ui/price-tag.component';
   imports: [
     SectionComponent,
     FaqSectionComponent,
+    CtaBandSectionComponent,
     CtaComponent,
     InlineTextComponent,
     PriceTagComponent,
@@ -48,6 +51,19 @@ export class ServiceDetailComponent {
         }
       : null,
   );
+
+  /** Brief 3.3 closes every service page with a CTA band. */
+  protected readonly ctaBand = computed<CtaBandSection>(() => ({
+    kind: 'ctaBand',
+    id: 'service-cta',
+    tone: 'navy',
+    heading: fill(this.labels().ctaBandHeading, { name: this.service().name }),
+    body: this.labels().ctaBandBody,
+    ctas: [
+      this.book(),
+      { label: this.labels().ctaBandSecondary, href: '/services', variant: 'ghost' },
+    ],
+  }));
 
   protected readonly deliverablesHeading = computed(() =>
     this.service().price.unit === 'month'
