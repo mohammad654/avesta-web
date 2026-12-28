@@ -51,8 +51,16 @@
       "heading": "Experience.",
       "items": [
         {
-          "title": "Capgemini Engineering, consultant, 2023 to 2026:",
-          "body": "client work at ASML on Python calibration software; built a C/C++ code-quality platform (Docker, CI/CD). [CONFIRM_EMPLOYER_NAMES]"
+          "title": {
+            "confirm": "CONFIRM_EMPLOYER_NAMES",
+            "yes": "[EMPLOYER_PRIMARY], consultant, 2023 to 2026:",
+            "no": "Software consultant, 2023 to 2026:"
+          },
+          "body": {
+            "confirm": "CONFIRM_EMPLOYER_NAMES",
+            "yes": "client work at [EMPLOYER_CLIENT] on Python calibration software; built a C/C++ code-quality platform (Docker, CI/CD).",
+            "no": "client work for a semiconductor equipment maker on Python calibration software; built a C/C++ code-quality platform (Docker, CI/CD)."
+          }
         },
         { "title": "Avesta Tech, founder,", "body": "October 2026 to present." }
       ]

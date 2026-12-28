@@ -96,7 +96,11 @@
       "name": "Mohammad Ali Shikhi",
       "role": "Founder [CONFIRM_TITLE]",
       "paragraphs": [
-        "Mohammad is a software and test automation engineer. Before founding Avesta Tech he worked as a consultant at Capgemini Engineering from 2023 to 2026, including client work at ASML on Python calibration software. There he built a C/C++ code-quality platform with Docker and CI/CD that cut analysis time by up to 70% on codebases of over a million lines. [CONFIRM_EMPLOYER_NAMES]",
+        {
+          "confirm": "CONFIRM_EMPLOYER_NAMES",
+          "yes": "Mohammad is a software and test automation engineer. Before founding Avesta Tech he worked as a consultant at [EMPLOYER_PRIMARY] from 2023 to 2026, including client work at [EMPLOYER_CLIENT] on Python calibration software. There he built a C/C++ code-quality platform with Docker and CI/CD that cut analysis time by [ANALYSIS_SPEEDUP] on codebases of over a million lines.",
+          "no": "Mohammad is a software and test automation engineer. Before founding Avesta Tech he spent three years as a consultant on high-tech projects, including Python calibration software for a semiconductor equipment maker. There he built a C/C++ code-quality platform with Docker and CI/CD for codebases of over a million lines."
+        },
         "He trained as an agricultural engineer. Building control software for a hydroponics project is what turned him towards automation, and he has been testing and automating ever since: pytest, Robot Framework, Selenium, Google Test, Docker and modern CI pipelines. He is a Professional Scrum Master (PSM I) and works in Arabic, Kurdish, Dutch, English and Turkish."
       ],
       "quote": "I started Avesta because I kept seeing good teams that could not prove how good they were.",
