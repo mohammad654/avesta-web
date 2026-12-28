@@ -310,13 +310,14 @@ test('name, place and contact details read the same everywhere', () => {
     expect(html, `${path} must say Utrecht`).toContain('Utrecht');
     expect(html, `${path} must carry the one phone number`).toContain(phone);
   }
-  const organization = JSON.parse(
+  const graph = JSON.parse(
     /<script type="application\/ld\+json"[^>]*>(\{"@context":"https:\/\/schema\.org","@graph"[\s\S]*?)<\/script>/.exec(
       readFileSync(distFileFor('/'), 'utf8'),
     )![1]!,
   );
-  const org = organization['@graph'].find(
-    (n: { '@type': string }) => n['@type'] === 'Organization',
+  // Home describes the business with its more specific type; phase `schema` owns the rest.
+  const org = graph['@graph'].find(
+    (n: { '@type': string }) => n['@type'] === 'ProfessionalService',
   );
   expect(org.name).toBe('Avesta Tech');
   expect(org.address.addressLocality).toBe('Utrecht');
