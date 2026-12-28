@@ -57,10 +57,13 @@ Interactive features (`craChecker`, `standards`, `pipeline`, `sampleReport`, `pr
 ## Rules the build enforces
 
 - **Placeholders**: tokens like `[KVK_NUMBER]` stay in content as visible strings. Their values are filled only in `site.json → placeholders`. Setting a `CONFIRM_*` key to `-` removes the token and keeps the sentence. Unfilled tokens render through `PhTagComponent`. Don't invent values for placeholders.
+- **Confirm gates**: copy that may only be published once a `CONFIRM_*` key is filled is written as `{ "confirm": "CONFIRM_X", "yes": "…", "no": "…" }`. `resolvePlaceholders` picks the branch, so the unconfirmed page reads as finished prose. A name or figure that needs permission lives in `site.json → placeholders`, never in the `yes` text, or it would ship inside the JavaScript bundle.
+- **`enabled: false`**: any item in a content list with this flag is dropped by `resolvePlaceholders`, by the route list in `scripts/lib/site.ts` and by `getPrerenderParams`, so it leaves the menus, grids, sitemap, prerender and JSON-LD. Hand-written links to it do not disappear: the link check fails the build until you remove them. The entry still sits in the JavaScript bundle, so switching an item off hides it, it does not keep it secret.
 - **Copy rules** (`scripts/check-copy-rules.ts`, which runs on the rendered HTML):
   - The words "certified", "compliant", "guaranteed", "military-grade" and the phrase "100% secure" are banned outside legal pages and FAQ `G2`.
   - The founder closing line appears exactly once, on Home only.
   - Any page that mentions a CRA date or amount must also carry "Dates and amounts: verify with counsel."
+- **Links** (`scripts/check-links.ts`): every internal `href` in the rendered HTML must resolve to a published page or file.
 - **Budgets** (`scripts/check-budgets.ts`, prompt 12A.4): initial JS < 120 KB gzip, each lazy chunk < 40 KB gzip, total CSS < 30 KB gzip, any image < 150 KB, fonts < 100 KB in total. The build fails when one is exceeded. Don't pull section or feature code into the initial bundle.
 - **Unused code**: `knip` (in `npm run check`) fails on unused files, exports and dependencies; TypeScript has `noUnusedLocals` and `noUnusedParameters`.
 - **Synced files**: `standards.json`, `sample-report*.json` and `snippets/` come from Avesta Proof via `npm run sync:proof`. Don't hand-edit them.
