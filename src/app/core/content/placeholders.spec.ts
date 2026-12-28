@@ -23,6 +23,37 @@ describe('placeholders (brief 7.4)', () => {
       a: 'KvK 12345678 · BTW [BTW_NUMBER]',
       list: ['12345678', 3, null, true],
     });
-    expect(resolvePlaceholders(input, new Map())).toBe(input);
+    expect(resolvePlaceholders(input, new Map())).toEqual(input);
+  });
+
+  it('publishes the confirmed wording of a gate only once its CONFIRM_ key is filled', () => {
+    const gate = {
+      confirm: 'CONFIRM_EMPLOYER_NAMES',
+      yes: 'client work at [EMPLOYER] on calibration software',
+      no: 'client work at a semiconductor equipment maker',
+    };
+    expect(resolvePlaceholders({ body: gate }, new Map())).toEqual({
+      body: 'client work at a semiconductor equipment maker',
+    });
+    expect(
+      resolvePlaceholders(
+        { body: gate },
+        filledValues({ CONFIRM_EMPLOYER_NAMES: '-', EMPLOYER: 'a semiconductor equipment maker' }),
+      ),
+    ).toEqual({ body: 'client work at a semiconductor equipment maker on calibration software' });
+  });
+
+  it('drops every list item the founder switched off', () => {
+    const input = {
+      services: [
+        { slug: 'quality-scan', name: 'Quality Scan' },
+        { slug: 'rtl-radar', name: 'RTL Radar', enabled: false },
+        { slug: 'proof', name: 'Avesta Proof', enabled: true },
+      ],
+    };
+    expect(resolvePlaceholders(input, new Map()).services.map((s) => s.slug)).toEqual([
+      'quality-scan',
+      'proof',
+    ]);
   });
 });
