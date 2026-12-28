@@ -1,0 +1,212 @@
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { expect, test } from '@playwright/test';
+import {
+  CONTENT,
+  DIST,
+  htmlFiles,
+  jsonLdBlocks,
+  pathOf,
+  publishedFiles,
+  publishedRoutes,
+  readContent,
+  visibleText,
+} from './routes';
+
+/**
+ * Content rules of the build prompt (section 8 copy, section 9 calls to action, 13.2 tests), run
+ * on the built site. One test per rule, looping over every page or service, so the whole of
+ * `dist/` is covered without a test per page.
+ */
+
+interface ServiceEntry {
+  slug: string;
+  name: string;
+  href?: string;
+  enabled?: boolean;
+  whoFor: string[];
+  steps: { day: string; text: string }[];
+  faqIds: string[];
+}
+
+interface ServicesFile {
+  labels: Record<string, string>;
+  services: ServiceEntry[];
+}
+
+const services = readContent<ServicesFile>('services.json');
+const site = readContent<{ placeholders: Record<string, string> }>('site.json');
+const detailServices = services.services.filter((s) => !s.href && s.enabled !== false);
+
+/** The visible text of every rendered page, keyed by route. */
+function pages(): Map<string, string> {
+  return new Map(
+    htmlFiles().map((file) => [pathOf(file), visibleText(readFileSync(file, 'utf8'))]),
+  );
+}
+
+test('every enabled service page has all nine sections (prompt 4)', () => {
+  const l = services.labels;
+  const rendered = pages();
+  const gaps: string[] = [];
+  for (const service of detailServices) {
+    const path = `/services/${service.slug}`;
+    const text = rendered.get(path);
+    if (!text) {
+      gaps.push(`${path}: not rendered`);
+      continue;
+    }
+    const monthly = text.includes(l['deliverablesMonthly']!);
+    const sections: [string, boolean][] = [
+      ['1 hero', text.includes(service.name)],
+      ['2 who it is for', text.includes(l['whoFor']!) && service.whoFor.length >= 3],
+      ['3 what you get', monthly || text.includes(l['deliverables']!)],
+      ['4 how it runs', text.includes(l['steps']!) && service.steps.length >= 3],
+      ['5 what we need from you', text.includes(l['needs']!)],
+      ['6 price', text.includes(l['price']!)],
+      ['7 related', text.includes(l['related']!)],
+      ['8 faq', text.includes(l['faq']!) && service.faqIds.length >= 3],
+      ['9 cta band', text.includes(l['ctaBandBody']!)],
+    ];
+    for (const [name, present] of sections) if (!present) gaps.push(`${path}: no ${name}`);
+  }
+  expect(gaps, 'missing service sections').toEqual([]);
+});
+
+test('the fresh-air closing line appears exactly once per language, on Home', () => {
+  const line = "Hi, everyone, it's time to get some fresh air!";
+  const dutch = 'Zo, iedereen, tijd voor een frisse neus!';
+  const found = [...pages()].flatMap(([path, text]) =>
+    Array(text.split(line).length - 1 + (text.split(dutch).length - 1)).fill(path),
+  );
+  expect(found, 'pages carrying the closing line').toEqual(['/']);
+});
+
+test('no page claims Avesta Proof is certified or compliant', () => {
+  const banned = /\b(certified|compliant|guaranteed|military-grade)\b/gi;
+  const hits: string[] = [];
+  for (const [path, text] of pages()) {
+    for (const word of new Set((text.match(banned) ?? []).map((w) => w.toLowerCase()))) {
+      hits.push(`${path}: "${word}"`);
+    }
+  }
+  expect(hits, 'certification claims in the published copy').toEqual([]);
+  // The Avesta Proof pages say what the evidence is worth instead.
+  expect(pages().get('/product')).toContain('audit-ready evidence');
+});
+
+test('CONFIRM_EMPLOYER_NAMES=false keeps the employers and the 70% figure out of the build', () => {
+  const confirmed = (site.placeholders['CONFIRM_EMPLOYER_NAMES'] ?? '').trim() !== '';
+  test.skip(confirmed, 'the founder has confirmed the employer names');
+  const secrets = /Capgemini|ASML|70\s?%/g;
+  const hits: string[] = [];
+  // Every published byte, the JavaScript bundles included: a reader can open those too.
+  for (const file of publishedFiles()) {
+    const found = new Set(readFileSync(file, 'utf8').match(secrets) ?? []);
+    if (found.size) hits.push(`${relative(DIST, file)}: ${[...found].join(', ')}`);
+  }
+  expect(hits, 'unconfirmed employer names in the build output').toEqual([]);
+});
+
+test('nothing the founder switched off is published', () => {
+  const disabled = disabledItems();
+  // Menus, pages, internal links, JSON-LD and the sitemap: everything a visitor or a crawler
+  // reads. The JavaScript bundles still carry the switched-off entry, so hiding an item is not
+  // the same as deleting it.
+  const texts = [...htmlFiles(), join(DIST, 'sitemap.xml')].map((f) => readFileSync(f, 'utf8'));
+  const published = disabled.filter((name) => texts.some((text) => text.includes(name)));
+  expect(published, 'names of disabled items found in the output').toEqual([]);
+  expect(
+    disabled.filter((name) => publishedRoutes().some((path) => path.includes(slugLike(name)))),
+    'routes published for disabled items',
+  ).toEqual([]);
+});
+
+test('no page is empty, lorem ipsum or a TODO', () => {
+  const faults: string[] = [];
+  for (const [path, text] of pages()) {
+    if (text.trim().length < 400) faults.push(`${path}: only ${text.trim().length} characters`);
+    const stub = /lorem ipsum|\bTODO\b|\bTBD\b|\bFIXME\b|XXX/i.exec(text);
+    if (stub) faults.push(`${path}: "${stub[0]}"`);
+  }
+  expect(faults, 'empty or unfinished pages').toEqual([]);
+});
+
+test('every link and call to action points at a published page', () => {
+  const published = new Set([...publishedRoutes(), '/404', '/404.html']);
+  const broken: string[] = [];
+  for (const file of htmlFiles()) {
+    const html = readFileSync(file, 'utf8');
+    for (const match of html.matchAll(/href="(\/[^"#]*)"/g)) {
+      const target = match[1]!.split('?')[0]!.replace(/\/$/, '') || '/';
+      if (published.has(target) || existsSync(join(DIST, target))) continue;
+      broken.push(`${pathOf(file)} → ${match[1]}`);
+    }
+  }
+  expect([...new Set(broken)], 'links to pages that are not published').toEqual([]);
+});
+
+test('the imprint page and the footer carry the Dutch business details', () => {
+  const imprint = pages().get('/legal/imprint') ?? '';
+  for (const label of ['KvK', 'BTW', 'Utrecht', 'Avesta Tech']) {
+    expect(imprint, `imprint without ${label}`).toContain(label);
+  }
+  const home = readFileSync(join(DIST, 'index.html'), 'utf8');
+  const footer = visibleText(home.slice(home.lastIndexOf('<footer')));
+  for (const label of ['KvK', 'BTW', 'Utrecht, the Netherlands']) {
+    expect(footer, `footer without ${label}`).toContain(label);
+  }
+});
+
+test('the JSON-LD of every page is valid and free of placeholders', () => {
+  const faults: string[] = [];
+  for (const file of htmlFiles()) {
+    for (const block of jsonLdBlocks(readFileSync(file, 'utf8'))) {
+      if (/\[[A-Z0-9_]+\]/.test(block)) faults.push(`${pathOf(file)}: placeholder in JSON-LD`);
+      try {
+        JSON.parse(block);
+      } catch {
+        faults.push(`${pathOf(file)}: JSON-LD does not parse`);
+      }
+    }
+  }
+  expect(faults, 'JSON-LD faults').toEqual([]);
+});
+
+/** Every `name` in content that sits on an item with `enabled: false`. */
+function disabledItems(): string[] {
+  const names: string[] = [];
+  const walk = (value: unknown): void => {
+    if (Array.isArray(value)) {
+      for (const item of value) walk(item);
+      return;
+    }
+    if (value === null || typeof value !== 'object') return;
+    const item = value as Record<string, unknown>;
+    if (item['enabled'] === false) {
+      for (const key of ['name', 'label', 'title', 'heading']) {
+        if (typeof item[key] === 'string') names.push(item[key]);
+      }
+    }
+    for (const nested of Object.values(item)) walk(nested);
+  };
+  for (const file of contentFiles(CONTENT)) walk(JSON.parse(readFileSync(file, 'utf8')));
+  return [...new Set(names)];
+}
+
+function contentFiles(dir: string): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+    entry.isDirectory()
+      ? contentFiles(join(dir, entry.name))
+      : entry.name.endsWith('.json')
+        ? [join(dir, entry.name)]
+        : [],
+  );
+}
+
+function slugLike(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
