@@ -71,13 +71,29 @@ describe('SeoService (brief 5.2, 5.3)', () => {
     );
   });
 
-  it('adds Organization, BreadcrumbList and FAQPage JSON-LD without placeholders', () => {
+  it('adds one @graph holding the business, the site, the page and its trail', () => {
     const blocks = [...head().querySelectorAll('script[type="application/ld+json"]')].map(
       (s) => s.textContent ?? '',
     );
-    expect(blocks).toHaveLength(3);
-    expect(blocks.join('')).not.toMatch(/\[[A-Z0-9_]+\]/);
-    expect(blocks[2]).toContain('"FAQPage"');
+    expect(blocks, 'one JSON-LD block per page').toHaveLength(1);
+    expect(blocks[0]).not.toMatch(/\[[A-Z0-9_]+\]/);
+    const graph = JSON.parse(blocks[0]!) as { '@graph': { '@type': string; '@id': string }[] };
+    expect(graph['@graph'].map((node) => node['@type'])).toEqual([
+      'Organization',
+      'WebSite',
+      // The page shows its questions, so its own node is the FAQPage.
+      'FAQPage',
+      'BreadcrumbList',
+    ]);
+    // This fixture leaves [DOMAIN] unfilled, so every @id and every URL built from it is
+    // dropped rather than published as a guess. The @ids of a filled site are checked in
+    // page-graph.spec.ts and, on the built pages, in tests/e2e/schema.spec.ts.
+    expect(graph['@graph'].map((node) => node['@id'])).toEqual([
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+    ]);
   });
 
   it('replaces previous JSON-LD and marks noindex pages', () => {

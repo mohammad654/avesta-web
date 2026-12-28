@@ -27,6 +27,7 @@
   "services": [
     {
       "slug": "cra-readiness-scan",
+      "serviceType": "CRA readiness assessment",
       "name": "CRA Readiness Scan",
       "card": "One Avesta Proof run on your product, a CRA technical-file draft, an SBOM, and a one-hour review with an engineer. You leave knowing your gaps and the order to close them.",
       "promise": "One Avesta Proof run on your product, a CRA technical-file draft, an SBOM, and a one-hour review with an engineer.",
@@ -84,6 +85,7 @@
     },
     {
       "slug": "quality-scan",
+      "serviceType": "Software quality assessment",
       "name": "Quality Scan",
       "card": "A fixed-price audit of your code and tests: static checks, coverage, flaky tests, security issues and CI setup. A branded report and a prioritised fix list in 5 working days.",
       "promise": "A fixed-price audit of your code and tests: static checks, coverage, flaky tests, security issues and CI setup.",
@@ -141,6 +143,7 @@
     },
     {
       "slug": "test-suite-in-a-week",
+      "serviceType": "Test automation",
       "name": "Test suite in a week",
       "card": "A working Playwright or pytest suite for your web app or API, running in your GitHub Actions or GitLab pipeline, with a handover session for your team.",
       "promise": "A working Playwright or pytest suite for your web app or API, running in your GitHub Actions or GitLab pipeline, with a handover session for your team.",
@@ -196,6 +199,7 @@
     },
     {
       "slug": "keep-it-green",
+      "serviceType": "Software quality maintenance",
       "name": "Keep-it-green",
       "card": "Monthly care for your test suite: we fix flaky tests, update tests when the app changes, and send a short quality report every month.",
       "promise": "Monthly care for your test suite: we fix flaky tests, update tests when the app changes, and send a short quality report every month.",
@@ -248,6 +252,7 @@
     },
     {
       "slug": "accessibility-audit",
+      "serviceType": "Accessibility audit",
       "name": "Accessibility audit",
       "card": "An automated WCAG 2.1 AA scan with Playwright and axe-core, a manual keyboard and screen-reader check of your key flows, and a plain-language fix list. The European Accessibility Act has applied since 28 June 2025.",
       "promise": "An automated WCAG 2.1 AA scan with Playwright and axe-core, a manual keyboard and screen-reader check of your key flows, and a plain-language fix list.",
@@ -304,6 +309,7 @@
     },
     {
       "slug": "ai-assistant-testing",
+      "serviceType": "AI assistant testing",
       "name": "AI assistant testing",
       "card": "We test your chatbot for wrong answers, unsafe replies and data leaks, in Dutch, English, Arabic and Turkish, and hand over a repeatable test set you can run on every release.",
       "promise": "We test your chatbot for wrong answers, unsafe replies and data leaks, in Dutch, English, Arabic and Turkish, and hand over a repeatable test set you can run on every release.",
@@ -359,6 +365,7 @@
     },
     {
       "slug": "freelance-engineering",
+      "serviceType": "Freelance software engineering",
       "name": "Freelance engineering",
       "href": "/freelance",
       "card": "Need an extra engineer? Hire our founder for test automation and Python work, on site in the Netherlands or remote.",

@@ -13,6 +13,8 @@ export interface Price {
 export interface Service extends HasSeo, HasFaq {
   slug: string;
   name: string;
+  /** Schema.org `serviceType`: the category the service belongs to, in the page's language. */
+  serviceType: string;
   card: string;
   promise: string;
   /** Internal route when the service has no detail page (freelance). */

@@ -1,5 +1,5 @@
 {
-  "nlReview": "[NL_REVIEW] Dutch service copy written during the go-live run. Mohammad: confirm the names, the step wording and the delivery times. The slugs are deliberately the same as the English ones (see content/route-map.json).",
+  "nlReview": "[NL_REVIEW] Dutch service copy written during the go-live run. Mohammad: confirm the names, the step wording and the delivery times. The slugs are deliberately the same as the English ones (see content/route-map.json). Every service now also has a \"serviceType\" category.",
   "labels": {
     "whoFor": "Voor wie het is",
     "deliverables": "Wat je krijgt",
@@ -28,6 +28,7 @@
   "services": [
     {
       "slug": "cra-readiness-scan",
+      "serviceType": "CRA-readinessbeoordeling",
       "name": "CRA-readinessscan",
       "card": "Eén Avesta Proof-run op je product, een concept technisch dossier voor de CRA, een SBOM en een uur doornemen met een engineer. Je weet daarna welke gaten je hebt en in welke volgorde je ze dicht.",
       "promise": "Eén Avesta Proof-run op je product, een concept technisch dossier voor de CRA, een SBOM en een uur doornemen met een engineer.",
@@ -85,6 +86,7 @@
     },
     {
       "slug": "quality-scan",
+      "serviceType": "Beoordeling van softwarekwaliteit",
       "name": "Kwaliteitsscan",
       "card": "Een audit van je code en tests voor een vaste prijs: statische controles, dekking, wisselvallige tests, securityproblemen en je CI-inrichting. Een rapport in je eigen huisstijl en een lijst met oplossingen op volgorde, in 5 werkdagen.",
       "promise": "Een audit van je code en tests voor een vaste prijs: statische controles, dekking, wisselvallige tests, securityproblemen en je CI-inrichting.",
@@ -142,6 +144,7 @@
     },
     {
       "slug": "test-suite-in-a-week",
+      "serviceType": "Testautomatisering",
       "name": "Testsuite in een week",
       "card": "Een werkende suite in Playwright of pytest voor je webapp of API, draaiend in je eigen GitHub Actions- of GitLab-pipeline, met een overdrachtssessie voor je team.",
       "promise": "Een werkende suite in Playwright of pytest voor je webapp of API, draaiend in je eigen GitHub Actions- of GitLab-pipeline, met een overdrachtssessie voor je team.",
@@ -197,6 +200,7 @@
     },
     {
       "slug": "keep-it-green",
+      "serviceType": "Onderhoud van softwarekwaliteit",
       "name": "Keep-it-green",
       "card": "Maandelijks onderhoud aan je testsuite: we verhelpen wisselvallige tests, passen tests aan als je app verandert en sturen elke maand een kort kwaliteitsrapport.",
       "promise": "Maandelijks onderhoud aan je testsuite: we verhelpen wisselvallige tests, passen tests aan als je app verandert en sturen elke maand een kort kwaliteitsrapport.",
@@ -249,6 +253,7 @@
     },
     {
       "slug": "accessibility-audit",
+      "serviceType": "Toegankelijkheidsaudit",
       "name": "Toegankelijkheidsaudit",
       "card": "Een geautomatiseerde scan op WCAG 2.1 AA met Playwright en axe-core, een handmatige controle van je belangrijkste stromen met toetsenbord en schermlezer, en een lijst met oplossingen in gewone taal. De European Accessibility Act geldt sinds 28 juni 2025.",
       "promise": "Een geautomatiseerde scan op WCAG 2.1 AA met Playwright en axe-core, een handmatige controle van je belangrijkste stromen met toetsenbord en schermlezer, en een lijst met oplossingen in gewone taal.",
@@ -305,6 +310,7 @@
     },
     {
       "slug": "ai-assistant-testing",
+      "serviceType": "Testen van AI-assistenten",
       "name": "AI-assistenten testen",
       "card": "We testen je chatbot op verkeerde antwoorden, onveilige reacties en datalekken, in het Nederlands, Engels, Arabisch en Turks, en dragen een herbruikbare testset over die je bij elke release kunt draaien.",
       "promise": "We testen je chatbot op verkeerde antwoorden, onveilige reacties en datalekken, in het Nederlands, Engels, Arabisch en Turks, en dragen een herbruikbare testset over die je bij elke release kunt draaien.",
@@ -360,6 +366,7 @@
     },
     {
       "slug": "freelance-engineering",
+      "serviceType": "Freelance software engineering",
       "name": "Freelance engineering",
       "href": "/nl/freelance",
       "card": "Een extra engineer nodig? Huur onze oprichter in voor testautomatisering en Python-werk, op locatie in Nederland of op afstand.",

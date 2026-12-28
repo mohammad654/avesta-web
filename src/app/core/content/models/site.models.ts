@@ -25,6 +25,12 @@ export interface SiteSettings {
 
 export interface SiteContent {
   settings: SiteSettings;
+  /** The JSON-LD strings that depend on the language (phase schema). */
+  schema: {
+    organizationDescription: string;
+    founderJobTitle: string;
+    founderLocation: string;
+  };
   /** Fill values here; "" means still open. Keys match the [KEY] tokens in all content. */
   placeholders: Record<string, string>;
   utilityBar: { label: string; emailLabel: string; location: string };

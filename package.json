@@ -60,6 +60,7 @@
     "knip": "^6.48.0",
     "lighthouse": "^13.6.0",
     "prettier": "^3.8.1",
+    "schema-dts": "2.1.0",
     "subset-font": "^2.10.0",
     "tsx": "^4.23.15",
     "typescript": "~6.0.2",
