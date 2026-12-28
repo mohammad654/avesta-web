@@ -20,7 +20,7 @@
 
   ul {
     margin: 0;
-    padding-left: 1.25rem;
+    padding-inline-start: 1.25rem;
   }
 
   a {
@@ -30,7 +30,7 @@
 
 .contact__trap {
   position: absolute;
-  left: -10000px;
+  inset-inline-start: -10000px;
   width: 1px;
   height: 1px;
   overflow: hidden;

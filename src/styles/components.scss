@@ -298,11 +298,11 @@ textarea.input {
       flex: none;
       width: 10px;
       height: 10px;
-      border-right: 2px solid currentColor;
+      border-inline-end: 2px solid currentColor;
       border-bottom: 2px solid currentColor;
       transform: rotate(45deg);
       transition: transform var(--duration) var(--ease);
-      margin-right: var(--space-2);
+      margin-inline-end: var(--space-2);
     }
   }
 

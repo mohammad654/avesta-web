@@ -17,8 +17,8 @@ const ROWS: readonly (readonly [number, number])[] = [
   [-1.125, -0.229],
   [-1, -0.292],
 ];
-/** A bar as a percentage of the sheet's width, measured from its left edge. */
-const bar = (from: number, to: number) => ({ left: 50 + from * 50, width: (to - from) * 50 });
+/** A bar as a percentage of the sheet's width, measured from its start edge. */
+const bar = (from: number, to: number) => ({ start: 50 + from * 50, width: (to - from) * 50 });
 
 /**
  * Hero visual: the demo report as an evidence sheet, set in the logo's structure. The sheet is

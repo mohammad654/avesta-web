@@ -33,7 +33,7 @@ import { SectionComponent } from './section.component';
       content: counter(step);
       position: absolute;
       top: calc(-1 * var(--space-5));
-      left: 0;
+      inset-inline-start: 0;
       display: grid;
       place-items: center;
       width: 44px;

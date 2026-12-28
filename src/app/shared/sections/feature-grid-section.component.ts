@@ -37,8 +37,8 @@ import { SectionComponent } from './section.component';
       gap: var(--space-6);
     }
     .strip__item {
-      padding-left: var(--space-5);
-      border-left: 4px solid var(--color-gold);
+      padding-inline-start: var(--space-5);
+      border-inline-start: 4px solid var(--color-gold);
       border-radius: 2px;
     }
     .strip__item p {

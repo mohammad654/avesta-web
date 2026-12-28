@@ -34,7 +34,7 @@ export type ContactField = 'name' | 'email' | 'need' | 'message' | 'consent';
     }
     ul {
       margin: 0;
-      padding-left: 1.25rem;
+      padding-inline-start: 1.25rem;
     }
     a {
       color: var(--status-fail);

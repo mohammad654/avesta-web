@@ -32,7 +32,7 @@ import { SeoService } from '../seo/seo.service';
       width: 6px;
       height: 6px;
       margin: 0 var(--space-3);
-      border-right: 1.5px solid var(--color-gold);
+      border-inline-end: 1.5px solid var(--color-gold);
       border-top: 1.5px solid var(--color-gold);
       transform: rotate(45deg);
     }

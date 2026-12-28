@@ -86,7 +86,7 @@ import { SectionComponent } from './section.component';
     li::before {
       content: counter(step);
       position: absolute;
-      left: 0;
+      inset-inline-start: 0;
       top: -4px;
       width: 32px;
       height: 32px;
@@ -104,7 +104,7 @@ import { SectionComponent } from './section.component';
     li:not(:last-child)::after {
       content: '';
       position: absolute;
-      left: 17px;
+      inset-inline-start: 17px;
       top: 28px;
       bottom: 0;
       width: 2px;
