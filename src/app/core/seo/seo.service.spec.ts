@@ -60,6 +60,12 @@ describe('SeoService (brief 5.2, 5.3)', () => {
     expect(h.querySelector('meta[property="og:image:alt"]')!.getAttribute('content')).toBe(
       'Avesta Tech: Priced per product, not per developer.',
     );
+    // One og:locale:alternate per other language, and only one after a second page.
+    expect(
+      [...h.querySelectorAll('meta[property="og:locale:alternate"]')].map((m) =>
+        m.getAttribute('content'),
+      ),
+    ).toEqual(['nl_NL']);
     expect(h.querySelector('meta[name=robots]')!.getAttribute('content')).toContain(
       'index, follow',
     );
@@ -81,6 +87,7 @@ describe('SeoService (brief 5.2, 5.3)', () => {
     seo.applyPage({ ...page, seo: { ...page.seo, noindex: true, path: '/404' } });
     const h = TestBed.inject(DOCUMENT).head;
     expect(h.querySelectorAll('script[data-seo]')).toHaveLength(0);
+    expect(h.querySelectorAll('meta[property="og:locale:alternate"]')).toHaveLength(1);
     expect(h.querySelector('meta[name=robots]')!.getAttribute('content')).toBe('noindex, follow');
   });
 });

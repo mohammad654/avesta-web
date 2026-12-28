@@ -2,7 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { Injectable, inject, signal } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { CONTENT_PROVIDER } from '../content/content-provider.token';
-import { APP_LANGUAGE, DEFAULT_LOCALE } from '../i18n/locale';
+import { APP_LANGUAGE, DEFAULT_LOCALE, LANGUAGES } from '../i18n/locale';
 import { alternates, pathIn } from '../i18n/route-map';
 import { Page, Seo, Service } from '../content/content.models';
 import { toPlainText } from '../content/inline-markup';
@@ -20,8 +20,8 @@ import {
 } from './json-ld.builders';
 import { Crumb, breadcrumbTrail } from './breadcrumb-trail';
 
-const SUFFIX = /\s*\|\s*Avesta (Tech|Proof)\s*$/;
-const PREFIX = /^Avesta Tech\s*\|\s*/;
+/** Every title ends in the brand (go-live phase seo); the social card drops it. */
+const SUFFIX = /\s*\|\s*Avesta Tech\s*$/;
 
 /** Writes all head tags (brief 5.2) and JSON-LD (5.3). Runs in the route resolver, so prerender captures it. */
 @Injectable({ providedIn: 'root' })
@@ -86,6 +86,7 @@ export class SeoService {
     this.setProperty('og:image', image);
     this.setProperty('og:image:alt', seo.ogImageAlt ?? `Avesta Tech: ${toPlainText(h1)}`);
     this.setProperty('og:locale', this.language.ogLocale);
+    this.setAlternateLocales();
     this.setLink('canonical', url);
     // One hreflang per language, pointing at the twin page from content/route-map.json, plus
     // x-default on the English page: the reciprocal set Google asks for.
@@ -100,6 +101,19 @@ export class SeoService {
 
   private setName(name: string, content: string): void {
     this.meta.updateTag({ name, content }, `name="${name}"`);
+  }
+
+  /** One `og:locale:alternate` per other language, replaced (not appended) on every page. */
+  private setAlternateLocales(): void {
+    this.doc.head
+      .querySelectorAll('meta[property="og:locale:alternate"]')
+      .forEach((node) => node.remove());
+    for (const other of LANGUAGES.filter((l) => l.code !== this.language.code)) {
+      const tag = this.doc.createElement('meta');
+      tag.setAttribute('property', 'og:locale:alternate');
+      tag.setAttribute('content', other.ogLocale);
+      this.doc.head.appendChild(tag);
+    }
   }
 
   private setProperty(property: string, content: string): void {
@@ -139,5 +153,5 @@ function ogSlug(path: string): string {
 }
 
 function ogTitle(seo: Seo): string {
-  return seo.ogTitle ?? seo.title.replace(SUFFIX, '').replace(PREFIX, '');
+  return seo.ogTitle ?? seo.title.replace(SUFFIX, '');
 }
