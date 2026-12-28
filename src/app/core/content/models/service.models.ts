@@ -17,6 +17,8 @@ export interface Service extends HasSeo, HasFaq {
   promise: string;
   /** Internal route when the service has no detail page (freelance). */
   href?: string;
+  /** `false` keeps the service out of the whole site until the founder confirms it. */
+  enabled?: boolean;
   whoFor: string[];
   deliverables: string[];
   deliverablesNote?: string;

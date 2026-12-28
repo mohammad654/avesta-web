@@ -8,7 +8,9 @@ export const serverRoutes: ServerRoute[] = [
     path: 'services/:slug',
     renderMode: RenderMode.Prerender,
     getPrerenderParams: async () =>
-      servicesJson.services.filter((s) => !('href' in s)).map((s) => ({ slug: s.slug })),
+      servicesJson.services
+        .filter((s) => !('href' in s) && !('enabled' in s && s.enabled === false))
+        .map((s) => ({ slug: s.slug })),
   },
   {
     path: 'legal/:doc',

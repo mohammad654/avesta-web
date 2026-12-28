@@ -40,6 +40,7 @@ export function domain(): string {
 }
 
 interface PageJson {
+  enabled?: boolean;
   seo: { title: string; path: string; noindex?: boolean; priority?: number };
   sections: { kind: string; heading?: string; sub?: string }[];
 }
@@ -50,6 +51,7 @@ interface ServicesJson {
     name: string;
     promise: string;
     href?: string;
+    enabled?: boolean;
     seo: { title: string; path: string; priority?: number };
   }[];
 }
@@ -59,21 +61,22 @@ export function routes(): RouteEntry[] {
   const pagesDir = join(CONTENT, 'pages');
   const pages = readdirSync(pagesDir)
     .filter((f) => f.endsWith('.json'))
-    .map((f) => {
-      const page = readJson<PageJson>(join(pagesDir, f));
+    .map((f) => ({ file: join(pagesDir, f), page: readJson<PageJson>(join(pagesDir, f)) }))
+    .filter(({ page }) => page.enabled !== false)
+    .map(({ file, page }) => {
       const hero = page.sections.find((s) => s.kind === 'hero');
       return {
         path: page.seo.path,
         title: page.seo.title,
         heading: hero?.heading ?? page.seo.title,
         sub: hero?.sub ?? '',
-        source: join(pagesDir, f),
+        source: file,
         noindex: page.seo.noindex === true,
         priority: page.seo.priority ?? 0.5,
       };
     });
   const services = readJson<ServicesJson>(join(CONTENT, 'services.json'))
-    .services.filter((s) => !s.href)
+    .services.filter((s) => !s.href && s.enabled !== false)
     .map((s) => ({
       path: s.seo.path,
       title: s.seo.title,
