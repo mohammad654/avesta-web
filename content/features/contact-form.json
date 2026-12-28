@@ -80,17 +80,7 @@
       },
       {
         "label": "Address",
-        "value": "[BUSINESS_ADDRESS], Utrecht"
-      },
-      {
-        "label": "LinkedIn",
-        "value": "[LINKEDIN_URL]",
-        "href": "[LINKEDIN_URL]"
-      },
-      {
-        "label": "Security reports",
-        "value": "[SECURITY_EMAIL]",
-        "href": "mailto:[SECURITY_EMAIL]"
+        "value": "Utrecht, the Netherlands"
       }
     ]
   }

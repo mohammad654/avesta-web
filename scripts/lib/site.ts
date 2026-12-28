@@ -4,11 +4,11 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 
 export const ROOT = resolve(import.meta.dirname, '../..');
-export const CONTENT = join(ROOT, 'src/content');
+export const CONTENT = join(ROOT, 'content');
 export const DIST = join(ROOT, 'dist/avesta-web/browser');
 
 export interface SiteJson {
-  settings: { domain: string; securityEmail: string; formEndpoint: string };
+  settings: { domain: string; securityEmail: string; formEndpoint: string; languages?: string[] };
   placeholders: Record<string, string>;
 }
 

@@ -1,18 +1,47 @@
-# Quality gates (brief 8.1 step 17): lint, unit tests with coverage, build with copy rules,
-# Playwright e2e + axe, Lighthouse CI. build:prod (strict placeholder check) runs on main only,
-# so pull requests stay green while the founder is still filling placeholders.
+# Quality gates and deploys (prompt 13.3).
+#
+# Pull request: check → build, e2e, Lighthouse → preview deploy with the link posted on the PR.
+# Push to main: the same gates → production deploy → smoke test against the live site.
+#
+# Hosting is Cloudflare Pages. Set these in GitHub → Settings → Secrets and variables → Actions:
+#   secrets  CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID   (without them, deploy jobs are skipped)
+#   vars     CLOUDFLARE_PROJECT  (default "avesta-web")
+#            DEPLOY_PRODUCTION   "true" turns on production deploys (leave unset before launch)
+#            SITE_URL            for example https://avesta.tech (used by the smoke test)
 name: ci
 
 on:
+  pull_request:
   push:
     branches: [main]
-  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
+env:
+  HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+  CLOUDFLARE_PROJECT: ${{ vars.CLOUDFLARE_PROJECT || 'avesta-web' }}
+
 jobs:
-  quality:
+  check:
+    name: Lint, types, format, unused code, unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+
+  build-test:
+    name: Build, e2e, Lighthouse
+    needs: check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,16 +49,94 @@ jobs:
           fetch-depth: 0 # sitemap lastmod reads git dates
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: package.json
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium chrome
-      - run: npm run lint
-      - run: npm run test:coverage
+      - run: npx playwright install --with-deps chrome
       - run: npm run build
       - run: npm run e2e
-      - name: Lighthouse CI
-        run: npx @lhci/cli@0.14.x autorun
-      - name: Production build (fails while placeholders remain)
-        if: github.ref == 'refs/heads/main'
-        run: npm run build:prod
+      - run: npm run lighthouse
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports
+          path: |
+            lighthouse/summary.json
+            playwright-report/
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist/avesta-web/browser
+          include-hidden-files: true # .well-known/security.txt
+
+  preview:
+    name: Preview deploy
+    needs: build-test
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Skip when Cloudflare is not set up
+        if: env.HAS_CLOUDFLARE != 'true'
+        run: echo "::notice::Preview deploy skipped. Add the Cloudflare secrets to turn it on."
+      - uses: actions/download-artifact@v4
+        if: env.HAS_CLOUDFLARE == 'true'
+        with:
+          name: site
+          path: site
+      - id: deploy
+        if: env.HAS_CLOUDFLARE == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=${{ env.CLOUDFLARE_PROJECT }} --branch=${{ github.head_ref }}
+      - name: Post the preview link on the pull request
+        if: env.HAS_CLOUDFLARE == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URL: ${{ steps.deploy.outputs.deployment-url }}
+        run: |
+          gh pr comment "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" \
+            --edit-last --create-if-none \
+            --body "Preview: $URL (commit ${{ github.event.pull_request.head.sha }})"
+
+  deploy:
+    name: Production deploy and smoke test
+    needs: build-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_PRODUCTION == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ vars.SITE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: npm
+      - run: npm ci
+      - name: Production build (fails while any placeholder remains)
+        run: npm run build
+        env:
+          STRICT_PLACEHOLDERS: 'true'
+      - name: Stop when Cloudflare is not set up
+        if: env.HAS_CLOUDFLARE != 'true'
+        run: |
+          echo "::error::DEPLOY_PRODUCTION is on, but the Cloudflare secrets are missing."
+          exit 1
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist/avesta-web/browser --project-name=${{ env.CLOUDFLARE_PROJECT }} --branch=main
+      - run: npx playwright install --with-deps chrome
+      - name: Smoke test the live site
+        run: npx playwright test smoke
+        env:
+          BASE_URL: ${{ vars.SITE_URL }}

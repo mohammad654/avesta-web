@@ -26,11 +26,11 @@ export const EMPTY_FILTERS: ReportFilters = {
 
 const STANDARDS: readonly StandardFilter[] = ['all', 'ISO27001', 'IEC62443', 'CRA'];
 
-export function matchesStandard(finding: ReportFinding, standard: StandardFilter): boolean {
+function matchesStandard(finding: ReportFinding, standard: StandardFilter): boolean {
   return standard === 'all' || finding.controls.some((c) => c.startsWith(`${standard}:`));
 }
 
-export function matchesSearch(finding: ReportFinding, query: string): boolean {
+function matchesSearch(finding: ReportFinding, query: string): boolean {
   const q = query.trim().toLowerCase();
   if (!q) return true;
   return [finding.title, finding.file ?? '', finding.rule_id].some((v) =>

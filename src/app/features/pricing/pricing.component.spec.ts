@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import pricingJson from '../../../content/pricing.json';
+import pricingJson from '../../../../content/pricing.json';
 import { PricingData } from '../../core/content/content.models';
 import { FakeContentProvider } from '../../testing/fake-content.provider';
 import { testProviders, text } from '../../testing/test-providers';

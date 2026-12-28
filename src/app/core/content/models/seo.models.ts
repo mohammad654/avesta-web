@@ -27,9 +27,6 @@ export interface Cta {
 export interface HasSeo {
   seo: Seo;
 }
-export interface HasCta {
-  ctas: readonly Cta[];
-}
 export interface HasFaq {
   faqIds: readonly string[];
 }

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import siteJson from '../../../content/site.json';
+import siteJson from '../../../../content/site.json';
 import { ContentKey } from './content-keys';
 import { loaderFor } from './content-loaders';
 import {

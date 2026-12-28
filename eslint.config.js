@@ -6,7 +6,14 @@ const angular = require('angular-eslint');
 
 module.exports = defineConfig([
   {
-    ignores: ['dist/**', '.angular/**', 'coverage/**', 'node_modules/**', 'test-results/**'],
+    ignores: [
+      'dist/**',
+      '.angular/**',
+      'coverage/**',
+      'node_modules/**',
+      'test-results/**',
+      'playwright-report/**',
+    ],
   },
   {
     files: ['**/*.ts'],
@@ -36,7 +43,7 @@ module.exports = defineConfig([
     },
   },
   {
-    files: ['**/*.spec.ts', 'e2e/**/*.ts', 'scripts/**/*.ts'],
+    files: ['**/*.spec.ts', 'tests/**/*.ts', 'scripts/**/*.ts'],
     rules: { 'max-lines': 'off' },
   },
   {

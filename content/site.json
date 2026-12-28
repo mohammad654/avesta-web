@@ -22,12 +22,12 @@
   "placeholders": {
     "DOMAIN": "",
     "CONFIRM_HOST": "",
-    "KVK_NUMBER": "",
+    "KVK_NUMBER": "42249968",
     "BTW_NUMBER": "",
     "CONFIRM_LEGAL_FORM": "",
     "BUSINESS_ADDRESS": "",
     "EMAIL": "",
-    "PHONE": "",
+    "PHONE": "+31 6 12161341",
     "SECURITY_EMAIL": "",
     "LINKEDIN_URL": "",
     "FOUNDER_LINKEDIN_URL": "",
@@ -63,7 +63,7 @@
     "CONFIRM_EMPLOYER_NAMES": "",
     "CONFIRM_TITLE": "",
     "CONFIRM_QUOTE": "",
-    "FOUNDER_PHOTO": "",
+    "FOUNDER_PHOTO": "/assets/img/founder.jpg",
     "AVAILABLE_FROM": "",
     "DAYS_PER_WEEK": "",
     "CV_PDF": "",
@@ -80,6 +80,11 @@
     "label": "Contact",
     "emailLabel": "Email:",
     "location": "Utrecht, the Netherlands"
+  },
+  "whatsapp": {
+    "label": "Chat on WhatsApp",
+    "newTabHint": "(opens in a new tab)",
+    "message": "Hi Avesta Tech, I have a question."
   },
   "nav": {
     "label": "Main",

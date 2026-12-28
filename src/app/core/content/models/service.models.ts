@@ -1,5 +1,5 @@
-import type pricingJson from '../../../../content/pricing.json';
-import type servicesJson from '../../../../content/services.json';
+import type pricingJson from '../../../../../content/pricing.json';
+import type servicesJson from '../../../../../content/services.json';
 import { Cta, HasFaq, HasSeo } from './seo.models';
 
 export interface Price {
@@ -27,7 +27,7 @@ export interface Service extends HasSeo, HasFaq {
   price: Price;
 }
 
-export interface PlanInclude {
+interface PlanInclude {
   text: string;
   comingSoon?: boolean;
 }

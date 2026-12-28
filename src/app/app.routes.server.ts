@@ -1,5 +1,5 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
-import servicesJson from '../content/services.json';
+import servicesJson from '../../content/services.json';
 import { LEGAL_DOCS } from './core/content/content-keys';
 
 /** Every route is prerendered (brief 6.1). Unknown URLs are served by the host's 404.html. */

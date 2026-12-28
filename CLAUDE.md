@@ -2,20 +2,19 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Avesta Tech company website. It is front end only: Angular 22 (standalone, zoneless, signals, OnPush), and every route is prerendered to static HTML (`outputMode: "static"`) with incremental hydration. Comments like "brief 8.2" refer to sections of the *Avesta Tech website build brief v1.0* (`../avesta-tech-website-brief.pdf`). Full architecture: `docs/ARCHITECTURE.md`. Open founder inputs: `docs/OWNER-REVIEW.md`.
+Avesta Tech company website. It is front end only: Angular 22 (standalone, zoneless, signals, OnPush), and every route is prerendered to static HTML (`outputMode: "static"`) with incremental hydration. Comments like "brief 8.2" refer to sections of the _Avesta Tech website build brief v1.0_ (`../avesta-tech-website-brief.pdf`). Full architecture: `docs/ARCHITECTURE.md`. Open founder inputs: `docs/OWNER-REVIEW.md`.
 
 ## Commands
 
 ```bash
-npm start                  # dev server (unfilled placeholders get a dashed outline)
-npm run build              # ng build + scripts/postbuild.ts (sitemap, robots, security.txt, OG images, _headers, 404, budget + copy-rule checks)
-npm run build:prod         # same, and fails while any placeholder remains (CI runs this on main only)
-npm run build:staging      # noindex robots + X-Robots-Tag
-npm run serve              # serve dist/ like the CDN on :4300 (clean URLs, real 404, _headers, Brotli)
-npm run lint               # angular-eslint
-npm test                   # Vitest via @angular/build:unit-test
-npm run test:coverage      # thresholds: 90% statements/functions, 85% branches, on src/app/core and features/*/domain only
-npm run e2e                # Playwright against the BUILT site: run `npm run build` first
+npm run dev                # dev server (unfilled placeholders get a dashed outline)
+npm run check              # lint (0 warnings), type check, Prettier, knip (unused code), unit tests with coverage
+npm run build              # ng build + scripts/postbuild.ts (sitemap, robots, security.txt, OG images, _headers, 404, budgets, copy rules)
+                           # STRICT_PLACEHOLDERS=true fails on any placeholder left; STAGING=1 builds noindex
+npm run e2e                # Playwright + axe against the BUILT site: run `npm run build` first
+npm run preview            # serve dist/ like the CDN on :4300 (clean URLs, real 404, _headers, Brotli)
+npm run lighthouse         # Lighthouse on every sitemap route with the 12A.4 targets; fails when one is missed
+npm run new:service -- <slug>   # also new:case, new:post: content file from content/templates/
 npm run placeholders       # list placeholders that are still open
 npm run sync:proof         # copy standards.json, CI snippet, sample report from the Avesta Proof repo
 ```
@@ -25,23 +24,25 @@ Single tests:
 ```bash
 npx ng test --watch=false --include=app/features/cra-checker/domain   # path is relative to src/; a dir or file
 npx ng test --watch=false --filter="^CRA scoring"                       # regex on suite/test names
-npx playwright test e2e/seo.spec.ts -g "canonical"
+npx playwright test tests/e2e/seo.spec.ts -g "canonical"
 ```
 
 E2E uses the `chrome` channel and reads its route list from `dist/avesta-web/browser/sitemap.xml`. A stale build means stale e2e results.
 
 ## Architecture
 
-The layers depend inwards: `pages/` → `shared/sections/` and `features/` → `shared/ui/` → `core/`. Code in `features/*/domain/` is pure TypeScript with no Angular imports. Scoring, filtering and sorting live there and carry the coverage requirement.
+The layers depend inwards: `features/` (one folder per page or interactive feature) → `shared/sections/` → `shared/ui/` → `core/`. Code in `features/*/domain/` is pure TypeScript with no Angular imports. Scoring, filtering and sorting live there and carry the coverage requirement.
 
-**Content is data, never template text.** All copy lives in `src/content/*.json`. Components read it only through the `CONTENT_PROVIDER` token (`StaticContentProvider`). They never import JSON paths, `fetch` or `HttpClient` directly. Form posts go through the `FORM_GATEWAY` token. In tests, use `testProviders()` and `FakeContentProvider` from `src/app/testing/`.
+**Content is data, never template text.** All copy lives in `content/` at the repo root. Components read it only through the `CONTENT_PROVIDER` token (`StaticContentProvider`). They never import JSON paths, `fetch` or `HttpClient` directly. Form posts go through the `FORM_GATEWAY` token. In tests, use `testProviders()` and `FakeContentProvider` from `src/app/testing/`.
 
 **Per-route content loading.** Only `site.json` is in the initial bundle. A route's `pageResolver` calls `ContentLoader.ensure(keys)`, which dynamically imports that page's JSON and the data files it needs. After that, provider calls are synchronous. `contentKeysForPage()` in `core/content/content-keys.ts` derives the data keys from the page's section kinds and features. Each file is wired in three places:
+
 - `PAGE_IDS` / `DataKey` in `content-keys.ts`
 - a literal `import()` line in `content-loaders.ts` (the bundler needs literal paths)
 - a route in `app.routes.ts`, plus `app.routes.server.ts` if the route is parameterized (`getPrerenderParams` reads service slugs and legal docs from content)
 
 **Sections.** Pages are lists of `Section` items, a discriminated union on `kind` in `core/content/models/section.models.ts`. `SectionRendererComponent` renders the first hero eagerly (it is the LCP). It wraps every other section in `@defer (on idle; hydrate on viewport)` → `SectionSwitchComponent`, which is the registry of kinds. To add a section kind:
+
 1. Add a union member.
 2. Add a component in `shared/sections/`.
 3. Add a case in `section-switch.component.ts`.
@@ -60,7 +61,8 @@ Interactive features (`craChecker`, `standards`, `pipeline`, `sampleReport`, `pr
   - The words "certified", "compliant", "guaranteed", "military-grade" and the phrase "100% secure" are banned outside legal pages and FAQ `G2`.
   - The founder closing line appears exactly once, on Home only.
   - Any page that mentions a CRA date or amount must also carry "Dates and amounts: verify with counsel."
-- **Budgets** (`scripts/check-budgets.ts`): initial JS + CSS gzip warns at 170 KB and fails at 220 KB. The largest lazy chunk warns at 60 KB raw and fails at 90 KB. Don't pull section or feature code into the initial bundle.
+- **Budgets** (`scripts/check-budgets.ts`, prompt 12A.4): initial JS < 120 KB gzip, each lazy chunk < 40 KB gzip, total CSS < 30 KB gzip, any image < 150 KB, fonts < 100 KB in total. The build fails when one is exceeded. Don't pull section or feature code into the initial bundle.
+- **Unused code**: `knip` (in `npm run check`) fails on unused files, exports and dependencies; TypeScript has `noUnusedLocals` and `noUnusedParameters`.
 - **Synced files**: `standards.json`, `sample-report*.json` and `snippets/` come from Avesta Proof via `npm run sync:proof`. Don't hand-edit them.
 - **ESLint**:
   - Components must be OnPush and standalone, use signal inputs, and use built-in control flow (`@if` / `@for`, not `*ngIf`).

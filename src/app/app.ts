@@ -9,6 +9,7 @@ import { BreadcrumbComponent } from './core/layout/breadcrumb.component';
 import { FooterComponent } from './core/layout/footer.component';
 import { HeaderComponent } from './core/layout/header.component';
 import { UtilityBarComponent } from './core/layout/utility-bar.component';
+import { WhatsappButtonComponent } from './core/layout/whatsapp-button.component';
 
 @Component({
   selector: 'app-root',
@@ -20,6 +21,7 @@ import { UtilityBarComponent } from './core/layout/utility-bar.component';
     BreadcrumbComponent,
     FooterComponent,
     BackToTopComponent,
+    WhatsappButtonComponent,
   ],
   template: `
     <a id="top" class="skip-link" href="#main">{{ skipLink }}</a>
@@ -30,7 +32,10 @@ import { UtilityBarComponent } from './core/layout/utility-bar.component';
       <router-outlet />
     </main>
     <app-footer />
-    <app-back-to-top />
+    <div class="floating-actions">
+      <app-back-to-top />
+      <app-whatsapp-button />
+    </div>
   `,
   styles: `
     .skip-link {
@@ -47,6 +52,18 @@ import { UtilityBarComponent } from './core/layout/utility-bar.component';
     }
     .skip-link:focus {
       top: var(--space-2);
+    }
+    /* Bottom-right stack: back-to-top above WhatsApp. Only the buttons themselves take clicks. */
+    .floating-actions {
+      position: fixed;
+      right: max(var(--space-4), env(safe-area-inset-right));
+      bottom: max(var(--space-4), env(safe-area-inset-bottom));
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--space-3);
+      pointer-events: none;
     }
   `,
 })

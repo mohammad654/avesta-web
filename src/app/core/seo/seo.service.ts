@@ -121,6 +121,6 @@ export class SeoService {
   }
 }
 
-export function ogTitle(seo: Seo): string {
+function ogTitle(seo: Seo): string {
   return seo.ogTitle ?? seo.title.replace(SUFFIX, '').replace(PREFIX, '');
 }

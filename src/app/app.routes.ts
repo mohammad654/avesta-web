@@ -3,7 +3,7 @@ import { Routes } from '@angular/router';
 import { pageResolver, serviceResolver } from './core/seo/seo.resolver';
 
 const contentPage = () =>
-  import('./pages/content-page/content-page.component').then((m) => m.ContentPageComponent);
+  import('./features/content-page/content-page.component').then((m) => m.ContentPageComponent);
 
 /** Every page is lazy (brief 6.1). Content pages share one component; services share another. */
 function page(path: string, pageId: string) {
@@ -19,7 +19,7 @@ export const routes: Routes = [
   {
     path: 'services/:slug',
     loadComponent: () =>
-      import('./pages/service-detail/service-detail.component').then(
+      import('./features/service-detail/service-detail.component').then(
         (m) => m.ServiceDetailComponent,
       ),
     resolve: { service: serviceResolver },
@@ -38,7 +38,7 @@ export const routes: Routes = [
         {
           path: 'dev/ui',
           loadComponent: () =>
-            import('./pages/dev-ui/dev-ui.component').then((m) => m.DevUiComponent),
+            import('./features/dev-ui/dev-ui.component').then((m) => m.DevUiComponent),
         },
       ]
     : []),

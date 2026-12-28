@@ -1,5 +1,5 @@
 /** Brief 8.2: the placeholder pattern. */
-export const PLACEHOLDER_PATTERN = /\[[A-Z0-9_]+\]/;
+const PLACEHOLDER_PATTERN = /\[[A-Z0-9_]+\]/;
 const PLACEHOLDER_GLOBAL = /\[([A-Z0-9_]+)\]/g;
 
 export function hasPlaceholder(value: string): boolean {
@@ -7,7 +7,7 @@ export function hasPlaceholder(value: string): boolean {
 }
 
 /** Value meaning "confirmed, remove the token" (for CONFIRM_* flags). */
-export const CONFIRMED = '-';
+const CONFIRMED = '-';
 
 /** The values the founder has filled in (empty strings are still open; "-" removes the token). */
 export function filledValues(placeholders: Readonly<Record<string, string>>): Map<string, string> {

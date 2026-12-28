@@ -47,7 +47,7 @@ export class ReportCardComponent {
   protected readonly longest = computed(() =>
     Math.max(...this.report().verdicts.map((v) => v.statuses.length)),
   );
-  protected readonly fingerprint =computed(() => this.report().fingerprint_sha256.slice(0, 8));
+  protected readonly fingerprint = computed(() => this.report().fingerprint_sha256.slice(0, 8));
 
   protected readonly rows = computed(() =>
     this.report().verdicts.map((v) => {

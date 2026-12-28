@@ -1,6 +1,6 @@
 import { Cta } from './seo.models';
 
-export interface NavItem {
+interface NavItem {
   label: string;
   href: string;
   children?: { label: string; href: string }[];
@@ -28,6 +28,8 @@ export interface SiteContent {
   /** Fill values here; "" means still open. Keys match the [KEY] tokens in all content. */
   placeholders: Record<string, string>;
   utilityBar: { label: string; emailLabel: string; location: string };
+  /** Floating WhatsApp button; the number is `settings.phone`. `message` pre-fills the chat. */
+  whatsapp: { label: string; newTabHint: string; message: string };
   nav: {
     items: NavItem[];
     ctas: Cta[];

@@ -9,6 +9,8 @@ import { PhTagComponent } from '../../shared/ui/ph-tag.component';
   selector: 'app-utility-bar',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [IconComponent, PhTagComponent],
+  // A labelled landmark, so screen-reader users can find or skip it like the header and footer.
+  host: { role: 'complementary', '[attr.aria-label]': 'bar.label' },
   styles: `
     :host {
       display: block;

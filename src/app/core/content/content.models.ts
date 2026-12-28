@@ -1,5 +1,5 @@
 /**
- * Typed shapes for everything in src/content/. Brief 7.3, extended where Chapter 3 needs more
+ * Typed shapes for everything in content/. Brief 7.3, extended where Chapter 3 needs more
  * section types. All copy lives in the content files; templates only arrange it.
  */
 export * from './models/seo.models';

@@ -48,3 +48,7 @@ Thumbs.db
 /test-results
 /playwright-report
 /lighthouse
+
+# Go-live run (local only)
+/go-live/
+AVESTA-GO-LIVE.md

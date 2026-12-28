@@ -19,11 +19,11 @@ export function byPriority(a: ReportFinding, b: ReportFinding): number {
   return severityRank(a.severity) - severityRank(b.severity) || byFile(a, b);
 }
 
-export function bySeverity(a: ReportFinding, b: ReportFinding): number {
+function bySeverity(a: ReportFinding, b: ReportFinding): number {
   return severityRank(a.severity) - severityRank(b.severity) || byFile(a, b);
 }
 
-export function byFile(a: ReportFinding, b: ReportFinding): number {
+function byFile(a: ReportFinding, b: ReportFinding): number {
   return (
     (a.file ?? '').localeCompare(b.file ?? '') ||
     (a.line ?? 0) - (b.line ?? 0) ||

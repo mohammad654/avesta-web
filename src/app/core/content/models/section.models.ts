@@ -10,7 +10,7 @@ interface SectionBase {
   tone?: Tone;
 }
 
-export interface GridItem {
+interface GridItem {
   eyebrow?: string;
   title: string;
   body: string;
@@ -170,7 +170,7 @@ export interface StatsSection extends SectionBase {
 }
 
 /** A raster image (AVIF + WebP) or a diagram drawn in HTML, so its text stays real text. */
-export type PairMedia =
+type PairMedia =
   | { kind: 'image'; webp: string; avif: string; alt: string; width: number; height: number }
   | { kind: 'timeline'; label: string; steps: { text: string; optional?: boolean }[] };
 
@@ -215,8 +215,6 @@ export type Section =
   | ImagePairSection
   | TestimonialsSection
   | FeatureSection;
-
-export type SectionKind = Section['kind'];
 
 export interface Page extends HasSeo {
   id: string;
