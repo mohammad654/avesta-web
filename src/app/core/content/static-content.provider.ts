@@ -1,5 +1,7 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import siteJson from '../../../../content/site.json';
+import nlChromeJson from '../../../../content/nl/chrome.json';
+import { APP_LOCALE, DEFAULT_LOCALE, Locale } from '../i18n/locale';
 import { ContentKey } from './content-keys';
 import { loaderFor } from './content-loaders';
 import {
@@ -30,11 +32,22 @@ const FEATURE_KEY: Record<keyof FeatureCopy, ContentKey> = {
   contactForm: 'copy:contactForm',
 };
 
+/**
+ * Chrome (menu, footer, microcopy) per language. `settings` and `placeholders` are the founder's
+ * own data and are shared, so a figure is filled in once for the whole site.
+ */
+const CHROME: Record<Locale, SiteContent> = {
+  en: siteJson as SiteContent,
+  nl: { ...(siteJson as SiteContent), ...nlChromeJson } as SiteContent,
+};
+
 /** JSON imported at build time; synchronous after `ensure`, prerender-friendly (brief 7.4). */
 @Injectable({ providedIn: 'root' })
 export class StaticContentProvider implements ContentProvider, ContentLoader {
+  /** The language of the page being rendered; it picks the chrome and the content folder. */
+  private readonly locale = inject(APP_LOCALE, { optional: true }) ?? DEFAULT_LOCALE;
   private readonly values = filledValues((siteJson as SiteContent).placeholders);
-  private readonly siteContent = resolvePlaceholders(siteJson as SiteContent, this.values);
+  private readonly siteContent = resolvePlaceholders(CHROME[this.locale], this.values);
   private readonly store = new Map<ContentKey, unknown>();
   private readonly pending = new Map<ContentKey, Promise<void>>();
 
@@ -116,7 +129,7 @@ export class StaticContentProvider implements ContentProvider, ContentLoader {
     if (this.store.has(key)) return Promise.resolve();
     let job = this.pending.get(key);
     if (!job) {
-      job = loaderFor(key)().then((module) => {
+      job = loaderFor(key, this.locale)().then((module) => {
         this.store.set(key, resolvePlaceholders(module.default, this.values));
         this.pending.delete(key);
       });

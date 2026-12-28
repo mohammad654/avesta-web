@@ -1,0 +1,31 @@
+{
+  "note": "The one mapping table between the English and the Dutch URL of the same page. The language switch, the hreflang links, the sitemap and the parity test all read this file, so a URL can never be translated in one place and not in another. Dutch keeps the English slugs today (only the /nl prefix is added): the English URLs are the ones the site already uses and renaming a live URL is a separate decision. To translate a slug later, change it here only - for example \"nl\": \"/nl/diensten\" - and add the service slugs under patterns[].slugs.",
+  "pages": [
+    { "en": "/", "nl": "/nl/" },
+    { "en": "/product", "nl": "/nl/product" },
+    { "en": "/product/sample-report", "nl": "/nl/product/sample-report" },
+    { "en": "/product/standards", "nl": "/nl/product/standards" },
+    { "en": "/services", "nl": "/nl/services" },
+    { "en": "/pricing", "nl": "/nl/pricing" },
+    { "en": "/how-it-works", "nl": "/nl/how-it-works" },
+    { "en": "/cra-readiness", "nl": "/nl/cra-readiness" },
+    { "en": "/trust", "nl": "/nl/trust" },
+    { "en": "/about", "nl": "/nl/about" },
+    { "en": "/freelance", "nl": "/nl/freelance" },
+    { "en": "/contact", "nl": "/nl/contact" },
+    { "en": "/legal/privacy", "nl": "/nl/legal/privacy" },
+    { "en": "/legal/terms", "nl": "/nl/legal/terms" },
+    { "en": "/legal/cookies", "nl": "/nl/legal/cookies" },
+    { "en": "/legal/imprint", "nl": "/nl/legal/imprint" },
+    { "en": "/legal/disclosure", "nl": "/nl/legal/disclosure" },
+    { "en": "/legal/accessibility", "nl": "/nl/legal/accessibility" },
+    { "en": "/404", "nl": "/nl/404" }
+  ],
+  "patterns": [
+    {
+      "en": "/services/",
+      "nl": "/nl/services/",
+      "slugs": {}
+    }
+  ]
+}

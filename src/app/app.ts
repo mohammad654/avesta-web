@@ -4,6 +4,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, skip } from 'rxjs';
 import { CONTENT_PROVIDER } from './core/content/content-provider.token';
+import { APP_LANGUAGE } from './core/i18n/locale';
 import { BackToTopComponent } from './core/layout/back-to-top.component';
 import { BreadcrumbComponent } from './core/layout/breadcrumb.component';
 import { FooterComponent } from './core/layout/footer.component';
@@ -40,7 +41,7 @@ import { WhatsappButtonComponent } from './core/layout/whatsapp-button.component
   styles: `
     .skip-link {
       position: absolute;
-      left: var(--space-4);
+      inset-inline-start: var(--space-4);
       top: -100px;
       z-index: 100;
       padding: var(--space-3) var(--space-4);
@@ -56,7 +57,7 @@ import { WhatsappButtonComponent } from './core/layout/whatsapp-button.component
     /* Bottom-right stack: back-to-top above WhatsApp. Only the buttons themselves take clicks. */
     .floating-actions {
       position: fixed;
-      right: max(var(--space-4), env(safe-area-inset-right));
+      inset-inline-end: max(var(--space-4), env(safe-area-inset-right));
       bottom: max(var(--space-4), env(safe-area-inset-bottom));
       z-index: 40;
       display: flex;
@@ -72,6 +73,12 @@ export class App {
 
   constructor() {
     const doc = inject(DOCUMENT);
+    // The page's language, from its URL. Set before the first render, so the prerendered HTML
+    // carries <html lang="nl" dir="ltr"> — not only the hydrated page. `dir` comes from the
+    // language table, which is what an RTL language (Arabic, prepared) will need.
+    const language = inject(APP_LANGUAGE);
+    doc.documentElement.setAttribute('lang', language.code);
+    doc.documentElement.setAttribute('dir', language.dir);
     // After client-side navigation, move focus to the new page so screen readers start there.
     inject(Router)
       .events.pipe(
