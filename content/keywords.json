@@ -1,0 +1,44 @@
+{
+  "note": "One search keyword per page per language, the single source for go-live/SEO.md and for the keyword check in tests/e2e/seo.spec.ts. Keyed by the English path, as content/route-map.json spells it. A keyword must appear in that page's <title> and start within the first 40 characters, and no two pages of the same language may chase the same keyword. Drawn from the keyword lists in the build prompt (section 14), narrowed to the pages this site actually publishes.",
+  "pages": {
+    "/": { "en": "audit-ready evidence", "nl": "auditklaar bewijs" },
+    "/product": { "en": "Avesta Proof", "nl": "Avesta Proof" },
+    "/product/sample-report": { "en": "sample evidence report", "nl": "voorbeeldrapport" },
+    "/product/standards": { "en": "ISO 27001 control map", "nl": "ISO 27001-maatregelen" },
+    "/services": { "en": "software testing services", "nl": "softwaretesten" },
+    "/pricing": { "en": "pricing per product", "nl": "tarieven per product" },
+    "/how-it-works": { "en": "how Avesta Proof works", "nl": "hoe Avesta Proof werkt" },
+    "/cra-readiness": { "en": "CRA readiness check", "nl": "CRA-readinesscheck" },
+    "/trust": { "en": "trust and security", "nl": "vertrouwen en security" },
+    "/about": { "en": "software quality", "nl": "softwarekwaliteit" },
+    "/freelance": {
+      "en": "freelance test automation",
+      "nl": "freelance testautomatiseerder"
+    },
+    "/contact": { "en": "contact", "nl": "contact opnemen" },
+    "/services/cra-readiness-scan": { "en": "CRA Readiness Scan", "nl": "CRA-readinessscan" },
+    "/services/quality-scan": { "en": "code quality audit", "nl": "audit codekwaliteit" },
+    "/services/test-suite-in-a-week": {
+      "en": "test suite in a week",
+      "nl": "testsuite in een week"
+    },
+    "/services/keep-it-green": {
+      "en": "test suite maintenance",
+      "nl": "onderhoud van je testsuite"
+    },
+    "/services/accessibility-audit": {
+      "en": "accessibility audit",
+      "nl": "toegankelijkheidsaudit"
+    },
+    "/services/ai-assistant-testing": { "en": "AI chatbot testing", "nl": "AI-chatbots testen" },
+    "/legal/privacy": { "en": "privacy policy", "nl": "privacyverklaring" },
+    "/legal/terms": { "en": "terms of service", "nl": "algemene voorwaarden" },
+    "/legal/cookies": { "en": "cookie policy", "nl": "cookiebeleid" },
+    "/legal/imprint": { "en": "imprint", "nl": "colofon" },
+    "/legal/disclosure": { "en": "vulnerability disclosure", "nl": "kwetsbaarheden melden" },
+    "/legal/accessibility": {
+      "en": "accessibility statement",
+      "nl": "toegankelijkheidsverklaring"
+    }
+  }
+}
