@@ -29,7 +29,7 @@ describe('InlineTextComponent', () => {
     ['See the [privacy policy](/legal/privacy).', 'See the privacy policy.'],
     ['Mail ons op [email us](mailto:a@b.nl), dan ook.', 'Mail ons op email us, dan ook.'],
     ['Run `npm run build`, then look.', 'Run npm run build, then look.'],
-    ['Ask {lang:ku|پرسیار}, please.', 'Ask پرسیار, please.'],
+    ['Ask {lang:ckb|پرسیار}, please.', 'Ask پرسیار, please.'],
     ['Write to [EMAIL].', 'Write to [EMAIL].'],
     ['Nothing to mark up at all.', 'Nothing to mark up at all.'],
   ])('renders %j as written', async (source, expected) => {
