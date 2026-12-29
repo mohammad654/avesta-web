@@ -283,7 +283,9 @@ test('the /websites and /ai aliases are 301 host rules in both languages', async
     const rule = rules.split('\n').find((line) => line.startsWith(`${alias} `));
     expect(rule, `no _redirects rule for ${alias}`).toBeTruthy();
     const [, target, code] = rule!.split(/\s+/);
-    expect(code, `${alias} must be a 301, not a client-side hop`).toBe('301!');
+    // `301`, never Netlify's forced `301!`: Cloudflare Pages reads the status as a number and
+    // ignores any line it cannot parse, so the `!` would drop the rule without a word.
+    expect(code, `${alias} must be a 301, not a client-side hop`).toBe('301');
     expect(
       existsSync(distFileFor(target!)),
       `${alias} points at ${target}, which is not built`,
@@ -293,9 +295,28 @@ test('the /websites and /ai aliases are 301 host rules in both languages', async
     expect(response.status(), `${alias} must answer 301`).toBe(301);
     expect(response.headers()['location']).toBe(target);
   }
-  expect(rules, 'www redirects to the apex').toContain(
-    `https://www.avestatech.nl/* ${ORIGIN}/:splat 301!`,
-  );
+  // `www` → apex is a Cloudflare Redirect Rule on the zone, not a `_redirects` rule: the source of
+  // a Pages rule is a path, and domain-level redirects are documented as unsupported. A rule
+  // written here would be dead weight that reads as if the hosts were already one.
+  expect(rules, 'no dead domain-level rule').not.toContain('https://www.');
+  // Nor a 404 rewrite: Pages does not support a rewrite to another status, and walks up the
+  // directory tree for the nearest 404.html by itself.
+  expect(rules, 'no unsupported 404 rewrite').not.toMatch(/ 404$/m);
+});
+
+test('every canonical URL is answered by the host, not redirected', async ({ request }) => {
+  const rules = readFileSync(join(DIST, '_redirects'), 'utf8');
+  for (const path of publishedRoutes()) {
+    if (path.endsWith('/')) continue; // the two language homes are already the slash form
+    const rule = rules.split('\n').find((line) => line.startsWith(`${path} `));
+    expect(rule, `no _redirects rule answers the canonical URL ${path}`).toBeTruthy();
+    expect(rule!.split(/\s+/)[2], `${path} must be served, not redirected`).toBe('200');
+    // Cloudflare Pages serves `${path}/index.html` at `${path}/` and 308s `${path}` to it, so
+    // without this rule every canonical, hreflang, og:url and sitemap entry names a URL that
+    // redirects. The preview server emulates the same normalisation, so this check is real.
+    const response = await request.get(path, { maxRedirects: 0 });
+    expect(response.status(), `${path} must answer 200, not a redirect`).toBe(200);
+  }
 });
 
 test('name, place and contact details read the same everywhere', () => {
