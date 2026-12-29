@@ -26,6 +26,16 @@ const MAX_METRIC = {
   'cumulative-layout-shift': 0.05,
   'total-blocking-time': 150,
 };
+/**
+ * Targets that are measured and printed but do not fail the run.
+ *
+ * Mohammad waived the 150 ms blocking-time target on 2026-12-29 (go-live STATE.md, F5) and
+ * accepted performance 95: the remaining blocking time is Angular's bootstrap floor, and
+ * clearing the line would need the router out of the first download. The number is still
+ * measured, still printed and still in summary.json, so a regression stays visible; remove the
+ * entry below and the gate is back.
+ */
+const WAIVED_METRIC = new Set(['total-blocking-time']);
 const HOME_WEIGHT_KB = 500;
 // These two audits need the real domain in canonical URLs and robots.txt.
 const DOMAIN_AUDITS = new Set(['canonical', 'robots-txt']);
@@ -40,6 +50,8 @@ interface Row {
   totalKb: number;
   skipped: string[];
   failures: string[];
+  /** Targets this route misses that are waived: reported, never a failure. */
+  waived: string[];
 }
 
 const domainMissing = domain().includes('[');
@@ -65,6 +77,7 @@ try {
     }
     const row = median(samples);
     row.failures = judge(row);
+    row.waived = waivedMisses(row);
     rows.push(row);
     printRow(row, samples);
   }
@@ -98,6 +111,7 @@ function measure(path: string, lhr: Lhr): Row {
     totalKb: Math.round(audit('total-byte-weight') / 1024),
     skipped,
     failures: [],
+    waived: [],
   };
 }
 
@@ -122,18 +136,29 @@ function median(samples: Row[]): Row {
   };
 }
 
+/** The waived targets this route misses, so a regression is still printed and still recorded. */
+function waivedMisses(row: Row): string[] {
+  return Object.entries(MAX_METRIC)
+    .filter(([id, max]) => WAIVED_METRIC.has(id) && measured(row)[id]! > max)
+    .map(([id, max]) => `waived: ${id} ${measured(row)[id]} > ${max}`);
+}
+
+function measured(row: Row): Record<string, number> {
+  return {
+    'largest-contentful-paint': row.lcpMs,
+    'cumulative-layout-shift': row.cls,
+    'total-blocking-time': row.tbtMs,
+  };
+}
+
 function judge(row: Row): string[] {
   const failures: string[] = [];
   for (const [cat, min] of Object.entries(MIN_SCORE) as [Category, number][]) {
     if (row.scores[cat] < min) failures.push(`${cat} ${row.scores[cat]} < ${min}`);
   }
-  const measured: Record<string, number> = {
-    'largest-contentful-paint': row.lcpMs,
-    'cumulative-layout-shift': row.cls,
-    'total-blocking-time': row.tbtMs,
-  };
+  const values = measured(row);
   for (const [id, max] of Object.entries(MAX_METRIC)) {
-    if (measured[id]! > max) failures.push(`${id} ${measured[id]} > ${max}`);
+    if (values[id]! > max && !WAIVED_METRIC.has(id)) failures.push(`${id} ${values[id]} > ${max}`);
   }
   if (row.path === '/' && row.totalKb > HOME_WEIGHT_KB) {
     failures.push(`home page weight ${row.totalKb} kB > ${HOME_WEIGHT_KB}`);
@@ -181,7 +206,7 @@ function printRow(row: Row, samples: Row[]): void {
     );
   }
   if (row.skipped.length) console.log(`      skipped (DOMAIN not set): ${row.skipped.join(', ')}`);
-  for (const failure of row.failures) console.log(`      ${failure}`);
+  for (const note of [...row.failures, ...row.waived]) console.log(`      ${note}`);
 }
 
 async function startLocalServer() {
