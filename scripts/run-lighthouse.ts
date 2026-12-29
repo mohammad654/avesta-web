@@ -6,6 +6,11 @@
  *   npm run lighthouse              local build, served like the CDN
  *   npm run lighthouse -- / /about  only these routes
  *   LH_BASE=https://example.com npm run lighthouse   a deployed site (nightly job)
+ *   LH_RUNS=3 npm run lighthouse -- /   three runs, judged on the median of each metric
+ *
+ * One Lighthouse run of a route varies by tens of milliseconds of blocking time, so a single
+ * run can fail a route that passes and pass one that fails. `LH_RUNS` repeats the route and
+ * takes the median of every score and metric; the gate then judges the median, not one sample.
  */
 import { spawn } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -43,17 +48,25 @@ const base = remoteBase ?? `http://localhost:${LOCAL_PORT}`;
 const xml = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
 const routes = [...xml.matchAll(/<loc>https:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]!);
 const only = process.argv.slice(2);
-const targets = only.length ? routes.filter((r) => only.includes(r)) : routes;
+// A named path is measured even when it is not in the sitemap, so the 404 page can be judged too.
+const targets = only.length ? only : routes;
+const runs = Math.max(1, Number(process.env['LH_RUNS'] ?? 1));
 
 const server = remoteBase ? undefined : await startLocalServer();
 const chrome = await chromeLauncher.launch({ chromeFlags: ['--headless=new', '--no-sandbox'] });
 const rows: Row[] = [];
 try {
   for (const path of targets) {
-    const result = await lighthouse(`${base}${path}`, { port: chrome.port, output: 'json' });
-    if (!result) throw new Error(`Lighthouse returned no result for ${path}`);
-    rows.push(evaluate(path, result.lhr));
-    printRow(rows.at(-1)!);
+    const samples: Row[] = [];
+    for (let run = 0; run < runs; run++) {
+      const result = await lighthouse(`${base}${path}`, { port: chrome.port, output: 'json' });
+      if (!result) throw new Error(`Lighthouse returned no result for ${path}`);
+      samples.push(measure(path, result.lhr));
+    }
+    const row = median(samples);
+    row.failures = judge(row);
+    rows.push(row);
+    printRow(row, samples);
   }
 } finally {
   await chrome.kill();
@@ -71,15 +84,14 @@ console.log(`\nAll ${rows.length} route(s) meet the Lighthouse targets.`);
 
 type Lhr = NonNullable<Awaited<ReturnType<typeof lighthouse>>>['lhr'];
 
-function evaluate(path: string, lhr: Lhr): Row {
+function measure(path: string, lhr: Lhr): Row {
   const audit = (id: string) => lhr.audits[id]?.numericValue ?? Number.NaN;
   const skipped = domainMissing ? failingAudits(lhr).filter((id) => DOMAIN_AUDITS.has(id)) : [];
-  const scores = Object.fromEntries(
-    (Object.keys(MIN_SCORE) as Category[]).map((cat) => [cat, categoryScore(lhr, cat, skipped)]),
-  ) as Record<Category, number>;
-  const row: Row = {
+  return {
     path,
-    scores,
+    scores: Object.fromEntries(
+      (Object.keys(MIN_SCORE) as Category[]).map((cat) => [cat, categoryScore(lhr, cat, skipped)]),
+    ) as Record<Category, number>,
     lcpMs: Math.round(audit('largest-contentful-paint')),
     cls: Number(audit('cumulative-layout-shift').toFixed(3)),
     tbtMs: Math.round(audit('total-blocking-time')),
@@ -87,16 +99,46 @@ function evaluate(path: string, lhr: Lhr): Row {
     skipped,
     failures: [],
   };
+}
+
+/** The middle value of each number on its own, so one slow run cannot carry a whole row. */
+function median(samples: Row[]): Row {
+  const mid = <T>(values: T[]) =>
+    [...values].sort((a, b) => Number(a) - Number(b))[samples.length >> 1]!;
+  const first = samples[0]!;
+  return {
+    ...first,
+    scores: Object.fromEntries(
+      (Object.keys(MIN_SCORE) as Category[]).map((cat) => [
+        cat,
+        mid(samples.map((s) => s.scores[cat])),
+      ]),
+    ) as Record<Category, number>,
+    lcpMs: mid(samples.map((s) => s.lcpMs)),
+    cls: mid(samples.map((s) => s.cls)),
+    tbtMs: mid(samples.map((s) => s.tbtMs)),
+    totalKb: mid(samples.map((s) => s.totalKb)),
+    skipped: [...new Set(samples.flatMap((s) => s.skipped))],
+  };
+}
+
+function judge(row: Row): string[] {
+  const failures: string[] = [];
   for (const [cat, min] of Object.entries(MIN_SCORE) as [Category, number][]) {
-    if (scores[cat] < min) row.failures.push(`${cat} ${scores[cat]} < ${min}`);
+    if (row.scores[cat] < min) failures.push(`${cat} ${row.scores[cat]} < ${min}`);
   }
+  const measured: Record<string, number> = {
+    'largest-contentful-paint': row.lcpMs,
+    'cumulative-layout-shift': row.cls,
+    'total-blocking-time': row.tbtMs,
+  };
   for (const [id, max] of Object.entries(MAX_METRIC)) {
-    if (audit(id) > max) row.failures.push(`${id} ${audit(id).toFixed(2)} > ${max}`);
+    if (measured[id]! > max) failures.push(`${id} ${measured[id]} > ${max}`);
   }
-  if (path === '/' && row.totalKb > HOME_WEIGHT_KB) {
-    row.failures.push(`home page weight ${row.totalKb} kB > ${HOME_WEIGHT_KB}`);
+  if (row.path === '/' && row.totalKb > HOME_WEIGHT_KB) {
+    failures.push(`home page weight ${row.totalKb} kB > ${HOME_WEIGHT_KB}`);
   }
-  return row;
+  return failures;
 }
 
 function failingAudits(lhr: Lhr): string[] {
@@ -117,11 +159,27 @@ function categoryScore(lhr: Lhr, cat: Category, skipped: string[]): number {
   return weight ? Math.round((score / weight) * 100) : 100;
 }
 
-function printRow(row: Row): void {
+function printRow(row: Row, samples: Row[]): void {
   const s = row.scores;
   const scores = `${s.performance}/${s.accessibility}/${s['best-practices']}/${s.seo}`;
   const metrics = `LCP ${row.lcpMs} ms · CLS ${row.cls} · TBT ${row.tbtMs} ms · ${row.totalKb} kB`;
   console.log(`${row.failures.length ? 'FAIL' : 'pass'}  ${row.path}  ${scores}  ${metrics}`);
+  if (samples.length > 1) {
+    const spread = (label: string, values: number[]) => `${label} ${values.join('/')}`;
+    console.log(
+      `      ${samples.length} runs: ${spread(
+        'perf',
+        samples.map((x) => x.scores.performance),
+      )}` +
+        ` · ${spread(
+          'TBT',
+          samples.map((x) => x.tbtMs),
+        )} · ${spread(
+          'LCP',
+          samples.map((x) => x.lcpMs),
+        )}`,
+    );
+  }
   if (row.skipped.length) console.log(`      skipped (DOMAIN not set): ${row.skipped.join(', ')}`);
   for (const failure of row.failures) console.log(`      ${failure}`);
 }
