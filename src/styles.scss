@@ -4,6 +4,7 @@
 @use 'typography';
 @use 'utilities';
 @use 'components';
+@use 'print';
 @use '@angular/cdk' as cdk;
 
 // LiveAnnouncer's live region must be visually hidden (brief 6.4).
