@@ -45,7 +45,8 @@ export class HeaderComponent {
   private readonly content = inject(CONTENT_PROVIDER);
   protected readonly nav = this.content.chrome().nav;
   protected readonly homeLabel = this.content.chrome().microcopy.homeLogoAlt;
-  protected readonly languageAria = this.content.chrome().microcopy.languageAria;
+  /** The same accessible name the footer and the utility bar give the one language switch. */
+  protected readonly languageLabel = this.content.chrome().footer.languageLabel;
   /** Home in the page's own language: `/` in English, `/nl/` in Dutch. */
   protected readonly homePath = injectLocalUrl()('/');
   protected readonly solid = signal(false);

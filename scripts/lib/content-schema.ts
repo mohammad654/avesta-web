@@ -461,7 +461,6 @@ const CHROME_FIELDS: Readonly<Record<string, Schema>> = {
     reportVerdicts: str,
     reportSignature: str,
     reportRow: str,
-    languageAria: str,
   }),
 };
 

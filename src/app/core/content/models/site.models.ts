@@ -88,7 +88,5 @@ export interface SiteContent {
     reportVerdicts: string;
     reportSignature: string;
     reportRow: string;
-    /** Accessible name of the language switch in the header. */
-    languageAria: string;
   };
 }

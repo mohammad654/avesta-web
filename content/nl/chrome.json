@@ -250,7 +250,6 @@
     },
     "reportVerdicts": "Oordeel per maatregel",
     "reportSignature": "Ed25519-handtekening",
-    "reportRow": "{standard}: {counts}",
-    "languageAria": "Taal"
+    "reportRow": "{standard}: {counts}"
   }
 }

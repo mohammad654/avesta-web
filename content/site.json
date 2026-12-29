@@ -330,7 +330,6 @@
     "reportVerdicts": "Verdict per control",
     "reportSignature": "Ed25519 signature",
     "reportRow": "{standard}: {counts}",
-    "breadcrumbLabel": "Breadcrumb",
-    "languageAria": "Language"
+    "breadcrumbLabel": "Breadcrumb"
   }
 }

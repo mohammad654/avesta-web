@@ -93,7 +93,7 @@ import { twinUrl } from '../i18n/route-map';
   `,
 })
 export class LanguageSwitchComponent {
-  /** Accessible name of the list (`microcopy.languageAria`). */
+  /** Accessible name of the list (`footer.languageLabel`). */
   readonly label = input.required<string>();
   /** Show the short code (EN / NL) with the full language name for screen readers. */
   readonly compact = input(false);
