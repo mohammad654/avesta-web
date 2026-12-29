@@ -7,7 +7,7 @@ export const ROOT = resolve(import.meta.dirname, '../..');
 export const CONTENT = join(ROOT, 'content');
 /**
  * The built site the scripts work on. `DIST_DIR` points them at another copy — the only use is
- * `scripts/build-form-fixture.ts`, which builds a second site with [FORM_ENDPOINT] filled in.
+ * `scripts/build-form-fixture.ts`, which builds a second site with the form access key blanked.
  */
 export const DIST = process.env['DIST_DIR']
   ? resolve(process.env['DIST_DIR'])

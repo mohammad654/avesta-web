@@ -196,7 +196,7 @@ describe('ContactFormComponent (brief 3.9)', () => {
     vi.useRealTimers();
   });
 
-  describe('while [FORM_ENDPOINT] is unfilled', () => {
+  describe('while the form service has no access key', () => {
     const offline = { configured: false };
     const content = new FilledContent();
 

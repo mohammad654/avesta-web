@@ -114,7 +114,7 @@ describe('CraCheckerComponent (brief 4.1)', () => {
     expect(text(el.querySelector('app-cra-email-form [role=status]'))).toContain('Thank you');
   });
 
-  it('says it cannot email a result while [FORM_ENDPOINT] is unfilled, and sends nothing', async () => {
+  it('says it cannot email a result while there is no access key, and sends nothing', async () => {
     const { fixture, el, click, choose, button, send } = await setup(false);
     await click('.cra__start');
     for (let q = 1; q <= 8; q++) {

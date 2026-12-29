@@ -7,7 +7,7 @@ export type ContactStatus = 'success' | 'error' | 'offline';
 
 /**
  * What the form says after Send: it was sent, it failed, or it cannot send at all because
- * [FORM_ENDPOINT] is unfilled. Each one carries `#contact-status`, so the component can move
+ * the form cannot send at all. Each one carries `#contact-status`, so the component can move
  * focus to the answer, and each one but success is an alert.
  */
 @Component({

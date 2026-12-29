@@ -12,7 +12,7 @@ export interface ContactNote {
  * A note above the form saying that it cannot send, with the ways that do work. Two reasons:
  * `noJs` marks the one for a visitor without JavaScript, which is hidden for everyone else and
  * revealed by the `<noscript>` rule in index.html; without it the note is the one shown while
- * [FORM_ENDPOINT] is unfilled, so nobody types a message the site would quietly drop.
+ * the form service has no key filled in, so nobody types a message the site would quietly drop.
  */
 @Component({
   selector: 'app-contact-note',

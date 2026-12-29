@@ -55,7 +55,7 @@ export interface CraCheckerContent {
     sending: string;
     success: string;
     error: string;
-    /** Shown instead of a false success while [FORM_ENDPOINT] is an unfilled placeholder. */
+    /** Shown instead of a false success while the form service has no key filled in. */
     offline: string;
     emailError: string;
     consentError: string;

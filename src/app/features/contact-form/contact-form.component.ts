@@ -44,7 +44,7 @@ export class ContactFormComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector = inject(Injector);
   private readonly startedAt = Date.now();
-  /** False while [FORM_ENDPOINT] is unfilled: the form says so and never pretends to send. */
+  /** False while the service has no key: the form says so and never pretends to send. */
   protected readonly canSend = this.gateway.configured;
   protected readonly status = signal<Status>('idle');
   protected readonly submitted = signal(false);

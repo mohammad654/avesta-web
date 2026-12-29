@@ -105,7 +105,7 @@ export class CraEmailFormComponent {
     this.submitted.set(true);
     if (this.form.invalid) return;
     this.status.set('sending');
-    // Nothing is sent while [FORM_ENDPOINT] is unfilled: say so rather than lose the address.
+    // Nothing is sent while the form service has no key: say so rather than lose the address.
     if (!this.gateway.configured) {
       this.status.set('offline');
       return;
