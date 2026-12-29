@@ -3,6 +3,14 @@
  * CSP has no 'unsafe-inline' for scripts: the hash of every inline script in the prerendered
  * HTML is listed. JSON-LD and ng-state are data blocks, which CSP does not execute or block.
  * Styles keep 'unsafe-inline' because Angular adds component styles at runtime.
+ *
+ * Caching (prompt 12A.4). The host applies every matching block and the last value of a header
+ * name wins, so the `/*` block carries the HTML rule and the blocks below it override that for
+ * assets. `outputHashing: "all"` gives every .js and .css a content hash, so those are immutable
+ * for a year; a new build writes new names. The HTML has no hash — it is the file that names the
+ * hashed ones — so it is revalidated on every request and a deploy is visible at once. Fonts,
+ * images and social cards keep their own names (index.html preloads two fonts by name), so they
+ * get a week rather than a year and are not marked immutable.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -67,6 +75,7 @@ const headers = `/*
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
   X-Frame-Options: DENY
   Cross-Origin-Opener-Policy: same-origin${staging ? '\n  X-Robots-Tag: noindex' : ''}
+  Cache-Control: public, max-age=0, must-revalidate
 
 /*.js
   Cache-Control: public, max-age=31536000, immutable
@@ -75,6 +84,9 @@ const headers = `/*
   Cache-Control: public, max-age=31536000, immutable
 
 /assets/*
+  Cache-Control: public, max-age=604800
+
+/og/*
   Cache-Control: public, max-age=604800
 
 /.well-known/security.txt
