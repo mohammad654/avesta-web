@@ -6,14 +6,7 @@
     </div>
   } @else {
     <form class="contact__form card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
-      <!-- Sending needs JavaScript. The note is hidden by default and revealed by the <noscript>
-           rule in index.html, so a visitor without JavaScript is never left pressing Send in vain. -->
-      <p class="contact__no-js">
-        {{ copy.noScript.text }}
-        @if (whatsapp) {
-          <a [href]="whatsapp" rel="noopener noreferrer">{{ copy.noScript.linkLabel }}</a>
-        }
-      </p>
+      <app-no-script-note />
       @if (errors().length) {
         <app-error-summary [errors]="errors()" [copy]="copy" />
       }

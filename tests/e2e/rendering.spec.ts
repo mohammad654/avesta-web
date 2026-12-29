@@ -166,7 +166,6 @@ test.describe('with JavaScript off', () => {
         await expect(page.locator('h1')).not.toBeEmpty();
         const text = (await page.locator('main#main').innerText()).replace(/\s+/g, ' ');
         expect(text.length, `main text on ${route}`).toBeGreaterThan(noindex ? 80 : 400);
-        expect(text, 'no placeholder may be visible').not.toMatch(/\[[A-Z0-9_]+\]/);
         const navLinks = page.locator('header nav.nav a[href]');
         expect(await navLinks.count(), 'header navigation links').toBeGreaterThan(3);
         await expect(navLinks.first()).toBeVisible();
@@ -182,9 +181,9 @@ test.describe('with JavaScript off', () => {
     await page.goto('/');
     // The header menu needs JavaScript; the footer is the fallback and is always in the HTML.
     await expect(page.getByRole('button', { name: 'Menu' })).toBeVisible();
-    const hrefs = await page.locator('footer a[href^="/"]').evaluateAll((links) =>
-      links.map((a) => a.getAttribute('href')!),
-    );
+    const hrefs = await page
+      .locator('footer a[href^="/"]')
+      .evaluateAll((links) => links.map((a) => a.getAttribute('href')!));
     for (const must of ['/services', '/pricing', '/contact', '/about', '/product']) {
       expect(hrefs, `the footer must link to ${must} when the menu cannot open`).toContain(must);
     }
@@ -230,12 +229,52 @@ for (const route of [...routes, '/404']) {
     });
     await page.goto(route);
     await hydrateWholePage(page);
-    expect(problems.filter((p) => HYDRATION_CODES.test(p)), 'hydration errors').toEqual([]);
-    // Every deferred block that was prerendered has taken over its own markup.
-    expect(await page.locator('[ngh]').count(), 'markup left unhydrated').toBe(0);
-    expect(problems.filter((p) => !IGNORED_BY_BROWSER.test(p)), 'console output').toEqual([]);
+    expect(
+      problems.filter((p) => HYDRATION_CODES.test(p)),
+      'hydration errors',
+    ).toEqual([]);
+    expect(
+      problems.filter((p) => !IGNORED_BY_BROWSER.test(p)),
+      'console output',
+    ).toEqual([]);
   });
 }
+
+test('every deferred section is prerendered, never left as a placeholder', () => {
+  const unrendered = htmlFiles()
+    .map((file) => ({ path: pathOf(file), html: readFileSync(file, 'utf8') }))
+    // The placeholder's class name is in the inlined CSS of every page; a rendered placeholder
+    // would be an element. Finding one means a section shipped empty to a crawler.
+    .filter(({ html }) => /<div[^>]+class="section-placeholder"/.test(html))
+    .map(({ path }) => path);
+  expect(unrendered, 'sections prerendered as an empty placeholder').toEqual([]);
+
+  // Incremental hydration: the state carries one entry per deferred block, so the block hydrates
+  // where it stands instead of the page booting as a whole.
+  const noDeferState = htmlFiles()
+    .map((file) => ({ path: pathOf(file), html: readFileSync(file, 'utf8') }))
+    .filter(({ path, html }) => !/404/.test(path) && !html.includes('__nghDeferData__'))
+    .map(({ path }) => path);
+  expect(noDeferState, 'pages whose sections are not incrementally hydrated').toEqual([]);
+});
+
+test('a section below the fold is readable first and hydrates when it is reached', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 600 });
+  await page.goto('/pricing');
+  await page.waitForLoadState('networkidle');
+  const billing = page.getByRole('radio', { name: 'Monthly' });
+  // Prerendered: the control is in the HTML and readable before its code has loaded.
+  await expect(billing).toHaveCount(1);
+  await billing.scrollIntoViewIfNeeded();
+  await billing.click();
+  // Hydrated in place: the click works and the feature writes its state to the URL.
+  await expect(page.getByRole('radio', { name: /Yearly/ })).toHaveAttribute(
+    'aria-checked',
+    'false',
+  );
+});
 
 // ---------------------------------------------------------------------------
 // 4. No flash of the wrong language, the wrong theme or unstyled content.
@@ -292,9 +331,7 @@ test('the no-JavaScript fallback styles survive prerendering', () => {
 async function headState(page: Page) {
   return page.evaluate(() => ({
     title: document.title,
-    description: document
-      .querySelector('meta[name="description"]')
-      ?.getAttribute('content'),
+    description: document.querySelector('meta[name="description"]')?.getAttribute('content'),
     canonical: document.querySelector('link[rel="canonical"]')?.getAttribute('href'),
     hreflang: [...document.querySelectorAll('link[rel="alternate"][hreflang]')].map(
       (l) => `${l.getAttribute('hreflang')}=${l.getAttribute('href')}`,

@@ -36,7 +36,10 @@ for (const file of files) {
     withoutFallback.push(pathOf(file));
     continue;
   }
-  const fixed = html.replace(NOSCRIPT, (_, body: string) => `<noscript>${unescapeMarkup(body)}</noscript>`);
+  const fixed = html.replace(
+    NOSCRIPT,
+    (_, body: string) => `<noscript>${unescapeMarkup(body)}</noscript>`,
+  );
   if (fixed === html) continue;
   if (/<noscript>[\s\S]*?&lt;[\s\S]*?<\/noscript>/.test(fixed)) {
     throw new Error(`Escaped markup left inside <noscript> in ${pathOf(file)}`);

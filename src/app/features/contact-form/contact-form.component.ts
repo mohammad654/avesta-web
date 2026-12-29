@@ -13,11 +13,11 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { ActivatedRoute } from '@angular/router';
 import { CONTENT_PROVIDER } from '../../core/content/content-provider.token';
 import { FORM_GATEWAY } from '../../core/forms/form-gateway';
-import { whatsappHref } from '../../core/routing/href';
 import { InlineTextComponent } from '../../shared/ui/inline-text.component';
 import { looksLikeSpam } from './domain/spam';
 import { ContactSideComponent } from './contact-side.component';
 import { ErrorSummaryComponent } from './error-summary.component';
+import { NoScriptNoteComponent } from './no-script-note.component';
 
 type Status = 'idle' | 'sending' | 'success' | 'error';
 type FieldName = 'name' | 'email' | 'need' | 'message' | 'consent';
@@ -26,18 +26,18 @@ type FieldName = 'name' | 'email' | 'need' | 'message' | 'consent';
 @Component({
   selector: 'app-contact-form',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, InlineTextComponent, ContactSideComponent, ErrorSummaryComponent],
+  imports: [
+    ReactiveFormsModule,
+    InlineTextComponent,
+    ContactSideComponent,
+    ErrorSummaryComponent,
+    NoScriptNoteComponent,
+  ],
   templateUrl: './contact-form.component.html',
   styleUrl: './contact-form.component.scss',
 })
 export class ContactFormComponent {
-  private readonly content = inject(CONTENT_PROVIDER);
-  protected readonly copy = this.content.copy('contactForm');
-  /** The way out when the form cannot send: undefined while the number is still a placeholder. */
-  protected readonly whatsapp = whatsappHref(
-    this.content.site().phone,
-    this.content.chrome().whatsapp.message,
-  );
+  protected readonly copy = inject(CONTENT_PROVIDER).copy('contactForm');
   private readonly gateway = inject(FORM_GATEWAY);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector = inject(Injector);

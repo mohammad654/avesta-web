@@ -40,15 +40,6 @@
   margin-top: var(--space-4);
 }
 
-/* Only a visitor without JavaScript sees this: the <noscript> rule in index.html reveals it. */
-.contact__no-js {
-  display: none;
-  margin: 0 0 var(--space-5);
-  padding: var(--space-3) var(--space-4);
-  border-inline-start: 3px solid var(--color-gold);
-  background: var(--color-gold-soft);
-}
-
 .contact__status:focus,
 .contact__summary:focus,
 .contact__error:focus {
