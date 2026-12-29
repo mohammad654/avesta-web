@@ -1,0 +1,86 @@
+# Nightly watch on the live site (prompt 13.3). Read-only: it fetches public URLs and audits the
+# lockfile. It deploys nothing and holds no secret.
+#
+# Set one repository variable to turn it on:
+#   GitHub → Settings → Secrets and variables → Actions → Variables → SITE_URL
+#   for example https://avestatech.nl
+# While SITE_URL is unset the live jobs report "not live yet" and pass, so the schedule is quiet
+# before launch instead of red every morning. `npm audit` runs either way.
+name: nightly
+
+on:
+  schedule:
+    - cron: '17 3 * * *' # 03:17 UTC, a quiet hour in the Netherlands
+  workflow_dispatch:
+    inputs:
+      site_url:
+        description: 'Site to check (defaults to the SITE_URL variable)'
+        required: false
+
+permissions:
+  contents: read
+
+env:
+  SITE: ${{ inputs.site_url || vars.SITE_URL }}
+
+jobs:
+  live:
+    name: Links, headers and Lighthouse on the live site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report when the site is not live yet
+        if: env.SITE == ''
+        run: echo "::notice::No SITE_URL set, so there is nothing live to check. See go-live/LAUNCH.md."
+      - uses: actions/checkout@v4
+        if: env.SITE != ''
+        with:
+          fetch-depth: 0 # sitemap lastmod reads git dates
+      - uses: actions/setup-node@v4
+        if: env.SITE != ''
+        with:
+          node-version-file: package.json
+          cache: npm
+      - run: npm ci
+        if: env.SITE != ''
+      # Lighthouse reads its route list from the built sitemap, so the build comes first. It is
+      # also the check that the branch still builds from a clean checkout.
+      - run: npm run build
+        if: env.SITE != ''
+      # Every sitemap URL answers 200 with no redirect hop, every internal link and image answers,
+      # the security headers arrive, the long cache on a hashed asset is one value and not two
+      # joined ones, an unknown URL is a real 404 in its own language, and www sends to the apex.
+      - name: Links, headers, 404 and www
+        if: env.SITE != ''
+        run: npm run check:live
+        env:
+          LIVE_BASE: ${{ env.SITE }}
+      - name: Lighthouse with the budgets
+        if: env.SITE != ''
+        run: npm run lighthouse
+        env:
+          LH_BASE: ${{ env.SITE }}
+          LH_RUNS: '3' # the median of three: one run varies by tens of milliseconds
+      - uses: actions/upload-artifact@v4
+        if: always() && env.SITE != ''
+        with:
+          name: nightly-lighthouse
+          path: lighthouse/summary.json
+          if-no-files-found: ignore
+
+  audit:
+    name: npm audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: npm
+      - run: npm ci
+      # Production dependencies are what the visitor downloads: any advisory there fails the job.
+      - run: npm audit --omit=dev --audit-level=low
+      # Build and test tooling is reported, never blocking: a dev-only advisory is Dependabot's
+      # work, not a reason to wake anyone at night.
+      - name: Audit the build and test tooling (report only)
+        if: always()
+        run: npm audit --audit-level=low || echo "::warning::dev-dependency advisories, see the log"

@@ -26,6 +26,7 @@
     "new:post": "tsx scripts/new-content.ts post",
     "format": "prettier --write .",
     "placeholders": "tsx scripts/check-placeholders.ts --content",
+    "check:live": "tsx scripts/check-live.ts",
     "sync:proof": "tsx scripts/sync-avesta-proof.ts",
     "fonts": "tsx scripts/copy-fonts.ts"
   },
