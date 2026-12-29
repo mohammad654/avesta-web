@@ -54,6 +54,11 @@
 .btn--link {
   min-height: 44px;
   padding: 0 var(--space-2);
+  /* A link-shaped button has no box. Without this the user agent paints its own `buttonface`
+     grey behind the label, and on a navy section the gold label then sat on light grey at
+     2.2:1 instead of on navy at 7.4:1 (go-live F84). */
+  background: transparent;
+  border-color: transparent;
   color: var(--color-gold-text);
   text-decoration: underline;
   text-underline-offset: 0.2em;
