@@ -393,6 +393,7 @@ const craChecker = obj({
     sending: str,
     success: str,
     error: str,
+    offline: str,
     emailError: str,
     consentError: str,
   }),

@@ -17,9 +17,10 @@ import { InlineTextComponent } from '../../shared/ui/inline-text.component';
 import { looksLikeSpam } from './domain/spam';
 import { ContactSideComponent } from './contact-side.component';
 import { ErrorSummaryComponent } from './error-summary.component';
-import { NoScriptNoteComponent } from './no-script-note.component';
+import { ContactNoteComponent } from './contact-note.component';
+import { ContactStatusComponent } from './contact-status.component';
 
-type Status = 'idle' | 'sending' | 'success' | 'error';
+type Status = 'idle' | 'sending' | 'success' | 'error' | 'offline';
 type FieldName = 'name' | 'email' | 'need' | 'message' | 'consent';
 
 /** Contact form (brief 3.9): typed reactive form, linked errors, focusable error summary. */
@@ -31,7 +32,8 @@ type FieldName = 'name' | 'email' | 'need' | 'message' | 'consent';
     InlineTextComponent,
     ContactSideComponent,
     ErrorSummaryComponent,
-    NoScriptNoteComponent,
+    ContactNoteComponent,
+    ContactStatusComponent,
   ],
   templateUrl: './contact-form.component.html',
   styleUrl: './contact-form.component.scss',
@@ -42,6 +44,8 @@ export class ContactFormComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector = inject(Injector);
   private readonly startedAt = Date.now();
+  /** False while [FORM_ENDPOINT] is unfilled: the form says so and never pretends to send. */
+  protected readonly canSend = this.gateway.configured;
   protected readonly status = signal<Status>('idle');
   protected readonly submitted = signal(false);
   protected readonly fields: FieldName[] = ['name', 'email', 'need', 'message', 'consent'];
@@ -87,10 +91,19 @@ export class ContactFormComponent {
     }
     const { website, ...values } = this.form.getRawValue();
     this.status.set('sending');
+    // Bots get the success message, but nothing is sent.
+    if (looksLikeSpam(website, this.startedAt, Date.now())) {
+      this.status.set('success');
+      this.focus('#contact-status');
+      return;
+    }
+    if (!this.canSend) {
+      this.status.set('offline');
+      this.focus('#contact-status');
+      return;
+    }
     try {
-      // Bots get the success message, but nothing is sent.
-      if (!looksLikeSpam(website, this.startedAt, Date.now()))
-        await this.gateway.send('contact', values);
+      await this.gateway.send('contact', values);
       this.status.set('success');
       this.focus('#contact-status');
     } catch {
@@ -100,7 +113,9 @@ export class ContactFormComponent {
   }
 
   private initialNeed(): string {
-    const topic = inject(ActivatedRoute).snapshot.queryParamMap.get('topic') ?? '';
+    const query = inject(ActivatedRoute).snapshot.queryParamMap;
+    // `?service=` is the build prompt's name, `?topic=` the one this site's own links use.
+    const topic = query.get('service') ?? query.get('topic') ?? '';
     const aliased = (this.copy.topicAliases as Record<string, string>)[topic] ?? topic;
     return this.copy.needs.some((n) => n.value === aliased) ? aliased : '';
   }

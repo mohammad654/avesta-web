@@ -141,7 +141,8 @@
     "submit": "Send my result",
     "sending": "Sending…",
     "success": "Thank you. Your result is on its way.",
-    "error": "That did not go through. Please try again, or email us at [EMAIL].",
+    "error": "That did not go through, and your result is still on this page. Try again, or email us at [EMAIL].",
+    "offline": "We cannot email results yet. Your result is on this page — write to [EMAIL] and we will send it over.",
     "emailError": "Please enter a valid email address.",
     "consentError": "Please accept the privacy note so we can reply."
   }

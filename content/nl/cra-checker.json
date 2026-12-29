@@ -1,5 +1,5 @@
 {
-  "nlReview": "[NL_REVIEW] Dutch CRA checker written during the go-live run. Mohammad: confirm the questions, the hints and the result texts.",
+  "nlReview": "[NL_REVIEW] Dutch CRA checker written during the go-live run. Mohammad: confirm the questions, the hints, the result texts and the two messages about mailing a result.",
   "heading": "Hoe klaar is jouw product voor de Cyber Resilience Act?",
   "sub": "Acht vragen. Drie minuten. Een eerlijk beeld van waar je staat en wat je daarna doet.",
   "start": "Start de check",
@@ -142,7 +142,8 @@
     "submit": "Stuur mijn resultaat",
     "sending": "Versturen…",
     "success": "Dank je. Je resultaat is onderweg.",
-    "error": "Dat ging niet goed. Probeer het opnieuw, of mail ons op [EMAIL].",
+    "error": "Dat ging niet goed, je resultaat staat nog op deze pagina. Probeer het opnieuw, of mail ons op [EMAIL].",
+    "offline": "We kunnen resultaten nog niet mailen. Je resultaat staat op deze pagina — mail ons op [EMAIL], dan sturen we het door.",
     "emailError": "Vul een geldig e-mailadres in.",
     "consentError": "Ga akkoord met de privacynotitie, dan kunnen we je antwoorden."
   }

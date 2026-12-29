@@ -1,10 +1,32 @@
 import { TestBed } from '@angular/core/testing';
+import { ActivatedRoute, convertToParamMap } from '@angular/router';
+import { FormGateway } from '../../core/forms/form-gateway';
+import { FakeContentProvider } from '../../testing/fake-content.provider';
 import { testProviders, text } from '../../testing/test-providers';
 import { ContactFormComponent } from './contact-form.component';
 
+/** The founder's details are filled in site.json; the fake provider hands them over unresolved. */
+class FilledContent extends FakeContentProvider {
+  override site() {
+    return { ...super.site(), email: 'info@avestatech.nl', phone: '+31 6 12161341' };
+  }
+}
+
 describe('ContactFormComponent (brief 3.9)', () => {
-  async function setup(send = vi.fn(() => Promise.resolve())) {
-    TestBed.configureTestingModule({ providers: testProviders({ gateway: { send } }) });
+  async function setup(
+    gateway: Partial<FormGateway> = {},
+    options: { query?: Record<string, string>; content?: FakeContentProvider } = {},
+  ) {
+    const send = gateway.send ?? vi.fn(() => Promise.resolve());
+    TestBed.configureTestingModule({
+      providers: [
+        ...testProviders({ gateway: { ...gateway, send }, content: options.content }),
+        {
+          provide: ActivatedRoute,
+          useValue: { snapshot: { queryParamMap: convertToParamMap(options.query ?? {}) } },
+        },
+      ],
+    });
     const fixture = TestBed.createComponent(ContactFormComponent);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
@@ -31,7 +53,7 @@ describe('ContactFormComponent (brief 3.9)', () => {
       await new Promise((r) => setTimeout(r));
       await fixture.whenStable();
     };
-    return { fixture, el, set, fillValid, submit, send };
+    return { fixture, el, set, fillValid, submit, send: send as ReturnType<typeof vi.fn> };
   }
 
   it('labels every field and offers all eight needs', async () => {
@@ -58,6 +80,19 @@ describe('ContactFormComponent (brief 3.9)', () => {
     expect(send).not.toHaveBeenCalled();
   });
 
+  // The site's own calls to action use `?topic=`; the build prompt writes `?service=<slug>`.
+  it.each([
+    [{ topic: 'demo' }, 'demo'],
+    [{ service: 'demo' }, 'demo'],
+    [{ service: 'cra-readiness-scan' }, 'cra-scan'],
+    [{ topic: 'call' }, 'other'],
+    [{ service: 'not-a-service' }, ''],
+    [{}, ''],
+  ])('presets the need from %o', async (query, expected) => {
+    const { el } = await setup({}, { query });
+    expect(el.querySelector<HTMLSelectElement>('#contact-need')!.value).toBe(expected);
+  });
+
   it('sends a valid message after the minimum fill time and shows success', async () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     const { el, fillValid, submit, send } = await setup();
@@ -73,9 +108,46 @@ describe('ContactFormComponent (brief 3.9)', () => {
         consent: true,
       }),
     );
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(send.mock.calls[0]![1]).not.toHaveProperty('website');
     expect(text(el.querySelector('#contact-status'))).toBe(
       'Thank you. Your message is with us and we will reply within one working day.',
     );
+    vi.useRealTimers();
+  });
+
+  it('sends HTML and script in a field as plain text, and never renders it', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    const evil = '<img src=x onerror=alert(1)><script>alert(2)</script>';
+    const { el, set, fillValid, submit, send } = await setup();
+    vi.setSystemTime(Date.now() + 5000);
+    await fillValid();
+    set('contact-name', evil);
+    set('contact-message', evil);
+    await submit();
+    expect(send).toHaveBeenCalledWith('contact', expect.objectContaining({ name: evil }));
+    expect(el.querySelector('img')).toBeNull();
+    expect(el.querySelector('script')).toBeNull();
+    expect(el.innerHTML).not.toContain('onerror');
+    vi.useRealTimers();
+  });
+
+  it('sends once when Send is pressed twice', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    let release: () => void = vi.fn();
+    const send = vi.fn(() => new Promise<void>((r) => (release = r)));
+    const { fixture, el, fillValid, submit } = await setup({ send });
+    vi.setSystemTime(Date.now() + 5000);
+    await fillValid();
+    const button = el.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    button.click();
+    await fixture.whenStable();
+    expect(button.disabled, 'the button shows a busy state while sending').toBe(true);
+    expect(text(button)).toBe('Sending…');
+    button.click();
+    release();
+    await submit();
+    expect(send).toHaveBeenCalledTimes(1);
     vi.useRealTimers();
   });
 
@@ -91,15 +163,59 @@ describe('ContactFormComponent (brief 3.9)', () => {
     vi.useRealTimers();
   });
 
-  it('shows the error message when the endpoint fails', async () => {
+  it('drops a submission sent within the minimum fill time', async () => {
+    const { fillValid, submit, send } = await setup();
+    await fillValid();
+    await submit();
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it('shows the error message and keeps the typed text when the endpoint fails', async () => {
     vi.useFakeTimers({ toFake: ['Date'] });
-    const { el, fillValid, submit } = await setup(vi.fn(() => Promise.reject(new Error('down'))));
+    const { el, fillValid, submit } = await setup({
+      send: vi.fn(() => Promise.reject(new Error('down'))),
+    });
     vi.setSystemTime(Date.now() + 5000);
     await fillValid();
     await submit();
     expect(text(el.querySelector('#contact-status'))).toContain(
-      'That did not go through. Please try again',
+      'That did not go through, and your message is still here.',
+    );
+    expect(el.querySelector('#contact-status')!.getAttribute('role')).toBe('alert');
+    expect(el.querySelector<HTMLTextAreaElement>('#contact-message')!.value).toBe(
+      'We build a controller.',
     );
     vi.useRealTimers();
+  });
+
+  describe('while [FORM_ENDPOINT] is unfilled', () => {
+    const offline = { configured: false };
+    const content = new FilledContent();
+
+    it('says so before anything is typed, with a way that does work', async () => {
+      const { el } = await setup(offline, { content });
+      const note = el.querySelectorAll('app-contact-note');
+      expect(note, 'the no-JavaScript note and the cannot-send note').toHaveLength(2);
+      expect(text(note[1]!)).toContain('This form cannot send messages yet');
+      expect(note[1]!.querySelector('a[href="mailto:info@avestatech.nl"]')).not.toBeNull();
+      expect(note[1]!.querySelector('a[href^="https://wa.me/"]')).not.toBeNull();
+    });
+
+    it('never calls the gateway, keeps the text and answers with the same way out', async () => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      const { el, fillValid, submit, send } = await setup(offline, { content });
+      vi.setSystemTime(Date.now() + 5000);
+      await fillValid();
+      await submit();
+      expect(send).not.toHaveBeenCalled();
+      const status = el.querySelector('#contact-status')!;
+      expect(status.getAttribute('role')).toBe('alert');
+      expect(text(status)).toContain('This form cannot send messages yet');
+      expect(status.querySelector('a[href="mailto:info@avestatech.nl"]')).not.toBeNull();
+      expect(el.querySelector<HTMLTextAreaElement>('#contact-message')!.value).toBe(
+        'We build a controller.',
+      );
+      vi.useRealTimers();
+    });
   });
 });

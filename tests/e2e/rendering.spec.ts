@@ -194,7 +194,8 @@ test.describe('with JavaScript off', () => {
     await expect(page.locator('form.contact__form')).toBeVisible();
     const fallback = page.locator('.contact__no-js');
     await expect(fallback, 'a visible note that the form needs JavaScript').toBeVisible();
-    await expect(fallback.locator('a[href^="mailto:"], a[href^="https://wa.me"]')).toHaveCount(1);
+    await expect(fallback.locator('a[href^="mailto:"]')).toHaveCount(1);
+    await expect(fallback.locator('a[href^="https://wa.me"]')).toHaveCount(1);
   });
 
   test('the pipeline shows the text of every step without JavaScript', async ({ page }) => {

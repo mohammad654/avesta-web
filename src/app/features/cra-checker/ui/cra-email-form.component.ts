@@ -4,7 +4,7 @@ import { CraCheckerContent } from '../../../core/content/content.models';
 import { FORM_GATEWAY } from '../../../core/forms/form-gateway';
 import { InlineTextComponent } from '../../../shared/ui/inline-text.component';
 
-type Status = 'idle' | 'sending' | 'success' | 'error';
+type Status = 'idle' | 'sending' | 'success' | 'error' | 'offline';
 
 /** "Email me this result": email + consent. The answers are sent only on submit (brief 4.1). */
 @Component({
@@ -70,6 +70,8 @@ type Status = 'idle' | 'sending' | 'success' | 'error';
         <p role="status" class="micro">
           @if (status() === 'success') {
             {{ copy().success }}
+          } @else if (status() === 'offline') {
+            <app-text [text]="copy().offline" />
           } @else if (status() === 'error') {
             <app-text [text]="copy().error" />
           }
@@ -101,6 +103,11 @@ export class CraEmailFormComponent {
     this.submitted.set(true);
     if (this.form.invalid) return;
     this.status.set('sending');
+    // Nothing is sent while [FORM_ENDPOINT] is unfilled: say so rather than lose the address.
+    if (!this.gateway.configured) {
+      this.status.set('offline');
+      return;
+    }
     try {
       await this.gateway.send('cra-result', { ...this.form.getRawValue(), ...this.payload() });
       this.status.set('success');
