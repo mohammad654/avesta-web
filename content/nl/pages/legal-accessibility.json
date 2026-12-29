@@ -1,6 +1,6 @@
 {
   "id": "legal-accessibility",
-  "nlReview": "[NL_REVIEW] Dutch accessibility statement written during the go-live run. Mohammad: have a lawyer read this page.",
+  "nlReview": "[NL_REVIEW] Nederlandse toegankelijkheidsverklaring, geschreven en in fase a11y uitgebreid tijdens de go-liverun. Mohammad: laat een jurist deze pagina lezen.",
   "seo": {
     "title": "Toegankelijkheidsverklaring | Avesta Tech",
     "description": "Avesta Tech streeft op deze website naar WCAG 2.2 AA. Lees hoe we op toegankelijkheid testen, welke beperkingen we kennen en hoe je een drempel meldt.",
@@ -27,7 +27,9 @@
       "id": "s1",
       "heading": "Ons doel",
       "paragraphs": [
-        "Deze website streeft naar WCAG 2.2 niveau AA, en haalt ten minste WCAG 2.1 niveau AA."
+        "Deze website streeft naar WCAG 2.2 niveau AA, en haalt ten minste WCAG 2.1 niveau AA. De Europese norm EN 301 549 wijst naar dezelfde succescriteria, dus zo lezen we die norm ook.",
+        "Dit is onze eigen beoordeling. Geen onafhankelijke partij heeft deze site getoetst.",
+        "Op de site staat geen audio en geen video, dus er zijn geen ondertitels, transcripties of audiodescriptie nodig."
       ]
     },
     {
@@ -35,20 +37,45 @@
       "id": "s2",
       "heading": "Hoe we testen",
       "paragraphs": [
-        "Geautomatiseerde toegankelijkheidscontroles met axe-core draaien op elke pagina in onze buildpipeline. Handmatige controles met alleen een toetsenbord en met schermlezers (NVDA met Firefox, VoiceOver met Safari) op de homepage, de CRA-readinesscheck, het voorbeeldrapport en de contactpagina horen bij onze releasechecklist."
+        "Geautomatiseerde controles met axe-core draaien bij elke build op elke pagina van de site, in het Nederlands en in het Engels. Een pagina die zakt, gaat niet live.",
+        "Daarnaast bedienen we de site alleen met het toetsenbord — de skiplink, de menu's, de CRA-readinesscheck, de prijsschakelaar, de vragen en antwoorden, beide formulieren en de taalkeuze — en lezen we naam, rol en status van elk element uit de toegankelijkheidsboom van de browser. We meten het contrast van elke zichtbare tekst, ook tekst op het achtergrondpatroon. We openen de site op 200% en 400% zoom, laten hem herschikken naar 320 pixels breed, passen de WCAG-tekstafstand toe en controleren dat hij stilstaat als je je systeem om minder beweging vraagt.",
+        "Een controle met echte schermlezers (NVDA met Firefox, VoiceOver met Safari) op de homepage, de readinesscheck, het voorbeeldrapport en de contactpagina staat op onze releasechecklist."
       ]
     },
     {
-      "kind": "richText",
+      "kind": "list",
       "id": "s3",
-      "heading": "Meld een drempel",
-      "paragraphs": [
-        "Werkt er iets niet voor je? Mail [EMAIL], dan helpen we je en lossen we het op."
+      "heading": "Wat we weten dat nog niet klopt",
+      "items": [
+        {
+          "title": "Eén kleurenschema.",
+          "body": "De site heeft één licht schema en geen donker thema. Dat geeft hij door aan je browser, zodat een donkere systeeminstelling de pagina laat zoals je hem hier ziet in plaats van stukken ervan om te kleuren."
+        },
+        {
+          "title": "Lange Nederlandse woorden.",
+          "body": "Een heel lang samengesteld woord wordt alleen over twee regels verdeeld als je browser een Nederlands afbreekwoordenboek heeft. Zonder dat woordenboek leest een smalle kolom krap."
+        },
+        {
+          "title": "Schermlezers op de hoofdpagina's.",
+          "body": "Onze schermlezercontroles dekken de belangrijkste routes, niet alle 52 pagina's. Naam, rol en status controleren we wel overal, maar machinaal."
+        },
+        {
+          "title": "Het contactformulier loopt via een derde partij.",
+          "body": "Een bericht versturen gaat via een formulierdienst. Is die niet bereikbaar, dan zegt de pagina dat en biedt ze [EMAIL] en WhatsApp aan, met wat je typte nog in beeld."
+        }
       ]
     },
     {
       "kind": "richText",
       "id": "s4",
+      "heading": "Meld een drempel",
+      "paragraphs": [
+        "Werkt er iets niet voor je? Mail [EMAIL]. Zeg erbij om welke pagina het gaat en wat er misging, dan helpen we je aan waarvoor je kwam en repareren we de pagina zelf. Liever geen mail? Het telefoonnummer op de [contactpagina](/nl/contact) komt bij dezelfde persoon uit."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "s5",
       "heading": "Datum",
       "paragraphs": ["Deze verklaring is voor het laatst nagelopen op [A11Y_STATEMENT_DATE]."]
     }
