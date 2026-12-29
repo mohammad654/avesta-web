@@ -46,10 +46,15 @@ describe('HeaderComponent (brief 2.2)', () => {
     await new Promise((r) => setTimeout(r, 50));
     await fixture.whenStable();
     expect(menu.getAttribute('aria-expanded')).toBe('true');
-    const dialog = el.querySelector('[role=dialog]');
-    expect(dialog?.getAttribute('aria-modal')).toBe('true');
-    dialog?.querySelector<HTMLButtonElement>('.sheet__top button')!.click();
+    // A native <dialog> opened with showModal(): the browser gives it role=dialog, modality, the
+    // focus trap, Escape and the return of focus, so the markup carries none of them (F83).
+    const dialog = el.querySelector<HTMLDialogElement>('dialog#mobile-menu')!;
+    expect(dialog).not.toBeNull();
+    expect(dialog.getAttribute('aria-label')).toBe('Menu');
+    // Whether it is really modal is a browser question, not a DOM-shim one:
+    // `tests/e2e/a11y-interaction.spec.ts` drives the focus trap, Escape and the return of focus.
+    dialog.querySelector<HTMLButtonElement>('.sheet__top button')!.click();
     await fixture.whenStable();
-    expect(el.querySelector('[role=dialog]')).toBeNull();
+    expect(el.querySelector('dialog#mobile-menu')).toBeNull();
   });
 });
