@@ -38,8 +38,12 @@ interface CodeLine {
         }}</span>
       </button>
       <span class="visually-hidden" aria-live="polite">{{ copied() ? micro.copied : '' }}</span>
+      <!-- The block scrolls, so it is focusable (2.1.1). aria-label is prohibited on a bare pre,
+           whose role is generic and which drops the name; group is the smallest role that may
+           carry one, and it is not a landmark (go-live F85). -->
       <pre
         tabindex="0"
+        role="group"
         lang="en"
         [attr.aria-label]="label()"
       ><code>@for (line of lines(); track $index) {<span>{{ line.code }}</span>@if (line.comment) {<span class="code__comment">{{ line.comment }}</span>}{{ '
