@@ -66,13 +66,39 @@ const csp = [
   'upgrade-insecure-requests',
 ].join('; ');
 
+/**
+ * Permissions-Policy. Every powerful feature this site never uses is turned off for the document
+ * and for anything it embeds. The names are only the ones the three test engines recognise:
+ * `browsing-topics` was dropped in phase `security` (go-live F43) because Chrome no longer knows
+ * the name and logged "Unrecognized feature" on every page, which made the policy inert and the
+ * console noisy. `fullscreen` stays allowed for the document itself, nothing else.
+ */
+const PERMISSIONS_POLICY = [
+  'accelerometer=()',
+  'autoplay=()',
+  'camera=()',
+  'display-capture=()',
+  'encrypted-media=()',
+  'fullscreen=(self)',
+  'geolocation=()',
+  'gyroscope=()',
+  'magnetometer=()',
+  'microphone=()',
+  'midi=()',
+  'payment=()',
+  'picture-in-picture=()',
+  'screen-wake-lock=()',
+  'usb=()',
+  'xr-spatial-tracking=()',
+].join(', ');
+
 const staging = process.env['STAGING'] === '1';
 const headers = `/*
   Content-Security-Policy: ${csp}
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+  Permissions-Policy: ${PERMISSIONS_POLICY}
   X-Frame-Options: DENY
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp

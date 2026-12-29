@@ -24,11 +24,6 @@ const ORIGIN = 'https://avestatech.nl';
 /** Angular's hydration and deferred-block errors (NG0500-NG0507): the ones this phase forbids. */
 const HYDRATION_CODES = /NG05(0[0-7])\b/;
 const routes = publishedRoutes();
-/**
- * Chrome complains about one name in the Permissions-Policy response header, not about the page
- * (go-live finding F43, phase `security` owns the header). Nothing else may reach the console.
- */
-const IGNORED_BY_BROWSER = /Permissions-Policy header/;
 
 /** One route per page type, in English; the Dutch twin comes from the route map. */
 const PAGE_TYPES = [
@@ -234,10 +229,7 @@ for (const route of [...routes, '/404']) {
       problems.filter((p) => HYDRATION_CODES.test(p)),
       'hydration errors',
     ).toEqual([]);
-    expect(
-      problems.filter((p) => !IGNORED_BY_BROWSER.test(p)),
-      'console output',
-    ).toEqual([]);
+    expect(problems, 'console output').toEqual([]);
   });
 }
 

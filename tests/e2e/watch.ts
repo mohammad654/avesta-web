@@ -4,20 +4,11 @@ import { expect, Page } from '@playwright/test';
  * The browser watch every e2e test of the go-live run shares: an uncaught exception, a console
  * error or warning, a failed request or a 4xx/5xx asset fails the test.
  *
- * Only three messages are ever allowed through, each by its own name, so any other complaint of
- * the same kind still fails: the Permissions-Policy feature name `browsing-topics` that this
- * Chrome no longer knows (go-live finding F43), WebKit's note about the absent
- * `Cross-Origin-Embedder-Policy` response header (F50) and Firefox's note about a font preload it
- * took from its own cache (F52). Phases `security` and `speed` own those three decisions.
+ * One message is allowed through, by its own wording, so any other complaint of the same kind
+ * still fails. Phase `security` closed the other two at the root rather than here: the
+ * Permissions-Policy name `browsing-topics` is gone from the header (F43) and the response now
+ * carries `Cross-Origin-Embedder-Policy` (F50), so neither browser has anything left to say.
  */
-const BROWSING_TOPICS = /Unrecognized feature: ['"]?browsing-topics/;
-/**
- * WebKit prints this on every document that does not send `Cross-Origin-Embedder-Policy`. Like
- * `browsing-topics` it is a note about a response header, not about the page, and phase `security`
- * owns the decision (go-live finding F50). Filtered by that header's name only, so any other
- * cross-origin complaint still fails the test.
- */
-const COEP_NOTE = /Cross-Origin-Embedder-Policy header is missing/;
 /**
  * Firefox says this about a font `<link rel="preload">` on the *second* document of a session,
  * when the font comes from its cache. It is a note about a resource hint, not about the page:
@@ -34,11 +25,7 @@ export interface Watcher {
 
 export function watch(page: Page, alsoAllowed?: RegExp): Watcher {
   const problems: string[] = [];
-  const allowed = (text: string) =>
-    BROWSING_TOPICS.test(text) ||
-    COEP_NOTE.test(text) ||
-    CACHED_PRELOAD.test(text) ||
-    (alsoAllowed?.test(text) ?? false);
+  const allowed = (text: string) => CACHED_PRELOAD.test(text) || (alsoAllowed?.test(text) ?? false);
   page.on('pageerror', (error) => problems.push(`pageerror: ${error.message}`));
   page.on('console', (message) => {
     const type = message.type();

@@ -7,10 +7,8 @@ import { DOCUMENT_404, expectClean, watch } from './watch';
  * Phase `flows` of the go-live run: every user journey on the built site, in both languages.
  *
  * Every test watches the browser: an uncaught exception, a console error or warning, a failed
- * request or a 4xx/5xx asset fails the test. The one exception is the Permissions-Policy feature
- * name `browsing-topics`, which this Chrome no longer knows (go-live finding F43, phase `security`
- * owns the response header). It is filtered **by that name**, so any other Permissions-Policy
- * complaint still fails.
+ * request or a 4xx/5xx asset fails the test. `tests/e2e/watch.ts` says which single message is
+ * still allowed through and why.
  *
  * Tests tagged `@main` are the main flows; `playwright.config.ts` runs those in WebKit and Firefox
  * as well, everything else in Chrome only.
