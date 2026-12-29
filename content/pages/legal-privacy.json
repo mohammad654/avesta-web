@@ -37,7 +37,7 @@
         "Contact form: your name, work email, company (optional), the service you are interested in and your message.",
         "CRA readiness checker: your answers stay in your browser. We receive them only if you choose \"Email me this result\"; then we receive your email address and your answers.",
         "Booking a call: the details you enter in our booking tool ([BOOKING_URL]).",
-        "Analytics: by default this website uses no analytics and sets no tracking cookies. Analytics tool, if any: [ANALYTICS_TOOL]."
+        "Analytics: this website uses no analytics, no advertising network and no tracking cookies. Analytics tool in use: [ANALYTICS_TOOL]."
       ]
     },
     {
@@ -63,6 +63,7 @@
       "id": "s5",
       "heading": "Processors",
       "paragraphs": [
+        "Two parties are involved in running this website. The contact forms post to Web3Forms (api.web3forms.com), which forwards your message to us by email. The pages are served by [HOSTING_PROVIDER], which processes what any web server sees about a request, such as your IP address. We use no analytics tool, no advertising network and no tag manager.",
         "We use these processors, each under a data processing agreement: [PROCESSORS_LIST]."
       ]
     },

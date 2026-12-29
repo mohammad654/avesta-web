@@ -34,7 +34,7 @@
       "id": "s2",
       "heading": "Analytics",
       "paragraphs": [
-        "Analytics tool, if any: [ANALYTICS_TOOL]. If we use privacy-friendly analytics, it works without cookies and without personal profiles, so no cookie banner is needed."
+        "Analytics tool in use: [ANALYTICS_TOOL]. If we ever add privacy-friendly analytics, it will work without cookies and without personal profiles, so no cookie banner is needed."
       ]
     },
     {

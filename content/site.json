@@ -80,8 +80,8 @@
     "ISTQB_STATUS": "",
     "CONFIRM_MODEL_AGREEMENT": "",
     "CONFIRM_LANGUAGE_REVIEWERS": "",
-    "HOSTING_PROVIDER": "",
-    "ANALYTICS_TOOL": "",
+    "HOSTING_PROVIDER": "Cloudflare Pages",
+    "ANALYTICS_TOOL": "none",
     "A11Y_STATEMENT_DATE": "",
     "LEGAL_REVIEW": ""
   },
