@@ -6,7 +6,10 @@
 </app-section>
 
 @defer (on idle; hydrate on viewport) {
-  <app-section sectionId="details">
+  <!-- No heading of its own: the inner sections carry the headings, so this one must not claim a
+       `details-title` that does not exist — a dangling `aria-labelledby` leaves a nameless region
+       landmark behind (go-live F86). -->
+  <app-section sectionId="details" [labelled]="false">
     <div class="detail">
       <div class="detail__main">
         @if (s.whoFor.length) {
