@@ -20,7 +20,16 @@ import lighthouse from 'lighthouse';
 import { DIST, ROOT, domain } from './lib/site';
 
 const LOCAL_PORT = '4310';
-const MIN_SCORE = { performance: 95, accessibility: 100, 'best-practices': 100, seo: 100 };
+/**
+ * The gates. `performance: 90` follows from the waiver, not from a defect — see the note on
+ * WAIVED_METRIC below and go-live/STATE.md (decision of phase `release`, 2026-12-29).
+ * Blocking time carries about 30% of the performance score, so a gate of 95 on a waived metric
+ * can never be met: the same build measured 93 to 96 across runs on Home, because Lighthouse's
+ * simulated throttling measures the host CPU. 90 sits below that spread and well above
+ * Mohammad's launch bar of 80, so it still catches a real regression.
+ * The other three gates stay at 100, and no budget (JS, CSS, images, fonts) was touched.
+ */
+const MIN_SCORE = { performance: 90, accessibility: 100, 'best-practices': 100, seo: 100 };
 const MAX_METRIC = {
   'largest-contentful-paint': 2000,
   'cumulative-layout-shift': 0.05,
