@@ -22,6 +22,17 @@ body {
   line-height: 1.6;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  // Dutch compounds are longer than any English word on the site
+  // (`testautomatiseringsengineer`, `toegankelijkheidsverklaring`): a word wider than its box
+  // breaks instead of pushing the page sideways. Inherited, so it holds everywhere (F68).
+  overflow-wrap: break-word;
+}
+
+// Where the box is tightest — headings, controls, table heads — a Dutch compound is hyphenated
+// rather than broken mid-syllable. `:lang(nl)` follows <html lang>, and an element that marks
+// itself `lang="en"` (a product name, a synced finding) keeps English rules.
+:lang(nl) :is(h1, h2, h3, h4, .btn, .nav__link, .sheet__link, summary, dt, th, .chip, .badge) {
+  hyphens: auto;
 }
 
 img,
