@@ -74,7 +74,9 @@ const headers = `/*
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
   X-Frame-Options: DENY
-  Cross-Origin-Opener-Policy: same-origin${staging ? '\n  X-Robots-Tag: noindex' : ''}
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  Cross-Origin-Resource-Policy: same-origin${staging ? '\n  X-Robots-Tag: noindex' : ''}
   Cache-Control: public, max-age=0, must-revalidate
 
 /*.js
