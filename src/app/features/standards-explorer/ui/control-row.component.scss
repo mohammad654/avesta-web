@@ -8,10 +8,16 @@
     box-shadow: inset 4px 0 0 var(--color-gold-ink);
   }
 
+  /* Narrow: the ID and the evidence badge share the first line, the control name takes the
+     second. Three columns on one line need 286 px, which a 320 px screen does not have (F70). */
   > summary {
     display: grid;
-    grid-template-columns: 6.5rem minmax(0, 1fr) auto;
-    gap: var(--space-3);
+    grid-template-columns: auto minmax(0, auto);
+    grid-template-areas:
+      'id badge'
+      'name name';
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-3);
     align-items: center;
     min-height: 56px;
     padding: var(--space-3) var(--space-4);
@@ -20,15 +26,30 @@
     &::-webkit-details-marker {
       display: none;
     }
+
+    @media (min-width: 768px) {
+      grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+      grid-template-areas: 'id name badge';
+      justify-content: stretch;
+      gap: var(--space-3);
+    }
   }
 }
 
 .control__id {
+  grid-area: id;
   font-weight: 600;
 }
 
 .control__name {
+  grid-area: name;
   font-weight: 500;
+}
+
+/* `Geautomatiseerd` is one Dutch word and the badge never wraps, so it sets the column's width. */
+.control > summary > .badge {
+  grid-area: badge;
+  justify-self: end;
 }
 
 .control__body {
