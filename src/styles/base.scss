@@ -28,10 +28,10 @@ body {
   overflow-wrap: break-word;
 }
 
-// Where the box is tightest — headings, controls, table heads — a Dutch compound is hyphenated
-// rather than broken mid-syllable. `:lang(nl)` follows <html lang>, and an element that marks
-// itself `lang="en"` (a product name, a synced finding) keeps English rules.
-:lang(nl) :is(h1, h2, h3, h4, .btn, .nav__link, .sheet__link, summary, dt, th, .chip, .badge) {
+// A Dutch compound is hyphenated rather than broken mid-syllable: `Vertrouwens-pagina`, not
+// `Vertrouwenspagin a`. `:lang(nl)` follows <html lang>, and an element that marks itself
+// `lang="en"` (a product name, a synced finding) keeps English's own word breaks.
+:lang(nl) {
   hyphens: auto;
 }
 
