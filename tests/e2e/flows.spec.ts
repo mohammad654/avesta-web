@@ -22,6 +22,13 @@ const BROWSING_TOPICS = /Unrecognized feature: ['"]?browsing-topics/;
  * cross-origin complaint still fails the test.
  */
 const COEP_NOTE = /Cross-Origin-Embedder-Policy header is missing/;
+/**
+ * Firefox says this about a font `<link rel="preload">` on the *second* document of a session,
+ * when the font comes from its cache. It is a note about a resource hint, not about the page:
+ * on a cold load Firefox requests and loads both preloaded fonts (go-live F52, phase `speed`
+ * confirms). Filtered by that wording only, so any other preload complaint still fails.
+ */
+const CACHED_PRELOAD = /preloaded with link preload was not used/;
 /** Chrome's own note that a document came back 404. The 404 flow asks for exactly that. */
 const DOCUMENT_404 = /Failed to load resource:.*404/;
 
@@ -32,7 +39,10 @@ interface Watcher {
 function watch(page: Page, alsoAllowed?: RegExp): Watcher {
   const problems: string[] = [];
   const allowed = (text: string) =>
-    BROWSING_TOPICS.test(text) || COEP_NOTE.test(text) || (alsoAllowed?.test(text) ?? false);
+    BROWSING_TOPICS.test(text) ||
+    COEP_NOTE.test(text) ||
+    CACHED_PRELOAD.test(text) ||
+    (alsoAllowed?.test(text) ?? false);
   page.on('pageerror', (error) => problems.push(`pageerror: ${error.message}`));
   page.on('console', (message) => {
     const type = message.type();
@@ -80,7 +90,12 @@ async function hydrated(page: Page, selector: string): Promise<void> {
   );
 }
 
-/** Scroll the whole page so every `@defer` block loads, then wait for its height to settle. */
+/**
+ * Scroll the whole page so every `@defer` block loads, then wait for its height to settle and for
+ * the prefetches those blocks schedule `on idle` to finish. A chunk still in flight when the next
+ * navigation starts makes Angular log NG0750 about the page being replaced (go-live F51), which
+ * would hide a real console fault behind noise from a page nobody is looking at any more.
+ */
 async function settle(page: Page): Promise<void> {
   await page.waitForLoadState('networkidle');
   for (let round = 0; round < 3; round++) {
@@ -92,8 +107,11 @@ async function settle(page: Page): Promise<void> {
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(300);
-    if ((await page.evaluate(() => document.body.scrollHeight)) === before) return;
+    if ((await page.evaluate(() => document.body.scrollHeight)) === before) break;
   }
+  // Idle callbacks, and the chunk fetches they start, come after the network has first gone quiet.
+  await page.waitForTimeout(1_200);
+  await page.waitForLoadState('networkidle');
 }
 
 /** Angular's emulated encapsulation prefixes a component's keyframes name. */
@@ -239,9 +257,6 @@ for (const lang of LANGS) {
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await expect(page.locator('footer')).toBeVisible();
 
-    // Let the page finish loading before we leave it. A `@defer` chunk whose fetch a navigation
-    // cancels makes Angular log NG0750 (go-live F51); that noise is not what these flows are
-    // about, and the console assertion below stays strict because of this wait.
     await settle(page);
     const hrefs = await page
       .locator('a.btn, main a[href]')
@@ -255,14 +270,19 @@ for (const lang of LANGS) {
       expect(response.status(), `${href} linked from ${home}`).toBe(200);
     }
 
+    // Home itself, read end to end, must be clean. The clicks come after, because leaving a page
+    // while a `@defer` chunk is still being fetched makes Angular log NG0750 (go-live F51) about
+    // the page being replaced; the pages the clicks land on are console-checked by
+    // "every page type opens with its own heading" and by the history tests.
+    expectClean(watcher, home);
+
     // The two hero calls to action, clicked for real.
     for (const cta of pageFile(lang, 'home').sections[0]?.ctas ?? []) {
       await page.goto(home);
-      await settle(page);
       await page.getByRole('link', { name: cta.label, exact: true }).first().click();
       await expectPath(page, cta.href);
+      await expect(page.locator('h1'), `${cta.label} lands on a real page`).toHaveCount(1);
     }
-    expectClean(watcher, `calls to action on ${home}`);
   });
 }
 
@@ -289,9 +309,10 @@ for (const lang of LANGS) {
     // Read the whole open submenu at once: it must hold exactly the children of the content file.
     await expect(submenu.locator('a')).toHaveText(parent.children!.map((child) => child.label));
     for (const child of parent.children!) {
-      await expect(
-        submenu.getByRole('link', { name: child.label, exact: true }),
-      ).toHaveAttribute('href', pathIn(child.href, lang));
+      await expect(submenu.getByRole('link', { name: child.label, exact: true })).toHaveAttribute(
+        'href',
+        pathIn(child.href, lang),
+      );
     }
     // A click outside the menu closes it.
     await page.locator('main').click({ position: { x: 5, y: 5 } });
@@ -314,7 +335,10 @@ for (const lang of LANGS) {
     await expect(first).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    await expect(toggle, 'Escape gives focus back to the button that opened the menu').toBeFocused();
+    await expect(
+      toggle,
+      'Escape gives focus back to the button that opened the menu',
+    ).toBeFocused();
     // Enter on a submenu link navigates.
     await page.keyboard.press('Enter');
     await page.keyboard.press('Tab');
@@ -528,7 +552,10 @@ for (const lang of LANGS) {
     expectClean(watcher, `the ${PAGE_TYPES.length} page types in ${lang}`);
   });
 
-  test(`pages: the freelance CV link points at a real file (${lang})`, async ({ page, request }) => {
+  test(`pages: the freelance CV link points at a real file (${lang})`, async ({
+    page,
+    request,
+  }) => {
     const watcher = watch(page);
     const route = pathIn('/freelance', lang);
     await page.goto(route);
@@ -611,7 +638,9 @@ for (const lang of LANGS) {
     expectClean(watcher, route);
   });
 
-  test(`pricing: no amount is shown while the plan prices are unset (${lang})`, async ({ page }) => {
+  test(`pricing: no amount is shown while the plan prices are unset (${lang})`, async ({
+    page,
+  }) => {
     const watcher = watch(page);
     await page.goto(route);
     const { plans } = readContent<{ plans: { monthly: number | null; yearly: number | null }[] }>(
@@ -632,7 +661,9 @@ for (const lang of LANGS) {
         texts.filter((text) => text !== contactUs),
         'every plan says "contact us" while no price is set',
       ).toEqual([]);
-      await expect(page.locator('.plans'), 'no amount reaches the page').not.toHaveText(/[€$]\s?\d/);
+      await expect(page.locator('.plans'), 'no amount reaches the page').not.toHaveText(
+        /[€$]\s?\d/,
+      );
       // The same must hold for the whole page, calculator and services table included.
       await page.getByRole('tab').last().click();
       await expect(page.locator('main'), 'no amount on the services tab either').not.toHaveText(
@@ -649,6 +680,7 @@ for (const lang of LANGS) {
 
 for (const type of PAGE_TYPES) {
   test(`@main language switch: ${type} goes to its twin and back`, async ({ page }) => {
+    test.slow(); // two full document loads, each read end to end before the next click
     const watcher = watch(page);
     const english = pathIn(type, 'en');
     const dutch = pathIn(type, 'nl');
@@ -657,12 +689,20 @@ for (const type of PAGE_TYPES) {
     await page.goto(english);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await settle(page);
-    await page.locator('header').getByRole('link', { name: label('en') }).first().click();
+    await page
+      .locator('header')
+      .getByRole('link', { name: label('en') })
+      .first()
+      .click();
     await expectPath(page, dutch, 'the switch opens the twin, not Home');
     await expect(page.locator('html')).toHaveAttribute('lang', 'nl');
     await settle(page);
 
-    await page.locator('footer').getByRole('link', { name: label('nl') }).first().click();
+    await page
+      .locator('footer')
+      .getByRole('link', { name: label('nl') })
+      .first()
+      .click();
     await expectPath(page, english, 'and back again');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     expectClean(watcher, `${english} ↔ ${dutch}`);
@@ -756,8 +796,10 @@ for (const lang of LANGS) {
     await expect(button).toHaveAttribute('rel', /noreferrer/);
     const href = new URL((await button.getAttribute('href'))!);
     expect(href.host).toBe('wa.me');
-    expect(href.pathname.replace(/\D/g, '').length, 'a real number, not a placeholder')
-      .toBeGreaterThan(8);
+    expect(
+      href.pathname.replace(/\D/g, '').length,
+      'a real number, not a placeholder',
+    ).toBeGreaterThan(8);
     expect(href.searchParams.get('text')).toBe(whatsapp.message);
     await expect(button).toHaveAccessibleName(`${whatsapp.label} ${whatsapp.newTabHint}`);
     expectClean(watcher, route);

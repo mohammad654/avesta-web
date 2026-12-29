@@ -1,4 +1,5 @@
 import { PlatformLocation } from '@angular/common';
+import { MockPlatformLocation } from '@angular/common/testing';
 import { TestBed } from '@angular/core/testing';
 import { ROUTES, Router } from '@angular/router';
 import { APP_LOCALE } from '../i18n/locale';
@@ -52,7 +53,7 @@ describe('LanguageSwitchComponent', () => {
         { provide: APP_LOCALE, useValue: 'en' },
         {
           provide: PlatformLocation,
-          useValue: { pathname: '/product', search: '', hash: '' } as Partial<PlatformLocation>,
+          useFactory: () => new MockPlatformLocation({ startUrl: 'http://localhost/product' }),
         },
       ],
     });
