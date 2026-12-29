@@ -12,7 +12,7 @@
  * run can fail a route that passes and pass one that fails. `LH_RUNS` repeats the route and
  * takes the median of every score and metric; the gate then judges the median, not one sample.
  */
-import { spawn } from 'node:child_process';
+import { type ChildProcess, spawn } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as chromeLauncher from 'chrome-launcher';
@@ -83,7 +83,7 @@ try {
   }
 } finally {
   await chrome.kill();
-  server?.kill();
+  stopLocalServer(server);
 }
 mkdirSync(join(ROOT, 'lighthouse'), { recursive: true });
 writeFileSync(join(ROOT, 'lighthouse/summary.json'), JSON.stringify(rows, null, 2));
@@ -209,10 +209,17 @@ function printRow(row: Row, samples: Row[]): void {
   for (const note of [...row.failures, ...row.waived]) console.log(`      ${note}`);
 }
 
+/**
+ * `tsx` runs the server in a child of its own, so killing the process we spawned left that
+ * grandchild holding the port: every run leaked a server, and the next run then measured
+ * whatever the surviving one served instead of failing to bind. `detached` gives the pair its
+ * own process group, which `stopLocalServer` kills whole.
+ */
 async function startLocalServer() {
-  const child = spawn('npx', ['tsx', join(ROOT, 'scripts/serve-dist.ts')], {
+  const child = spawn(join(ROOT, 'node_modules/.bin/tsx'), [join(ROOT, 'scripts/serve-dist.ts')], {
     env: { ...process.env, PORT: LOCAL_PORT },
     stdio: 'ignore',
+    detached: true,
   });
   for (let attempt = 0; attempt < 50; attempt++) {
     try {
@@ -222,6 +229,16 @@ async function startLocalServer() {
     }
     await new Promise((resolve) => setTimeout(resolve, 200));
   }
-  child.kill();
+  stopLocalServer(child);
   throw new Error(`Local server did not start on ${base}`);
+}
+
+/** Kills the server and the child `tsx` starts under it, so no run leaves port 4310 taken. */
+function stopLocalServer(child: ChildProcess | undefined): void {
+  if (!child?.pid) return;
+  try {
+    process.kill(-child.pid);
+  } catch {
+    child.kill();
+  }
 }
