@@ -1,5 +1,8 @@
 .summary {
   display: grid;
+  /* One auto column is as wide as the widest thing in it — here the verify command — and the
+     section's paint containment then cut the summary card off instead of scrolling (F80). */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
 
   @media (min-width: 960px) {
