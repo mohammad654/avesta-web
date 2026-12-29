@@ -9,9 +9,15 @@
 
 .summary__facts {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Three columns leave 75 px each on a 320 px screen, which an uppercase label such as
+     `VINGERAFDRUK` overflows; two columns fit (F71). */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
   margin: 0;
+
+  @media (min-width: 480px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 
   dt {
     font-family: var(--font-label);
