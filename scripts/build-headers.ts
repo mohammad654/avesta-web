@@ -35,7 +35,14 @@ for (const file of htmlFiles()) {
 
 const site = readJson<SiteJson>(join(CONTENT, 'site.json'));
 const endpoint = resolveValues(site.settings.formEndpoint);
-const formOrigin = /^https:\/\//.test(endpoint) ? new URL(endpoint).origin : '';
+const key = resolveValues(site.settings.formKey);
+/**
+ * The site can only post once it has both the endpoint and the access key, so until then the
+ * policy grants the form service nothing: a permission with no use is a permission to drop.
+ * Phase 13 (security) must keep this origin here — without it every post is blocked silently.
+ */
+const formOrigin =
+  /^https:\/\//.test(endpoint) && !/\[[A-Z0-9_]+\]/.test(key) ? new URL(endpoint).origin : '';
 
 const csp = [
   "default-src 'self'",
