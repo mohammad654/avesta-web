@@ -54,11 +54,11 @@ const BUSINESS_FACTS = {
   telephone: '+31 6 00000000',
   contactPoint: {
     '@type': 'ContactPoint',
-    contactType: 'sales',
+    contactType: 'customer service',
     telephone: '+31 6 00000000',
     email: 'hi@avesta.example',
     areaServed: ['NL', 'EU'],
-    availableLanguage: ['en', 'nl'],
+    availableLanguage: ['English', 'Dutch'],
   },
   identifier: { '@type': 'PropertyValue', propertyID: 'KvK', value: '12345678' },
   vatID: 'NL001',

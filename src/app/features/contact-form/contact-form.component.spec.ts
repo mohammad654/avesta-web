@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import siteJson from '../../../../content/site.json';
 import { ActivatedRoute, convertToParamMap } from '@angular/router';
 import { FormGateway } from '../../core/forms/form-gateway';
 import { FakeContentProvider } from '../../testing/fake-content.provider';
@@ -6,9 +7,11 @@ import { testProviders, text } from '../../testing/test-providers';
 import { ContactFormComponent } from './contact-form.component';
 
 /** The founder's details are filled in site.json; the fake provider hands them over unresolved. */
+const EMAIL = siteJson.placeholders.EMAIL;
+
 class FilledContent extends FakeContentProvider {
   override site() {
-    return { ...super.site(), email: 'info@avestatech.nl', phone: '+31 6 12161341' };
+    return { ...super.site(), email: EMAIL, phone: siteJson.placeholders.PHONE };
   }
 }
 
@@ -140,11 +143,13 @@ describe('ContactFormComponent (brief 3.9)', () => {
     vi.setSystemTime(Date.now() + 5000);
     await fillValid();
     const button = el.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    // A real double click dispatches both before Angular has re-rendered `[disabled]`, so the
+    // two presses happen with no change detection in between.
+    button.click();
     button.click();
     await fixture.whenStable();
     expect(button.disabled, 'the button shows a busy state while sending').toBe(true);
     expect(text(button)).toBe('Sending…');
-    button.click();
     release();
     await submit();
     expect(send).toHaveBeenCalledTimes(1);
@@ -197,7 +202,7 @@ describe('ContactFormComponent (brief 3.9)', () => {
       const note = el.querySelectorAll('app-contact-note');
       expect(note, 'the no-JavaScript note and the cannot-send note').toHaveLength(2);
       expect(text(note[1]!)).toContain('This form cannot send messages yet');
-      expect(note[1]!.querySelector('a[href="mailto:info@avestatech.nl"]')).not.toBeNull();
+      expect(note[1]!.querySelector(`a[href="mailto:${EMAIL}"]`)).not.toBeNull();
       expect(note[1]!.querySelector('a[href^="https://wa.me/"]')).not.toBeNull();
     });
 
@@ -211,7 +216,7 @@ describe('ContactFormComponent (brief 3.9)', () => {
       const status = el.querySelector('#contact-status')!;
       expect(status.getAttribute('role')).toBe('alert');
       expect(text(status)).toContain('This form cannot send messages yet');
-      expect(status.querySelector('a[href="mailto:info@avestatech.nl"]')).not.toBeNull();
+      expect(status.querySelector(`a[href="mailto:${EMAIL}"]`)).not.toBeNull();
       expect(el.querySelector<HTMLTextAreaElement>('#contact-message')!.value).toBe(
         'We build a controller.',
       );

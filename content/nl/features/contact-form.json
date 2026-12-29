@@ -59,7 +59,7 @@
   "submit": "Verstuur bericht",
   "sending": "Versturen…",
   "success": "Dank je. Je bericht is bij ons en we antwoorden binnen één werkdag.",
-  "error": "Dat ging niet goed, je bericht staat er nog. Druk nog een keer op Verstuur, of mail ons op [EMAIL].",
+  "error": "Dat ging niet goed, je bericht staat er nog. Druk nog een keer op Verstuur, of [mail ons](mailto:[EMAIL]).",
   "errorSummary": "Deze velden hebben nog aandacht nodig:",
   "noScript": {
     "text": "Dit formulier heeft JavaScript nodig om te versturen. Neem rechtstreeks contact met ons op:",

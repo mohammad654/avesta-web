@@ -142,8 +142,8 @@
     "submit": "Stuur mijn resultaat",
     "sending": "Versturen…",
     "success": "Dank je. Je resultaat is onderweg.",
-    "error": "Dat ging niet goed, je resultaat staat nog op deze pagina. Probeer het opnieuw, of mail ons op [EMAIL].",
-    "offline": "We kunnen resultaten nog niet mailen. Je resultaat staat op deze pagina — mail ons op [EMAIL], dan sturen we het door.",
+    "error": "Dat ging niet goed, je resultaat staat nog op deze pagina. Probeer het opnieuw, of [mail ons](mailto:[EMAIL]).",
+    "offline": "We kunnen resultaten nog niet mailen. Je resultaat staat op deze pagina — [mail ons](mailto:[EMAIL]), dan sturen we het door.",
     "emailError": "Vul een geldig e-mailadres in.",
     "consentError": "Ga akkoord met de privacynotitie, dan kunnen we je antwoorden."
   }

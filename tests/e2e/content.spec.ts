@@ -179,6 +179,66 @@ test('the JSON-LD of every page is valid and free of placeholders', () => {
   expect(faults, 'JSON-LD faults').toEqual([]);
 });
 
+/**
+ * The business address lives in exactly one place, `content/site.json`, and every page, the
+ * footer, the legal pages, the JSON-LD and `/.well-known/security.txt` read it from there. These
+ * three tests fail the day a second copy appears, the day a page loses it, or the day the two
+ * files that cannot read it (this repo's SECURITY.md) fall out of step with it.
+ */
+const EMAIL = readContent<{ placeholders: Record<string, string> }>('site.json').placeholders[
+  'EMAIL'
+]!;
+const EMAIL_LIKE = /[\w.+-]+@[\w-]+\.[\w.-]+/g;
+/** Addresses a test or an example may use: RFC 2606 reserves these for exactly that. */
+const ALLOWED_ELSEWHERE = /@(example\.(com|org|net)|[\w-]+\.(example|invalid|test))$/;
+
+test('the business address is written in one place only', () => {
+  const strays: string[] = [];
+  const roots = [join(CONTENT, '..', 'src'), CONTENT, join(CONTENT, '..', 'public')];
+  for (const root of roots) {
+    for (const file of sourceFiles(root)) {
+      if (file === join(CONTENT, 'site.json')) continue;
+      if (/\.spec\.ts$/.test(file)) continue; // specs assert against it, see the test below
+      for (const found of readFileSync(file, 'utf8').match(EMAIL_LIKE) ?? []) {
+        if (!ALLOWED_ELSEWHERE.test(found)) strays.push(`${relative(CONTENT, file)}: ${found}`);
+      }
+    }
+  }
+  expect(strays, 'an address outside content/site.json').toEqual([]);
+});
+
+test('every page and the footer show the address, in both languages', () => {
+  const missing = htmlFiles()
+    .filter((file) => !readFileSync(file, 'utf8').includes(`mailto:${EMAIL}`))
+    .map(pathOf);
+  expect(missing, 'pages without a clickable address in the footer').toEqual([]);
+  for (const path of ['/contact', '/nl/contact', '/legal/privacy', '/nl/legal/privacy']) {
+    const html = readFileSync(join(DIST, `${path.slice(1)}/index.html`), 'utf8');
+    expect(visibleText(html), `${path} names the address`).toContain(EMAIL);
+  }
+});
+
+test('security.txt and SECURITY.md point at the same address', () => {
+  const txt = readFileSync(join(DIST, '.well-known/security.txt'), 'utf8');
+  expect(txt).toContain(`Contact: mailto:${EMAIL}`);
+  const md = readFileSync(join(CONTENT, '..', 'SECURITY.md'), 'utf8');
+  expect(md.match(EMAIL_LIKE) ?? [], 'SECURITY.md names that address and no other').toEqual([
+    EMAIL,
+  ]);
+});
+
+/** Every source file a stray address could hide in. */
+function sourceFiles(dir: string): string[] {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+    entry.isDirectory()
+      ? sourceFiles(join(dir, entry.name))
+      : /\.(ts|html|json|scss|md|txt|webmanifest)$/.test(entry.name)
+        ? [join(dir, entry.name)]
+        : [],
+  );
+}
+
 /** Every `name` in content that sits on an item with `enabled: false`. */
 function disabledItems(): string[] {
   const names: string[] = [];

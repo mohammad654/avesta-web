@@ -25,6 +25,13 @@ const AREA_SERVED: readonly string[] = ['NL', 'EU'];
 
 /** The languages the business works in — exactly the languages the site is published in. */
 const KNOWS_LANGUAGE: readonly string[] = LANGUAGES.map((language) => language.code);
+/**
+ * `availableLanguage` on a ContactPoint names the languages someone may write to us in. Google's
+ * own examples spell those out in English, so this is the one place names are used instead of
+ * codes — and the only place a language is named in English rather than in its own language. One
+ * entry per published language; `json-ld.builders.spec.ts` fails if the two fall out of step.
+ */
+export const CONTACT_LANGUAGE: readonly string[] = ['English', 'Dutch'];
 
 /** The language-dependent JSON-LD strings; `content/nl/chrome.json` holds the Dutch ones. */
 export interface SchemaCopy {
@@ -65,11 +72,11 @@ export function organization(
     telephone: site.phone,
     contactPoint: {
       '@type': 'ContactPoint',
-      contactType: 'sales',
+      contactType: 'customer service',
       telephone: site.phone,
       email: site.email,
       areaServed: [...AREA_SERVED],
-      availableLanguage: [...KNOWS_LANGUAGE],
+      availableLanguage: [...CONTACT_LANGUAGE],
     },
     identifier: { '@type': 'PropertyValue', propertyID: 'KvK', value: site.kvk },
     vatID: site.btw,

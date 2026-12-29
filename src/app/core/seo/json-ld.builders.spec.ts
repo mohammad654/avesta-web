@@ -1,6 +1,8 @@
 import siteJson from '../../../../content/site.json';
 import { Service, SiteContent, SiteSettings } from '../content/content.models';
+import { LANGUAGES } from '../i18n/locale';
 import {
+  CONTACT_LANGUAGE,
   SchemaCopy,
   breadcrumbList,
   organization,
@@ -73,6 +75,10 @@ describe('JSON-LD builders (brief 5.3)', () => {
     expect(business['@type']).toBe('ProfessionalService');
     expect(business['areaServed']).toEqual(['NL', 'EU']);
     expect(business['knowsLanguage']).toEqual(['en', 'nl']);
+    expect(
+      CONTACT_LANGUAGE,
+      'one name per published language, or the contact point claims one we do not read',
+    ).toHaveLength(LANGUAGES.length);
     expect(business['contactPoint']).toMatchObject({ telephone: '+31 6 00000000' });
     expect(business['openingHours']).toBeUndefined();
   });

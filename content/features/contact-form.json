@@ -58,7 +58,7 @@
   "submit": "Send message",
   "sending": "Sending…",
   "success": "Thank you. Your message is with us and we will reply within one working day.",
-  "error": "That did not go through, and your message is still here. Try Send once more, or email us at [EMAIL] instead.",
+  "error": "That did not go through, and your message is still here. Try Send once more, or [email us instead](mailto:[EMAIL]).",
   "errorSummary": "Please fix these fields:",
   "noScript": {
     "text": "This form needs JavaScript to send. Reach us directly instead:",
