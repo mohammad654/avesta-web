@@ -294,9 +294,13 @@ for (const lang of LANGS) {
       toggle,
       'Escape gives focus back to the button that opened the menu',
     ).toBeFocused();
-    // Enter on a submenu link navigates.
+    // Enter on a submenu link navigates. The panel has to be open and its first link on the page
+    // before Tab, or Tab moves on to the next top-level link and Enter follows that one instead.
     await page.keyboard.press('Enter');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(first).toBeVisible();
     await page.keyboard.press('Tab');
+    await expect(first).toBeFocused();
     await page.keyboard.press('Enter');
     await expectPath(page, parent.children![0]!.href);
     expectClean(watcher, `mega-menu keyboard on ${home}`);
