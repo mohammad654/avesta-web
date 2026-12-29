@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
-import { filter, skip } from 'rxjs';
+import { filter } from 'rxjs';
 import { CONTENT_PROVIDER } from './core/content/content-provider.token';
 import { APP_LANGUAGE } from './core/i18n/locale';
 import { BackToTopComponent } from './core/layout/back-to-top.component';
@@ -89,14 +89,23 @@ export class App {
     // screen reader reads its name first. The heading is only focusable by script (tabindex -1),
     // so it never joins the tab order. A page whose heading is still deferred falls back to <main>.
     const injector = inject(Injector);
-    inject(Router)
-      .events.pipe(
+    const router = inject(Router);
+    // Only a new page moves focus. A filter, a tab or a billing period writes itself into the
+    // query string, which is a navigation too: moving focus there would take it off the control
+    // the visitor is still using (go-live F47).
+    // `null` until the first navigation ends, which is the page the visitor arrived on: focus
+    // belongs at the top of the document there, not on its heading.
+    let lastPage: string | null = null;
+    router.events
+      .pipe(
         filter((e) => e instanceof NavigationEnd),
-        skip(1),
         takeUntilDestroyed(),
       )
       .subscribe((e) => {
-        if (e.urlAfterRedirects.includes('#')) return;
+        const page = pagePart(e.urlAfterRedirects);
+        const previous = lastPage;
+        lastPage = page;
+        if (previous === null || previous === page || e.urlAfterRedirects.includes('#')) return;
         afterNextRender(
           () => {
             const target =
@@ -108,4 +117,9 @@ export class App {
         );
       });
   }
+}
+
+/** The page a URL names, without its query string or anchor: `/pricing?billing=yearly` → `/pricing`. */
+function pagePart(url: string): string {
+  return url.split(/[?#]/, 1)[0] ?? url;
 }
