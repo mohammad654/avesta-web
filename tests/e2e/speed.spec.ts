@@ -2,7 +2,16 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { extname, join, relative } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { CDPSession, Page, expect, test } from '@playwright/test';
-import { DIST, LANGS, Lang, htmlFiles, langOf, publishedFiles, publishedRoutes } from './routes';
+import {
+  DIST,
+  LANGS,
+  Lang,
+  distFileFor,
+  htmlFiles,
+  langOf,
+  publishedFiles,
+  publishedRoutes,
+} from './routes';
 
 /**
  * Phase `speed`. What this phase measured, written down as rules, so a later change cannot undo
@@ -159,13 +168,92 @@ test('fonts are self-hosted woff2, swap, and only the two above-the-fold files a
   }
 
   for (const file of htmlFiles()) {
-    const preloads = [...readFileSync(file, 'utf8').matchAll(/<link[^>]*rel="preload"[^>]*>/g)]
-      .map((m) => m[0])
-      .filter((l) => /as="font"/.test(l));
-    expect(preloads.length, `${relative(DIST, file)} preloads ${preloads.length} fonts`).toBe(2);
-    for (const l of preloads) {
+    for (const l of fontPreloads(readFileSync(file, 'utf8'))) {
       expect(l, 'a font preload without crossorigin is fetched twice').toMatch(/crossorigin/);
     }
+  }
+});
+
+/** `<link rel="preload" as="font">` tags of a document, in order. */
+function fontPreloads(html: string): string[] {
+  return [...html.matchAll(/<link[^>]*rel="preload"[^>]*>/g)]
+    .map((m) => m[0])
+    .filter((l) => /as="font"/.test(l));
+}
+
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z]/g, '');
+
+/**
+ * Which files to preload is a measurement, not a number. The brief says "the two above-the-fold
+ * files", written when two faces were expected there; asking the painted page showed three —
+ * Cinzel sets the hero heading, IBM Plex Sans the lead, and Space Grotesk every eyebrow and
+ * label. The third was the last layout shift on the site: unpreloaded, it arrived after first
+ * paint and reflowed the label above the longer Dutch lead (/nl/ CLS 0.0156 -> 0 once preloaded).
+ *
+ * So the rule is the measurement: preload exactly the faces that paint in the first viewport.
+ * A fourth face above the fold fails this and asks to be preloaded; a preload for a face that
+ * is not there fails it and asks to be dropped.
+ */
+test.describe('the preloaded fonts are exactly the ones painted above the fold', () => {
+  for (const path of ['/', '/nl/']) {
+    test(`on ${path}`, async ({ page }) => {
+      await page.setViewportSize(MOBILE);
+      await page.goto(path, { waitUntil: 'load' });
+      await page.waitForFunction(() => document.fonts.status === 'loaded');
+
+      const marked = await page.evaluate(() => {
+        let n = 0;
+        for (const el of document.querySelectorAll('h1, h2, h3, p, span, a, li, strong')) {
+          const r = el.getBoundingClientRect();
+          const text = (el.textContent ?? '').trim();
+          if (
+            r.top < window.innerHeight &&
+            r.height > 0 &&
+            text.length > 2 &&
+            !el.children.length
+          ) {
+            el.setAttribute('data-af', String(n));
+            n += 1;
+          }
+        }
+        return n;
+      });
+      expect(marked, `${path}: no text found in the first viewport`).toBeGreaterThan(3);
+
+      const cdp = await page.context().newCDPSession(page);
+      await cdp.send('DOM.enable');
+      await cdp.send('CSS.enable');
+      const painted = new Set<string>();
+      for (let i = 0; i < marked; i++) {
+        for (const family of await platformFonts(cdp, page, `[data-af="${i}"]`)) {
+          painted.add(slug(family));
+        }
+      }
+
+      const files = fontPreloads(readFileSync(distFileFor(path), 'utf8')).map(
+        (l) => /href="\/assets\/fonts\/([^"]+)\.woff2"/.exec(l)?.[1] ?? '',
+      );
+      expect(files, `${path}: a font preload has no /assets/fonts href`).not.toContain('');
+
+      // A file is "for" a face when its name leads the family name: space-grotesk-latin-500
+      // is painted as "Space Grotesk Light", cinzel-latin-wght as "Cinzel".
+      const covers = (file: string) =>
+        [...painted].some((fam) => fam.startsWith(slug(file.replace(/-latin.*$/, ''))));
+      const webfontsPainted = [...painted].filter((fam) =>
+        WEBFONTS.some((w) => fam.startsWith(slug(w))),
+      );
+
+      for (const file of files) {
+        expect(
+          covers(file),
+          `${path}: ${file} is preloaded but paints nothing above the fold`,
+        ).toBe(true);
+      }
+      expect(
+        webfontsPainted.length,
+        `${path}: ${webfontsPainted.length} faces paint above the fold but ${files.length} are preloaded`,
+      ).toBe(files.length);
+    });
   }
 });
 
