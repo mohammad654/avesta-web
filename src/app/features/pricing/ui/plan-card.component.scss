@@ -13,6 +13,10 @@
   position: absolute;
   top: calc(-1 * var(--space-3));
   inset-inline-start: var(--space-5);
+  /* A badge never wraps, and `Hier beginnen de meeste teams` is wider than a plan card: in two
+     columns it used to run over the card beside it (F75). */
+  max-width: calc(100% - 2 * var(--space-5));
+  white-space: normal;
   margin: 0;
   background: var(--color-gold);
 }
