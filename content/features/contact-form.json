@@ -55,6 +55,7 @@
     "ai-assistant-testing": "ai-testing",
     "freelance-engineering": "freelance"
   },
+  "subject": "Avesta Tech website: {need}",
   "submit": "Send message",
   "sending": "Sending…",
   "success": "Thank you. Your message is with us and we will reply within one working day.",

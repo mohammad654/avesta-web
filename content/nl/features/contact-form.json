@@ -1,5 +1,5 @@
 {
-  "nlReview": "[NL_REVIEW] Dutch contact form copy written during the go-live run. Mohammad: confirm the field labels, the error messages, the reply promise and the two notes that the form cannot send.",
+  "nlReview": "[NL_REVIEW] Dutch contact form copy written during the go-live run. Mohammad: confirm the field labels, the error messages, the reply promise, the two notes that the form cannot send and the subject line of the e-mail the form sends.",
   "fields": {
     "name": "Naam",
     "email": "Zakelijk e-mailadres",
@@ -56,6 +56,7 @@
     "ai-assistant-testing": "ai-testing",
     "freelance-engineering": "freelance"
   },
+  "subject": "Website Avesta Tech: {need}",
   "submit": "Verstuur bericht",
   "sending": "Versturen…",
   "success": "Dank je. Je bericht is bij ons en we antwoorden binnen één werkdag.",

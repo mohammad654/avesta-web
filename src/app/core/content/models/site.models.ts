@@ -16,6 +16,8 @@ export interface SiteSettings {
   securityEmail: string;
   bookingUrl: string;
   formEndpoint: string;
+  /** Web3Forms access key. Public by design (it sits in the front end), filled by the founder. */
+  formKey: string;
   social: { linkedin: string; github: string; founderLinkedin: string };
   domain: string;
   foundingDate: string;

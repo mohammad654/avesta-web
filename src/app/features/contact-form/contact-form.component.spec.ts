@@ -109,10 +109,13 @@ describe('ContactFormComponent (brief 3.9)', () => {
         email: 'ada@example.com',
         need: 'demo',
         consent: true,
+        // The service reads `subject` for the e-mail subject line and `botcheck` as its own
+        // honeypot, so both travel with every message the gateway sends.
+        subject: 'Avesta Tech website: Avesta Proof demo',
+        botcheck: '',
       }),
     );
     expect(send).toHaveBeenCalledTimes(1);
-    expect(send.mock.calls[0]![1]).not.toHaveProperty('website');
     expect(text(el.querySelector('#contact-status'))).toBe(
       'Thank you. Your message is with us and we will reply within one working day.',
     );
@@ -161,7 +164,7 @@ describe('ContactFormComponent (brief 3.9)', () => {
     const { el, set, fillValid, submit, send } = await setup();
     vi.setSystemTime(Date.now() + 5000);
     await fillValid();
-    set('contact-website', 'http://spam.example');
+    set('contact-botcheck', 'http://spam.example');
     await submit();
     expect(send).not.toHaveBeenCalled();
     expect(el.querySelector('#contact-status')).not.toBeNull();

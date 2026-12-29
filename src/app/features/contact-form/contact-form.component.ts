@@ -69,7 +69,9 @@ export class ContactFormComponent {
       validators: [Validators.required, Validators.maxLength(5000)],
     }),
     consent: new FormControl(false, { nonNullable: true, validators: [Validators.requiredTrue] }),
-    website: new FormControl('', { nonNullable: true }),
+    // Honeypot. `botcheck` is also the name the form service reads, so a submission that got
+    // past this check would still be dropped there.
+    botcheck: new FormControl('', { nonNullable: true }),
   });
 
   /** Re-evaluates the errors whenever a value changes (signals, no manual subscribe). */
@@ -92,10 +94,10 @@ export class ContactFormComponent {
       this.focus('#contact-errors');
       return;
     }
-    const { website, ...values } = this.form.getRawValue();
+    const values = this.form.getRawValue();
     this.status.set('sending');
     // Bots get the success message, but nothing is sent.
-    if (looksLikeSpam(website, this.startedAt, Date.now())) {
+    if (looksLikeSpam(values.botcheck, this.startedAt, Date.now())) {
       this.status.set('success');
       this.focus('#contact-status');
       return;
@@ -106,13 +108,19 @@ export class ContactFormComponent {
       return;
     }
     try {
-      await this.gateway.send('contact', values);
+      await this.gateway.send('contact', { ...values, subject: this.subject(values.need) });
       this.status.set('success');
       this.focus('#contact-status');
     } catch {
       this.status.set('error');
       this.focus('#contact-status');
     }
+  }
+
+  /** What the e-mail the form service sends on is called in the inbox. */
+  private subject(need: string): string {
+    const label = this.copy.needs.find((n) => n.value === need)?.label ?? need;
+    return this.copy.subject.replace('{need}', label);
   }
 
   private initialNeed(): string {

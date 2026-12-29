@@ -14,7 +14,13 @@ export const DIST = process.env['DIST_DIR']
   : join(ROOT, 'dist/avesta-web/browser');
 
 export interface SiteJson {
-  settings: { domain: string; securityEmail: string; formEndpoint: string; languages?: string[] };
+  settings: {
+    domain: string;
+    securityEmail: string;
+    formEndpoint: string;
+    formKey: string;
+    languages?: string[];
+  };
   placeholders: Record<string, string>;
 }
 

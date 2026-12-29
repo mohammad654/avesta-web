@@ -4,7 +4,19 @@ import { APP_LOCALE } from '../i18n/locale';
 import { FakeContentProvider } from '../../testing/fake-content.provider';
 import { FORM_TIMEOUT_MS, FetchFormGateway } from './fetch-form.gateway';
 
+/** A site that can send: both the endpoint and the public access key are filled in. */
 class EndpointContent extends FakeContentProvider {
+  override site() {
+    return {
+      ...super.site(),
+      formEndpoint: 'https://forms.example/submit',
+      formKey: 'test-access-key',
+    };
+  }
+}
+
+/** An endpoint with no key behind it cannot deliver anywhere, so it is not a send path. */
+class KeylessContent extends FakeContentProvider {
   override site() {
     return { ...super.site(), formEndpoint: 'https://forms.example/submit' };
   }
@@ -23,13 +35,20 @@ function gatewayWith(content: FakeContentProvider, locale: 'en' | 'nl' = 'en'): 
 describe('FetchFormGateway', () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it('reports that it is not configured while [FORM_ENDPOINT] is a placeholder', async () => {
-    const gateway = gatewayWith(new FakeContentProvider());
+  // Either half missing means the site cannot send: the form reads that and offers the address.
+  it.each([
+    ['neither the endpoint nor the key', () => new FakeContentProvider()],
+    ['an endpoint but no access key', () => new KeylessContent()],
+  ])('reports that it is not configured with %s', async (_what, content) => {
+    const fetch = vi.fn();
+    vi.stubGlobal('fetch', fetch);
+    const gateway = gatewayWith(content());
     expect(gateway.configured).toBe(false);
     await expect(gateway.send('contact', {})).rejects.toThrow(/not configured/);
+    expect(fetch, 'and nothing is posted').not.toHaveBeenCalled();
   });
 
-  it('POSTs JSON with the form kind, the page language and no cookies', async () => {
+  it('POSTs JSON with the access key, the form kind, the page language and no cookies', async () => {
     const fetch = vi.fn().mockResolvedValue({ ok: true });
     vi.stubGlobal('fetch', fetch);
     const gateway = gatewayWith(new EndpointContent(), 'nl');
@@ -40,6 +59,8 @@ describe('FetchFormGateway', () => {
     expect(init.method).toBe('POST');
     expect(init.credentials).toBe('omit');
     expect(JSON.parse(init.body as string)).toEqual({
+      // The service reads `access_key` to decide which inbox the e-mail goes to.
+      access_key: 'test-access-key',
       form: 'contact',
       lang: 'nl',
       name: 'Ada',

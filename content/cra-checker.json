@@ -138,6 +138,7 @@
     "legend": "Email me this result",
     "emailLabel": "Work email",
     "consent": "I agree that Avesta Tech may use these details to reply to me. See the [privacy policy](/legal/privacy).",
+    "subject": "Avesta Tech website: CRA self-check result",
     "submit": "Send my result",
     "sending": "Sending…",
     "success": "Thank you. Your result is on its way.",

@@ -49,6 +49,8 @@ export interface CraCheckerContent {
     legend: string;
     emailLabel: string;
     consent: string;
+    /** Subject line of the e-mail the form service sends on. */
+    subject: string;
     submit: string;
     sending: string;
     success: string;

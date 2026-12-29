@@ -111,7 +111,11 @@ export class CraEmailFormComponent {
       return;
     }
     try {
-      await this.gateway.send('cra-result', { ...this.form.getRawValue(), ...this.payload() });
+      await this.gateway.send('cra-result', {
+        ...this.form.getRawValue(),
+        subject: this.copy().subject,
+        ...this.payload(),
+      });
       this.status.set('success');
     } catch {
       this.status.set('error');

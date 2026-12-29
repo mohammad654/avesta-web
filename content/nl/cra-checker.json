@@ -1,5 +1,5 @@
 {
-  "nlReview": "[NL_REVIEW] Dutch CRA checker written during the go-live run. Mohammad: confirm the questions, the hints, the result texts and the two messages about mailing a result.",
+  "nlReview": "[NL_REVIEW] Dutch CRA checker written during the go-live run. Mohammad: confirm the questions, the hints, the result texts, the two messages about mailing a result and the subject line of that e-mail.",
   "heading": "Hoe klaar is jouw product voor de Cyber Resilience Act?",
   "sub": "Acht vragen. Drie minuten. Een eerlijk beeld van waar je staat en wat je daarna doet.",
   "start": "Start de check",
@@ -139,6 +139,7 @@
     "legend": "Mail mij dit resultaat",
     "emailLabel": "Zakelijk e-mailadres",
     "consent": "Ik ga ermee akkoord dat Avesta Tech deze gegevens gebruikt om mij te antwoorden. Zie de [privacyverklaring](/nl/legal/privacy).",
+    "subject": "Website Avesta Tech: resultaat CRA-zelfcheck",
     "submit": "Stuur mijn resultaat",
     "sending": "Versturen…",
     "success": "Dank je. Je resultaat is onderweg.",
