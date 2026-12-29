@@ -1,5 +1,18 @@
 import { expect, Page, Request, test } from '@playwright/test';
-import { Lang, LANGS, pathIn, readContent } from './routes';
+import {
+  copyFor,
+  craCopyFor,
+  EMAIL,
+  expectReads,
+  fill,
+  MESSAGE,
+  pastFillTime,
+  ready,
+  resolved,
+  submit,
+  toCraEmailForm,
+} from './contact';
+import { Lang, LANGS, pathIn } from './routes';
 import { expectClean, watch } from './watch';
 
 /**
@@ -14,31 +27,6 @@ import { expectClean, watch } from './watch';
  * 500, timeout and no network — is driven in `forms-endpoint.spec.ts`, against a build that has
  * an endpoint, and in the unit tests of the gateway and the two components.
  */
-interface ContactCopy {
-  fields: Record<string, string>;
-  needs: { value: string; label: string }[];
-  submit: string;
-  success: string;
-  errorSummary: string;
-  noScript: { text: string; linkLabel: string };
-  offline: { text: string; linkLabel: string };
-  errors: Record<string, string>;
-}
-
-const site = readContent<{ placeholders: Record<string, string> }>('site.json');
-const EMAIL = site.placeholders['EMAIL']!;
-
-function copyFor(lang: Lang): ContactCopy {
-  return readContent<ContactCopy>(
-    lang === 'en' ? 'features/contact-form.json' : `${lang}/features/contact-form.json`,
-  );
-}
-
-/** Content writes `[EMAIL]`; the page shows what the founder filled in. */
-function resolved(text: string): string {
-  return text.replace(/\[([A-Z0-9_]+)\]/g, (token, key: string) => site.placeholders[key] || token);
-}
-
 interface Guard {
   readonly sent: Request[];
   readonly problems: string[];
@@ -67,42 +55,6 @@ async function guard(page: Page, lang: Lang): Promise<Guard> {
   await page.goto(pathIn('/contact', lang));
   await expect(page.locator('form.contact__form')).toBeVisible();
   return { sent, problems: watcher.problems };
-}
-
-async function fill(page: Page, values: Partial<Record<string, string>> = {}): Promise<void> {
-  const filled = {
-    name: 'Ada Lovelace',
-    email: 'ada@example.com',
-    company: 'Analytical Engines',
-    message: 'We ship a connected controller and need CRA evidence.',
-    ...values,
-  };
-  await page.locator('#contact-name').fill(filled.name!);
-  await page.locator('#contact-email').fill(filled.email!);
-  await page.locator('#contact-company').fill(filled.company!);
-  await page.locator('#contact-message').fill(filled.message!);
-  await page.locator('#contact-need').selectOption(values['need'] ?? 'demo');
-  if (values['consent'] !== 'skip') await page.locator('#contact-consent').check();
-}
-
-/** Hydration has to have happened, or Send is still the browser's own submit. */
-async function ready(page: Page): Promise<void> {
-  await page.waitForFunction(() => {
-    const form = document.querySelector('form.contact__form');
-    return !!form && !form.hasAttribute('jsaction');
-  });
-}
-
-/**
- * The form drops a submission made within `MIN_FILL_MS` of rendering (its time check against
- * bots), so a test that wants the real send path has to wait that out first.
- */
-async function pastFillTime(page: Page): Promise<void> {
-  await page.waitForTimeout(3100);
-}
-
-function submit(page: Page): Promise<void> {
-  return page.locator('form.contact__form button[type=submit]').click();
 }
 
 for (const lang of LANGS) {
@@ -261,7 +213,7 @@ for (const lang of LANGS) {
       await expect(status.locator(`a[href="mailto:${EMAIL}"]`)).toBeVisible();
       await expect(status, 'focus moves to the answer').toBeFocused();
       await expect(page.locator('#contact-message'), 'and the text is still here').toHaveValue(
-        'We ship a connected controller and need CRA evidence.',
+        MESSAGE,
       );
       expect(g.sent, 'no message is posted to a fake endpoint').toEqual([]);
       expectClean(g, at('/contact'));
@@ -329,10 +281,7 @@ for (const lang of LANGS) {
 
   test.describe(`"email me this result" (${lang})`, () => {
     test('validates, says it cannot send, and posts nothing', async ({ page }) => {
-      const file = readContent<{ email: Record<string, string>; next: string; seeResult: string }>(
-        lang === 'en' ? 'cra-checker.json' : `${lang}/cra-checker.json`,
-      );
-      const cra = file.email;
+      const cra = craCopyFor(lang).email;
       const watcher = watch(page);
       const sent: Request[] = [];
       await page.route('**/*', async (route, request) => {
@@ -341,13 +290,7 @@ for (const lang of LANGS) {
         await route.abort('blockedbyclient');
       });
       await page.goto(at('/cra-readiness'), { waitUntil: 'networkidle' });
-      await page.locator('.cra__start').click();
-      for (let q = 1; q <= 8; q++) {
-        await expect(page.locator('#cra-progress-label')).toContainText(String(q));
-        await page.locator('input[type=radio]').first().check();
-        await page.getByRole('button', { name: q === 8 ? file.seeResult : file.next }).click();
-      }
-      await page.getByRole('button', { name: cra['legend'] }).click();
+      await toCraEmailForm(page, lang);
       await page.getByRole('button', { name: cra['submit'] }).click();
       await expect(page.locator('#cra-email-error')).toHaveText(cra['emailError']!);
       await expect(page.locator('#cra-email-input')).toHaveAttribute(
@@ -364,7 +307,7 @@ for (const lang of LANGS) {
       await consent.check();
       await page.getByRole('button', { name: cra['submit'] }).click();
       const status = page.locator('app-cra-email-form [role=status]');
-      await expect(status).toHaveText(resolved(cra['offline']!));
+      await expectReads(status, resolved(cra['offline']!));
       await expect(page.locator('#cra-email-input'), 'the address is kept').toHaveValue(
         'cto@example.com',
       );

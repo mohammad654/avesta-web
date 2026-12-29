@@ -5,7 +5,13 @@ import { join, relative, resolve } from 'node:path';
 
 export const ROOT = resolve(import.meta.dirname, '../..');
 export const CONTENT = join(ROOT, 'content');
-export const DIST = join(ROOT, 'dist/avesta-web/browser');
+/**
+ * The built site the scripts work on. `DIST_DIR` points them at another copy — the only use is
+ * `scripts/build-form-fixture.ts`, which builds a second site with [FORM_ENDPOINT] filled in.
+ */
+export const DIST = process.env['DIST_DIR']
+  ? resolve(process.env['DIST_DIR'])
+  : join(ROOT, 'dist/avesta-web/browser');
 
 export interface SiteJson {
   settings: { domain: string; securityEmail: string; formEndpoint: string; languages?: string[] };

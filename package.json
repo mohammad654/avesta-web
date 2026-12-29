@@ -17,6 +17,7 @@
     "test": "ng test --watch=false",
     "test:coverage": "ng test --watch=false --coverage",
     "e2e": "playwright test",
+    "e2e:forms": "tsx scripts/build-form-fixture.ts && FORM_FIXTURE=1 playwright test --project=forms",
     "build": "npm run check:content && ng build && tsx scripts/postbuild.ts",
     "preview": "tsx scripts/serve-dist.ts",
     "lighthouse": "tsx scripts/run-lighthouse.ts",

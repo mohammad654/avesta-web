@@ -188,7 +188,9 @@ test('the JSON-LD of every page is valid and free of placeholders', () => {
 const EMAIL = readContent<{ placeholders: Record<string, string> }>('site.json').placeholders[
   'EMAIL'
 ]!;
-const EMAIL_LIKE = /[\w.+-]+@[\w-]+\.[\w.-]+/g;
+// A real address, not a package coordinate: `requests@2.19.1` in an SBOM is not one, because a
+// top-level domain is letters.
+const EMAIL_LIKE = /[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}/g;
 /** Addresses a test or an example may use: RFC 2606 reserves these for exactly that. */
 const ALLOWED_ELSEWHERE = /@(example\.(com|org|net)|[\w-]+\.(example|invalid|test))$/;
 

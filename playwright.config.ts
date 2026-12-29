@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { defineConfig, devices } from '@playwright/test';
 
 /**
@@ -5,6 +7,16 @@ import { defineConfig, devices } from '@playwright/test';
  * BASE_URL=https://… runs the same tests against a deployed site instead (post-deploy smoke).
  */
 const remote = process.env['BASE_URL'];
+/**
+ * `npm run e2e:forms` builds a second site in `tmp/form-fixture` whose [FORM_ENDPOINT] is filled
+ * in and serves it on 4301, so `tests/e2e/forms-endpoint.spec.ts` can drive a real send against a
+ * mocked endpoint with the real CSP. `npm run e2e` is unaffected: without the flag there is no
+ * second server and no `forms` project, so the suite can never run against a stale fixture.
+ */
+const fixture = join(__dirname, 'tmp/form-fixture/browser');
+const withFixture = !remote && !!process.env['FORM_FIXTURE'] && existsSync(fixture);
+/** Only the `forms` project may run this file: it needs the site that has an endpoint. */
+const FIXTURE_ONLY = ['**/forms-endpoint.spec.ts'];
 
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -19,24 +31,47 @@ export default defineConfig({
    * Chrome-only checks such as network throttling or the pixel baselines.
    */
   projects: [
-    { name: 'chrome', use: { channel: 'chrome' } },
+    { name: 'chrome', testIgnore: FIXTURE_ONLY, use: { channel: 'chrome' } },
     {
       name: 'webkit',
       grep: /@main/,
+      testIgnore: FIXTURE_ONLY,
       use: { ...devices['Desktop Safari'] },
     },
     {
       name: 'firefox',
       grep: /@main/,
+      testIgnore: FIXTURE_ONLY,
       use: { ...devices['Desktop Firefox'] },
     },
+    ...(withFixture
+      ? [
+          {
+            name: 'forms',
+            testMatch: /forms-endpoint\.spec\.ts/,
+            use: { channel: 'chrome', baseURL: 'http://localhost:4301' },
+          },
+        ]
+      : []),
   ],
   webServer: remote
     ? undefined
-    : {
-        command: 'npx tsx scripts/serve-dist.ts',
-        url: 'http://localhost:4300/',
-        reuseExistingServer: !process.env['CI'],
-        env: { PORT: '4300' },
-      },
+    : [
+        {
+          command: 'npx tsx scripts/serve-dist.ts',
+          url: 'http://localhost:4300/',
+          reuseExistingServer: !process.env['CI'],
+          env: { PORT: '4300' },
+        },
+        ...(withFixture
+          ? [
+              {
+                command: 'npx tsx scripts/serve-dist.ts',
+                url: 'http://localhost:4301/',
+                reuseExistingServer: !process.env['CI'],
+                env: { PORT: '4301', DIST_DIR: fixture },
+              },
+            ]
+          : []),
+      ],
 });
