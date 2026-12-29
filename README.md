@@ -7,7 +7,7 @@ fill in or confirm: [docs/OWNER-REVIEW.md](docs/OWNER-REVIEW.md).
 
 ## Editing content
 
-All copy and data live in `src/content/` (JSON). Never edit text in components.
+All copy and data live in `content/` (JSON). Never edit text in components.
 
 | File                                                            | Holds                                                        |
 | --------------------------------------------------------------- | ------------------------------------------------------------ |

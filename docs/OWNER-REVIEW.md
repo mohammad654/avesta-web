@@ -3,7 +3,7 @@
 Brief 8.1 step 18. `npm run build:prod` fails until every item in section 1 is filled. Run
 `npm run placeholders` for the live list.
 
-## 1. Placeholders (fill in `src/content/site.json` → `placeholders`)
+## 1. Placeholders (fill in `content/site.json` → `placeholders`)
 
 Fill each value once; it is applied everywhere it appears. Leave it empty to keep it open.
 
@@ -48,7 +48,7 @@ nothing is ever published half-finished and no name or figure waits in the page 
   service-specific ones in `faq.json` and list their ids in `services.json`.
 - **Community "Get started".** No download URL was given; it links to `/contact?topic=demo`.
 
-## 3. Copy I had to add (please approve or rewrite; all in `src/content/`)
+## 3. Copy I had to add (please approve or rewrite; all in `content/`)
 
 Section headings needed for accessibility where the brief had only block labels: "Frequently
 asked questions", "Services", "Values", "What I do", "What runs", "Control status legend",
@@ -60,7 +60,7 @@ layers and a gold sun." Legal pages are drafts written to the brief's structure.
 
 ## 4. Sample report
 
-`src/content/sample-report.json` and `public/assets/sample-report/` hold a real Avesta Proof 0.5.0
+`content/sample-report.json` and `public/assets/sample-report/` hold a real Avesta Proof 0.5.0
 scan of a purpose-built "Demo Controller" project (score 68, grade C, 10 findings), signed with a
 throwaway demo key whose public key is published with it. Scan date and fingerprint differ from
 the brief. To use your original demo files: `SAMPLE_REPORT_DIR=… npm run sync:proof`.

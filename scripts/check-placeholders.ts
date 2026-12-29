@@ -1,7 +1,7 @@
 /**
  * Lists every remaining [PLACEHOLDER] (brief 7.4, 8.2). In rendered HTML, JSON-LD, sitemap,
  * robots.txt and security.txt it fails with --strict (production); otherwise it warns.
- * `--content` also lists the open keys in src/content (the owner review list, step 18).
+ * `--content` also lists the open keys in content (the owner review list, step 18).
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -33,9 +33,7 @@ if (process.argv.includes('--content')) {
   const open = Object.entries(readJson<SiteJson>(join(CONTENT, 'site.json')).placeholders)
     .filter(([, v]) => !v.trim())
     .map(([k]) => k);
-  console.log(
-    `Open placeholders in src/content/site.json (${open.length}):\n  ${open.join('\n  ')}\n`,
-  );
+  console.log(`Open placeholders in content/site.json (${open.length}):\n  ${open.join('\n  ')}\n`);
 }
 
 const tokens = [...found.keys()].sort();
