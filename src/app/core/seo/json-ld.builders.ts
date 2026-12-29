@@ -161,7 +161,7 @@ export function person(site: SiteSettings, copy: SchemaCopy): JsonLd {
     homeLocation: { '@type': 'Place', name: copy.founderLocation },
     image: hasPlaceholder(site.founderPhoto)
       ? site.founderPhoto
-      : `${origin(site)}/assets/img/founder.jpg`,
+      : `${origin(site)}${site.founderPhoto}`,
     knowsLanguage: ['ar', 'ku', 'nl', 'en', 'tr'],
     knowsAbout: ['Test automation', 'Python', 'pytest', 'Robot Framework', 'Selenium', 'CI/CD'],
     // The one credential the About and Freelance pages actually name.

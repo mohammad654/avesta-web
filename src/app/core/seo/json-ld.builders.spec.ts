@@ -30,7 +30,7 @@ export const FILLED: SiteSettings = {
     founderLinkedin: 'https://linkedin.example/m',
   },
   currentVersion: '0.5.0',
-  founderPhoto: '/assets/img/founder.jpg',
+  founderPhoto: '/assets/img/founder.webp',
 };
 
 export const COPY: SchemaCopy = {
