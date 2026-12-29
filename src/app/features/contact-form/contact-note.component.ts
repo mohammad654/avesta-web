@@ -41,6 +41,9 @@ export interface ContactNote {
     a {
       display: inline-block;
       margin-inline-end: var(--space-3);
+      /* The site's gold link colour reaches only 4.05:1 on this gold background; navy is 13.9:1
+         and the underline still carries the link, so colour is not the only signal. */
+      color: var(--color-navy);
     }
   `,
 })
