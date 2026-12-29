@@ -9,7 +9,8 @@
 }
 
 .contact__form {
-  padding: var(--space-6);
+  /* A card is a card: the same 24 px padding as every other one on the site (F81). */
+  padding: var(--space-5);
 }
 
 .contact__trap {
