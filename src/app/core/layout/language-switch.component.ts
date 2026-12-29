@@ -1,3 +1,4 @@
+import { PlatformLocation } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
@@ -92,14 +93,23 @@ export class LanguageSwitchComponent {
   readonly compact = input(false);
   private readonly locale = inject(APP_LOCALE);
   private readonly router = inject(Router);
+  private readonly location = inject(PlatformLocation);
 
   private readonly url = toSignal(
     this.router.events.pipe(
       filter((event) => event instanceof NavigationEnd),
       map((event) => event.urlAfterRedirects),
     ),
-    { initialValue: this.router.url },
+    // The address the document was served at, not `Router.url`. The switch is in the app shell,
+    // which renders before the router has navigated: `Router.url` is still `/` then, so the
+    // starting value used to be Home's twin. On a hydrated page the first `NavigationEnd` can
+    // land before this subscription does, and the link then kept pointing at Home for good.
+    { initialValue: this.servedUrl() },
   );
+
+  private servedUrl(): string {
+    return `${this.location.pathname}${this.location.search}${this.location.hash}`;
+  }
 
   protected readonly links = computed(() =>
     LANGUAGES.map((language) => ({

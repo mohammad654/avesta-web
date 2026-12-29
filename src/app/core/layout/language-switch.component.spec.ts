@@ -1,3 +1,4 @@
+import { PlatformLocation } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
 import { ROUTES, Router } from '@angular/router';
 import { APP_LOCALE } from '../i18n/locale';
@@ -38,6 +39,30 @@ describe('LanguageSwitchComponent', () => {
       '/pricing',
     );
     expect(text(el.querySelector('.is-current'))).toBe('Nederlands');
+  });
+
+  it('links the twin from the first render, before the router has navigated', async () => {
+    // The switch sits in the app shell, which renders before the router's first navigation: then
+    // `Router.url` is still `/`. The address the document was served at is the honest answer, and
+    // on a hydrated page it is the only one the switch ever gets (go-live F46).
+    TestBed.configureTestingModule({
+      providers: [
+        ...testProviders(),
+        anyRoute,
+        { provide: APP_LOCALE, useValue: 'en' },
+        {
+          provide: PlatformLocation,
+          useValue: { pathname: '/product', search: '', hash: '' } as Partial<PlatformLocation>,
+        },
+      ],
+    });
+    const fixture = TestBed.createComponent(LanguageSwitchComponent);
+    fixture.componentRef.setInput('label', 'Language');
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector<HTMLAnchorElement>('a[hreflang="nl"]')?.getAttribute('href')).toBe(
+      '/nl/product',
+    );
   });
 
   it('shows the short code with the full name for screen readers when compact', async () => {
