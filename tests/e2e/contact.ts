@@ -112,3 +112,23 @@ export async function toCraEmailForm(page: Page, lang: Lang): Promise<void> {
   }
   await page.getByRole('button', { name: copy.email['legend']! }).click();
 }
+
+/**
+ * The guard every suite that opens a page with a form installs first: all traffic is routed and
+ * anything that is not a GET of this origin is refused, so **no test can ever reach the real form
+ * service**. A test that wants the send path answers `https://api.web3forms.com/**` itself; a
+ * forgotten mock shows up as a refused request and fails its test, instead of e-mailing the
+ * founder. One definition, shared by `forms.spec.ts`, `forms-no-key.spec.ts` and the keyboard
+ * tests of `a11y-interaction.spec.ts`.
+ */
+export async function refuseEverything(page: Page, refused: string[]): Promise<void> {
+  await page.route('**/*', async (route, request) => {
+    const host = new URL(request.url()).hostname;
+    if (request.method() === 'GET' && (host === 'localhost' || host === '127.0.0.1')) {
+      await route.continue();
+      return;
+    }
+    refused.push(`${request.method()} ${request.url()}`);
+    await route.abort('blockedbyclient');
+  });
+}

@@ -8,6 +8,7 @@ import {
   MESSAGE,
   pastFillTime,
   ready,
+  refuseEverything,
   resolved,
   submit,
   toCraEmailForm,
@@ -44,18 +45,6 @@ interface Posted {
 }
 
 /** Everything that is not a GET of this origin is refused, and recorded. */
-async function refuseEverything(page: Page, refused: string[]): Promise<void> {
-  await page.route('**/*', async (route, request) => {
-    const host = new URL(request.url()).hostname;
-    if (request.method() === 'GET' && (host === 'localhost' || host === '127.0.0.1')) {
-      await route.continue();
-      return;
-    }
-    refused.push(`${request.method()} ${request.url()}`);
-    await route.abort('blockedbyclient');
-  });
-}
-
 /** Answers the form service, and records what was posted to it. */
 async function mockService(
   page: Page,
