@@ -93,9 +93,16 @@ const PERMISSIONS_POLICY = [
 ].join(', ');
 
 const staging = process.env['STAGING'] === '1';
+/**
+ * `preload` is deliberately absent from Strict-Transport-Security: submitting the apex to the
+ * browsers' preload list commits every present and future subdomain to HTTPS and is hard to undo,
+ * so it waits for the owner's explicit agreement (go-live phase `security`, "For Mohammad").
+ * max-age and includeSubDomains already satisfy the preload requirements, so adding the one token
+ * is all it takes later.
+ */
 const headers = `/*
   Content-Security-Policy: ${csp}
-  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: ${PERMISSIONS_POLICY}
