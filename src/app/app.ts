@@ -33,22 +33,16 @@ import { WhatsappButtonComponent } from './core/layout/whatsapp-button.component
   ],
   template: `
     <a id="top" class="skip-link" [href]="skipHref()">{{ skipLink }}</a>
-    @defer (hydrate on idle) {
-      <app-utility-bar />
-    }
+    <app-utility-bar />
     <app-header />
     <main id="main" tabindex="-1">
       <app-breadcrumb />
       <router-outlet />
     </main>
-    @defer (hydrate on idle) {
-      <app-footer />
-    }
+    <app-footer />
     <div class="floating-actions" role="complementary">
-      @defer (hydrate on idle) {
-        <app-back-to-top />
-        <app-whatsapp-button />
-      }
+      <app-back-to-top />
+      <app-whatsapp-button />
     </div>
   `,
   styles: `
