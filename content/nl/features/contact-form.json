@@ -1,5 +1,5 @@
 {
-  "nlReview": "[NL_REVIEW] Dutch contact form copy written during the go-live run. Mohammad: confirm the field labels, the error messages and the reply promise.",
+  "nlReview": "[NL_REVIEW] Dutch contact form copy written during the go-live run. Mohammad: confirm the field labels, the error messages, the reply promise and the two notes that the form cannot send.",
   "fields": {
     "name": "Naam",
     "email": "Zakelijk e-mailadres",
@@ -47,15 +47,26 @@
     }
   ],
   "topicAliases": {
-    "call": "other"
+    "call": "other",
+    "avesta-proof": "demo",
+    "cra-readiness-scan": "cra-scan",
+    "test-suite-in-a-week": "test-automation",
+    "keep-it-green": "test-automation",
+    "accessibility-audit": "accessibility",
+    "ai-assistant-testing": "ai-testing",
+    "freelance-engineering": "freelance"
   },
   "submit": "Verstuur bericht",
   "sending": "Versturen…",
   "success": "Dank je. Je bericht is bij ons en we antwoorden binnen één werkdag.",
-  "error": "Dat ging niet goed. Probeer het opnieuw, of mail ons op [EMAIL].",
+  "error": "Dat ging niet goed, je bericht staat er nog. Druk nog een keer op Verstuur, of mail ons op [EMAIL].",
   "errorSummary": "Deze velden hebben nog aandacht nodig:",
   "noScript": {
-    "text": "Dit formulier heeft JavaScript nodig om te versturen. Bel of app ons gerust, dan pakken we het daar op.",
+    "text": "Dit formulier heeft JavaScript nodig om te versturen. Neem rechtstreeks contact met ons op:",
+    "linkLabel": "Stuur ons een WhatsApp-bericht"
+  },
+  "offline": {
+    "text": "Dit formulier kan nog geen berichten versturen, typ er dus nog geen. Neem rechtstreeks contact met ons op:",
     "linkLabel": "Stuur ons een WhatsApp-bericht"
   },
   "errors": {

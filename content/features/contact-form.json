@@ -46,15 +46,26 @@
     }
   ],
   "topicAliases": {
-    "call": "other"
+    "call": "other",
+    "avesta-proof": "demo",
+    "cra-readiness-scan": "cra-scan",
+    "test-suite-in-a-week": "test-automation",
+    "keep-it-green": "test-automation",
+    "accessibility-audit": "accessibility",
+    "ai-assistant-testing": "ai-testing",
+    "freelance-engineering": "freelance"
   },
   "submit": "Send message",
   "sending": "Sending…",
   "success": "Thank you. Your message is with us and we will reply within one working day.",
-  "error": "That did not go through. Please try again, or email us at [EMAIL].",
+  "error": "That did not go through, and your message is still here. Try Send once more, or email us at [EMAIL] instead.",
   "errorSummary": "Please fix these fields:",
   "noScript": {
-    "text": "This form needs JavaScript to send. Call or message us instead and we will pick it up there.",
+    "text": "This form needs JavaScript to send. Reach us directly instead:",
+    "linkLabel": "Message us on WhatsApp"
+  },
+  "offline": {
+    "text": "This form cannot send messages yet, so please do not type one here. Reach us directly instead:",
     "linkLabel": "Message us on WhatsApp"
   },
   "errors": {
