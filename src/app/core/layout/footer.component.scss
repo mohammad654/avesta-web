@@ -30,7 +30,10 @@
   margin-bottom: var(--space-2);
 
   a {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    /* A footer column is the main navigation on a phone: 44 px of height to tap (F76). */
+    min-height: 44px;
     padding: 2px 0;
     font-size: var(--fs-h3);
     text-decoration: none;
@@ -72,7 +75,7 @@
 
   a {
     display: inline-flex;
-    min-height: 24px;
+    min-height: 44px;
     align-items: center;
   }
 }
