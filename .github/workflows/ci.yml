@@ -52,7 +52,8 @@ jobs:
           node-version-file: package.json
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chrome
+      # playwright.config.ts has chrome, webkit and firefox projects; `npm run e2e` runs all three.
+      - run: npx playwright install --with-deps chrome webkit firefox
       - run: npm run build
       - run: npm run e2e
       - run: npm run lighthouse
@@ -64,6 +65,13 @@ jobs:
             lighthouse/summary.json
             playwright-report/
           if-no-files-found: ignore
+      # The gates above judge the production output; only the uploaded copy goes noindex, so a
+      # pull request preview on *.pages.dev is never crawled (robots.txt and X-Robots-Tag).
+      - name: Mark the pull request preview noindex
+        if: github.event_name == 'pull_request'
+        run: npx tsx scripts/build-sitemap.ts && npx tsx scripts/build-headers.ts
+        env:
+          STAGING: '1'
       - uses: actions/upload-artifact@v4
         with:
           name: site
