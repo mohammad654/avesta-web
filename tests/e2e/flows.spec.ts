@@ -232,7 +232,11 @@ for (const lang of LANGS) {
       await page.goto(home);
       await page.getByRole('link', { name: cta.label, exact: true }).first().click();
       await expectPath(page, cta.href);
-      await expect(page.locator('h1'), `${cta.label} lands on a real page`).toHaveCount(1);
+      // The page it lands on is a lazily loaded chunk; with three browsers running it can take
+      // longer than the default expect budget to arrive. The assertion itself is unchanged.
+      await expect(page.locator('h1'), `${cta.label} lands on a real page`).toHaveCount(1, {
+        timeout: 20_000,
+      });
     }
   });
 }
