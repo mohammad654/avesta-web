@@ -37,6 +37,12 @@ import { InlineTextComponent } from '../../shared/ui/inline-text.component';
       overflow-wrap: anywhere;
     }
     a {
+      /* The e-mail address and the telephone number are the whole of their line, so they are not
+         the criterion's "inline" link: at the body line height they were 22 px high, under WCAG
+         2.2's 24 x 24 (go-live F88). */
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
       color: var(--color-cream);
     }
   `,
