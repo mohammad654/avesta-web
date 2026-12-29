@@ -100,6 +100,8 @@ export class CraEmailFormComponent {
   }
 
   protected async submit(): Promise<void> {
+    // See ContactFormComponent: a double click gets past `[disabled]`, not past this.
+    if (this.status() === 'sending') return;
     this.submitted.set(true);
     if (this.form.invalid) return;
     this.status.set('sending');

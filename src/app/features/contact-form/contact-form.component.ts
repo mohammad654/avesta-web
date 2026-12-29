@@ -84,6 +84,9 @@ export class ContactFormComponent {
   }
 
   protected async submit(): Promise<void> {
+    // A double click dispatches both clicks before the disabled button has re-rendered, so the
+    // busy state has to be read here, not from the DOM, or one press would send twice.
+    if (this.status() === 'sending') return;
     this.submitted.set(true);
     if (this.form.invalid) {
       this.focus('#contact-errors');
