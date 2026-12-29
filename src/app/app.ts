@@ -1,10 +1,11 @@
-import { DOCUMENT } from '@angular/common';
+import { DOCUMENT, PlatformLocation } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   Injector,
   afterNextRender,
   inject,
+  signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
@@ -31,7 +32,7 @@ import { WhatsappButtonComponent } from './core/layout/whatsapp-button.component
     WhatsappButtonComponent,
   ],
   template: `
-    <a id="top" class="skip-link" href="#main">{{ skipLink }}</a>
+    <a id="top" class="skip-link" [href]="skipHref()">{{ skipLink }}</a>
     <app-utility-bar />
     <app-header />
     <main id="main" tabindex="-1">
@@ -76,9 +77,18 @@ import { WhatsappButtonComponent } from './core/layout/whatsapp-button.component
 })
 export class App {
   protected readonly skipLink = inject(CONTENT_PROVIDER).chrome().microcopy.skipLink;
+  /**
+   * The whole URL of this page plus `#main`, never a bare `#main`: `<base href="/">` resolves a
+   * fragment-only link against the base, so `href="#main"` sent every page but Home to the top of
+   * Home instead of past its menu — the bypass mechanism itself took you off the page (F87).
+   */
+  protected readonly skipHref = signal('#main');
 
   constructor() {
     const doc = inject(DOCUMENT);
+    const location = inject(PlatformLocation);
+    // The address the document was served at: right during prerender and on the first paint.
+    this.skipHref.set(`${location.pathname}${location.search}#main`);
     // The page's language, from its URL. Set before the first render, so the prerendered HTML
     // carries <html lang="nl" dir="ltr"> — not only the hydrated page. `dir` comes from the
     // language table, which is what an RTL language (Arabic, prepared) will need.
@@ -102,6 +112,7 @@ export class App {
         takeUntilDestroyed(),
       )
       .subscribe((e) => {
+        this.skipHref.set(`${e.urlAfterRedirects.split('#')[0]}#main`);
         const page = pagePart(e.urlAfterRedirects);
         const previous = lastPage;
         lastPage = page;

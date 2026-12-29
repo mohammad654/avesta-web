@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { PlatformLocation } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { ContactFormCopy } from '../../core/content/content.models';
 
 export type ContactField = 'name' | 'email' | 'need' | 'message' | 'consent';
@@ -15,7 +16,7 @@ export type ContactField = 'name' | 'email' | 'need' | 'message' | 'consent';
       <ul>
         @for (name of errors(); track name) {
           <li>
-            <a [href]="'#contact-' + name">{{ copy().errors[name] }}</a>
+            <a [href]="here + '#contact-' + name">{{ copy().errors[name] }}</a>
           </li>
         }
       </ul>
@@ -44,4 +45,13 @@ export type ContactField = 'name' | 'email' | 'need' | 'message' | 'consent';
 export class ErrorSummaryComponent {
   readonly errors = input.required<readonly ContactField[]>();
   readonly copy = input.required<ContactFormCopy>();
+  /**
+   * This page's own address in front of the fragment. `<base href="/">` resolves a fragment-only
+   * link against the base, so `href="#contact-name"` left the contact page for Home instead of
+   * moving to the field in error (F87).
+   */
+  protected readonly here = (() => {
+    const location = inject(PlatformLocation);
+    return `${location.pathname}${location.search}`;
+  })();
 }
