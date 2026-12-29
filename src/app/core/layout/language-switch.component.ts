@@ -62,6 +62,12 @@ import { twinUrl } from '../i18n/route-map';
     /* The switch only ever sits on the dark chrome (utility bar, header, footer), so it takes
        that chrome's text colour. The global gold link colour is too dark on navy. */
     .lang-switch__item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      /* WCAG 2.2 target size: the plain NL link is 18 x 19 px (F73). */
+      min-width: 24px;
+      min-height: 24px;
       color: var(--lang-switch-color, var(--color-cream));
     }
     a.lang-switch__item {
