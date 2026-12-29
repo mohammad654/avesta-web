@@ -53,7 +53,12 @@ test('pricing: billing persists in the URL', async ({ page }) => {
 test('pipeline: steps are buttons that show their copy', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/how-it-works');
-  await page.getByRole('button', { name: /Step 6: Score/ }).click();
+  const step = page.getByRole('button', { name: /Step 6: Score/ });
+  // The pipeline is a deferred section that hydrates on viewport: a click on the prerendered
+  // button before the chunk has arrived relies on event replay, which a loaded machine can lose.
+  await step.scrollIntoViewIfNeeded();
+  await expect(step).not.toHaveAttribute('jsaction', /./);
+  await step.click();
   await expect(page.locator('#pipeline-body-5')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Pause' })).toHaveCount(0);
 });

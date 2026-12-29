@@ -200,6 +200,9 @@ for (const lang of LANGS) {
     page,
     request,
   }) => {
+    // Home end to end, then a GET for every call to action on it, then two real clicks: the
+    // slowest test of the suite, and over the default budget when all three browsers run at once.
+    test.slow();
     const watcher = watch(page);
     await page.goto(home);
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
