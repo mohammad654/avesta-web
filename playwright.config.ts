@@ -8,15 +8,16 @@ import { defineConfig, devices } from '@playwright/test';
  */
 const remote = process.env['BASE_URL'];
 /**
- * `npm run e2e:forms` builds a second site in `tmp/form-fixture` whose [FORM_ENDPOINT] is filled
- * in and serves it on 4301, so `tests/e2e/forms-endpoint.spec.ts` can drive a real send against a
- * mocked endpoint with the real CSP. `npm run e2e` is unaffected: without the flag there is no
- * second server and no `forms` project, so the suite can never run against a stale fixture.
+ * `npm run e2e:forms` builds a second site in `tmp/form-fixture` with the Web3Forms access key
+ * blanked and serves it on 4301, so `tests/e2e/forms-no-key.spec.ts` can drive the branch where
+ * the form cannot send, with that build's own CSP. `npm run e2e` is unaffected: without the flag
+ * there is no second server and no `no-key` project, so the suite can never run against a stale
+ * fixture.
  */
 const fixture = join(__dirname, 'tmp/form-fixture/browser');
 const withFixture = !remote && !!process.env['FORM_FIXTURE'] && existsSync(fixture);
-/** Only the `forms` project may run this file: it needs the site that has an endpoint. */
-const FIXTURE_ONLY = ['**/forms-endpoint.spec.ts'];
+/** Only the `no-key` project may run this file: it needs the site built without a key. */
+const FIXTURE_ONLY = ['**/forms-no-key.spec.ts'];
 
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -47,8 +48,8 @@ export default defineConfig({
     ...(withFixture
       ? [
           {
-            name: 'forms',
-            testMatch: /forms-endpoint\.spec\.ts/,
+            name: 'no-key',
+            testMatch: /forms-no-key\.spec\.ts/,
             use: { channel: 'chrome', baseURL: 'http://localhost:4301' },
           },
         ]

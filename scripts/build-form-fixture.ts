@@ -1,11 +1,12 @@
 /**
- * Builds a second copy of the site into `tmp/form-fixture/browser` with [FORM_ENDPOINT] filled
- * in, for `tests/e2e/forms-endpoint.spec.ts`.
+ * Builds a second copy of the site into `tmp/form-fixture/browser` with the Web3Forms access key
+ * blanked back to a placeholder, for `tests/e2e/forms-no-key.spec.ts`.
  *
- * The endpoint is baked into the JavaScript bundle *and* into the `connect-src` and `form-action`
- * of `_headers`, so the only honest way to drive a real send in a browser is to build a site that
- * has one. The host is `.invalid`, which can never resolve: every test in that file mocks it with
- * `page.route`, and nothing can reach a real form service even if a mock were forgotten.
+ * Whether the site can send is decided at build time: the key is baked into the JavaScript bundle
+ * and the service origin into the `connect-src` and `form-action` of `_headers`. So the only
+ * honest way to drive the no-key branch in a browser — the branch the launch bar depends on, where
+ * the form must offer the address instead of pretending to send — is to build a site without one.
+ * Nothing in that build can post anywhere, with or without a mock.
  *
  *   npx tsx scripts/build-form-fixture.ts     (or: npm run e2e:forms)
  *
@@ -16,8 +17,8 @@ import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'no
 import { join } from 'node:path';
 import { ROOT } from './lib/site';
 
-/** Keep in step with `ENDPOINT` in tests/e2e/forms-endpoint.spec.ts. */
-const FIXTURE_ENDPOINT = 'https://forms.test.invalid/avesta';
+/** What an unfilled key looks like in content: the token itself, as site.json ships it. */
+const BLANK_KEY = '[WEB3FORMS_KEY]';
 const OUT = join(ROOT, 'tmp/form-fixture');
 const SITE = join(ROOT, 'content/site.json');
 const BACKUP = join(ROOT, 'tmp/site.json.before-form-fixture');
@@ -41,7 +42,7 @@ for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP'] as const) {
 
 try {
   const site = JSON.parse(readFileSync(SITE, 'utf8')) as { placeholders: Record<string, string> };
-  site.placeholders['FORM_ENDPOINT'] = FIXTURE_ENDPOINT;
+  delete site.placeholders['WEB3FORMS_KEY'];
   writeFileSync(SITE, `${JSON.stringify(site, null, 2)}\n`);
   rmSync(OUT, { recursive: true, force: true });
   execFileSync('npx', ['ng', 'build', '--output-path', OUT], { stdio: 'inherit', cwd: ROOT });
@@ -53,4 +54,4 @@ try {
 } finally {
   restore();
 }
-console.log(`\nForm fixture built in ${OUT}/browser with endpoint ${FIXTURE_ENDPOINT}`);
+console.log(`\nForm fixture built in ${OUT}/browser with the access key left as ${BLANK_KEY}`);

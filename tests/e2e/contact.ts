@@ -7,6 +7,7 @@ export interface ContactCopy {
   needs: { value: string; label: string }[];
   submit: string;
   sending: string;
+  subject: string;
   success: string;
   error: string;
   errorSummary: string;
