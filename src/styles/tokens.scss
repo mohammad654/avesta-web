@@ -4,6 +4,10 @@
 @use 'breakpoints' as *;
 
 :root {
+  // One palette, no theme switch: say so, or a dark operating system paints the form controls,
+  // the scrollbars and Chrome's autofill dark on this cream page (F74).
+  color-scheme: light;
+
   // Colour
   --color-navy: #0e1a33;
   --color-navy-2: #1b2d57;
