@@ -58,6 +58,15 @@
   }
 }
 
+/* Asked for less motion: no sunrise at all, not a 0.01 ms one. The element starts where the
+   animation would have left it, so the hero looks finished rather than mid-rise. */
+@media (prefers-reduced-motion: reduce) {
+  .visual__sun,
+  .visual__sun ::ng-deep svg {
+    animation: none;
+  }
+}
+
 @keyframes sun-fade {
   from {
     opacity: 0;
