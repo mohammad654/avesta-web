@@ -31,7 +31,7 @@ jobs:
       - name: Report when the site is not live yet
         if: env.SITE == ''
         run: echo "::notice::No SITE_URL set, so there is nothing live to check. See go-live/LAUNCH.md."
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: env.SITE != ''
         with:
           fetch-depth: 0 # sitemap lastmod reads git dates
@@ -71,7 +71,7 @@ jobs:
     name: npm audit
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version-file: package.json
