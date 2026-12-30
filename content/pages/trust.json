@@ -37,22 +37,22 @@
         },
         {
           "heading": "We scan ourselves.",
-          "body": "Avesta Proof runs on its own code in CI. We publish our own SBOM and a SECURITY.md. Our own trust statement: [LINK_OWN_TRUST_STATEMENT].",
+          "body": "Avesta Proof runs on its own code in CI. We publish our own SBOM and a SECURITY.md. {?LINK_OWN_TRUST_STATEMENT|Our own trust statement: [LINK_OWN_TRUST_STATEMENT].}",
           "icon": "refresh"
         },
         {
           "heading": "Our roadmap to stronger proof.",
-          "body": "Signed releases · an independent pen test of Avesta Proof · KMS/HSM key support. Status of each: [TRUST_ROADMAP_STATUS]. We list these as plans until they are done.",
+          "body": "Signed releases · an independent pen test of Avesta Proof · KMS/HSM key support.{?TRUST_ROADMAP_STATUS| Status of each: [TRUST_ROADMAP_STATUS].} We list these as plans until they are done.",
           "icon": "flag"
         },
         {
           "heading": "Your data.",
-          "body": "We process only what we need to deliver the service. Client data and findings are kept for [RETENTION_PERIOD] and deleted on request. We sign a data processing agreement on request. Full details in the [Privacy policy](/legal/privacy).",
+          "body": "We process only what we need to deliver the service. Client data and findings are {?RETENTION_PERIOD|kept for [RETENTION_PERIOD] and }deleted on request. We sign a data processing agreement on request. Full details in the [Privacy policy](/legal/privacy).",
           "icon": "file"
         },
         {
           "heading": "Report a vulnerability.",
-          "body": "Found a security issue in Avesta Proof or this website? Email [SECURITY_EMAIL]. We reply within [RESPONSE_DAYS] working days and credit researchers who want credit. See our [disclosure policy](/legal/disclosure) and [/.well-known/security.txt](/.well-known/security.txt).",
+          "body": "Found a security issue in Avesta Proof or this website? Email [SECURITY_EMAIL]. We reply{?RESPONSE_DAYS| within [RESPONSE_DAYS] working days} and credit researchers who want credit. See our [disclosure policy](/legal/disclosure) and [/.well-known/security.txt](/.well-known/security.txt).",
           "icon": "alert"
         },
         {
@@ -65,6 +65,7 @@
         {
           "label": "Download our trust statement",
           "href": "[LINK_OWN_TRUST_STATEMENT]",
+          "requires": "LINK_OWN_TRUST_STATEMENT",
           "variant": "primary"
         },
         { "label": "Read the disclosure policy", "href": "/legal/disclosure", "variant": "ghost" }

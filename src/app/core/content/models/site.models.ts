@@ -52,7 +52,8 @@ export interface SiteContent {
     columns: { heading: string; links: { label: string; href: string }[] }[];
     bottom: string;
     legal: { label: string; href: string }[];
-    social: { label: string; href: string }[];
+    /** `requires`: the link is published only once that URL is filled (no token in the footer). */
+    social: { label: string; href: string; requires?: string }[];
     /** Heading above the language switch; the languages themselves come from `LANGUAGES`. */
     languageLabel: string;
     disclaimer: string;

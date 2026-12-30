@@ -20,6 +20,7 @@
     {
       "kind": "richText",
       "id": "review",
+      "requires": "LEGAL_REVIEW",
       "paragraphs": ["[LEGAL_REVIEW]"]
     },
     {
@@ -76,6 +77,7 @@
     {
       "kind": "richText",
       "id": "s5",
+      "requires": "A11Y_STATEMENT_DATE",
       "heading": "Datum",
       "paragraphs": ["Deze verklaring is voor het laatst nagelopen op [A11Y_STATEMENT_DATE]."]
     }

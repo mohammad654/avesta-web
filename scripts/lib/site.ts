@@ -43,10 +43,17 @@ export function readJson<T>(file: string): T {
 /** Applies the founder's filled values from site.json, like the app does. */
 export function resolveValues(text: string): string {
   const site = readJson<SiteJson>(join(CONTENT, 'site.json'));
-  return text.replace(/\[([A-Z0-9_]+)\]/g, (token, key: string) => {
-    const value = site.placeholders[key]?.trim();
-    return value === '-' ? '' : value || token;
-  });
+  const filled = (key: string): boolean => !!site.placeholders[key]?.trim();
+  return text
+    .replace(
+      /\{([?!])([A-Z0-9_]+)\|([^{}]*)\}/g,
+      (_whole, sign: string, key: string, body: string) =>
+        filled(key) === (sign === '?') ? body : '',
+    )
+    .replace(/\[([A-Z0-9_]+)\]/g, (token, key: string) => {
+      const value = site.placeholders[key]?.trim();
+      return value === '-' ? '' : value || token;
+    });
 }
 
 export function domain(): string {

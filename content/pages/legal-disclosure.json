@@ -19,6 +19,7 @@
     {
       "kind": "richText",
       "id": "review",
+      "requires": "LEGAL_REVIEW",
       "paragraphs": ["[LEGAL_REVIEW]"]
     },
     {
@@ -40,7 +41,7 @@
       "id": "s3",
       "heading": "What we promise",
       "paragraphs": [
-        "We acknowledge your report within [RESPONSE_DAYS] working days and keep you informed until it is fixed.",
+        "We acknowledge your report{?RESPONSE_DAYS| within [RESPONSE_DAYS] working days} and keep you informed until it is fixed.",
         "We take no legal action against good-faith research that follows this policy.",
         "We credit researchers who want credit."
       ]

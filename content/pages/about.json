@@ -28,9 +28,13 @@
     {
       "kind": "richText",
       "id": "name",
-      "heading": "Where the name comes from.",
+      "heading": {
+        "confirm": "NAME_STORY",
+        "yes": "Where the name comes from.",
+        "no": "The mark and the pattern."
+      },
       "paragraphs": [
-        "[NAME_STORY]",
+        "{?NAME_STORY|[NAME_STORY]}",
         "The logo draws on the Kurdish Farenji ({lang:ckb|فەرنجی}) pattern, woven layers and a gold sun."
       ]
     },
@@ -94,7 +98,7 @@
       "id": "founder",
       "heading": "Meet the founder.",
       "name": "Mohammad Ali Shikhi",
-      "role": "Founder [CONFIRM_TITLE]",
+      "role": "Founder{?CONFIRM_TITLE| [CONFIRM_TITLE]}",
       "paragraphs": [
         {
           "confirm": "CONFIRM_EMPLOYER_NAMES",
@@ -104,7 +108,7 @@
         "He trained as an agricultural engineer. Building control software for a hydroponics project is what turned him towards automation, and he has been testing and automating ever since: pytest, Robot Framework, Selenium, Google Test, Docker and modern CI pipelines. He is a Professional Scrum Master (PSM I) and works in Arabic, Kurdish, Dutch, English and Turkish."
       ],
       "quote": "I started Avesta because I kept seeing good teams that could not prove how good they were.",
-      "quoteFlag": "[CONFIRM_QUOTE]",
+      "quoteFlag": "{?CONFIRM_QUOTE|[CONFIRM_QUOTE]}",
       "photo": "[FOUNDER_PHOTO]",
       "photoAlt": "Mohammad Ali Shikhi, founder of Avesta Tech",
       "ctas": [

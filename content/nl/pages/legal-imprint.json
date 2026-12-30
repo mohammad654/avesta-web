@@ -20,6 +20,7 @@
     {
       "kind": "richText",
       "id": "review",
+      "requires": "LEGAL_REVIEW",
       "paragraphs": ["[LEGAL_REVIEW]"]
     },
     {
@@ -27,10 +28,14 @@
       "id": "s1",
       "heading": "Bedrijfsgegevens",
       "paragraphs": [
-        "Avesta Tech, eenmanszaak [CONFIRM_LEGAL_FORM]",
+        { "confirm": "CONFIRM_LEGAL_FORM", "yes": "Avesta Tech, eenmanszaak", "no": "Avesta Tech" },
         "KvK: [KVK_NUMBER]",
-        "Btw: [BTW_NUMBER]",
-        "Adres: [BUSINESS_ADDRESS], Utrecht, Nederland",
+        "{?BTW_NUMBER|Btw: [BTW_NUMBER]}",
+        {
+          "confirm": "BUSINESS_ADDRESS",
+          "yes": "Adres: [BUSINESS_ADDRESS], Utrecht, Nederland",
+          "no": "Adres: op aanvraag beschikbaar. Utrecht, Nederland"
+        },
         "E-mail: [EMAIL]",
         "Telefoon: [PHONE]"
       ]

@@ -29,9 +29,13 @@
     {
       "kind": "richText",
       "id": "name",
-      "heading": "Waar de naam vandaan komt.",
+      "heading": {
+        "confirm": "NAME_STORY",
+        "yes": "Waar de naam vandaan komt.",
+        "no": "Het merkteken en het patroon."
+      },
       "paragraphs": [
-        "[NAME_STORY]",
+        "{?NAME_STORY|[NAME_STORY]}",
         "Het logo verwijst naar het Koerdische Farenji-patroon ({lang:ckb|فەرنجی}), geweven lagen en een gouden zon."
       ]
     },
@@ -95,7 +99,7 @@
       "id": "founder",
       "heading": "Maak kennis met de oprichter.",
       "name": "Mohammad Ali Shikhi",
-      "role": "Oprichter [CONFIRM_TITLE]",
+      "role": "Oprichter{?CONFIRM_TITLE| [CONFIRM_TITLE]}",
       "paragraphs": [
         {
           "confirm": "CONFIRM_EMPLOYER_NAMES",
@@ -105,7 +109,7 @@
         "Hij is opgeleid als agrarisch ingenieur. Het bouwen van besturingssoftware voor een hydrocultuurproject bracht hem bij automatisering, en sindsdien test en automatiseert hij: pytest, Robot Framework, Selenium, Google Test, Docker en moderne CI-pipelines. Hij is Professional Scrum Master (PSM I) en werkt in het Arabisch, Koerdisch, Nederlands, Engels en Turks."
       ],
       "quote": "Ik ben Avesta begonnen omdat ik steeds goede teams zag die niet konden aantonen hoe goed ze waren.",
-      "quoteFlag": "[CONFIRM_QUOTE]",
+      "quoteFlag": "{?CONFIRM_QUOTE|[CONFIRM_QUOTE]}",
       "photo": "[FOUNDER_PHOTO]",
       "photoAlt": "Mohammad Ali Shikhi, oprichter van Avesta Tech",
       "ctas": [

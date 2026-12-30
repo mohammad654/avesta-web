@@ -1,6 +1,6 @@
 {
   "nlReview": "[NL_REVIEW] Dutch pricing labels and plan copy written during the go-live run. Mohammad: confirm the plan names and the wording.",
-  "annualDiscount": "[ANNUAL_DISCOUNT]",
+  "annualDiscount": "{?ANNUAL_DISCOUNT|[ANNUAL_DISCOUNT]}",
   "businessThreshold": 3,
   "thresholdFlag": "[CONFIRM_THRESHOLD]",
   "plans": [

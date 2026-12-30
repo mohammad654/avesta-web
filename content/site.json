@@ -254,7 +254,7 @@
         ]
       }
     ],
-    "bottom": "© 2026 Avesta Tech · KvK [KVK_NUMBER] · BTW [BTW_NUMBER] · Utrecht, the Netherlands",
+    "bottom": "© 2026 Avesta Tech · KvK [KVK_NUMBER]{?BTW_NUMBER| · BTW [BTW_NUMBER]} · Utrecht, the Netherlands",
     "legal": [
       {
         "label": "Privacy",
@@ -280,11 +280,13 @@
     "social": [
       {
         "label": "LinkedIn",
-        "href": "[LINKEDIN_URL]"
+        "href": "[LINKEDIN_URL]",
+        "requires": "LINKEDIN_URL"
       },
       {
         "label": "GitHub",
-        "href": "[GITHUB_URL]"
+        "href": "[GITHUB_URL]",
+        "requires": "GITHUB_URL"
       }
     ],
     "languageLabel": "Language",
@@ -300,7 +302,7 @@
     "copy": "Copy",
     "copied": "Copied",
     "copyLabel": "Copy command",
-    "comingSoon": "Coming [ROADMAP_DATE]",
+    "comingSoon": "Coming {?ROADMAP_DATE|[ROADMAP_DATE]}{!ROADMAP_DATE|soon}",
     "loading": "Loading…",
     "homeLogoAlt": "Avesta Tech home",
     "breadcrumbHome": "Home",

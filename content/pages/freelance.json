@@ -18,9 +18,9 @@
       "sub": "Hire Avesta Tech's founder for test automation and Python engineering, for a sprint or for months. On site in the Netherlands or remote.",
       "ctas": [
         { "label": "Check availability", "href": "/contact?topic=freelance", "variant": "primary" },
-        { "label": "Download CV", "href": "[CV_PDF]", "variant": "ghost" }
+        { "label": "Download CV", "href": "[CV_PDF]", "requires": "CV_PDF", "variant": "ghost" }
       ],
-      "meta": "Available from [AVAILABLE_FROM] · [DAYS_PER_WEEK] days a week · Rate [HOURLY_RATE] excl. BTW · CV: [CV_PDF]"
+      "meta": "{?AVAILABLE_FROM|Available from [AVAILABLE_FROM] · }{?DAYS_PER_WEEK|[DAYS_PER_WEEK] days a week · }{?HOURLY_RATE|Rate [HOURLY_RATE] excl. BTW · }{?CV_PDF|CV: [CV_PDF]}"
     },
     {
       "kind": "featureGrid",
@@ -30,7 +30,7 @@
       "items": [
         {
           "title": "Test automation",
-          "body": "pytest, Robot Framework, Selenium, Playwright [CONFIRM_PLAYWRIGHT], JUnit, Google Test, Postman. From zero to a suite your team trusts.",
+          "body": "pytest, Robot Framework, Selenium, Playwright{?CONFIRM_PLAYWRIGHT| [CONFIRM_PLAYWRIGHT]}, JUnit, Google Test, Postman. From zero to a suite your team trusts.",
           "icon": "check"
         },
         {
@@ -70,7 +70,7 @@
       "id": "how-i-work",
       "heading": "How I work.",
       "paragraphs": [
-        "Clear deliverables, agreed up front. Short written updates. I bring my own equipment and tools, and I work with more than one client, as an independent business should. Model agreement (modelovereenkomst) available on request [CONFIRM_MODEL_AGREEMENT]."
+        "Clear deliverables, agreed up front. Short written updates. I bring my own equipment and tools, and I work with more than one client, as an independent business should. Model agreement (modelovereenkomst) available on request{?CONFIRM_MODEL_AGREEMENT| [CONFIRM_MODEL_AGREEMENT]}."
       ]
     },
     {

@@ -78,10 +78,11 @@
     "consent": "Ga akkoord met de privacynotitie, dan kunnen we je antwoorden."
   },
   "side": {
-    "heading": "Liever zelf een tijd kiezen?",
+    "heading": "{?BOOKING_URL|Liever zelf een tijd kiezen?}{!BOOKING_URL|Liever direct contact?}",
     "book": {
       "label": "Plan een gesprek",
       "href": "[BOOKING_URL]",
+      "requires": "BOOKING_URL",
       "variant": "primary"
     },
     "details": [

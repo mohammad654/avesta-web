@@ -215,7 +215,7 @@
         "One short call",
         "A monthly quality report"
       ],
-      "deliverablesNote": "Cancel with one month's notice [CONFIRM_NOTICE_PERIOD].",
+      "deliverablesNote": "Cancel with one month's notice{?CONFIRM_NOTICE_PERIOD| [CONFIRM_NOTICE_PERIOD]}.",
       "steps": [
         {
           "day": "Weekly",
@@ -321,7 +321,7 @@
       "deliverables": [
         "A test set of realistic questions in your customers' languages",
         "Scored answers for accuracy, safety and data leakage",
-        "Native-speaker review of Dutch, Arabic and Turkish cases [CONFIRM_LANGUAGE_REVIEWERS]",
+        "Native-speaker review of Dutch, Arabic and Turkish cases{?CONFIRM_LANGUAGE_REVIEWERS| [CONFIRM_LANGUAGE_REVIEWERS]}",
         "A report on risks",
         "A test set you can re-run on every release"
       ],

@@ -1,5 +1,5 @@
 {
-  "annualDiscount": "[ANNUAL_DISCOUNT]",
+  "annualDiscount": "{?ANNUAL_DISCOUNT|[ANNUAL_DISCOUNT]}",
   "businessThreshold": 3,
   "thresholdFlag": "[CONFIRM_THRESHOLD]",
   "plans": [

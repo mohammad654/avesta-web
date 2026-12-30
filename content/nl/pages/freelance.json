@@ -23,9 +23,9 @@
           "href": "/nl/contact?topic=freelance",
           "variant": "primary"
         },
-        { "label": "Download cv", "href": "[CV_PDF]", "variant": "ghost" }
+        { "label": "Download cv", "href": "[CV_PDF]", "requires": "CV_PDF", "variant": "ghost" }
       ],
-      "meta": "Beschikbaar vanaf [AVAILABLE_FROM] · [DAYS_PER_WEEK] dagen per week · Tarief [HOURLY_RATE] excl. btw · Cv: [CV_PDF]"
+      "meta": "{?AVAILABLE_FROM|Beschikbaar vanaf [AVAILABLE_FROM] · }{?DAYS_PER_WEEK|[DAYS_PER_WEEK] dagen per week · }{?HOURLY_RATE|Tarief [HOURLY_RATE] excl. btw · }{?CV_PDF|Cv: [CV_PDF]}"
     },
     {
       "kind": "featureGrid",
@@ -35,7 +35,7 @@
       "items": [
         {
           "title": "Testautomatisering",
-          "body": "pytest, Robot Framework, Selenium, Playwright [CONFIRM_PLAYWRIGHT], JUnit, Google Test, Postman. Van nul naar een suite waar je team op vertrouwt.",
+          "body": "pytest, Robot Framework, Selenium, Playwright{?CONFIRM_PLAYWRIGHT| [CONFIRM_PLAYWRIGHT]}, JUnit, Google Test, Postman. Van nul naar een suite waar je team op vertrouwt.",
           "icon": "check"
         },
         {
@@ -75,7 +75,7 @@
       "id": "how-i-work",
       "heading": "Hoe ik werk.",
       "paragraphs": [
-        "Heldere resultaten, vooraf afgesproken. Korte schriftelijke updates. Ik werk met eigen apparatuur en eigen tools, en ik werk voor meer dan één opdrachtgever, zoals het een zelfstandig bedrijf betaamt. Een modelovereenkomst is op verzoek beschikbaar [CONFIRM_MODEL_AGREEMENT]."
+        "Heldere resultaten, vooraf afgesproken. Korte schriftelijke updates. Ik werk met eigen apparatuur en eigen tools, en ik werk voor meer dan één opdrachtgever, zoals het een zelfstandig bedrijf betaamt. Een modelovereenkomst is op verzoek beschikbaar{?CONFIRM_MODEL_AGREEMENT| [CONFIRM_MODEL_AGREEMENT]}."
       ]
     },
     {

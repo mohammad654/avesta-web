@@ -20,6 +20,7 @@
     {
       "kind": "richText",
       "id": "review",
+      "requires": "LEGAL_REVIEW",
       "paragraphs": ["[LEGAL_REVIEW]"]
     },
     {
@@ -41,6 +42,7 @@
     {
       "kind": "richText",
       "id": "s3",
+      "requires": "PAYMENT_TERMS",
       "heading": "Betaling",
       "paragraphs": ["Betalingstermijn: [PAYMENT_TERMS]."]
     },
@@ -79,6 +81,7 @@
     {
       "kind": "richText",
       "id": "s8",
+      "requires": "LIABILITY_CAP",
       "heading": "Aansprakelijkheid",
       "paragraphs": [
         "Onze aansprakelijkheid is beperkt tot [LIABILITY_CAP], behalve bij opzet of grove schuld."
@@ -89,7 +92,7 @@
       "id": "s9",
       "heading": "Toepasselijk recht",
       "paragraphs": [
-        "Nederlands recht is van toepassing. Geschillen gaan naar de bevoegde rechter in Utrecht [CONFIRM_FORUM]."
+        "Nederlands recht is van toepassing. Geschillen gaan naar de bevoegde rechter in Utrecht{?CONFIRM_FORUM| [CONFIRM_FORUM]}."
       ]
     }
   ]

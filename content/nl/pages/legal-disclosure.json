@@ -20,6 +20,7 @@
     {
       "kind": "richText",
       "id": "review",
+      "requires": "LEGAL_REVIEW",
       "paragraphs": ["[LEGAL_REVIEW]"]
     },
     {
@@ -41,7 +42,7 @@
       "id": "s3",
       "heading": "Wat wij beloven",
       "paragraphs": [
-        "We bevestigen je melding binnen [RESPONSE_DAYS] werkdagen en houden je op de hoogte tot het is opgelost.",
+        "We bevestigen je melding{?RESPONSE_DAYS| binnen [RESPONSE_DAYS] werkdagen} en houden je op de hoogte tot het is opgelost.",
         "We ondernemen geen juridische stappen tegen onderzoek te goeder trouw dat dit beleid volgt.",
         "We noemen onderzoekers die genoemd willen worden."
       ]

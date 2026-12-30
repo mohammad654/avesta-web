@@ -39,7 +39,10 @@ export class PricingComponent {
   protected readonly billing = signal<Billing>('monthly');
   protected readonly view = signal<string>('plans');
   protected readonly team = this.pricing.plans.find((p) => p.id === 'team');
-  protected readonly save = fill(this.labels.save, { discount: this.pricing.annualDiscount });
+  /** "Save 2 months": the badge is published only once the discount itself is filled in. */
+  protected readonly save = this.pricing.annualDiscount
+    ? fill(this.labels.save, { discount: this.pricing.annualDiscount })
+    : '';
   protected readonly tabs = [
     { id: 'plans', label: this.labels.plansTab },
     { id: 'services', label: this.labels.servicesTab },

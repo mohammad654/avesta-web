@@ -8,6 +8,11 @@ interface SectionBase {
   /** Stable id; used for the heading id and aria-labelledby. */
   id: string;
   tone?: Tone;
+  /**
+   * Placeholder key the whole section waits for. While it is open the section is published
+   * nowhere — heading included — so a page never shows an empty block or a raw token.
+   */
+  requires?: string;
 }
 
 interface GridItem {

@@ -19,6 +19,7 @@
     {
       "kind": "richText",
       "id": "review",
+      "requires": "LEGAL_REVIEW",
       "paragraphs": ["[LEGAL_REVIEW]"]
     },
     {
@@ -75,6 +76,7 @@
     {
       "kind": "richText",
       "id": "s5",
+      "requires": "A11Y_STATEMENT_DATE",
       "heading": "Date",
       "paragraphs": ["This statement was last reviewed on [A11Y_STATEMENT_DATE]."]
     }

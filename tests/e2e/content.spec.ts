@@ -152,16 +152,46 @@ test('every link and call to action points at a published page', () => {
   expect([...new Set(broken)], 'links to pages that are not published').toEqual([]);
 });
 
+/**
+ * The confirmed details are on every page; the BTW number is the one Dutch detail the founder has
+ * not sent yet, so its segment is published if and only if `BTW_NUMBER` holds a value — the day he
+ * pastes it in `site.json` this test fails until the footer and the imprint both show it again.
+ */
 test('the imprint page and the footer carry the Dutch business details', () => {
   const imprint = pages().get('/legal/imprint') ?? '';
-  for (const label of ['KvK', 'BTW', 'Utrecht', 'Avesta Tech']) {
+  const btw = (site.placeholders['BTW_NUMBER'] ?? '').trim();
+  for (const label of ['KvK', 'Utrecht', 'Avesta Tech']) {
     expect(imprint, `imprint without ${label}`).toContain(label);
   }
   const home = readFileSync(join(DIST, 'index.html'), 'utf8');
   const footer = visibleText(home.slice(home.lastIndexOf('<footer')));
-  for (const label of ['KvK', 'BTW', 'Utrecht, the Netherlands']) {
+  for (const label of ['KvK', 'Utrecht, the Netherlands']) {
     expect(footer, `footer without ${label}`).toContain(label);
   }
+  for (const [where, text] of [
+    ['imprint', imprint],
+    ['footer', footer],
+  ] as const) {
+    expect(text.includes(`BTW ${btw}`) || text.includes(`BTW: ${btw}`), `BTW in the ${where}`).toBe(
+      btw !== '',
+    );
+  }
+});
+
+/**
+ * The last gate before a visitor sees one: no `[TOKEN]`, and no unresolved `{?KEY|…}` fragment,
+ * may reach the text of any published page in any language. An open value hides its fragment or
+ * its whole section instead (`resolvePlaceholders`); a token in the rendered text means a page is
+ * asking the visitor to fill in the founder's data.
+ */
+test('no placeholder reaches the rendered text of any page, in both languages', () => {
+  const found: string[] = [];
+  for (const [path, text] of pages()) {
+    for (const token of new Set(text.match(/\[[A-Z0-9_]+\]|\{[?!][A-Z0-9_]+\|/g) ?? [])) {
+      found.push(`${path}: ${token}`);
+    }
+  }
+  expect(found, 'placeholders in the rendered text').toEqual([]);
 });
 
 test('the JSON-LD of every page is valid and free of placeholders', () => {

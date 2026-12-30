@@ -19,6 +19,7 @@
     {
       "kind": "richText",
       "id": "review",
+      "requires": "LEGAL_REVIEW",
       "paragraphs": ["[LEGAL_REVIEW]"]
     },
     {
@@ -40,6 +41,7 @@
     {
       "kind": "richText",
       "id": "s3",
+      "requires": "PAYMENT_TERMS",
       "heading": "Payment",
       "paragraphs": ["Payment terms: [PAYMENT_TERMS]."]
     },
@@ -78,6 +80,7 @@
     {
       "kind": "richText",
       "id": "s8",
+      "requires": "LIABILITY_CAP",
       "heading": "Liability",
       "paragraphs": [
         "Our liability is limited to [LIABILITY_CAP], except in the case of intent or gross negligence."
@@ -88,7 +91,7 @@
       "id": "s9",
       "heading": "Governing law",
       "paragraphs": [
-        "Dutch law applies. Disputes go to the competent court in Utrecht [CONFIRM_FORUM]."
+        "Dutch law applies. Disputes go to the competent court in Utrecht{?CONFIRM_FORUM| [CONFIRM_FORUM]}."
       ]
     }
   ]

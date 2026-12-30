@@ -22,6 +22,8 @@ export interface Cta {
   href: string;
   variant: 'primary' | 'ghost' | 'link';
   ariaLabel?: string;
+  /** Placeholder key this button waits for: unfilled, the button is not published at all. */
+  requires?: string;
 }
 
 export interface HasSeo {

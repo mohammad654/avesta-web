@@ -13,7 +13,7 @@
       "id": "hero",
       "tone": "navy",
       "heading": "Let's talk about your product.",
-      "sub": "Tell us what you build and what you need to prove. You will hear back within one working day [CONFIRM_RESPONSE_TIME].",
+      "sub": "Tell us what you build and what you need to prove. You will hear back within one working day{?CONFIRM_RESPONSE_TIME| [CONFIRM_RESPONSE_TIME]}.",
       "ctas": []
     },
     { "kind": "feature", "id": "form", "feature": "contactForm" }

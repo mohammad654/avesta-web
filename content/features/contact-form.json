@@ -77,10 +77,11 @@
     "consent": "Please accept the privacy note so we can reply."
   },
   "side": {
-    "heading": "Prefer to pick a time?",
+    "heading": "{?BOOKING_URL|Prefer to pick a time?}{!BOOKING_URL|Prefer to reach us directly?}",
     "book": {
       "label": "Book a call",
       "href": "[BOOKING_URL]",
+      "requires": "BOOKING_URL",
       "variant": "primary"
     },
     "details": [

@@ -73,6 +73,12 @@ const openObj = (fields: Readonly<Record<string, Schema | Field>>): Schema => ({
 });
 const opt = (schema: Schema): Field => ({ schema, optional: true });
 
+/**
+ * `requires`: the placeholder key an item waits for; until it is filled the item is published
+ * nowhere (`resolvePlaceholders` drops it), so no list shows a token or an empty entry.
+ */
+const requires = opt(str);
+
 // --- shared shapes --------------------------------------------------------------------------
 
 const cta = obj({
@@ -80,6 +86,7 @@ const cta = obj({
   href: str,
   variant: enumOf('primary', 'ghost', 'link'),
   ariaLabel: opt(str),
+  requires,
 });
 
 const seo = obj({
@@ -114,7 +121,7 @@ const pairMedia = variant('kind', {
   }),
 });
 
-const sectionBase = { id: str, tone: opt(enumOf('light', 'navy', 'quiet')) };
+const sectionBase = { id: str, tone: opt(enumOf('light', 'navy', 'quiet')), requires };
 
 /** One entry per member of the `Section` union in `models/section.models.ts`. */
 export const SECTION_SCHEMAS: Readonly<Record<string, Schema>> = {
@@ -426,7 +433,7 @@ const CHROME_FIELDS: Readonly<Record<string, Schema>> = {
     columns: arr(obj({ heading: str, links: arr(obj({ label: str, href: str }), 1) }), 1),
     bottom: str,
     legal: arr(obj({ label: str, href: str }), 1),
-    social: arr(obj({ label: str, href: str })),
+    social: arr(obj({ label: str, href: str, requires: opt(str) })),
     languageLabel: str,
     disclaimer: str,
     backToTop: str,

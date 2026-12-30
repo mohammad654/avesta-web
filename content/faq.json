@@ -63,7 +63,7 @@
     {
       "id": "P5",
       "question": "Can I cancel?",
-      "answer": "Monthly plans can be cancelled with [NOTICE_PERIOD] notice. Your reports and ledger stay yours; they are files you own."
+      "answer": "{?NOTICE_PERIOD|Monthly plans can be cancelled with [NOTICE_PERIOD] notice. }Your reports and ledger stay yours; they are files you own."
     },
     {
       "id": "C1",

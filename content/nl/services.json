@@ -216,7 +216,7 @@
         "Eén kort gesprek",
         "Een maandelijks kwaliteitsrapport"
       ],
-      "deliverablesNote": "Opzeggen kan met een maand opzegtermijn [CONFIRM_NOTICE_PERIOD].",
+      "deliverablesNote": "Opzeggen kan met een maand opzegtermijn{?CONFIRM_NOTICE_PERIOD| [CONFIRM_NOTICE_PERIOD]}.",
       "steps": [
         {
           "day": "Wekelijks",
@@ -322,7 +322,7 @@
       "deliverables": [
         "Een testset met realistische vragen in de talen van je klanten",
         "Antwoorden beoordeeld op juistheid, veiligheid en het lekken van gegevens",
-        "Beoordeling door moedertaalsprekers van de Nederlandse, Arabische en Turkse gevallen [CONFIRM_LANGUAGE_REVIEWERS]",
+        "Beoordeling door moedertaalsprekers van de Nederlandse, Arabische en Turkse gevallen{?CONFIRM_LANGUAGE_REVIEWERS| [CONFIRM_LANGUAGE_REVIEWERS]}",
         "Een rapport over de risico's",
         "Een testset die je bij elke release opnieuw kunt draaien"
       ],

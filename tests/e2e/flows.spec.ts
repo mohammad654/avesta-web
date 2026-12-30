@@ -521,13 +521,18 @@ for (const lang of LANGS) {
       .find((item) => /cv/i.test(item.href) || /cv/i.test(item.label));
     expect(cta, 'the freelance page offers a CV').toBeTruthy();
     if (cta!.href.startsWith('[')) {
-      // The CV file itself is a placeholder the founder still has to supply, so the control must
-      // say so rather than link nowhere (go-live F48).
+      // The CV file itself is a placeholder the founder still has to supply. The button waits for
+      // it (`requires`), so it is not published at all: no dead link, and no token for a visitor to
+      // read where a disabled control used to stand (go-live F48, F115).
+      await expect(page.locator(`a[href="${cta!.href}"]`), 'a dead CV link').toHaveCount(0);
       await expect(
         page.locator('[aria-disabled="true"]').filter({ hasText: cta!.label }),
-        'an unfilled CV link is a disabled control, not a dead link',
-      ).toHaveCount(1);
-      await expect(page.locator(`a[href="${cta!.href}"]`)).toHaveCount(0);
+        'an unfilled CV link is not published at all, not even as a disabled control',
+      ).toHaveCount(0);
+      await expect(
+        page.getByRole('link', { name: cta!.label }),
+        'an unfilled CV link is not published at all',
+      ).toHaveCount(0);
     } else {
       const file = await request.get(cta!.href);
       expect(file.status(), cta!.href).toBe(200);

@@ -14,7 +14,7 @@
       "id": "hero",
       "tone": "navy",
       "heading": "Laten we het over je product hebben.",
-      "sub": "Vertel ons wat je bouwt en wat je moet kunnen aantonen. Je hoort binnen één werkdag van ons [CONFIRM_RESPONSE_TIME].",
+      "sub": "Vertel ons wat je bouwt en wat je moet kunnen aantonen. Je hoort binnen één werkdag van ons{?CONFIRM_RESPONSE_TIME| [CONFIRM_RESPONSE_TIME]}.",
       "ctas": []
     },
     { "kind": "feature", "id": "form", "feature": "contactForm" }

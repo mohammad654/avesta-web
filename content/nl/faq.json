@@ -64,7 +64,7 @@
     {
       "id": "P5",
       "question": "Kan ik opzeggen?",
-      "answer": "Maandpakketten kun je opzeggen met [NOTICE_PERIOD] opzegtermijn. Je rapporten en je ledger blijven van jou; het zijn bestanden die je zelf bezit."
+      "answer": "{?NOTICE_PERIOD|Maandpakketten kun je opzeggen met [NOTICE_PERIOD] opzegtermijn. }Je rapporten en je ledger blijven van jou; het zijn bestanden die je zelf bezit."
     },
     {
       "id": "C1",

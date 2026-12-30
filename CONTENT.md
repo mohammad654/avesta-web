@@ -33,7 +33,7 @@ token such as `[KVK_NUMBER]`, and its real value is filled in **one** place:
 ```jsonc
 "placeholders": {
   "KVK_NUMBER": "42249968",
-  "BTW_NUMBER": "[BTW_NUMBER]"   // still open: the token renders on the page
+  "BTW_NUMBER": ""               // still open: everything that needs it stays hidden
 }
 ```
 
@@ -41,6 +41,23 @@ token such as `[KVK_NUMBER]`, and its real value is filled in **one** place:
 - `STRICT_PLACEHOLDERS=true npm run build` refuses to build while any is open. Use it for the
   launch build once the list is empty.
 - Never replace a token with a guess. An empty page section is better than an invented fact.
+
+**A bare token must never reach a live page.** Copy written around an open value says so in one of
+two ways, and both come back by themselves the moment the value is filled in `site.json`:
+
+```jsonc
+// 1. An optional fragment: published only while the key has a value ({! …} is the opposite).
+"bottom": "© 2026 Avesta Tech · KvK [KVK_NUMBER]{?BTW_NUMBER| · BTW [BTW_NUMBER]} · Utrecht"
+
+// 2. `requires`: this whole section, card, button or link waits for that key.
+{ "kind": "richText", "id": "s3", "requires": "PAYMENT_TERMS", "paragraphs": ["Payment terms: [PAYMENT_TERMS]."] }
+```
+
+`resolvePlaceholders` drops the fragment, tidies what it leaves (a double space, a space before a
+full stop, a middot with nothing beside it), and drops a list entry it has emptied, so a hidden
+value never leaves an empty heading, a dangling `·` or a bare bullet. `tests/e2e/content.spec.ts`
+fails the build's test run if any `[TOKEN]` reaches the rendered text of any page, in either
+language.
 
 **Confirm gates.** Copy that may only be published once Mohammad agrees is written as a small
 object, and the build picks the branch:

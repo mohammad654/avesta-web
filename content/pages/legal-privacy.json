@@ -19,6 +19,7 @@
     {
       "kind": "richText",
       "id": "review",
+      "requires": "LEGAL_REVIEW",
       "paragraphs": ["[LEGAL_REVIEW]"]
     },
     {
@@ -26,7 +27,7 @@
       "id": "s1",
       "heading": "Who is responsible",
       "paragraphs": [
-        "The controller is Avesta Tech, KvK [KVK_NUMBER], [BUSINESS_ADDRESS], Utrecht, the Netherlands. Email: [EMAIL]."
+        "The controller is Avesta Tech, KvK [KVK_NUMBER], {?BUSINESS_ADDRESS|[BUSINESS_ADDRESS], }Utrecht, the Netherlands. Email: [EMAIL]."
       ]
     },
     {
@@ -36,7 +37,7 @@
       "paragraphs": [
         "Contact form: your name, work email, company (optional), the service you are interested in and your message.",
         "CRA readiness checker: your answers stay in your browser. We receive them only if you choose \"Email me this result\"; then we receive your email address and your answers.",
-        "Booking a call: the details you enter in our booking tool ([BOOKING_URL]).",
+        "{?BOOKING_URL|Booking a call: the details you enter in our booking tool ([BOOKING_URL]).}",
         "Analytics: this website uses no analytics, no advertising network and no tracking cookies. Analytics tool in use: [ANALYTICS_TOOL]."
       ]
     },
@@ -55,7 +56,7 @@
       "id": "s4",
       "heading": "How long we keep it",
       "paragraphs": [
-        "Enquiries that do not lead to work, and client data and findings: [RETENTION_PERIOD], unless you ask us to delete them earlier. Invoices and administration: as long as Dutch tax law requires."
+        "{?RETENTION_PERIOD|Enquiries that do not lead to work, and client data and findings: [RETENTION_PERIOD], unless you ask us to delete them earlier. }Invoices and administration: as long as Dutch tax law requires."
       ]
     },
     {
@@ -64,7 +65,7 @@
       "heading": "Processors",
       "paragraphs": [
         "Two parties are involved in running this website. The contact forms post to Web3Forms (api.web3forms.com), which forwards your message to us by email. The pages are served by [HOSTING_PROVIDER], which processes what any web server sees about a request, such as your IP address. We use no analytics tool, no advertising network and no tag manager.",
-        "We use these processors, each under a data processing agreement: [PROCESSORS_LIST]."
+        "{?PROCESSORS_LIST|We use these processors, each under a data processing agreement: [PROCESSORS_LIST].}"
       ]
     },
     {
