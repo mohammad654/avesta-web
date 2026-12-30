@@ -140,14 +140,21 @@ for (const path of ['/', '/pricing', '/nl/services/quality-scan']) {
     // 2.4.11: the link is useless if the sticky header is painted over it.
     const box = (await skip.boundingBox())!;
     expect(box.y).toBeGreaterThanOrEqual(0);
-    expect(
-      await skip.evaluate((el) => {
-        const r = el.getBoundingClientRect();
-        const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-        return !!hit && (hit === el || el.contains(hit));
-      }),
-      'the focused skip link is the topmost thing where it sits',
-    ).toBe(true);
+    // Asked until it settles, not once: while the page is still hydrating, hit-testing that point
+    // can answer `html` on any of these paths — the geometry is already right, the renderer is not
+    // done. Reading it once made which path failed a coin toss (F113). The predicate is unchanged,
+    // so a link that really is covered never settles and the check still fails.
+    await expect
+      .poll(
+        () =>
+          skip.evaluate((el) => {
+            const r = el.getBoundingClientRect();
+            const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+            return !!hit && (hit === el || el.contains(hit));
+          }),
+        { message: 'the focused skip link is the topmost thing where it sits' },
+      )
+      .toBe(true);
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(new RegExp(`${path}#main$`));
     await expect(page.locator('#main')).toBeFocused();
