@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+**Read PROJECT.md first.**
+
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 Avesta Tech company website. It is front end only: Angular 22 (standalone, zoneless, signals, OnPush), and every route is prerendered to static HTML (`outputMode: "static"`) with incremental hydration. Comments like "brief 8.2" refer to sections of the _Avesta Tech website build brief v1.0_ (`../avesta-tech-website-brief.pdf`). Full architecture: `docs/ARCHITECTURE.md`. Open founder inputs: `docs/OWNER-REVIEW.md`.
