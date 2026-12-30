@@ -58,7 +58,7 @@ jobs:
       # The branch where the form has no key needs its own build, so it is its own step.
       - run: npm run e2e:forms
       - run: npm run lighthouse
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: reports
@@ -74,7 +74,7 @@ jobs:
         run: npx tsx scripts/build-sitemap.ts && npx tsx scripts/build-headers.ts
         env:
           STAGING: '1'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: site
           path: dist/avesta-web/browser
