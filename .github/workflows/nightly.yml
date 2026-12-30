@@ -35,7 +35,7 @@ jobs:
         if: env.SITE != ''
         with:
           fetch-depth: 0 # sitemap lastmod reads git dates
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: env.SITE != ''
         with:
           node-version-file: package.json
@@ -72,7 +72,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: package.json
           cache: npm
