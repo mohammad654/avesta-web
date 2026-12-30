@@ -1,0 +1,48 @@
+{
+  "id": "services",
+  "nlReview": "[NL_REVIEW] Dutch services page written during the go-live run. Mohammad: confirm the wording.",
+  "seo": {
+    "title": "Softwaretesten en kwaliteit: diensten | Avesta Tech",
+    "description": "CRA-readinessscans, audits op codekwaliteit, testautomatisering, toegankelijkheidsaudits en het testen van AI-chatbots, voor een vaste prijs.",
+    "path": "/nl/services",
+    "breadcrumb": "Diensten",
+    "priority": 0.9
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "Engineering-diensten met een vaste scope en een vaste prijs.",
+      "sub": "Elke dienst eindigt in iets waar je mee verder kunt: een rapport, een testsuite, een lijst met oplossingen, een werkende pipeline. Je kent de prijs en de opleverdatum voordat we beginnen.",
+      "ctas": [
+        {
+          "label": "Plan een gesprek van 20 minuten",
+          "href": "/nl/contact?topic=call",
+          "variant": "primary"
+        }
+      ]
+    },
+    { "kind": "services", "id": "services", "heading": "Diensten", "layout": "cards" },
+    {
+      "kind": "ctaBand",
+      "id": "cta",
+      "tone": "navy",
+      "heading": "Begin met een CRA-readinessscan.",
+      "body": "Eén scan, één concept technisch dossier, één uur met een engineer die je langs de gaten loopt. Vaste prijs, binnen een paar dagen klaar.",
+      "ctas": [
+        {
+          "label": "Plan een readinessscan",
+          "href": "/nl/contact?topic=cra-scan",
+          "variant": "primary"
+        },
+        {
+          "label": "Probeer eerst de gratis check",
+          "href": "/nl/cra-readiness",
+          "variant": "ghost"
+        },
+        { "label": "Ontdek Avesta Proof", "href": "/nl/product", "variant": "link" }
+      ]
+    }
+  ]
+}

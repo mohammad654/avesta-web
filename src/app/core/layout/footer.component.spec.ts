@@ -3,7 +3,7 @@ import { testProviders, text } from '../../testing/test-providers';
 import { FooterComponent } from './footer.component';
 
 describe('FooterComponent (brief 2.3)', () => {
-  it('renders the columns, legal bar, disclaimer and the disabled Dutch switch', async () => {
+  it('renders the columns, legal bar, disclaimer and the language switch', async () => {
     TestBed.configureTestingModule({ providers: testProviders() });
     const fixture = TestBed.createComponent(FooterComponent);
     await fixture.whenStable();
@@ -17,7 +17,11 @@ describe('FooterComponent (brief 2.3)', () => {
     );
     expect(text(el)).toContain('© 2026 Avesta Tech · KvK [KVK_NUMBER]');
     expect(el.querySelector('a[href="[LINKEDIN_URL]"]')).toBeNull();
-    expect(text(el.querySelector('.footer__lang--off'))).toBe('Nederlands (coming soon)');
+    // The language switch is a real link to the twin page, named in its own language.
+    const dutch = el.querySelector<HTMLAnchorElement>('a.lang-switch__item[hreflang="nl"]')!;
+    expect(text(dutch)).toBe('Nederlands');
+    expect(dutch.getAttribute('href')).toBe('/nl/');
+    expect(text(el.querySelector('.lang-switch__item.is-current'))).toBe('English');
     expect(el.querySelector('a[href="/legal/disclosure"]')).not.toBeNull();
   });
 

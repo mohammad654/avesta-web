@@ -1,6 +1,6 @@
 import { Cta } from './seo.models';
 
-export interface NavItem {
+interface NavItem {
   label: string;
   href: string;
   children?: { label: string; href: string }[];
@@ -16,6 +16,8 @@ export interface SiteSettings {
   securityEmail: string;
   bookingUrl: string;
   formEndpoint: string;
+  /** Web3Forms access key. Public by design (it sits in the front end), filled by the founder. */
+  formKey: string;
   social: { linkedin: string; github: string; founderLinkedin: string };
   domain: string;
   foundingDate: string;
@@ -25,9 +27,17 @@ export interface SiteSettings {
 
 export interface SiteContent {
   settings: SiteSettings;
+  /** The JSON-LD strings that depend on the language (phase schema). */
+  schema: {
+    organizationDescription: string;
+    founderJobTitle: string;
+    founderLocation: string;
+  };
   /** Fill values here; "" means still open. Keys match the [KEY] tokens in all content. */
   placeholders: Record<string, string>;
   utilityBar: { label: string; emailLabel: string; location: string };
+  /** Floating WhatsApp button; the number is `settings.phone`. `message` pre-fills the chat. */
+  whatsapp: { label: string; newTabHint: string; message: string };
   nav: {
     items: NavItem[];
     ctas: Cta[];
@@ -42,9 +52,9 @@ export interface SiteContent {
     columns: { heading: string; links: { label: string; href: string }[] }[];
     bottom: string;
     legal: { label: string; href: string }[];
-    social: { label: string; href: string }[];
-    /** `short` is the visible code (EN/NL); `lang` the BCP 47 tag for the label. */
-    languages: { label: string; active: boolean; short: string; lang: string }[];
+    /** `requires`: the link is published only once that URL is filled (no token in the footer). */
+    social: { label: string; href: string; requires?: string }[];
+    /** Heading above the language switch; the languages themselves come from `LANGUAGES`. */
     languageLabel: string;
     disclaimer: string;
     backToTop: string;

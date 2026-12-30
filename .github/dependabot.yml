@@ -1,0 +1,43 @@
+# Dependabot keeps the lockfile patched (go-live phase `security`). Weekly, not daily: this is a
+# static site with one runtime dependency tree, and a smaller stream of pull requests is a stream
+# that gets read. Angular's packages move as one release train, so they are grouped: splitting
+# them produces pull requests that cannot build on their own.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    versioning-strategy: increase
+    labels:
+      - dependencies
+    commit-message:
+      prefix: 'chore(deps)'
+      prefix-development: 'chore(deps-dev)'
+    groups:
+      angular:
+        patterns:
+          - '@angular*'
+          - '@angular-devkit/*'
+          - 'ng-packagr'
+          - 'zone.js'
+      playwright:
+        patterns:
+          - '@playwright/*'
+          - 'playwright*'
+          - '@axe-core/*'
+      types:
+        patterns:
+          - '@types/*'
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    labels:
+      - dependencies

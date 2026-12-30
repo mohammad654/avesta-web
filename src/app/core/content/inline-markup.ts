@@ -2,7 +2,7 @@
  * Tiny inline markup for copy strings, so templates never hold copy:
  *   `code`            → <code>
  *   [label](href)     → link
- *   {lang:ku|text}    → <span lang="ku" dir="rtl">
+ *   {lang:ckb|text}   → <span lang="ckb" dir="rtl">
  *   [PLACEHOLDER]     → placeholder tag
  */
 export type InlineToken =
@@ -12,7 +12,9 @@ export type InlineToken =
   | { type: 'lang'; text: string; lang: string; dir: 'rtl' | 'ltr' }
   | { type: 'ph'; text: string };
 
-const RTL_LANGS = new Set(['ar', 'ku', 'fa', 'he']);
+// Central Kurdish (`ckb`) is the Arabic-script variety; the `ku` macrolanguage is Latin script
+// in most voice tables, so a Sorani phrase is tagged `ckb` and reads right to left (go-live F82).
+const RTL_LANGS = new Set(['ar', 'ckb', 'ku', 'fa', 'he']);
 const TOKEN = /`([^`]+)`|\[([^\]]+)\]\(([^)]+)\)|\{lang:([a-z-]+)\|([^}]+)\}|(\[[A-Z0-9_]+\])/g;
 
 export function parseInline(source: string): InlineToken[] {

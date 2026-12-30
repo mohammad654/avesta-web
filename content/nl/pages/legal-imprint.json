@@ -1,0 +1,44 @@
+{
+  "id": "legal-imprint",
+  "nlReview": "[NL_REVIEW] Dutch imprint written during the go-live run. Mohammad: have a lawyer read this page.",
+  "seo": {
+    "title": "Colofon en bedrijfsgegevens | Avesta Tech",
+    "description": "Bedrijfsgegevens van Avesta Tech in Utrecht: rechtsvorm, KvK-nummer, btw-nummer, adres en contactgegevens.",
+    "path": "/nl/legal/imprint",
+    "breadcrumb": "Colofon",
+    "priority": 0.2
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "Colofon en bedrijfsgegevens",
+      "sub": "Wie we zijn, officieel.",
+      "ctas": []
+    },
+    {
+      "kind": "richText",
+      "id": "review",
+      "requires": "LEGAL_REVIEW",
+      "paragraphs": ["[LEGAL_REVIEW]"]
+    },
+    {
+      "kind": "richText",
+      "id": "s1",
+      "heading": "Bedrijfsgegevens",
+      "paragraphs": [
+        { "confirm": "CONFIRM_LEGAL_FORM", "yes": "Avesta Tech, eenmanszaak", "no": "Avesta Tech" },
+        "KvK: [KVK_NUMBER]",
+        "{?BTW_NUMBER|Btw: [BTW_NUMBER]}",
+        {
+          "confirm": "BUSINESS_ADDRESS",
+          "yes": "Adres: [BUSINESS_ADDRESS], Utrecht, Nederland",
+          "no": "Adres: op aanvraag beschikbaar. Utrecht, Nederland"
+        },
+        "E-mail: [EMAIL]",
+        "Telefoon: [PHONE]"
+      ]
+    }
+  ]
+}

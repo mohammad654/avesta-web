@@ -12,12 +12,16 @@ import { SectionComponent } from './section.component';
   styles: `
     .hero {
       display: grid;
+      /* An auto column is as wide as its widest unbreakable word, and no Dutch heading is
+         narrower than a phone: testautomatiseringsengineer, toegankelijkheidsverklaring.
+         minmax(0, …) lets the column be narrower than that word, so the word wraps (F77). */
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--space-7);
       align-items: center;
     }
     @media (min-width: 960px) {
       .hero--visual {
-        grid-template-columns: 1.3fr 1fr;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
       }
     }
     .hero__meta {

@@ -1,4 +1,22 @@
-import { parseHref } from './href';
+import { parseHref, whatsappHref } from './href';
+
+describe('whatsappHref', () => {
+  it('keeps only the digits of an international number', () => {
+    expect(whatsappHref('+31 6 1234-5678')).toBe('https://wa.me/31612345678');
+    expect(whatsappHref('+31 (0)6 12345678')).toBe('https://wa.me/31612345678');
+  });
+  it('pre-fills an encoded message and ignores a blank one', () => {
+    expect(whatsappHref('+31612345678', 'Hi there, a question?')).toBe(
+      'https://wa.me/31612345678?text=Hi%20there%2C%20a%20question%3F',
+    );
+    expect(whatsappHref('+31612345678', '   ')).toBe('https://wa.me/31612345678');
+  });
+  it('gives no link for a placeholder or a number too short to dial', () => {
+    expect(whatsappHref('[PHONE]')).toBeUndefined();
+    expect(whatsappHref('')).toBeUndefined();
+    expect(whatsappHref('+31 6')).toBeUndefined();
+  });
+});
 
 describe('parseHref', () => {
   it('classifies internal routes with query and fragment', () => {

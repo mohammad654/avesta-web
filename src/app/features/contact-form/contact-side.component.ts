@@ -37,13 +37,21 @@ import { InlineTextComponent } from '../../shared/ui/inline-text.component';
       overflow-wrap: anywhere;
     }
     a {
+      /* The e-mail address and the telephone number are the whole of their line, so they are not
+         the criterion's "inline" link: at the body line height they were 22 px high, under WCAG
+         2.2's 24 x 24 (go-live F88). */
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
       color: var(--color-cream);
     }
   `,
   template: `
     <aside class="on-dark" aria-labelledby="contact-side-title">
       <h2 id="contact-side-title">{{ side().heading }}</h2>
-      <app-cta [cta]="book()" />
+      @if (book(); as cta) {
+        <app-cta [cta]="cta" />
+      }
       <dl>
         @for (d of side().details; track d.label) {
           @let h = d.href ? href(d.href) : null;
@@ -67,5 +75,6 @@ import { InlineTextComponent } from '../../shared/ui/inline-text.component';
 export class ContactSideComponent {
   readonly side = input.required<ContactFormCopy['side']>();
   protected readonly href = parseHref;
-  protected readonly book = computed(() => this.side().book as Cta);
+  /** Dropped by `resolvePlaceholders` while `BOOKING_URL` is open: no booking tool, no button. */
+  protected readonly book = computed(() => this.side().book as Cta | undefined);
 }

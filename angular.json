@@ -4,9 +4,7 @@
   "cli": {
     "packageManager": "npm",
     "analytics": "31ae4faf-3254-468b-90a8-c870c95d6077",
-    "schematicCollections": [
-      "angular-eslint"
-    ]
+    "schematicCollections": ["angular-eslint"]
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -34,18 +32,14 @@
                 "input": "public"
               }
             ],
-            "styles": [
-              "src/styles.scss"
-            ],
+            "styles": ["src/styles.scss"],
             "server": "src/main.server.ts",
             "outputMode": "static",
             "loader": {
               ".yml": "text"
             },
             "stylePreprocessorOptions": {
-              "includePaths": [
-                "src/styles"
-              ]
+              "includePaths": ["src/styles"]
             },
             "namedChunks": false
           },
@@ -59,13 +53,11 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "6kB",
-                  "maximumError": "10kB"
+                  "maximumError": "6kB"
                 },
                 {
                   "type": "anyScript",
-                  "maximumWarning": "230kB",
-                  "maximumError": "260kB"
+                  "maximumError": "230kB"
                 }
               ],
               "outputHashing": "all",
@@ -77,12 +69,18 @@
                 },
                 "fonts": false
               },
-              "subresourceIntegrity": false
+              "subresourceIntegrity": false,
+              "define": {
+                "DEV_ROUTES": "false"
+              }
             },
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": true,
+              "define": {
+                "DEV_ROUTES": "true"
+              }
             }
           },
           "defaultConfiguration": "production"
@@ -102,13 +100,8 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "coverageInclude": [
-              "src/app/core/**/*.ts",
-              "src/app/features/*/domain/**/*.ts"
-            ],
-            "coverageExclude": [
-              "**/*.spec.ts"
-            ],
+            "coverageInclude": ["src/app/core/**/*.ts", "src/app/features/*/domain/**/*.ts"],
+            "coverageExclude": ["**/*.spec.ts"],
             "coverageThresholds": {
               "statements": 90,
               "branches": 85,
@@ -122,8 +115,12 @@
           "options": {
             "lintFilePatterns": [
               "src/**/*.ts",
-              "src/**/*.html"
-            ]
+              "src/**/*.html",
+              "scripts/**/*.ts",
+              "tests/**/*.ts",
+              "*.config.ts"
+            ],
+            "maxWarnings": 0
           }
         }
       }

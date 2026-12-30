@@ -19,7 +19,7 @@
           (click)="billing.set(option.id)"
         >
           {{ option.label }}
-          @if (option.id === 'yearly') {
+          @if (option.id === 'yearly' && save) {
             <span class="badge"><app-text [text]="save" /></span>
           }
         </button>

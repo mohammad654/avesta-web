@@ -1,11 +1,13 @@
 @let f = copy.fields;
 <div class="contact">
   @if (status() === 'success') {
-    <div class="contact__status card" id="contact-status" tabindex="-1" role="status">
-      <p class="lead">{{ copy.success }}</p>
-    </div>
+    <app-contact-status [status]="'success'" [copy]="copy" />
   } @else {
     <form class="contact__form card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <app-contact-note [note]="copy.noScript" [noJs]="true" />
+      @if (!canSend) {
+        <app-contact-note [note]="copy.offline" />
+      }
       @if (errors().length) {
         <app-error-summary [errors]="errors()" [copy]="copy" />
       }
@@ -86,8 +88,8 @@
         }
       </div>
       <div class="contact__trap" aria-hidden="true">
-        <label for="contact-website">{{ f.honeypot }}</label>
-        <input id="contact-website" formControlName="website" tabindex="-1" autocomplete="off" />
+        <label for="contact-botcheck">{{ f.honeypot }}</label>
+        <input id="contact-botcheck" formControlName="botcheck" tabindex="-1" autocomplete="off" />
       </div>
       <div class="field">
         <label class="checkbox" for="contact-consent">
@@ -108,10 +110,8 @@
       <button type="submit" class="btn btn--primary" [disabled]="status() === 'sending'">
         {{ status() === 'sending' ? copy.sending : copy.submit }}
       </button>
-      @if (status() === 'error') {
-        <p class="field-error contact__error" id="contact-status" tabindex="-1" role="alert">
-          <app-text [text]="copy.error" />
-        </p>
+      @if (status() === 'error' || status() === 'offline') {
+        <app-contact-status [status]="status() === 'offline' ? 'offline' : 'error'" [copy]="copy" />
       }
     </form>
   }

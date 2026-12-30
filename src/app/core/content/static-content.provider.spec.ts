@@ -1,6 +1,10 @@
 import { TestBed } from '@angular/core/testing';
+import { APP_LOCALE } from '../i18n/locale';
 import { ContentKey, DataKey, PAGE_IDS, contentKeysForPage } from './content-keys';
 import { StaticContentProvider } from './static-content.provider';
+import siteJson from '../../../../content/site.json';
+
+const site = siteJson as { placeholders: Record<string, string> };
 
 const ALL_FAQ = [
   'G1',
@@ -116,9 +120,15 @@ describe('StaticContentProvider (brief 7.4, 8.1 step 3)', () => {
   });
 
   it('keeps unfilled placeholders visible and knows which are filled', () => {
-    expect(content.site().kvk).toBe('[KVK_NUMBER]');
-    expect(content.isFilled('KVK_NUMBER')).toBe(false);
-    expect(content.chrome().footer.bottom).toContain('[KVK_NUMBER]');
+    // Which tokens the founder has filled changes over time, so the test reads that from the
+    // content instead of naming a value: a filled token is substituted, an open one stays visible.
+    expect(content.isFilled('KVK_NUMBER')).toBe(site.placeholders['KVK_NUMBER'] !== '');
+    const open = Object.keys(site.placeholders).find((k) => site.placeholders[k] === '');
+    expect(open, 'site.json has no open placeholder left to test with').toBeDefined();
+    expect(content.isFilled(open!)).toBe(false);
+    expect(content.chrome().footer.bottom).toMatch(
+      site.placeholders['KVK_NUMBER'] === '' ? /\[KVK_NUMBER\]/ : /KvK \d/,
+    );
   });
 
   it('derives the content keys a page needs from its sections', () => {
@@ -134,10 +144,26 @@ describe('StaticContentProvider (brief 7.4, 8.1 step 3)', () => {
   });
 
   it('loads each file once and reports content that was never loaded', async () => {
-    const fresh = new StaticContentProvider();
+    // The provider reads the page's language from the injector, so build it in one.
+    const fresh = TestBed.runInInjectionContext(() => new StaticContentProvider());
     expect(() => fresh.pricing()).toThrowError(/not loaded/);
     await Promise.all([fresh.ensure(['pricing']), fresh.ensure(['pricing'])]);
     expect(fresh.pricing().plans).toHaveLength(4);
     expect(fresh.page('home')).toBeUndefined();
+  });
+
+  it('serves the Dutch chrome and the Dutch page content on a Dutch URL', async () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [{ provide: APP_LOCALE, useValue: 'nl' as const }],
+    });
+    const dutch = TestBed.runInInjectionContext(() => new StaticContentProvider());
+    expect(dutch.chrome().nav.items[0]!.href).toBe('/nl/product');
+    expect(dutch.chrome().microcopy.skipLink).toBe('Naar de inhoud');
+    // settings and placeholders are shared: a figure is filled in once for the whole site.
+    expect(dutch.site().kvk).toBe(site.placeholders['KVK_NUMBER']);
+    await dutch.ensure(['page:home', 'services']);
+    expect(dutch.page('home')!.seo.path).toBe('/nl/');
+    expect(dutch.services().map((s) => s.slug)).toEqual(content.services().map((s) => s.slug));
   });
 });

@@ -14,7 +14,7 @@ import { ControlRow } from '../domain/standards-filter';
     <details class="control" [class.is-highlighted]="highlighted()">
       <summary>
         <span class="control__id mono">{{ r.id }}</span>
-        <span class="control__name">{{ r.name }}</span>
+        <span class="control__name" lang="en">{{ r.name }}</span>
         <span class="badge" [class.badge--dark]="r.type === 'manual'">{{ typeLabel() }}</span>
       </summary>
       <div class="control__body">
@@ -48,7 +48,7 @@ import { ControlRow } from '../domain/standards-filter';
           <p class="control__label">{{ l.provide }}</p>
           <p>{{ r.type === 'manual' ? l.provideManual : l.provideAutomated }}</p>
           @if (r.note) {
-            <p class="micro">{{ r.note }}</p>
+            <p class="micro" lang="en">{{ r.note }}</p>
           }
         </div>
       </div>

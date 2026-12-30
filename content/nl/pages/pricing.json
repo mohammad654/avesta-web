@@ -1,0 +1,38 @@
+{
+  "id": "pricing",
+  "nlReview": "[NL_REVIEW] Dutch pricing page written during the go-live run. Mohammad: confirm the wording.",
+  "seo": {
+    "title": "Tarieven per product, niet per uur | Avesta Tech",
+    "description": "Avesta Proof-pakketten van gratis Community tot Enterprise, geprijsd per product. Vaste prijzen voor readinessscans, audits en testautomatisering.",
+    "path": "/nl/pricing",
+    "breadcrumb": "Tarieven",
+    "priority": 0.8
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "De prijs volgt je product, niet je team.",
+      "sub": "Je betaalt voor wat gereguleerd wordt: het product. Zet er ontwikkelaars bij zonder dat de rekening meegroeit.",
+      "ctas": []
+    },
+    { "kind": "feature", "id": "pricing", "feature": "pricing" },
+    {
+      "kind": "faq",
+      "id": "faq",
+      "heading": "Veelgestelde vragen",
+      "faqIds": ["P1", "P2", "P3", "P4", "P5"]
+    },
+    {
+      "kind": "ctaBand",
+      "id": "cta",
+      "tone": "navy",
+      "heading": "Weet je niet welk pakket past?",
+      "body": "Vertel ons in 20 minuten over je product. We zeggen je eerlijk of Community genoeg is.",
+      "ctas": [
+        { "label": "Plan een gesprek", "href": "/nl/contact?topic=call", "variant": "primary" }
+      ]
+    }
+  ]
+}

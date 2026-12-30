@@ -24,8 +24,8 @@ import { SectionComponent } from './section.component';
         gap: 0;
       }
       .stat + .stat {
-        border-left: 1px solid var(--color-line);
-        padding-left: var(--space-6);
+        border-inline-start: 1px solid var(--color-line);
+        padding-inline-start: var(--space-6);
       }
     }
     .stat {

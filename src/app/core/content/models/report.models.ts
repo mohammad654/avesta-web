@@ -1,4 +1,4 @@
-export interface FrameworkControl {
+interface FrameworkControl {
   name: string;
   evidence?: string[];
   manual?: boolean;
@@ -6,7 +6,7 @@ export interface FrameworkControl {
   note?: string;
 }
 
-export interface Framework {
+interface Framework {
   title: string;
   note?: string;
   controls: Record<string, FrameworkControl>;
@@ -39,7 +39,7 @@ export interface ReportFinding {
   cve: string | null;
 }
 
-export interface ReportControl {
+interface ReportControl {
   id: string;
   name: string;
   kind: string;

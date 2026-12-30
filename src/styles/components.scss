@@ -54,6 +54,11 @@
 .btn--link {
   min-height: 44px;
   padding: 0 var(--space-2);
+  /* A link-shaped button has no box. Without this the user agent paints its own `buttonface`
+     grey behind the label, and on a navy section the gold label then sat on light grey at
+     2.2:1 instead of on navy at 7.4:1 (go-live F84). */
+  background: transparent;
+  border-color: transparent;
   color: var(--color-gold-text);
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -298,11 +303,11 @@ textarea.input {
       flex: none;
       width: 10px;
       height: 10px;
-      border-right: 2px solid currentColor;
+      border-inline-end: 2px solid currentColor;
       border-bottom: 2px solid currentColor;
       transform: rotate(45deg);
       transition: transform var(--duration) var(--ease);
-      margin-right: var(--space-2);
+      margin-inline-end: var(--space-2);
     }
   }
 

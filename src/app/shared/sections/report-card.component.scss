@@ -46,7 +46,7 @@
 .visual__sun {
   position: absolute;
   top: 0;
-  left: calc(50% - var(--sun) / 2);
+  inset-inline-start: calc(50% - var(--sun) / 2);
   width: var(--sun);
   height: var(--sun);
   animation: sun-fade 1.6s var(--ease) 0.2s 1 both;
@@ -55,6 +55,15 @@
     width: 100%;
     height: 100%;
     animation: sun-rise 4.5s var(--ease) 0.2s 1 both;
+  }
+}
+
+/* Asked for less motion: no sunrise at all, not a 0.01 ms one. The element starts where the
+   animation would have left it, so the hero looks finished rather than mid-rise. */
+@media (prefers-reduced-motion: reduce) {
+  .visual__sun,
+  .visual__sun ::ng-deep svg {
+    animation: none;
   }
 }
 
@@ -106,7 +115,7 @@
   display: flex;
   gap: var(--space-4);
   margin: 0;
-  text-align: right;
+  text-align: end;
 
   dt {
     font-family: var(--font-label);

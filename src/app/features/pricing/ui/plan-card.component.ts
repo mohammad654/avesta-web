@@ -9,6 +9,7 @@ import {
 import { CONTENT_PROVIDER } from '../../../core/content/content-provider.token';
 import { Plan, PricingLabels } from '../../../core/content/content.models';
 import { fill, formatAmount } from '../../../core/content/format';
+import { APP_LOCALE } from '../../../core/i18n/locale';
 import { CtaComponent } from '../../../shared/ui/cta.component';
 import { InlineTextComponent } from '../../../shared/ui/inline-text.component';
 import { PhTagComponent } from '../../../shared/ui/ph-tag.component';
@@ -72,16 +73,17 @@ export class PlanCardComponent {
   readonly billing = input.required<Billing>();
   readonly labels = input.required<PricingLabels>();
   protected readonly micro = inject(CONTENT_PROVIDER).chrome().microcopy;
+  private readonly locale = inject(APP_LOCALE);
   protected readonly dev = isDevMode();
   protected readonly priceView = computed(() => planPrice(this.plan(), this.billing()));
 
   protected amount(value: number): string {
-    return formatAmount(value, 'body') ?? '';
+    return formatAmount(value, 'body', this.locale) ?? '';
   }
 
   protected billedYearly(value: number): string {
     return fill(this.labels().billedYearly, {
-      amount: formatAmount(value, 'table')?.replace('EUR ', '') ?? '',
+      amount: formatAmount(value, 'table', this.locale)?.replace('EUR ', '') ?? '',
     });
   }
 }

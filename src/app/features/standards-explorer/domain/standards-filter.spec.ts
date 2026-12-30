@@ -1,4 +1,4 @@
-import standardsJson from '../../../../content/standards.json';
+import standardsJson from '../../../../../content/standards.json';
 import { StandardsData } from '../../../core/content/content.models';
 import {
   filterRows,

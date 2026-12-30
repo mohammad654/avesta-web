@@ -9,10 +9,20 @@
   border: 2px solid var(--color-gold-ink);
 }
 
+/* Every plan reserves the strip the highlight flag sits in, so the four headings stay level and
+   a flag that has wrapped to two lines never lands on one (F75). */
+.plan h3 {
+  margin-top: var(--space-5);
+}
+
 .plan__flag {
   position: absolute;
   top: calc(-1 * var(--space-3));
-  left: var(--space-5);
+  inset-inline-start: var(--space-5);
+  /* A badge never wraps, and `Hier beginnen de meeste teams` is wider than a plan card: in two
+     columns it used to run over the card beside it (F75). */
+  max-width: calc(100% - 2 * var(--space-5));
+  white-space: normal;
   margin: 0;
   background: var(--color-gold);
 }

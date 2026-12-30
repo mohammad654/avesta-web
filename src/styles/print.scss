@@ -1,0 +1,125 @@
+// Print (brief 11.4 asks for a readable A4 page of the CV-like pages — Freelance and About —
+// and of the legal pages). One sheet covers every page: the chrome goes, the ink-heavy navy
+// bands go, and nothing that holds text is left folded shut or unrendered.
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  html {
+    background: #fff;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  // Navigation, the floating actions and the language switch are of no use on paper.
+  app-utility-bar,
+  app-header,
+  app-mobile-menu,
+  app-breadcrumb,
+  app-footer,
+  .floating-actions,
+  .skip-link {
+    display: none !important;
+  }
+
+  // A section below the fold is normally skipped until it nears the viewport; printing has no
+  // viewport, so every section is laid out in full.
+  app-section-switch .section,
+  app-service-detail app-section + app-section .section,
+  .section {
+    content-visibility: visible !important;
+    contain-intrinsic-size: none !important;
+  }
+
+  // The dark bands and the Farenji texture would cover the page in ink.
+  .section--navy,
+  .section--quiet,
+  .card,
+  .control,
+  .table-wrap,
+  .input {
+    background: #fff !important;
+    background-image: none !important;
+    color: #000 !important;
+  }
+
+  .section--navy *,
+  .on-dark * {
+    color: #000 !important;
+  }
+
+  .section {
+    padding-block: 0 !important;
+    margin-bottom: 8mm;
+  }
+
+  // A4's column is wider than a screen's measure, and a printed link cannot be followed.
+  p,
+  .lead,
+  .footer__disclaimer {
+    max-width: none;
+  }
+
+  a {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  a[href^='http']::after,
+  a[href^='mailto:']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.85em;
+    word-break: break-all;
+  }
+
+  // A disclosure that is shut holds text the reader cannot open on paper.
+  details > summary {
+    list-style: none;
+  }
+
+  details::details-content {
+    content-visibility: visible !important;
+    block-size: auto !important;
+  }
+
+  // Keep a card, a control or a finding on one sheet, and a heading with what follows it.
+  .card,
+  .control,
+  .disclosure,
+  tr,
+  figure {
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+    color: #000;
+  }
+
+  .table-wrap {
+    overflow: visible !important;
+    border: 1px solid #999 !important;
+  }
+
+  .table-wrap table {
+    min-width: 0 !important;
+  }
+
+  th,
+  td {
+    border-color: #999 !important;
+  }
+
+  thead th {
+    background: #eee !important;
+  }
+}

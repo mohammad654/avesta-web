@@ -21,7 +21,7 @@ pre {
 .code__copy {
   position: absolute;
   top: var(--space-3);
-  right: var(--space-3);
+  inset-inline-end: var(--space-3);
   background: var(--color-navy);
   color: var(--color-cream);
 }

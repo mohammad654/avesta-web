@@ -1,79 +1,170 @@
-import { FaqItem, Service, SiteSettings } from '../content/content.models';
+import { FaqItem, Seo, Service, SiteSettings } from '../content/content.models';
 import { toPlainText } from '../content/inline-markup';
 import { hasPlaceholder } from '../content/placeholders';
+import { LANGUAGES, Locale } from '../i18n/locale';
+import { Crumb } from './breadcrumb-trail';
+import {
+  JsonLd,
+  absoluteUrl,
+  breadcrumbId,
+  founderId,
+  organizationId,
+  origin,
+  ref,
+  serviceId,
+  softwareId,
+  webPageId,
+  websiteId,
+} from './json-ld.ids';
 
 /** Brief 5.3. Pure builders; `sanitizeJsonLd` drops any property still holding a placeholder. */
-export type JsonLd = Record<string, unknown>;
-
 const CONTEXT = 'https://schema.org';
 
-export function origin(site: SiteSettings): string {
-  return `https://${site.domain}`;
+/** What the site claims: nothing promises worldwide delivery, so the markup does not either. */
+const AREA_SERVED: readonly string[] = ['NL', 'EU'];
+
+/** The languages the business works in — exactly the languages the site is published in. */
+const KNOWS_LANGUAGE: readonly string[] = LANGUAGES.map((language) => language.code);
+/**
+ * `availableLanguage` on a ContactPoint names the languages someone may write to us in. Google's
+ * own examples spell those out in English, so this is the one place names are used instead of
+ * codes — and the only place a language is named in English rather than in its own language. One
+ * entry per published language; `json-ld.builders.spec.ts` fails if the two fall out of step.
+ */
+export const CONTACT_LANGUAGE: readonly string[] = ['English', 'Dutch'];
+
+/** The language-dependent JSON-LD strings; `content/nl/chrome.json` holds the Dutch ones. */
+export interface SchemaCopy {
+  readonly organizationDescription: string;
+  readonly founderJobTitle: string;
+  readonly founderLocation: string;
 }
 
-export function absoluteUrl(site: SiteSettings, path: string): string {
-  return path === '/' ? `${origin(site)}/` : `${origin(site)}${path.replace(/\/+$/, '')}`;
-}
-
-export function organizationGraph(site: SiteSettings): JsonLd {
+/**
+ * The one business entity. `ProfessionalService` is a subtype of `Organization`, so Home and
+ * Contact — the pages that show the contact details and the service area — describe the same
+ * node with the more specific type; every other page keeps `Organization`. One entity, one
+ * `@id`, never two competing records of the same company. Opening hours are deliberately
+ * absent: the site publishes none.
+ */
+export function organization(
+  site: SiteSettings,
+  copy: SchemaCopy,
+  asProfessionalService: boolean,
+): JsonLd {
   const base = origin(site);
   return {
-    '@context': CONTEXT,
-    '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': `${base}/#org`,
-        name: site.company,
-        url: `${base}/`,
-        logo: `${base}/assets/brand/avesta-logo-512.png`,
-        description:
-          'Software quality, security and test automation company in Utrecht. Makers of Avesta Proof.',
-        foundingDate: site.foundingDate,
-        founder: { '@id': `${base}/about#founder` },
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: site.address,
-          addressLocality: 'Utrecht',
-          addressCountry: 'NL',
-        },
-        email: site.email,
-        identifier: { '@type': 'PropertyValue', propertyID: 'KvK', value: site.kvk },
-        vatID: site.btw,
-        sameAs: [site.social.linkedin, site.social.github],
-        knowsAbout: [
-          'Software testing',
-          'Test automation',
-          'EU Cyber Resilience Act',
-          'ISO/IEC 27001',
-          'IEC 62443',
-          'Software bill of materials',
-        ],
-      },
-      {
-        '@type': 'WebSite',
-        '@id': `${base}/#website`,
-        url: `${base}/`,
-        name: site.company,
-        publisher: { '@id': `${base}/#org` },
-        inLanguage: 'en',
-      },
+    '@type': asProfessionalService ? 'ProfessionalService' : 'Organization',
+    '@id': organizationId(site),
+    name: site.company,
+    url: `${base}/`,
+    logo: `${base}/assets/brand/avesta-logo-512.png`,
+    description: copy.organizationDescription,
+    foundingDate: site.foundingDate,
+    founder: ref(founderId(site)),
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: site.address,
+      addressLocality: 'Utrecht',
+      addressCountry: 'NL',
+    },
+    email: site.email,
+    telephone: site.phone,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      telephone: site.phone,
+      email: site.email,
+      areaServed: [...AREA_SERVED],
+      availableLanguage: [...CONTACT_LANGUAGE],
+    },
+    identifier: { '@type': 'PropertyValue', propertyID: 'KvK', value: site.kvk },
+    vatID: site.btw,
+    sameAs: [site.social.linkedin, site.social.github],
+    knowsAbout: [
+      'Software testing',
+      'Test automation',
+      'EU Cyber Resilience Act',
+      'ISO/IEC 27001',
+      'IEC 62443',
+      'Software bill of materials',
     ],
+    ...(asProfessionalService
+      ? { areaServed: [...AREA_SERVED], knowsLanguage: [...KNOWS_LANGUAGE] }
+      : {}),
   };
 }
 
-export function person(site: SiteSettings): JsonLd {
-  const base = origin(site);
+export function website(site: SiteSettings, locale: Locale, homePath: string): JsonLd {
   return {
-    '@context': CONTEXT,
+    '@type': 'WebSite',
+    '@id': websiteId(site, homePath),
+    url: absoluteUrl(site, homePath),
+    name: site.company,
+    publisher: ref(organizationId(site)),
+    inLanguage: locale,
+  };
+}
+
+/** Everything a page's own node needs; the values come from that page's content file. */
+export interface PageNodeInput {
+  readonly seo: Seo;
+  /** The page title without the brand suffix — the same string the social card uses. */
+  readonly name: string;
+  readonly locale: Locale;
+  /** Home page of the language being rendered (`/` or `/nl/`), for `isPartOf`. */
+  readonly homePath: string;
+  readonly hasBreadcrumb: boolean;
+  /** The FAQ items the page actually shows. */
+  readonly faq: readonly FaqItem[];
+  /** `@id` of the page's main subject, when the page has one. */
+  readonly about?: string;
+}
+
+/**
+ * The page itself. `FAQPage` — a subtype of `WebPage` — only where the questions are visible,
+ * so the markup never promises questions a reader cannot see.
+ */
+export function webPage(site: SiteSettings, input: PageNodeInput): JsonLd {
+  const questions = input.faq.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: toPlainText(item.answer) },
+  }));
+  const subject = input.about ? { about: ref(input.about) } : {};
+  const main = questions.length
+    ? { mainEntity: questions }
+    : input.about
+      ? { mainEntity: ref(input.about) }
+      : {};
+  return {
+    '@type': questions.length ? 'FAQPage' : 'WebPage',
+    '@id': webPageId(site, input.seo.path),
+    url: absoluteUrl(site, input.seo.path),
+    name: input.name,
+    description: toPlainText(input.seo.description),
+    isPartOf: ref(websiteId(site, input.homePath)),
+    inLanguage: input.locale,
+    ...(input.hasBreadcrumb ? { breadcrumb: ref(breadcrumbId(site, input.seo.path)) } : {}),
+    ...subject,
+    ...main,
+  };
+}
+
+export function person(site: SiteSettings, copy: SchemaCopy): JsonLd {
+  return {
     '@type': 'Person',
-    '@id': `${base}/about#founder`,
+    '@id': founderId(site),
     name: 'Mohammad Ali Shikhi',
-    jobTitle: 'Founder',
-    worksFor: { '@id': `${base}/#org` },
-    homeLocation: { '@type': 'Place', name: 'Utrecht, Netherlands' },
-    image: hasPlaceholder(site.founderPhoto) ? site.founderPhoto : `${base}/assets/img/founder.jpg`,
+    jobTitle: copy.founderJobTitle,
+    worksFor: ref(organizationId(site)),
+    homeLocation: { '@type': 'Place', name: copy.founderLocation },
+    image: hasPlaceholder(site.founderPhoto)
+      ? site.founderPhoto
+      : `${origin(site)}${site.founderPhoto}`,
     knowsLanguage: ['ar', 'ku', 'nl', 'en', 'tr'],
     knowsAbout: ['Test automation', 'Python', 'pytest', 'Robot Framework', 'Selenium', 'CI/CD'],
+    // The one credential the About and Freelance pages actually name.
     hasCredential: {
       '@type': 'EducationalOccupationalCredential',
       name: 'Professional Scrum Master I (PSM I)',
@@ -82,28 +173,27 @@ export function person(site: SiteSettings): JsonLd {
   };
 }
 
-export function softwareApplication(site: SiteSettings): JsonLd {
+/** The product page's own description and output list, in the page's own language. */
+export interface SoftwareInput {
+  readonly description: string;
+  readonly featureList: readonly string[];
+}
+
+/**
+ * Avesta Proof. No rating and no price: the site shows neither — every plan reads "Contact us" —
+ * and no platform claim either, because no page makes one (phase schema).
+ */
+export function softwareApplication(site: SiteSettings, input: SoftwareInput): JsonLd {
   return {
-    '@context': CONTEXT,
     '@type': 'SoftwareApplication',
+    '@id': softwareId(site),
     name: 'Avesta Proof',
     applicationCategory: 'SecurityApplication',
-    operatingSystem: 'Linux, macOS, Windows (Python 3.11+)',
+    description: input.description,
     softwareVersion: site.currentVersion,
-    description:
-      'Scans a repository, maps findings to ISO/IEC 27001, IEC 62443-4-1 and the EU Cyber Resilience Act, and produces a signed, tamper-evident report with a fix for every finding.',
-    publisher: { '@id': `${origin(site)}/#org` },
-    featureList: [
-      'Per-control verdicts for three standards',
-      'CISA KEV and EPSS prioritisation',
-      'Ed25519-signed reports',
-      'Hash-chained scan history',
-      'CycloneDX SBOM',
-      'CRA technical-file draft',
-      'SARIF output',
-      'Trust statement and badge',
-    ],
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', name: 'Community' },
+    url: `${origin(site)}/product`,
+    publisher: ref(organizationId(site)),
+    featureList: [...input.featureList],
   };
 }
 
@@ -113,36 +203,22 @@ export function service(site: SiteSettings, item: Service): JsonLd {
       ? undefined
       : { '@type': 'Offer', price: String(item.price.amount), priceCurrency: 'EUR' };
   return {
-    '@context': CONTEXT,
     '@type': 'Service',
+    '@id': serviceId(site, item.seo.path),
     name: item.name,
+    serviceType: item.serviceType,
     description: toPlainText(item.card),
-    provider: { '@id': `${origin(site)}/#org` },
-    areaServed: ['NL', 'EU'],
+    provider: ref(organizationId(site)),
+    areaServed: [...AREA_SERVED],
     url: absoluteUrl(site, item.seo.path),
     ...(offers ? { offers } : {}),
   };
 }
 
-export function faqPage(items: readonly FaqItem[]): JsonLd {
+export function breadcrumbList(site: SiteSettings, trail: readonly Crumb[]): JsonLd {
   return {
-    '@context': CONTEXT,
-    '@type': 'FAQPage',
-    mainEntity: items.map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: { '@type': 'Answer', text: toPlainText(item.answer) },
-    })),
-  };
-}
-
-export function breadcrumbList(
-  site: SiteSettings,
-  trail: readonly { name: string; path: string }[],
-): JsonLd {
-  return {
-    '@context': CONTEXT,
     '@type': 'BreadcrumbList',
+    '@id': breadcrumbId(site, trail[trail.length - 1]!.path),
     itemListElement: trail.map((crumb, index) => ({
       '@type': 'ListItem',
       position: index + 1,
@@ -152,19 +228,7 @@ export function breadcrumbList(
   };
 }
 
-/** Removes every property, array entry or object whose value is (or became) a placeholder. */
-export function sanitizeJsonLd(value: unknown): unknown {
-  if (typeof value === 'string') return hasPlaceholder(value) ? undefined : value;
-  if (Array.isArray(value)) {
-    const items = value.map(sanitizeJsonLd).filter((v) => v !== undefined);
-    return items.length ? items : undefined;
-  }
-  if (value !== null && typeof value === 'object') {
-    const entries = Object.entries(value)
-      .map(([k, v]) => [k, sanitizeJsonLd(v)] as const)
-      .filter(([, v]) => v !== undefined);
-    const meaningful = entries.filter(([k]) => k !== '@type' && k !== '@context');
-    return meaningful.length ? Object.fromEntries(entries) : undefined;
-  }
-  return value;
+/** One `@graph` per page: every node the page describes, in one block. */
+export function pageGraph(nodes: readonly JsonLd[]): JsonLd {
+  return { '@context': CONTEXT, '@graph': [...nodes] };
 }

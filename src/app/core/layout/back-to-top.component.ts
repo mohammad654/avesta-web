@@ -14,7 +14,10 @@ import { injectScrollToTop } from './scroll-to-top';
 /** Scroll distance (px) after which the floating button appears. */
 const SHOW_AFTER = 600;
 
-/** Floating "back to top" button, bottom-right, shown once the visitor has scrolled down. */
+/**
+ * Floating "back to top" button, shown once the visitor has scrolled down. `App` places it in the
+ * bottom-right stack, above the WhatsApp button.
+ */
 @Component({
   selector: 'app-back-to-top',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -33,10 +36,6 @@ const SHOW_AFTER = 600;
   `,
   styles: `
     .back-to-top {
-      position: fixed;
-      right: max(var(--space-4), env(safe-area-inset-right));
-      bottom: max(var(--space-4), env(safe-area-inset-bottom));
-      z-index: 40;
       display: grid;
       place-items: center;
       width: 48px;
@@ -48,6 +47,7 @@ const SHOW_AFTER = 600;
       color: var(--color-navy);
       font-size: 1.5rem;
       cursor: pointer;
+      pointer-events: auto;
       box-shadow: 0 6px 18px rgb(14 26 51 / 25%);
       opacity: 0;
       visibility: hidden;

@@ -17,8 +17,8 @@ const ROWS: readonly (readonly [number, number])[] = [
   [-1.125, -0.229],
   [-1, -0.292],
 ];
-/** A bar as a percentage of the sheet's width, measured from its left edge. */
-const bar = (from: number, to: number) => ({ left: 50 + from * 50, width: (to - from) * 50 });
+/** A bar as a percentage of the sheet's width, measured from its start edge. */
+const bar = (from: number, to: number) => ({ start: 50 + from * 50, width: (to - from) * 50 });
 
 /**
  * Hero visual: the demo report as an evidence sheet, set in the logo's structure. The sheet is
@@ -47,7 +47,7 @@ export class ReportCardComponent {
   protected readonly longest = computed(() =>
     Math.max(...this.report().verdicts.map((v) => v.statuses.length)),
   );
-  protected readonly fingerprint =computed(() => this.report().fingerprint_sha256.slice(0, 8));
+  protected readonly fingerprint = computed(() => this.report().fingerprint_sha256.slice(0, 8));
 
   protected readonly rows = computed(() =>
     this.report().verdicts.map((v) => {

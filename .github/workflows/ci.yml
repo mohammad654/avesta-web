@@ -1,18 +1,44 @@
-# Quality gates (brief 8.1 step 17): lint, unit tests with coverage, build with copy rules,
-# Playwright e2e + axe, Lighthouse CI. build:prod (strict placeholder check) runs on main only,
-# so pull requests stay green while the founder is still filling placeholders.
+# Quality gates on every pull request (prompt 13.3).
+#
+#   check       lint, types, format, unused code, unit tests with coverage
+#   build-test  build (which runs the budget, copy-rule, link and placeholder checks),
+#               e2e in three browsers, e2e against a build with no form key, Lighthouse with
+#               the budgets, and the built site as an artifact
+#
+# There is no deploy job and no secret in this workflow. Publishing to Cloudflare Pages is a
+# deliberate step a person takes, written out in go-live/LAUNCH.md: the branch is built here, the
+# `site` artifact is what gets published, and the nightly workflow watches the live result.
+# The live-site checks are in nightly.yml.
 name: ci
 
 on:
+  pull_request:
   push:
     branches: [main]
-  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
-  quality:
+  check:
+    name: Lint, types, format, unused code, unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+
+  build-test:
+    name: Build, e2e, Lighthouse
+    needs: check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,16 +46,36 @@ jobs:
           fetch-depth: 0 # sitemap lastmod reads git dates
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: package.json
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium chrome
-      - run: npm run lint
-      - run: npm run test:coverage
+      # playwright.config.ts has chrome, webkit and firefox projects; `npm run e2e` runs all three.
+      - run: npx playwright install --with-deps chrome webkit firefox
+      # `npm run build` ends in postbuild.ts: the budgets, the copy rules, the internal link check
+      # and the placeholder report all run here and all can fail the job.
       - run: npm run build
       - run: npm run e2e
-      - name: Lighthouse CI
-        run: npx @lhci/cli@0.14.x autorun
-      - name: Production build (fails while placeholders remain)
-        if: github.ref == 'refs/heads/main'
-        run: npm run build:prod
+      # The branch where the form has no key needs its own build, so it is its own step.
+      - run: npm run e2e:forms
+      - run: npm run lighthouse
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports
+          path: |
+            lighthouse/summary.json
+            playwright-report/
+          if-no-files-found: ignore
+      # The gates above judge the production output. Only the uploaded copy is rebuilt noindex, so
+      # anything published from a pull request artifact cannot be crawled (robots.txt and
+      # X-Robots-Tag), while the gates still measured the real thing.
+      - name: Mark the pull request artifact noindex
+        if: github.event_name == 'pull_request'
+        run: npx tsx scripts/build-sitemap.ts && npx tsx scripts/build-headers.ts
+        env:
+          STAGING: '1'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist/avesta-web/browser
+          include-hidden-files: true # .well-known/security.txt

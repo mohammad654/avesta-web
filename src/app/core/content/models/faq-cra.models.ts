@@ -7,7 +7,7 @@ export interface FaqItem {
   footnote?: string;
 }
 
-export interface CraOption {
+interface CraOption {
   label: string;
   points: number;
   exit?: boolean;
@@ -22,7 +22,7 @@ export interface CraQuestion {
   action: string;
 }
 
-export interface CraBandCopy {
+interface CraBandCopy {
   headline: string;
   body: string;
 }
@@ -49,10 +49,14 @@ export interface CraCheckerContent {
     legend: string;
     emailLabel: string;
     consent: string;
+    /** Subject line of the e-mail the form service sends on. */
+    subject: string;
     submit: string;
     sending: string;
     success: string;
     error: string;
+    /** Shown instead of a false success while the form service has no key filled in. */
+    offline: string;
     emailError: string;
     consentError: string;
   };

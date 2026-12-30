@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { Plan, PricingLabels } from '../../../core/content/content.models';
 import { fill, formatAmount } from '../../../core/content/format';
+import { APP_LOCALE } from '../../../core/i18n/locale';
 import { InlineTextComponent } from '../../../shared/ui/inline-text.component';
 import { Billing, clampProducts, suggestBusiness, teamTotal } from '../domain/pricing';
 
@@ -57,6 +58,7 @@ export class ProductCalculatorComponent {
   readonly labels = input.required<PricingLabels>();
   readonly threshold = input.required<number>();
   readonly flag = input.required<string>();
+  private readonly locale = inject(APP_LOCALE);
   protected readonly products = signal(1);
 
   protected readonly total = computed(() => {
@@ -64,7 +66,10 @@ export class ProductCalculatorComponent {
     const count = this.products();
     return total === null
       ? fill(this.labels().calculatorContact, { count })
-      : fill(this.labels().calculatorTotal, { count, total: formatAmount(total) ?? '' });
+      : fill(this.labels().calculatorTotal, {
+          count,
+          total: formatAmount(total, 'body', this.locale) ?? '',
+        });
   });
   protected readonly suggest = computed(() => suggestBusiness(this.products(), this.threshold()));
   protected readonly suggestion = computed(() =>

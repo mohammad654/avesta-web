@@ -4,9 +4,9 @@ import { testProviders, text } from '../../testing/test-providers';
 import { CraCheckerComponent } from './cra-checker.component';
 
 describe('CraCheckerComponent (brief 4.1)', () => {
-  async function setup() {
+  async function setup(configured = true) {
     const send = vi.fn(() => Promise.resolve());
-    TestBed.configureTestingModule({ providers: testProviders({ gateway: { send } }) });
+    TestBed.configureTestingModule({ providers: testProviders({ gateway: { send, configured } }) });
     const fixture = TestBed.createComponent(CraCheckerComponent);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
@@ -112,5 +112,27 @@ describe('CraCheckerComponent (brief 4.1)', () => {
     );
     expect(TestBed.inject(FORM_GATEWAY)).toBeDefined();
     expect(text(el.querySelector('app-cra-email-form [role=status]'))).toContain('Thank you');
+  });
+
+  it('says it cannot email a result while there is no access key, and sends nothing', async () => {
+    const { fixture, el, click, choose, button, send } = await setup(false);
+    await click('.cra__start');
+    for (let q = 1; q <= 8; q++) {
+      await choose(0);
+      if (q < 8) await click(button('Next'));
+    }
+    await click(button('See my result'));
+    await click(button('Email me this result'));
+    const email = el.querySelector<HTMLInputElement>('#cra-email-input')!;
+    email.value = 'cto@example.com';
+    email.dispatchEvent(new Event('input'));
+    el.querySelector<HTMLInputElement>('app-cra-email-form input[type=checkbox]')!.click();
+    await fixture.whenStable();
+    await click(button('Send my result'));
+    await fixture.whenStable();
+    expect(send).not.toHaveBeenCalled();
+    expect(text(el.querySelector('app-cra-email-form [role=status]'))).toContain(
+      'We cannot email results yet',
+    );
   });
 });

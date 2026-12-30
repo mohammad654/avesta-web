@@ -1,0 +1,9 @@
+/* Type checks the Node-side code that the Angular build does not see: build scripts, e2e tests and configs. */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "include": ["scripts/**/*.ts", "tests/**/*.ts", "playwright.config.ts"]
+}

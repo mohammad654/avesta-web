@@ -1,0 +1,20 @@
+{
+  "id": "cra-readiness",
+  "nlReview": "[NL_REVIEW] Dutch CRA checker page written during the go-live run. Mohammad: confirm the wording.",
+  "seo": {
+    "title": "Gratis CRA-readinesscheck (8 vragen) | Avesta Tech",
+    "description": "Hoe klaar is jouw product voor de EU Cyber Resilience Act? Beantwoord acht vragen en krijg een eerlijk beeld van je readiness, met de vervolgstappen erbij.",
+    "path": "/nl/cra-readiness",
+    "breadcrumb": "CRA-readinesscheck",
+    "priority": 0.9
+  },
+  "sections": [
+    { "kind": "feature", "id": "checker", "feature": "craChecker", "tone": "navy" },
+    {
+      "kind": "faq",
+      "id": "faq",
+      "heading": "Veelgestelde vragen",
+      "faqIds": ["C1", "C2", "C3", "C4"]
+    }
+  ]
+}

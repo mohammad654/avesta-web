@@ -1,6 +1,8 @@
 <header class="header" [class.is-solid]="solid()">
   <div class="container header__inner">
-    <a routerLink="/" class="header__logo" [attr.aria-label]="homeLabel"><app-wordmark /></a>
+    <a [routerLink]="homePath" class="header__logo" [attr.aria-label]="homeLabel"
+      ><app-wordmark
+    /></a>
 
     <nav class="nav" [attr.aria-label]="nav.label">
       <ul class="nav__list">
@@ -46,6 +48,8 @@
         }
       </ul>
     </nav>
+
+    <app-language-switch class="header__lang" [label]="languageLabel" />
 
     <div class="header__ctas">
       @for (cta of nav.ctas; track cta.href) {

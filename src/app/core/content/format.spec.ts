@@ -1,4 +1,4 @@
-import { fill, formatAmount, formatPrice } from './format';
+import { fill, formatAmount, formatDate, formatPrice } from './format';
 
 describe('format (brief 1.6)', () => {
   it('writes "EUR 1,500" in tables and "€1,500" in body copy', () => {
@@ -12,6 +12,19 @@ describe('format (brief 1.6)', () => {
     expect(formatPrice({ amount: 750, unit: 'month' }, 'table')).toBe('EUR 750');
     expect(formatPrice({ amount: null, unit: 'fixed', display: 'From €900' })).toBe('From €900');
     expect(formatPrice({ amount: null, unit: 'fixed' })).toBeNull();
+  });
+
+  it('writes Dutch numbers in Dutch style and English numbers in English style', () => {
+    expect(formatAmount(2500, 'body', 'nl')).toBe('€ 2.500');
+    expect(formatAmount(2500, 'body', 'en')).toBe('€2,500');
+    expect(formatAmount(2500, 'table', 'nl')).toBe('EUR 2.500');
+    expect(formatPrice({ amount: 1500, unit: 'month' }, 'body', 'nl')).toBe('€ 1.500');
+  });
+
+  it('writes a date in the language of the page', () => {
+    expect(formatDate('2026-12-28', 'en')).toBe('28 December 2026');
+    expect(formatDate('2026-12-28', 'nl')).toBe('28 december 2026');
+    expect(formatDate('not a date', 'nl')).toBe('not a date');
   });
 
   it('fills {tokens} and leaves unknown ones', () => {

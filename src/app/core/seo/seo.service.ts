@@ -2,24 +2,17 @@ import { DOCUMENT } from '@angular/common';
 import { Injectable, inject, signal } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { CONTENT_PROVIDER } from '../content/content-provider.token';
+import { APP_LANGUAGE, DEFAULT_LOCALE, LANGUAGES } from '../i18n/locale';
+import { alternates, pathIn } from '../i18n/route-map';
 import { Page, Seo, Service } from '../content/content.models';
 import { toPlainText } from '../content/inline-markup';
-import {
-  JsonLd,
-  absoluteUrl,
-  breadcrumbList,
-  faqPage,
-  organizationGraph,
-  origin,
-  person,
-  sanitizeJsonLd,
-  service,
-  softwareApplication,
-} from './json-ld.builders';
+import { sanitizeJsonLd } from './json-ld.sanitize';
+import { JsonLd, absoluteUrl, origin } from './json-ld.ids';
+import { GraphContext, PageCommon, graphForPage, graphForService } from './page-graph';
 import { Crumb, breadcrumbTrail } from './breadcrumb-trail';
 
-const SUFFIX = /\s*\|\s*Avesta (Tech|Proof)\s*$/;
-const PREFIX = /^Avesta Tech\s*\|\s*/;
+/** Every title ends in the brand (go-live phase seo); the social card drops it. */
+const SUFFIX = /\s*\|\s*Avesta Tech\s*$/;
 
 /** Writes all head tags (brief 5.2) and JSON-LD (5.3). Runs in the route resolver, so prerender captures it. */
 @Injectable({ providedIn: 'root' })
@@ -28,6 +21,7 @@ export class SeoService {
   private readonly meta = inject(Meta);
   private readonly doc = inject(DOCUMENT);
   private readonly content = inject(CONTENT_PROVIDER);
+  private readonly language = inject(APP_LANGUAGE);
   private readonly trailState = signal<readonly Crumb[]>([]);
   /** The current page's breadcrumb trail, set with the head tags (empty on Home and 404). */
   readonly trail = this.trailState.asReadonly();
@@ -36,37 +30,46 @@ export class SeoService {
     const faqIds = page.sections.flatMap((s) => (s.kind === 'faq' ? s.faqIds : []));
     const hero = page.sections.find((s) => s.kind === 'hero');
     const h1 = hero?.kind === 'hero' ? hero.heading : page.seo.title;
-    this.apply(page.seo, h1, this.jsonLdFor(page.seo, faqIds));
+    const graph = graphForPage(this.graphContext(), page, this.common(page.seo, faqIds));
+    this.apply(page.seo, h1, graph);
   }
 
   applyService(item: Service): void {
-    const site = this.content.site();
-    this.apply(item.seo, item.name, [
-      ...this.jsonLdFor(item.seo, item.faqIds),
-      service(site, item),
-    ]);
+    const graph = graphForService(this.graphContext(), item, this.common(item.seo, item.faqIds));
+    this.apply(item.seo, item.name, graph);
   }
 
-  private jsonLdFor(seo: Seo, faqIds: readonly string[]): JsonLd[] {
-    const site = this.content.site();
-    const blocks: JsonLd[] = [organizationGraph(site)];
+  /** The breadcrumb trail and the FAQ items, which every page's node needs. */
+  private common(seo: Seo, faqIds: readonly string[]): PageCommon {
     const trail = breadcrumbTrail(
       seo,
       this.content.chrome().microcopy.breadcrumbHome,
       ogTitle(seo),
+      pathIn('/', this.language.code),
     );
     this.trailState.set(trail);
-    if (trail.length) blocks.push(breadcrumbList(site, trail));
-    if (seo.schema?.includes('person')) blocks.push(person(site));
-    if (seo.schema?.includes('softwareApplication')) blocks.push(softwareApplication(site));
-    if (faqIds.length) blocks.push(faqPage(this.content.faq(faqIds)));
-    return blocks;
+    return {
+      name: ogTitle(seo),
+      trail,
+      faq: faqIds.length ? this.content.faq(faqIds) : [],
+    };
   }
 
-  private apply(seo: Seo, h1: string, jsonLd: JsonLd[]): void {
+  private graphContext(): GraphContext {
+    const locale = this.language.code;
+    return {
+      site: this.content.site(),
+      copy: this.content.chrome().schema,
+      locale,
+      homePath: pathIn('/', locale),
+      contactPath: pathIn('/contact', locale),
+    };
+  }
+
+  private apply(seo: Seo, h1: string, graph: JsonLd): void {
     const site = this.content.site();
     const url = absoluteUrl(site, seo.path);
-    const slug = seo.path === '/' ? 'home' : seo.path.slice(1).replace(/\//g, '-');
+    const slug = ogSlug(seo.path);
     const image = seo.ogImage ?? `${origin(site)}/og/${slug}.png`;
     const description = toPlainText(seo.description);
 
@@ -81,14 +84,35 @@ export class SeoService {
     this.setProperty('og:url', url);
     this.setProperty('og:image', image);
     this.setProperty('og:image:alt', seo.ogImageAlt ?? `Avesta Tech: ${toPlainText(h1)}`);
+    this.setProperty('og:locale', this.language.ogLocale);
+    this.setAlternateLocales();
     this.setLink('canonical', url);
-    this.setLink('alternate', url, 'en');
-    this.setLink('alternate', url, 'x-default');
-    this.setJsonLd(seo.noindex ? [] : jsonLd);
+    // One hreflang per language, pointing at the twin page from content/route-map.json, plus
+    // x-default on the English page: the reciprocal set Google asks for.
+    for (const { language, path } of alternates(seo.path)) {
+      this.setLink('alternate', absoluteUrl(site, path), language.code);
+      if (language.code === DEFAULT_LOCALE) {
+        this.setLink('alternate', absoluteUrl(site, path), 'x-default');
+      }
+    }
+    this.setJsonLd(seo.noindex ? undefined : graph);
   }
 
   private setName(name: string, content: string): void {
     this.meta.updateTag({ name, content }, `name="${name}"`);
+  }
+
+  /** One `og:locale:alternate` per other language, replaced (not appended) on every page. */
+  private setAlternateLocales(): void {
+    this.doc.head
+      .querySelectorAll('meta[property="og:locale:alternate"]')
+      .forEach((node) => node.remove());
+    for (const other of LANGUAGES.filter((l) => l.code !== this.language.code)) {
+      const tag = this.doc.createElement('meta');
+      tag.setAttribute('property', 'og:locale:alternate');
+      tag.setAttribute('content', other.ogLocale);
+      this.doc.head.appendChild(tag);
+    }
   }
 
   private setProperty(property: string, content: string): void {
@@ -107,20 +131,25 @@ export class SeoService {
     link.setAttribute('href', href);
   }
 
-  private setJsonLd(blocks: JsonLd[]): void {
+  /** One block per page, holding one `@graph`; a noindex page gets none. */
+  private setJsonLd(graph: JsonLd | undefined): void {
     this.doc.head.querySelectorAll('script[data-seo]').forEach((node) => node.remove());
-    for (const block of blocks) {
-      const clean = sanitizeJsonLd(block);
-      if (!clean) continue;
-      const script = this.doc.createElement('script');
-      script.setAttribute('type', 'application/ld+json');
-      script.setAttribute('data-seo', '');
-      script.textContent = JSON.stringify(clean).replace(/</g, '\\u003c');
-      this.doc.head.appendChild(script);
-    }
+    const clean = graph && sanitizeJsonLd(graph);
+    if (!clean) return;
+    const script = this.doc.createElement('script');
+    script.setAttribute('type', 'application/ld+json');
+    script.setAttribute('data-seo', '');
+    script.textContent = JSON.stringify(clean).replace(/</g, '\\u003c');
+    this.doc.head.appendChild(script);
   }
 }
 
-export function ogTitle(seo: Seo): string {
-  return seo.ogTitle ?? seo.title.replace(SUFFIX, '').replace(PREFIX, '');
+/** `/` → "home", `/nl/` → "nl", `/product/standards` → "product-standards". */
+function ogSlug(path: string): string {
+  const clean = path.replace(/\/+$/, '');
+  return clean ? clean.slice(1).replace(/\//g, '-') : 'home';
+}
+
+function ogTitle(seo: Seo): string {
+  return seo.ogTitle ?? seo.title.replace(SUFFIX, '');
 }

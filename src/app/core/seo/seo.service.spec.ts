@@ -40,7 +40,17 @@ describe('SeoService (brief 5.2, 5.3)', () => {
     expect(h.querySelector('link[rel=canonical]')!.getAttribute('href')).toBe(
       'https://[DOMAIN]/pricing',
     );
-    expect(h.querySelectorAll('link[rel=alternate]')).toHaveLength(2);
+    // One hreflang per language plus x-default, each pointing at the twin page.
+    expect(
+      [...h.querySelectorAll('link[rel=alternate]')].map((l) => [
+        l.getAttribute('hreflang'),
+        l.getAttribute('href'),
+      ]),
+    ).toEqual([
+      ['en', 'https://[DOMAIN]/pricing'],
+      ['x-default', 'https://[DOMAIN]/pricing'],
+      ['nl', 'https://[DOMAIN]/nl/pricing'],
+    ]);
     expect(h.querySelector('meta[property="og:title"]')!.getAttribute('content')).toBe(
       'Pricing per product, not per developer',
     );
@@ -50,18 +60,40 @@ describe('SeoService (brief 5.2, 5.3)', () => {
     expect(h.querySelector('meta[property="og:image:alt"]')!.getAttribute('content')).toBe(
       'Avesta Tech: Priced per product, not per developer.',
     );
+    // One og:locale:alternate per other language, and only one after a second page.
+    expect(
+      [...h.querySelectorAll('meta[property="og:locale:alternate"]')].map((m) =>
+        m.getAttribute('content'),
+      ),
+    ).toEqual(['nl_NL']);
     expect(h.querySelector('meta[name=robots]')!.getAttribute('content')).toContain(
       'index, follow',
     );
   });
 
-  it('adds Organization, BreadcrumbList and FAQPage JSON-LD without placeholders', () => {
+  it('adds one @graph holding the business, the site, the page and its trail', () => {
     const blocks = [...head().querySelectorAll('script[type="application/ld+json"]')].map(
       (s) => s.textContent ?? '',
     );
-    expect(blocks).toHaveLength(3);
-    expect(blocks.join('')).not.toMatch(/\[[A-Z0-9_]+\]/);
-    expect(blocks[2]).toContain('"FAQPage"');
+    expect(blocks, 'one JSON-LD block per page').toHaveLength(1);
+    expect(blocks[0]).not.toMatch(/\[[A-Z0-9_]+\]/);
+    const graph = JSON.parse(blocks[0]!) as { '@graph': { '@type': string; '@id': string }[] };
+    expect(graph['@graph'].map((node) => node['@type'])).toEqual([
+      'Organization',
+      'WebSite',
+      // The page shows its questions, so its own node is the FAQPage.
+      'FAQPage',
+      'BreadcrumbList',
+    ]);
+    // This fixture leaves [DOMAIN] unfilled, so every @id and every URL built from it is
+    // dropped rather than published as a guess. The @ids of a filled site are checked in
+    // page-graph.spec.ts and, on the built pages, in tests/e2e/schema.spec.ts.
+    expect(graph['@graph'].map((node) => node['@id'])).toEqual([
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+    ]);
   });
 
   it('replaces previous JSON-LD and marks noindex pages', () => {
@@ -71,6 +103,7 @@ describe('SeoService (brief 5.2, 5.3)', () => {
     seo.applyPage({ ...page, seo: { ...page.seo, noindex: true, path: '/404' } });
     const h = TestBed.inject(DOCUMENT).head;
     expect(h.querySelectorAll('script[data-seo]')).toHaveLength(0);
+    expect(h.querySelectorAll('meta[property="og:locale:alternate"]')).toHaveLength(1);
     expect(h.querySelector('meta[name=robots]')!.getAttribute('content')).toBe('noindex, follow');
   });
 });

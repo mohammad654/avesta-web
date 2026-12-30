@@ -1,5 +1,5 @@
-import type pricingJson from '../../../../content/pricing.json';
-import type servicesJson from '../../../../content/services.json';
+import type pricingJson from '../../../../../content/pricing.json';
+import type servicesJson from '../../../../../content/services.json';
 import { Cta, HasFaq, HasSeo } from './seo.models';
 
 export interface Price {
@@ -13,10 +13,14 @@ export interface Price {
 export interface Service extends HasSeo, HasFaq {
   slug: string;
   name: string;
+  /** Schema.org `serviceType`: the category the service belongs to, in the page's language. */
+  serviceType: string;
   card: string;
   promise: string;
   /** Internal route when the service has no detail page (freelance). */
   href?: string;
+  /** `false` keeps the service out of the whole site until the founder confirms it. */
+  enabled?: boolean;
   whoFor: string[];
   deliverables: string[];
   deliverablesNote?: string;
@@ -27,7 +31,7 @@ export interface Service extends HasSeo, HasFaq {
   price: Price;
 }
 
-export interface PlanInclude {
+interface PlanInclude {
   text: string;
   comingSoon?: boolean;
 }

@@ -1,12 +1,16 @@
 /**
- * Runs after `ng build` (brief 8.1 step 15): 404 page, sitemap, robots, security.txt, OG images,
- * headers, then the checks. `--strict` (build:prod) fails on any remaining placeholder.
+ * Runs after `ng build`: the no-JavaScript fallback, 404 page, sitemap, robots, security.txt, OG
+ * images, headers, then the checks. Environment:
+ *   STRICT_PLACEHOLDERS=true  fail on any [PLACEHOLDER] left in the output (production deploys)
+ *   STAGING=1                 noindex robots.txt and X-Robots-Tag (preview deploys)
  */
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 
-const strict = process.argv.includes('--strict');
+const strict = process.env['STRICT_PLACEHOLDERS'] === 'true';
 const steps: [string, string[]][] = [
+  // Before build-404.ts: the 404 copies must carry the repaired fallback too.
+  ['fix-noscript.ts', []],
   ['build-404.ts', []],
   ['build-sitemap.ts', []],
   ['build-security-txt.ts', []],
@@ -14,6 +18,7 @@ const steps: [string, string[]][] = [
   ['build-headers.ts', []],
   ['check-budgets.ts', []],
   ['check-copy-rules.ts', []],
+  ['check-links.ts', []],
   ['check-placeholders.ts', strict ? ['--strict'] : []],
 ];
 for (const [script, args] of steps) {

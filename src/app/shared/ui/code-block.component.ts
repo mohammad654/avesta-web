@@ -1,7 +1,18 @@
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  computed,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { CONTENT_PROVIDER } from '../../core/content/content-provider.token';
 import { IconComponent } from './icon.component';
+
+/** How long the button says "Copied" before it goes back to "Copy". */
+const COPIED_MS = 2000;
 
 interface CodeLine {
   code: string;
@@ -27,8 +38,13 @@ interface CodeLine {
         }}</span>
       </button>
       <span class="visually-hidden" aria-live="polite">{{ copied() ? micro.copied : '' }}</span>
+      <!-- The block scrolls, so it is focusable (2.1.1). aria-label is prohibited on a bare pre,
+           whose role is generic and which drops the name; group is the smallest role that may
+           carry one, and it is not a landmark (go-live F85). -->
       <pre
         tabindex="0"
+        role="group"
+        lang="en"
         [attr.aria-label]="label()"
       ><code>@for (line of lines(); track $index) {<span>{{ line.code }}</span>@if (line.comment) {<span class="code__comment">{{ line.comment }}</span>}{{ '
 ' }}}</code></pre>
@@ -41,6 +57,12 @@ export class CodeBlockComponent {
   protected readonly micro = inject(CONTENT_PROVIDER).chrome().microcopy;
   protected readonly copied = signal(false);
   private readonly doc = inject(DOCUMENT);
+  /** Clears the "Copied" label again; cancelled on destroy so no timer outlives the component. */
+  private resetTimer: ReturnType<typeof setTimeout> | undefined;
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.resetTimer));
+  }
 
   protected readonly lines = computed<CodeLine[]>(() =>
     this.code()
@@ -58,7 +80,8 @@ export class CodeBlockComponent {
     try {
       await this.doc.defaultView?.navigator.clipboard.writeText(this.code());
       this.copied.set(true);
-      setTimeout(() => this.copied.set(false), 2000);
+      clearTimeout(this.resetTimer);
+      this.resetTimer = setTimeout(() => this.copied.set(false), COPIED_MS);
     } catch {
       this.copied.set(false);
     }

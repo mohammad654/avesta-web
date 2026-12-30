@@ -1,15 +1,15 @@
-import craJson from '../../content/cra-checker.json';
-import faqJson from '../../content/faq.json';
-import contactCopy from '../../content/features/contact-form.json';
-import pipelineCopy from '../../content/features/pipeline.json';
-import sampleReportCopy from '../../content/features/sample-report.json';
-import standardsCopy from '../../content/features/standards-explorer.json';
-import pricingJson from '../../content/pricing.json';
-import sampleReportJson from '../../content/sample-report.json';
-import summaryJson from '../../content/sample-report.summary.json';
-import servicesJson from '../../content/services.json';
-import siteJson from '../../content/site.json';
-import standardsJson from '../../content/standards.json';
+import craJson from '../../../content/cra-checker.json';
+import faqJson from '../../../content/faq.json';
+import contactCopy from '../../../content/features/contact-form.json';
+import pipelineCopy from '../../../content/features/pipeline.json';
+import sampleReportCopy from '../../../content/features/sample-report.json';
+import standardsCopy from '../../../content/features/standards-explorer.json';
+import pricingJson from '../../../content/pricing.json';
+import sampleReportJson from '../../../content/sample-report.json';
+import summaryJson from '../../../content/sample-report.summary.json';
+import servicesJson from '../../../content/services.json';
+import siteJson from '../../../content/site.json';
+import standardsJson from '../../../content/standards.json';
 import { ContentProvider } from '../core/content/content-provider.token';
 import {
   CraCheckerContent,

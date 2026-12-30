@@ -22,13 +22,12 @@ export interface Cta {
   href: string;
   variant: 'primary' | 'ghost' | 'link';
   ariaLabel?: string;
+  /** Placeholder key this button waits for: unfilled, the button is not published at all. */
+  requires?: string;
 }
 
 export interface HasSeo {
   seo: Seo;
-}
-export interface HasCta {
-  ctas: readonly Cta[];
 }
 export interface HasFaq {
   faqIds: readonly string[];

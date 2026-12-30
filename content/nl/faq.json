@@ -1,0 +1,92 @@
+{
+  "nlReview": "[NL_REVIEW] Dutch FAQ written during the go-live run. Mohammad: confirm every answer, especially C1 and C2 about dates and fines.",
+  "items": [
+    {
+      "id": "G1",
+      "question": "Wat doet Avesta Tech?",
+      "answer": "We helpen makers van software en verbonden producten aantonen dat hun code veilig en getest is. Ons product, Avesta Proof, maakt van scans ondertekend, auditklaar bewijs voor ISO/IEC 27001, IEC 62443-4-1 en de EU Cyber Resilience Act. Daarnaast leveren we diensten met een vaste prijs voor kwaliteit, testautomatisering en toegankelijkheid."
+    },
+    {
+      "id": "G2",
+      "question": "Vervangt Avesta Proof een audit of een certificering?",
+      "answer": "Geen enkele tool kan dat, en we doen niet alsof. Avesta Proof levert auditklaar bewijs: een oordeel per maatregel, ondertekende rapporten en een concept technisch dossier. Certificering en besluiten over conformiteit komen van geaccrediteerde instanties en uit je eigen beoordeling."
+    },
+    {
+      "id": "G3",
+      "question": "Verlaat mijn broncode het bedrijf?",
+      "answer": "Nee. Avesta Proof draait in je eigen CI of op je eigen machine, ook op machines zonder netwerk. Alleen de ondertekende resultaten gaan weg, en alleen als jij ze verstuurt."
+    },
+    {
+      "id": "G4",
+      "question": "Welke talen en stacks ondersteunen jullie?",
+      "answer": "Semgrep dekt veel talen. Python krijgt extra controles van Bandit, C en C++ van cppcheck. Dependencies scannen we met Trivy. SBOM's maken we vandaag uit de lockbestanden van Python, npm en Cargo; Maven, Gradle, Go, yarn, pnpm en NuGet staan op de planning."
+    },
+    {
+      "id": "G5",
+      "question": "Hoe verschilt dit van Snyk of SonarQube?",
+      "answer": "Die tools zijn goed in het opsommen van problemen voor ontwikkelaars. Avesta Proof beantwoordt een andere vraag: \"Kunnen we het aan een auditor aantonen?\" Het koppelt bevindingen aan maatregelen in drie normen, ondertekent het resultaat, bewaakt handmatig bewijs dat verloopt en stelt het technisch dossier voor de CRA op."
+    },
+    {
+      "id": "G6",
+      "question": "Wie zit er achter Avesta Tech?",
+      "answer": "Avesta Tech is in 2026 in Utrecht opgericht door Mohammad Ali Shikhi, software- en testautomatiseringsengineer met ervaring in de hightech industrie. Je werkt rechtstreeks met engineers, niet met accountmanagers."
+    },
+    {
+      "id": "G7",
+      "question": "Hoe controleert mijn auditor een rapport?",
+      "answer": "Met één commando en onze publieke sleutel: `avesta-proof verify report.json --pubkey avesta-proof.pub`. Dat controleert offline de vingerafdruk en de Ed25519-handtekening. `verify-ledger` controleert of er geen eerdere scan is verwijderd of gewijzigd."
+    },
+    {
+      "id": "G8",
+      "question": "Wat gebeurt er als een tool niet geïnstalleerd is?",
+      "answer": "De maatregelen die die tool onderbouwt krijgen deels, nooit voldoet. Een scanner die niet van toepassing is, zoals cppcheck op een project met alleen Python, krijgt niet-van-toepassing en telt niet tegen je."
+    },
+    {
+      "id": "P1",
+      "question": "Waarom rekenen jullie per product en niet per ontwikkelaar?",
+      "answer": "Regelgeving geldt voor producten. Per product rekenen houdt je prijs vast aan wat je moet aantonen, zodat een groter team je rekening niet verhoogt."
+    },
+    {
+      "id": "P2",
+      "question": "Is er een gratis optie?",
+      "answer": "Ja. De Community-editie geeft ontwikkelaars de commandoregeltool en lokale rapporten. De CRA-readinesscheck op deze site is ook gratis."
+    },
+    {
+      "id": "P3",
+      "question": "Zijn de prijzen inclusief btw?",
+      "answer": "Nee. Alle prijzen zijn exclusief 21% btw. Voor zakelijke klanten buiten Nederland verloopt de btw volgens de EU-regels; je factuur laat dat duidelijk zien."
+    },
+    {
+      "id": "P4",
+      "question": "Kan ik met een dienst beginnen en later naar een abonnement?",
+      "answer": "Ja, en de meeste teams doen dat. Een CRA-readinessscan geeft je een eerste ondertekend rapport en een plan. Wil je het bewijs daarna elke week actueel houden, dan pakt een Team-pakket dat op."
+    },
+    {
+      "id": "P5",
+      "question": "Kan ik opzeggen?",
+      "answer": "{?NOTICE_PERIOD|Maandpakketten kun je opzeggen met [NOTICE_PERIOD] opzegtermijn. }Je rapporten en je ledger blijven van jou; het zijn bestanden die je zelf bezit."
+    },
+    {
+      "id": "C1",
+      "question": "Vanaf wanneer geldt de Cyber Resilience Act?",
+      "answer": "De verordening is op 10 december 2024 in werking getreden. De meldplicht voor actief misbruikte kwetsbaarheden geldt sinds 11 september 2026. De meeste andere verplichtingen gelden vanaf 11 december 2027.*",
+      "footnote": "* Data en bedragen: laat ze door een jurist controleren."
+    },
+    {
+      "id": "C2",
+      "question": "Wat zijn de boetes?",
+      "answer": "Voor de belangrijkste verplichtingen kunnen boetes oplopen tot EUR 15 miljoen of 2,5% van de wereldwijde jaaromzet.* Je jurist kan je zeggen hoe dit voor jou uitpakt.",
+      "footnote": "* Data en bedragen: laat ze door een jurist controleren."
+    },
+    {
+      "id": "C3",
+      "question": "Geldt de CRA voor mijn product?",
+      "answer": "De verordening geldt voor de meeste producten met digitale elementen die in de EU worden verkocht, met enkele uitzonderingen per sector. De check geeft een eerste indruk; laat het door een jurist bevestigen."
+    },
+    {
+      "id": "C4",
+      "question": "Wat is een technisch dossier?",
+      "answer": "De technische documentatie die een fabrikant bijhoudt om te laten zien hoe het product aan de essentiële eisen voldoet (bijlage VII van de verordening). Avesta Proof stelt het op uit echte scandata; je team maakt het af en beoordeelt het."
+    }
+  ]
+}

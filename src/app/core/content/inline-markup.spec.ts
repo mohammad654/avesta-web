@@ -3,14 +3,14 @@ import { parseInline, toPlainText } from './inline-markup';
 describe('inline markup', () => {
   it('parses code, links, lang spans and placeholders in order', () => {
     expect(
-      parseInline('Run `x` see [policy](/legal/privacy), {lang:ku|فەرنجی} and [EMAIL].'),
+      parseInline('Run `x` see [policy](/legal/privacy), {lang:ckb|فەرنجی} and [EMAIL].'),
     ).toEqual([
       { type: 'text', text: 'Run ' },
       { type: 'code', text: 'x' },
       { type: 'text', text: ' see ' },
       { type: 'link', text: 'policy', href: '/legal/privacy' },
       { type: 'text', text: ', ' },
-      { type: 'lang', text: 'فەرنجی', lang: 'ku', dir: 'rtl' },
+      { type: 'lang', text: 'فەرنجی', lang: 'ckb', dir: 'rtl' },
       { type: 'text', text: ' and ' },
       { type: 'ph', text: '[EMAIL]' },
       { type: 'text', text: '.' },

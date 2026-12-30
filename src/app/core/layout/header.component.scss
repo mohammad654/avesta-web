@@ -35,8 +35,19 @@
   display: none;
 }
 
+/* Always rendered, at every width: the language switch must be in the delivered HTML. It is
+   shown only from 1200 px, because the utility bar above the header carries the compact EN / NL
+   switch at every width, and this second copy does not fit beside the rest: with the logo and
+   the menu button it overflows a 320 px screen (F67), and with the Dutch navigation and both
+   calls to action it overflows 960 px (F69). */
+.header__lang {
+  display: none;
+  font-size: 0.8125rem;
+}
+
 .header__menu-btn {
-  margin-left: auto;
+  margin-inline-start: auto;
+  min-height: 44px;
   color: var(--color-cream);
 }
 
@@ -105,7 +116,7 @@
 .nav__sub {
   position: absolute;
   top: 100%;
-  left: 0;
+  inset-inline-start: 0;
   min-width: 15rem;
   margin: 0;
   padding: var(--space-2);
@@ -141,4 +152,10 @@
   opacity: 1;
   transform: none;
   transition-delay: 0s;
+}
+
+@media (min-width: $bp-xl) {
+  .header__lang {
+    display: block;
+  }
 }

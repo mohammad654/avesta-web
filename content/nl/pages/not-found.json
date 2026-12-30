@@ -1,0 +1,23 @@
+{
+  "id": "not-found",
+  "nlReview": "[NL_REVIEW] Dutch 404 page written during the go-live run. Mohammad: confirm the wording.",
+  "seo": {
+    "title": "Pagina niet gevonden (404) | Avesta Tech",
+    "description": "De link is misschien oud of verkeerd overgetypt. Begin opnieuw op de homepage, bij de diensten of op de contactpagina, dan kom je waar je wilde zijn.",
+    "path": "/nl/404",
+    "noindex": true
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "Deze pagina is even een frisse neus halen.",
+      "sub": "De link is misschien oud of verkeerd overgetypt. We helpen je weer op weg.",
+      "ctas": [
+        { "label": "Naar de homepage", "href": "/nl/", "variant": "primary" },
+        { "label": "Neem contact op", "href": "/nl/contact", "variant": "ghost" }
+      ]
+    }
+  ]
+}

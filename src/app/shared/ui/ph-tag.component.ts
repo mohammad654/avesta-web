@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, input, isDevMode } from '@angular/c
 
 /**
  * Renders an unfilled placeholder such as [KVK_NUMBER] (brief 7.4). Always visible text; in
- * development it also gets a dashed outline. Fill the value in src/content/site.json.
+ * development it also gets a dashed outline. Fill the value in content/site.json.
  */
 @Component({
   selector: 'app-ph',
@@ -14,5 +14,5 @@ import { ChangeDetectionStrategy, Component, input, isDevMode } from '@angular/c
 export class PhTagComponent {
   readonly token = input.required<string>();
   protected readonly dev = isDevMode();
-  protected readonly hint = 'Placeholder: fill it in src/content/site.json';
+  protected readonly hint = 'Placeholder: fill it in content/site.json';
 }

@@ -1,6 +1,6 @@
 import { StandardsData } from '../../../core/content/content.models';
 
-export type EvidenceType = 'automated' | 'manual' | 'derived';
+type EvidenceType = 'automated' | 'manual' | 'derived';
 export type TypeFilter = 'all' | 'automated' | 'manual';
 
 export interface ControlRow {
@@ -33,7 +33,7 @@ export function toRows(data: StandardsData, standards: readonly string[]): Contr
   );
 }
 
-export function matchesQuery(row: ControlRow, query: string): boolean {
+function matchesQuery(row: ControlRow, query: string): boolean {
   const q = query.trim().toLowerCase();
   return q === '' || row.id.toLowerCase().includes(q) || row.name.toLowerCase().includes(q);
 }

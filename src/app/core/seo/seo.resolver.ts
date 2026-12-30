@@ -23,7 +23,11 @@ export const pageResolver: ResolveFn<Page | RedirectCommand> = async (route) => 
   const content = inject(CONTENT_PROVIDER);
   const seo = inject(SeoService);
   await loader.ensure([`page:${id as PageId}`]);
-  const page = content.page(id)!;
+  const page = content.page(id);
+  // The id is in PAGE_IDS and its file has just been loaded, so this can only be a wiring fault:
+  // a page listed in content-keys.ts with no loader line or no file in this language's folder.
+  // Say which page, instead of handing `undefined` on and failing somewhere else.
+  if (!page) throw new Error(`No content for page "${id}". Check content-loaders.ts and content/.`);
   await loader.ensure(contentKeysForPage(page));
   seo.applyPage(page);
   return page;

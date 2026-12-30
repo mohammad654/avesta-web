@@ -1,4 +1,4 @@
-import craJson from '../../../../content/cra-checker.json';
+import craJson from '../../../../../content/cra-checker.json';
 import { CraQuestion } from '../../../core/content/content.models';
 import { CraAnswers, bandFor, isExit, pointsFor, scoreCra } from './scoring';
 

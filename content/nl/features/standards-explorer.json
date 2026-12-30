@@ -1,0 +1,80 @@
+{
+  "nlReview": "[NL_REVIEW] Dutch standards-explorer copy written during the go-live run. The control IDs and the standard titles keep their official wording.",
+  "standards": [
+    {
+      "key": "ISO27001",
+      "label": "ISO/IEC 27001:2022 bijlage A"
+    },
+    {
+      "key": "IEC62443",
+      "label": "IEC 62443-4-1"
+    },
+    {
+      "key": "CRA",
+      "label": "EU-CRA (Verordening (EU) 2024/2847)"
+    }
+  ],
+  "scanners": [
+    {
+      "key": "semgrep",
+      "label": "Semgrep"
+    },
+    {
+      "key": "bandit",
+      "label": "Bandit"
+    },
+    {
+      "key": "cppcheck",
+      "label": "cppcheck"
+    },
+    {
+      "key": "lizard",
+      "label": "Lizard"
+    },
+    {
+      "key": "trivy",
+      "label": "Trivy"
+    },
+    {
+      "key": "gitleaks",
+      "label": "Gitleaks"
+    },
+    {
+      "key": "coverage",
+      "label": "Coverage"
+    },
+    {
+      "key": "hygiene",
+      "label": "Hygiëne"
+    }
+  ],
+  "labels": {
+    "tablist": "Normen",
+    "search": "Zoek in maatregelen",
+    "searchHint": "Zoek op kenmerk of naam van de maatregel",
+    "type": "Soort bewijs",
+    "typeAll": "Alle",
+    "typeAutomated": "Geautomatiseerd",
+    "typeManual": "Handmatig",
+    "scanner": "Scanner",
+    "scannerAll": "Alle scanners",
+    "count": "{shown} van {total} maatregelen getoond",
+    "evidenceAutomated": "Geautomatiseerd",
+    "evidenceManual": "Handmatige verklaring",
+    "evidenceDerived": "Afgeleid",
+    "checks": "Wat Avesta Proof controleert",
+    "provide": "Wat jij aanlevert",
+    "provideManual": "Een verklaring, bijvoorbeeld een pentestrapport, met een geldigheidsduur",
+    "provideAutomated": "Niets extra's: de scanners hierboven leveren het bewijs.",
+    "derivedFrom": "Afgeleid uit je productinformatie",
+    "highlight": "{scanner} onderbouwt {count} maatregelen in drie normen.",
+    "highlightTab": "{count} uitgelicht",
+    "clearHighlight": "Uitlichten stoppen",
+    "highlightButton": "Licht elke maatregel uit die {scanner} onderbouwt",
+    "empty": "Geen maatregelen passen bij deze filters.",
+    "clear": "Filters wissen",
+    "note": "Indicatieve koppeling. Ze laat zien welk bewijs welke maatregel onderbouwt. Het is geen juridisch advies en vervangt geen audit door een geaccrediteerde instantie.",
+    "open": "Open {id}",
+    "otherEvidence": "Gebruikt ook"
+  }
+}

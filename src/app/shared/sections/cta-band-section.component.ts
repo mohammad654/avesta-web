@@ -9,6 +9,7 @@ import {
 import { CONTENT_PROVIDER } from '../../core/content/content-provider.token';
 import { CtaBandSection } from '../../core/content/content.models';
 import { fill, formatPrice } from '../../core/content/format';
+import { APP_LOCALE } from '../../core/i18n/locale';
 import { CtaComponent } from '../ui/cta.component';
 import { InlineTextComponent } from '../ui/inline-text.component';
 import { SectionHeadingComponent } from './section-heading.component';
@@ -40,6 +41,7 @@ import { SectionComponent } from './section.component';
 export class CtaBandSectionComponent {
   readonly section = input.required<CtaBandSection>();
   private readonly content = inject(CONTENT_PROVIDER);
+  private readonly locale = inject(APP_LOCALE);
 
   /** "Price: €X excl. BTW." — hidden in production while the price is still a placeholder. */
   protected readonly priceLine = computed(() => {
@@ -47,7 +49,9 @@ export class CtaBandSectionComponent {
     if (!priceOf || !priceTemplate) return null;
     const service = this.content.services().find((s) => s.slug === priceOf);
     if (!service) return null;
-    const price = formatPrice(service.price) ?? (isDevMode() ? service.price.placeholder : null);
+    const price =
+      formatPrice(service.price, 'body', this.locale) ??
+      (isDevMode() ? service.price.placeholder : null);
     return price ? fill(priceTemplate, { price }) : null;
   });
 }

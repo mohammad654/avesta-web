@@ -1,0 +1,107 @@
+{
+  "id": "freelance",
+  "nlReview": "[NL_REVIEW] Dutch freelance page written during the go-live run. Mohammad: confirm the wording, especially the rate line and the model agreement sentence.",
+  "seo": {
+    "title": "Freelance testautomatiseerder in NL | Avesta Tech",
+    "description": "Huur een ervaren testautomatiserings- en Python-engineer in Nederland in: pytest, Robot Framework, Selenium, CI/CD. Op locatie of op afstand.",
+    "path": "/nl/freelance",
+    "breadcrumb": "Freelance engineering",
+    "parent": { "name": "Over Avesta", "path": "/nl/about" },
+    "priority": 0.7,
+    "schema": ["person"]
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "Een ervaren testautomatiseringsengineer, precies wanneer je er een nodig hebt.",
+      "sub": "Huur de oprichter van Avesta Tech in voor testautomatisering en Python-engineering, voor één sprint of voor een paar maanden. Op locatie in Nederland of op afstand.",
+      "ctas": [
+        {
+          "label": "Vraag beschikbaarheid op",
+          "href": "/nl/contact?topic=freelance",
+          "variant": "primary"
+        },
+        { "label": "Download cv", "href": "[CV_PDF]", "requires": "CV_PDF", "variant": "ghost" }
+      ],
+      "meta": "{?AVAILABLE_FROM|Beschikbaar vanaf [AVAILABLE_FROM] · }{?DAYS_PER_WEEK|[DAYS_PER_WEEK] dagen per week · }{?HOURLY_RATE|Tarief [HOURLY_RATE] excl. btw · }{?CV_PDF|Cv: [CV_PDF]}"
+    },
+    {
+      "kind": "featureGrid",
+      "id": "what-i-do",
+      "heading": "Wat ik doe",
+      "columns": 3,
+      "items": [
+        {
+          "title": "Testautomatisering",
+          "body": "pytest, Robot Framework, Selenium, Playwright{?CONFIRM_PLAYWRIGHT| [CONFIRM_PLAYWRIGHT]}, JUnit, Google Test, Postman. Van nul naar een suite waar je team op vertrouwt.",
+          "icon": "check"
+        },
+        {
+          "title": "Python-engineering",
+          "body": "Tooling, dataverwerking en testbanken voor hightech software en software dicht tegen de hardware aan.",
+          "icon": "code"
+        },
+        {
+          "title": "CI/CD en kwaliteit",
+          "body": "Pipelines in Docker, Jenkins, GitHub Actions en GitLab CI, met kwaliteitspoorten die problemen vroeg vangen.",
+          "icon": "branch"
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "id": "experience",
+      "heading": "Ervaring.",
+      "items": [
+        {
+          "title": {
+            "confirm": "CONFIRM_EMPLOYER_NAMES",
+            "yes": "[EMPLOYER_PRIMARY], consultant, 2023 tot 2026:",
+            "no": "Softwareconsultant, 2023 tot 2026:"
+          },
+          "body": {
+            "confirm": "CONFIRM_EMPLOYER_NAMES",
+            "yes": "opdrachten bij [EMPLOYER_CLIENT] aan kalibratiesoftware in Python; bouwde een platform voor codekwaliteit in C en C++ (Docker, CI/CD).",
+            "no": "opdrachten voor een fabrikant van halfgeleiderapparatuur aan kalibratiesoftware in Python; bouwde een platform voor codekwaliteit in C en C++ (Docker, CI/CD)."
+          }
+        },
+        { "title": "Avesta Tech, oprichter,", "body": "oktober 2026 tot nu." }
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "how-i-work",
+      "heading": "Hoe ik werk.",
+      "paragraphs": [
+        "Heldere resultaten, vooraf afgesproken. Korte schriftelijke updates. Ik werk met eigen apparatuur en eigen tools, en ik werk voor meer dan één opdrachtgever, zoals het een zelfstandig bedrijf betaamt. Een modelovereenkomst is op verzoek beschikbaar{?CONFIRM_MODEL_AGREEMENT| [CONFIRM_MODEL_AGREEMENT]}."
+      ]
+    },
+    {
+      "kind": "facts",
+      "id": "credentials",
+      "tone": "navy",
+      "heading": "Papieren",
+      "items": [
+        { "label": "Certificaat", "value": "PSM I" },
+        { "label": "Talen", "value": "Arabisch, Koerdisch, Nederlands, Engels, Turks" },
+        { "label": "ISTQB Foundation", "value": "[ISTQB_STATUS]", "requires": "ISTQB_STATUS" }
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "cta",
+      "centered": true,
+      "paragraphs": [],
+      "ctas": [
+        {
+          "label": "Vraag beschikbaarheid op",
+          "href": "/nl/contact?topic=freelance",
+          "variant": "primary"
+        },
+        { "label": "Bekijk onze diensten", "href": "/nl/services", "variant": "link" }
+      ]
+    }
+  ]
+}

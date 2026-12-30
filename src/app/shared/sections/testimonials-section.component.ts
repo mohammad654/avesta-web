@@ -23,8 +23,8 @@ import { SectionComponent } from './section.component';
     }
     figure {
       margin: 0;
-      padding-left: var(--space-5);
-      border-left: 3px solid var(--color-gold);
+      padding-inline-start: var(--space-5);
+      border-inline-start: 3px solid var(--color-gold);
     }
     blockquote {
       margin: 0 0 var(--space-4);

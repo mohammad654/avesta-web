@@ -5,12 +5,15 @@ import { FORM_GATEWAY, FormGateway } from '../core/forms/form-gateway';
 import { FakeContentProvider } from './fake-content.provider';
 
 export function testProviders(
-  options: { content?: FakeContentProvider; gateway?: FormGateway } = {},
+  options: { content?: FakeContentProvider; gateway?: Partial<FormGateway> } = {},
 ): (Provider | EnvironmentProviders)[] {
   return [
     provideRouter([]),
     { provide: CONTENT_PROVIDER, useValue: options.content ?? new FakeContentProvider() },
-    { provide: FORM_GATEWAY, useValue: options.gateway ?? { send: () => Promise.resolve() } },
+    {
+      provide: FORM_GATEWAY,
+      useValue: { configured: true, send: () => Promise.resolve(), ...options.gateway },
+    },
   ];
 }
 

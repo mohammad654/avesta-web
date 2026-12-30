@@ -45,22 +45,10 @@
           </li>
         }
       </ul>
-      <ul class="plain-list footer__inline" [attr.aria-label]="footer.languageLabel">
-        @for (lang of footer.languages; track lang.label) {
-          <li>
-            @if (lang.active) {
-              <span aria-current="true" class="footer__lang">{{ lang.label }}</span>
-            } @else {
-              <span class="footer__lang footer__lang--off" aria-disabled="true">{{
-                lang.label
-              }}</span>
-            }
-          </li>
-        }
-        <li>
-          <a [href]="topHref()" (click)="scrollToTop($event)">{{ footer.backToTop }}</a>
-        </li>
-      </ul>
+      <div class="footer__inline">
+        <app-language-switch [label]="footer.languageLabel" />
+        <a [href]="topHref()" (click)="scrollToTop($event)">{{ footer.backToTop }}</a>
+      </div>
     </div>
   </div>
 </footer>

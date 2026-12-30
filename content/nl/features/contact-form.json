@@ -1,0 +1,105 @@
+{
+  "nlReview": "[NL_REVIEW] Dutch contact form copy written during the go-live run. Mohammad: confirm the field labels, the error messages, the reply promise, the two notes that the form cannot send and the subject line of the e-mail the form sends.",
+  "fields": {
+    "name": "Naam",
+    "email": "Zakelijk e-mailadres",
+    "company": "Bedrijf",
+    "need": "Waar kunnen we je mee helpen?",
+    "needPlaceholder": "Kies er een",
+    "message": "Bericht",
+    "messagePlaceholder": "Een paar regels over je product en je planning",
+    "consent": "Ik ga ermee akkoord dat Avesta Tech deze gegevens gebruikt om mij te antwoorden. Zie de [privacyverklaring](/nl/legal/privacy).",
+    "honeypot": "Laat dit veld leeg",
+    "required": "verplicht"
+  },
+  "needs": [
+    {
+      "value": "cra-scan",
+      "label": "CRA-readinessscan"
+    },
+    {
+      "value": "demo",
+      "label": "Demo van Avesta Proof"
+    },
+    {
+      "value": "quality-scan",
+      "label": "Kwaliteitsscan"
+    },
+    {
+      "value": "test-automation",
+      "label": "Testautomatisering"
+    },
+    {
+      "value": "accessibility",
+      "label": "Toegankelijkheidsaudit"
+    },
+    {
+      "value": "ai-testing",
+      "label": "AI-assistenten testen"
+    },
+    {
+      "value": "freelance",
+      "label": "Freelance engineer"
+    },
+    {
+      "value": "other",
+      "label": "Iets anders"
+    }
+  ],
+  "topicAliases": {
+    "call": "other",
+    "avesta-proof": "demo",
+    "cra-readiness-scan": "cra-scan",
+    "test-suite-in-a-week": "test-automation",
+    "keep-it-green": "test-automation",
+    "accessibility-audit": "accessibility",
+    "ai-assistant-testing": "ai-testing",
+    "freelance-engineering": "freelance"
+  },
+  "subject": "Website Avesta Tech: {need}",
+  "submit": "Verstuur bericht",
+  "sending": "Versturen…",
+  "success": "Dank je. Je bericht is bij ons en we antwoorden binnen één werkdag.",
+  "error": "Dat ging niet goed, je bericht staat er nog. Druk nog een keer op Verstuur, of [mail ons](mailto:[EMAIL]).",
+  "errorSummary": "Deze velden hebben nog aandacht nodig:",
+  "noScript": {
+    "text": "Dit formulier heeft JavaScript nodig om te versturen. Neem rechtstreeks contact met ons op:",
+    "linkLabel": "Stuur ons een WhatsApp-bericht"
+  },
+  "offline": {
+    "text": "Dit formulier kan nog geen berichten versturen, typ er dus nog geen. Neem rechtstreeks contact met ons op:",
+    "linkLabel": "Stuur ons een WhatsApp-bericht"
+  },
+  "errors": {
+    "name": "Vul je naam in.",
+    "email": "Vul een geldig e-mailadres in.",
+    "need": "Kies waar we je mee kunnen helpen.",
+    "message": "Vertel ons kort iets over je project.",
+    "consent": "Ga akkoord met de privacynotitie, dan kunnen we je antwoorden."
+  },
+  "side": {
+    "heading": "{?BOOKING_URL|Liever zelf een tijd kiezen?}{!BOOKING_URL|Liever direct contact?}",
+    "book": {
+      "label": "Plan een gesprek",
+      "href": "[BOOKING_URL]",
+      "requires": "BOOKING_URL",
+      "variant": "primary"
+    },
+    "details": [
+      {
+        "label": "E-mail",
+        "value": "[EMAIL]",
+        "href": "mailto:[EMAIL]"
+      },
+      {
+        "label": "Telefoon",
+        "value": "[PHONE]",
+        "href": "tel:[PHONE]"
+      },
+      {
+        "label": "Adres",
+        "value": "Utrecht, Nederland"
+      }
+    ]
+  }
+}

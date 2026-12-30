@@ -5,7 +5,8 @@ import { ActivatedRoute, Params, Router } from '@angular/router';
 /**
  * Mirrors feature state in the URL (filters, tabs, billing) without cookies.
  * `restore` receives the current query params once, after hydration, so the prerendered markup
- * (default state) hydrates cleanly before the URL state is applied.
+ * (default state) hydrates cleanly before the URL state is applied — unless the visitor has
+ * already changed that state, which then wins over the URL.
  */
 export function injectQueryState(
   toParams: () => Record<string, string | null>,
@@ -16,8 +17,13 @@ export function injectQueryState(
   const ready = signal(false);
   if (!isPlatformBrowser(inject(PLATFORM_ID))) return ready.asReadonly();
 
+  // The state the prerendered markup shows. Hydration can finish after the visitor has already
+  // acted on that markup: with event replay a click lands before `afterNextRender` runs. Restoring
+  // the URL then would undo the click and the URL would never catch up, so the visitor wins.
+  const asRendered = JSON.stringify(toParams());
+
   afterNextRender(() => {
-    restore(route.snapshot.queryParams);
+    if (JSON.stringify(toParams()) === asRendered) restore(route.snapshot.queryParams);
     ready.set(true);
   });
 

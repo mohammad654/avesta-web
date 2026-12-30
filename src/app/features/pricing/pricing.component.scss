@@ -1,18 +1,29 @@
 .toggle {
   display: inline-flex;
+  /* `Per jaar` plus the saving badge is wider than a phone screen in Dutch, so the pill wraps
+     into two rows there instead of pushing the page sideways (F72). */
+  flex-wrap: wrap;
+  max-width: 100%;
   padding: var(--space-1);
   margin-bottom: var(--space-7);
-  border-radius: 999px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--color-line);
   background: var(--color-white);
+
+  @media (min-width: 480px) {
+    flex-wrap: nowrap;
+    border-radius: 999px;
+  }
 }
 
 .toggle__option {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-2);
   min-height: 44px;
-  padding: 0 var(--space-5);
+  min-width: 0;
+  padding: 0 var(--space-4);
   border: 0;
   border-radius: 999px;
   background: none;
@@ -23,6 +34,14 @@
     background: var(--color-navy);
     color: var(--color-cream);
     --focus-color: var(--color-navy);
+  }
+
+  .badge {
+    white-space: normal;
+  }
+
+  @media (min-width: 480px) {
+    padding: 0 var(--space-5);
   }
 }
 

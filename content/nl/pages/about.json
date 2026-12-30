@@ -1,0 +1,154 @@
+{
+  "id": "about",
+  "nlReview": "[NL_REVIEW] Dutch about page written during the go-live run. Mohammad: confirm the wording, the founder paragraphs and the quote.",
+  "seo": {
+    "title": "Softwarekwaliteit en security in Utrecht | Avesta Tech",
+    "description": "Avesta Tech helpt engineers aantonen wat ze al goed doen. Maak kennis met het bedrijf en met oprichter Mohammad Ali Shikhi, testengineer in Utrecht.",
+    "path": "/nl/about",
+    "breadcrumb": "Over Avesta",
+    "priority": 0.7,
+    "schema": ["person"]
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "We helpen engineers aantonen wat ze al goed doen.",
+      "sub": "Avesta Tech is een bedrijf voor softwarekwaliteit, security en testautomatisering in Utrecht. We zijn in 2026 begonnen met een eenvoudig idee: goed engineeringwerk hoort makkelijk aan te tonen te zijn.",
+      "ctas": []
+    },
+    {
+      "kind": "richText",
+      "id": "story",
+      "heading": "Waarom Avesta bestaat.",
+      "paragraphs": [
+        "De meeste teams die we tegenkomen doen veel meer goed dan ze kunnen laten zien. Ze testen, ze reviewen, ze patchen. Maar vraagt een klant of een auditor om bewijs, dan ligt dat verspreid over tools, wiki's en herinneringen. Nieuwe regels zoals de EU Cyber Resilience Act maken dat gat duur. Avesta dicht het: we maken van het werk dat je al doet bewijs dat ondertekend is, actueel is en makkelijk na te trekken."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "name",
+      "heading": {
+        "confirm": "NAME_STORY",
+        "yes": "Waar de naam vandaan komt.",
+        "no": "Het merkteken en het patroon."
+      },
+      "paragraphs": [
+        "{?NAME_STORY|[NAME_STORY]}",
+        "Het logo verwijst naar het Koerdische Farenji-patroon ({lang:ckb|فەرنجی}), geweven lagen en een gouden zon."
+      ]
+    },
+    {
+      "kind": "steps",
+      "id": "scan-verify-sign",
+      "tone": "navy",
+      "heading": "Scannen, koppelen, ondertekenen.",
+      "steps": [
+        {
+          "title": "Scannen.",
+          "body": "De scanners draaien in je eigen repository en schrijven gestructureerde resultaten weg. Er wordt niets geüpload."
+        },
+        {
+          "title": "Koppelen.",
+          "body": "Bevindingen krijgen de maatregelen uit ISO/IEC 27001, IEC 62443-4-1 en de CRA die ze raken, en elke maatregel krijgt een oordeel."
+        },
+        {
+          "title": "Ondertekenen.",
+          "body": "Het rapport krijgt een vingerafdruk, wordt ondertekend met Ed25519 en gekoppeld aan de vorige scan in de ledger."
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Bekijk hoe het werkt",
+          "href": "/nl/how-it-works",
+          "variant": "ghost"
+        }
+      ]
+    },
+    {
+      "kind": "featureGrid",
+      "id": "values",
+      "heading": "Waar we voor staan",
+      "columns": 2,
+      "items": [
+        {
+          "title": "Bewijs boven beloftes",
+          "body": "Kunnen we het niet laten zien, dan beweren we het niet.",
+          "icon": "check"
+        },
+        {
+          "title": "Eerlijk als uitgangspunt",
+          "body": "Deels is deels. Verlopen is verlopen. We verliezen liever een opdracht dan dat we een auditor op het verkeerde been zetten.",
+          "icon": "shield"
+        },
+        {
+          "title": "Jouw code, jouw regie",
+          "body": "Tools die lokaal draaien, en schriftelijke toestemming voordat we iets scannen.",
+          "icon": "lock"
+        },
+        {
+          "title": "Engineering voorop",
+          "body": "Wij lossen dingen op. Bij elke bevinding staat hoe je het verhelpt.",
+          "icon": "wrench"
+        }
+      ]
+    },
+    {
+      "kind": "founder",
+      "id": "founder",
+      "heading": "Maak kennis met de oprichter.",
+      "name": "Mohammad Ali Shikhi",
+      "role": "Oprichter{?CONFIRM_TITLE| [CONFIRM_TITLE]}",
+      "paragraphs": [
+        {
+          "confirm": "CONFIRM_EMPLOYER_NAMES",
+          "yes": "Mohammad is software- en testautomatiseringsengineer. Voordat hij Avesta Tech begon, werkte hij van 2023 tot 2026 als consultant bij [EMPLOYER_PRIMARY], onder meer bij [EMPLOYER_CLIENT] aan kalibratiesoftware in Python. Daar bouwde hij een platform voor codekwaliteit in C en C++ met Docker en CI/CD dat de analysetijd met [ANALYSIS_SPEEDUP] terugbracht op codebases van meer dan een miljoen regels.",
+          "no": "Mohammad is software- en testautomatiseringsengineer. Voordat hij Avesta Tech begon, werkte hij drie jaar als consultant aan hightech projecten, onder meer aan kalibratiesoftware in Python voor een fabrikant van halfgeleiderapparatuur. Daar bouwde hij een platform voor codekwaliteit in C en C++ met Docker en CI/CD voor codebases van meer dan een miljoen regels."
+        },
+        "Hij is opgeleid als agrarisch ingenieur. Het bouwen van besturingssoftware voor een hydrocultuurproject bracht hem bij automatisering, en sindsdien test en automatiseert hij: pytest, Robot Framework, Selenium, Google Test, Docker en moderne CI-pipelines. Hij is Professional Scrum Master (PSM I) en werkt in het Arabisch, Koerdisch, Nederlands, Engels en Turks."
+      ],
+      "quote": "Ik ben Avesta begonnen omdat ik steeds goede teams zag die niet konden aantonen hoe goed ze waren.",
+      "quoteFlag": "{?CONFIRM_QUOTE|[CONFIRM_QUOTE]}",
+      "photo": "[FOUNDER_PHOTO]",
+      "photoAlt": "Mohammad Ali Shikhi, oprichter van Avesta Tech",
+      "ctas": [
+        {
+          "label": "Praat met Mohammad",
+          "href": "/nl/contact",
+          "variant": "primary"
+        },
+        {
+          "label": "Huur hem in als freelancer",
+          "href": "/nl/freelance",
+          "variant": "ghost"
+        }
+      ]
+    },
+    {
+      "kind": "facts",
+      "id": "facts",
+      "tone": "navy",
+      "heading": "Bedrijfsgegevens",
+      "hideHeading": true,
+      "items": [
+        {
+          "label": "Opgericht",
+          "value": "oktober 2026"
+        },
+        {
+          "label": "Gevestigd in",
+          "value": "Utrecht, Nederland"
+        },
+        {
+          "label": "KvK",
+          "value": "[KVK_NUMBER]"
+        },
+        {
+          "label": "Talen",
+          "value": "EN, NL, AR, KU, TR"
+        }
+      ]
+    }
+  ]
+}
