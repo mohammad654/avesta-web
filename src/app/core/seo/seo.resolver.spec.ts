@@ -43,7 +43,9 @@ describe('route resolvers', () => {
   const state = {} as RouterStateSnapshot;
 
   it('loads legal pages by :doc, then their data, and sets the title', async () => {
-    const result = await run(() => pageResolver(route({}, { doc: 'privacy' }), state));
+    const result = await run(() =>
+      pageResolver(route({ idPrefix: 'legal-' }, { doc: 'privacy' }), state),
+    );
     expect(result).toBe(privacy);
     expect(ensure).toHaveBeenNthCalledWith(1, ['page:legal-privacy']);
     expect(document.title).toBe('Privacy policy | Avesta Tech');
@@ -56,6 +58,12 @@ describe('route resolvers', () => {
     expect(await run(() => serviceResolver(route({}, { slug: 'nope' }), state))).toBeInstanceOf(
       RedirectCommand,
     );
+  });
+
+  it('does not resolve a page whose switch is off', async () => {
+    const off = route({ idPrefix: 'compare-' }, { doc: 'sonarqube' });
+    expect(await run(() => pageResolver(off, state))).toBeInstanceOf(RedirectCommand);
+    expect(ensure).not.toHaveBeenCalled();
   });
 
   it('names the page when a known page id has no content file', async () => {
