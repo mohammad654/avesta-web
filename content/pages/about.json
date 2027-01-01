@@ -28,15 +28,30 @@
     {
       "kind": "richText",
       "id": "name",
-      "heading": {
-        "confirm": "NAME_STORY",
-        "yes": "Where the name comes from.",
-        "no": "The mark and the pattern."
-      },
+      "requires": "NAME_STORY",
+      "heading": "Where the name comes from.",
       "paragraphs": [
-        "{?NAME_STORY|[NAME_STORY]}",
-        "The logo draws on the Kurdish Farenji ({lang:ckb|فەرنجی}) pattern, woven layers and a gold sun."
+        "[NAME_STORY]"
       ]
+    },
+    {
+      "kind": "featureGrid",
+      "id": "mark",
+      "layout": "strip",
+      "columns": 2,
+      "heading": "The mark and the pattern.",
+      "intro": "The Avesta Tech logo draws on the Kurdish Farenji ({lang:ckb|فەرنجی}) pattern, a traditional design that Kurdish craftspeople have made by hand for generations. We chose it because it says how we work.",
+      "items": [
+        {
+          "title": "Woven layers",
+          "body": "A Farenji pattern is strong because every layer holds the next. Good software works the same way. We test, build and automate in layers - code, integration, security and release - so each step supports the one after it."
+        },
+        {
+          "title": "A gold sun",
+          "body": "At the centre sits a gold sun: light, clarity and trust. It stands for what we give our clients: a clear view of their software and audit-ready evidence they can show to anyone."
+        }
+      ],
+      "footnote": "Heritage and engineering, woven together. That is Avesta Tech."
     },
     {
       "kind": "steps",
