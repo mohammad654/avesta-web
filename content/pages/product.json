@@ -1,14 +1,12 @@
 {
   "id": "product",
   "seo": {
-    "title": "Avesta Proof: CRA and ISO 27001 evidence | Avesta Tech",
-    "description": "Avesta Proof maps your scan results to three standards, prioritises exploited CVEs and signs every report. Local-first. Your code never leaves you.",
+    "title": "CRA compliance software: Avesta Proof | Avesta Tech",
+    "description": "CRA compliance software from Avesta Tech: scan your code, get a verdict per control and a signed report. Local-first, your code stays with you.",
     "path": "/product",
     "breadcrumb": "Avesta Proof",
     "priority": 0.9,
-    "schema": [
-      "softwareApplication"
-    ]
+    "schema": ["softwareApplication"]
   },
   "sections": [
     {
@@ -16,11 +14,11 @@
       "id": "hero",
       "tone": "navy",
       "eyebrow": "Avesta Proof",
-      "heading": "Turn code scans into audit evidence.",
-      "sub": "Avesta Proof scans a repository, maps what it finds to ISO/IEC 27001, IEC 62443-4-1 and the EU Cyber Resilience Act, and produces a signed, tamper-evident report with a fix for every finding. Your code never leaves your machine.",
+      "heading": "CRA compliance software with audit-ready evidence",
+      "sub": "Avesta Proof is CRA compliance software for your own machines. It scans a repository, maps the findings to ISO/IEC 27001, IEC 62443-4-1 and the EU Cyber Resilience Act, and signs a report with a fix for every finding. Your code stays with you.",
       "ctas": [
         {
-          "label": "Book a demo",
+          "label": "Book a free 30-minute call",
           "href": "/contact?topic=demo",
           "variant": "primary"
         },
@@ -34,12 +32,9 @@
     {
       "kind": "comparison",
       "id": "comparison",
-      "heading": "What a typical scanner gives you, and what Avesta Proof gives you.",
+      "heading": "CRA compliance software vs a typical scanner",
       "caption": "A typical scanner compared with Avesta Proof",
-      "columns": [
-        "Typical scanner",
-        "Avesta Proof"
-      ],
+      "columns": ["Typical scanner", "Avesta Proof"],
       "rows": [
         {
           "label": "Output",
@@ -113,7 +108,7 @@
           "icon": "file"
         },
         {
-          "heading": "Answer security questionnaires in minutes.",
+          "heading": "Answer security questionnaires faster.",
           "body": "Share a one-page trust statement and a badge with customers. It shows your current verdict and links to evidence you choose to publish.",
           "icon": "badge"
         },
@@ -130,39 +125,15 @@
       "heading": "What runs",
       "caption": "Scanners Avesta Proof runs and what each one finds",
       "hideCaption": true,
-      "columns": [
-        "Scanner",
-        "Finds"
-      ],
+      "columns": ["Scanner", "Finds"],
       "rows": [
-        [
-          "Semgrep",
-          "Code vulnerabilities in many languages, with bundled offline rules"
-        ],
-        [
-          "Bandit",
-          "Python security issues"
-        ],
-        [
-          "cppcheck",
-          "C and C++ memory and logic errors"
-        ],
-        [
-          "Lizard",
-          "Complexity, function length, parameter count"
-        ],
-        [
-          "Trivy",
-          "Dependency CVEs, container and infrastructure misconfiguration"
-        ],
-        [
-          "Gitleaks",
-          "Hard-coded secrets"
-        ],
-        [
-          "Coverage",
-          "Test presence and coverage"
-        ],
+        ["Semgrep", "Code vulnerabilities in many languages, with bundled offline rules"],
+        ["Bandit", "Python security issues"],
+        ["cppcheck", "C and C++ memory and logic errors"],
+        ["Lizard", "Complexity, function length, parameter count"],
+        ["Trivy", "Dependency CVEs, container and infrastructure misconfiguration"],
+        ["Gitleaks", "Hard-coded secrets"],
+        ["Coverage", "Test presence and coverage"],
         [
           "Hygiene",
           "SECURITY.md, SBOM, CI, lock files, dependency updates, licence, CODEOWNERS, .env files"
@@ -191,7 +162,7 @@
       "heading": "What Avesta Proof does not do.",
       "items": [
         "Control mappings are indicative. A compliance expert should review them against the current standard text.",
-        "Automated tools miss design flaws and business-logic bugs. Pair them with threat modelling and pen tests; our services can help.",
+        "Automated tools miss design flaws and business-logic bugs. Pair them with threat modelling and pen tests.",
         "SBOM support today: Python, npm and Cargo lock files. Maven, Gradle, Go, yarn, pnpm and NuGet are on the roadmap.",
         "There is no hosted dashboard yet. The signed JSON and the ledger are your data."
       ]
@@ -228,22 +199,17 @@
       "kind": "faq",
       "id": "faq",
       "heading": "Frequently asked questions",
-      "faqIds": [
-        "G2",
-        "G3",
-        "G7",
-        "G8"
-      ]
+      "faqIds": ["G2", "G3", "G7", "G8"]
     },
     {
       "kind": "ctaBand",
       "id": "cta",
       "tone": "navy",
       "heading": "See it on your own code.",
-      "body": "Book a 30-minute demo, or start with a fixed-price CRA Readiness Scan.",
+      "body": "In a free 30-minute call we show Avesta Proof and answer your questions. Or start with a fixed-price CRA Readiness Scan.",
       "ctas": [
         {
-          "label": "Book a demo",
+          "label": "Book a free 30-minute call",
           "href": "/contact?topic=demo",
           "variant": "primary"
         },
@@ -251,6 +217,11 @@
           "label": "CRA Readiness Scan",
           "href": "/services/cra-readiness-scan",
           "variant": "ghost"
+        },
+        {
+          "label": "Try the free CRA readiness check",
+          "href": "/cra-readiness",
+          "variant": "link"
         }
       ]
     }
