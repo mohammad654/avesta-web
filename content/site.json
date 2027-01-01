@@ -163,13 +163,7 @@
       },
       {
         "label": "About",
-        "href": "/about",
-        "children": [
-          {
-            "label": "About Avesta",
-            "href": "/about"
-          }
-        ]
+        "href": "/about"
       }
     ],
     "ctas": [

@@ -83,13 +83,7 @@
       },
       {
         "label": "Over Avesta",
-        "href": "/nl/about",
-        "children": [
-          {
-            "label": "Over Avesta",
-            "href": "/nl/about"
-          }
-        ]
+        "href": "/nl/about"
       }
     ],
     "ctas": [
