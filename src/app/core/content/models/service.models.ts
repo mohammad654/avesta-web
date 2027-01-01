@@ -6,6 +6,10 @@ export interface Price {
   amount: number | null;
   unit: 'fixed' | 'month' | 'hour';
   display?: string;
+  /** One line under the price: "Regular EUR 2,450", "cancel monthly". */
+  note?: string;
+  /** Badge text when the price is a launch offer, e.g. "Launch offer". */
+  launchLabel?: string;
   /** e.g. "[PRICE_CRA_SCAN]"; shown in development while amount is null. */
   placeholder?: string;
 }
@@ -43,6 +47,12 @@ export interface Plan {
   includes: PlanInclude[];
   monthly: number | null;
   yearly: number | null;
+  /** Wording that replaces the amount outright: "Free", "Custom pricing". */
+  display?: string;
+  /** One line under the price: what it includes, or the regular price a launch price replaces. */
+  note?: string;
+  /** Badge text when the price is a launch offer, e.g. "Launch offer". */
+  launchLabel?: string;
   /** Placeholder shown in development while the price is null. */
   placeholder?: string;
   unitLabel?: string;
@@ -54,6 +64,10 @@ export interface Plan {
 export interface PricingData {
   plans: Plan[];
   annualDiscount: string;
+  /** One line above the tabs: how long the launch prices hold. */
+  launchNote?: string;
+  /** One line under the plan cards: the trial offer. */
+  plansNote?: string;
   businessThreshold: number;
   thresholdFlag: string;
   labels: PricingLabels;

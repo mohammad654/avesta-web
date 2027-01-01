@@ -44,7 +44,7 @@
     "PRICE_TEAM": "",
     "PRICE_BUSINESS": "",
     "ANNUAL_DISCOUNT": "",
-    "CONFIRM_THRESHOLD": "",
+    "CONFIRM_THRESHOLD": "-",
     "PRICE_CRA_SCAN": "",
     "PRICE_QUALITY_SCAN": "",
     "PRICE_TEST_SUITE": "",

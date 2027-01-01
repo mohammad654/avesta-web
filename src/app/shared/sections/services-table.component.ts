@@ -16,6 +16,15 @@ import { PriceTagComponent } from '../ui/price-tag.component';
       white-space: nowrap;
       font-weight: 600;
     }
+    /* The price stays one bold line; what qualifies it sits under it, in the quiet style. */
+    td:nth-child(3) .micro,
+    td:nth-child(3) .badge {
+      display: block;
+      width: fit-content;
+      margin: 0;
+      font-weight: 400;
+      white-space: normal;
+    }
   `,
   template: `
     <div class="table-wrap">
@@ -40,7 +49,16 @@ import { PriceTagComponent } from '../ui/price-tag.component';
             <tr>
               <th scope="row">{{ row.service.name }}</th>
               <td><app-text [text]="row.service.card" /></td>
-              <td><app-price-tag [price]="row.service.price" format="table" /></td>
+              <td>
+                @if (row.service.price.launchLabel; as launch) {
+                  <span class="badge">{{ launch }}</span>
+                }
+                <app-price-tag [price]="row.service.price" />
+                <span class="micro">{{ excl }}</span>
+                @if (row.service.price.note; as note) {
+                  <span class="micro">{{ note }}</span>
+                }
+              </td>
               <td><app-cta [cta]="row.cta" size="small" /></td>
             </tr>
           }
@@ -54,6 +72,7 @@ export class ServicesTableComponent {
   private readonly content = inject(CONTENT_PROVIDER);
   private readonly localUrl = injectLocalUrl();
   readonly showNote = input(true);
+  protected readonly excl = this.content.chrome().microcopy.excludingVat;
   protected readonly labels = computed(() => this.content.serviceLabels());
   protected readonly rows = computed(() =>
     this.content.services().map((service) => ({

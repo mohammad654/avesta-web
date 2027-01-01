@@ -35,7 +35,12 @@ import { Billing, planPrice } from '../domain/pricing';
       @for (b of [billing()]; track b) {
         <div class="plan__price">
           @let price = priceView();
-          @if (price.kind === 'contact') {
+          @if (p.launchLabel) {
+            <p class="badge">{{ p.launchLabel }}</p>
+          }
+          @if (p.display) {
+            <p class="plan__amount">{{ p.display }}</p>
+          } @else if (price.kind === 'contact') {
             <p class="plan__amount">
               {{ micro.contactUs }}
               @if (dev && p.placeholder) {
@@ -47,9 +52,13 @@ import { Billing, planPrice } from '../domain/pricing';
               {{ amount(price.perMonth) }}
               <span class="plan__unit">{{ p.unitLabel ?? labels().perMonthShort }}</span>
             </p>
+            <p class="micro">{{ micro.excludingVat }}</p>
             @if (price.kind === 'yearly') {
               <p class="micro">{{ billedYearly(price.billedYearly) }}</p>
             }
+          }
+          @if (p.note) {
+            <p class="micro">{{ p.note }}</p>
           }
         </div>
       }

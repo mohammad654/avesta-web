@@ -65,9 +65,10 @@
       "microcopy": "Your code stays in your environment. We see results, not source, unless you choose to share it.",
       "delivery": "5 working days",
       "price": {
-        "amount": null,
+        "amount": 1950,
         "unit": "fixed",
-        "placeholder": "[PRICE_CRA_SCAN]"
+        "note": "Regular €2,450",
+        "launchLabel": "Launch offer"
       },
       "faqIds": ["C1", "C3", "C4", "G3", "P4"],
       "seo": {
@@ -125,7 +126,7 @@
       "price": {
         "amount": null,
         "unit": "fixed",
-        "placeholder": "[PRICE_QUALITY_SCAN]"
+        "display": "from €2,950"
       },
       "faqIds": ["G3", "G4", "G5", "G6", "P3", "P4"],
       "seo": {
@@ -181,7 +182,7 @@
       "price": {
         "amount": null,
         "unit": "fixed",
-        "placeholder": "[PRICE_TEST_SUITE]"
+        "display": "from €4,500"
       },
       "faqIds": ["G6", "P3", "P4"],
       "seo": {
@@ -234,7 +235,8 @@
       "price": {
         "amount": null,
         "unit": "month",
-        "placeholder": "[PRICE_RETAINER]"
+        "display": "from €650",
+        "note": "cancel monthly"
       },
       "faqIds": ["G6", "P3", "P4", "P5"],
       "seo": {
@@ -291,7 +293,8 @@
       "price": {
         "amount": null,
         "unit": "fixed",
-        "placeholder": "[PRICE_A11Y]"
+        "display": "from €1,450",
+        "note": "per site, up to 10 key pages"
       },
       "faqIds": ["G6", "P3", "P4"],
       "seo": {
@@ -347,7 +350,7 @@
       "price": {
         "amount": null,
         "unit": "fixed",
-        "placeholder": "[PRICE_AI_TESTING]"
+        "display": "from €2,450"
       },
       "faqIds": ["G6", "P3", "P4"],
       "seo": {
@@ -377,7 +380,8 @@
       "price": {
         "amount": null,
         "unit": "hour",
-        "placeholder": "[HOURLY_RATE]"
+        "display": "€85",
+        "note": "or €650 / day · on site in NL or remote"
       },
       "faqIds": [],
       "seo": {

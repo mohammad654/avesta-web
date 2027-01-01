@@ -64,8 +64,14 @@
 
       <aside class="card price-box" aria-labelledby="price-title">
         <h2 id="price-title" class="eyebrow">{{ labels().price }}</h2>
+        @if (s.price.launchLabel; as launch) {
+          <p class="badge">{{ launch }}</p>
+        }
         <p class="price-box__amount"><app-price-tag [price]="s.price" /></p>
         <p class="micro">{{ excl }}</p>
+        @if (s.price.note; as note) {
+          <p class="micro">{{ note }}</p>
+        }
         @if (s.delivery) {
           <p>
             <strong>{{ labels().delivery }}:</strong> {{ s.delivery }}

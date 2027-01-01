@@ -300,6 +300,8 @@ const price = obj({
   amount: nullable(num),
   unit: enumOf('fixed', 'month', 'hour'),
   display: opt(str),
+  note: opt(str),
+  launchLabel: opt(str),
   placeholder: opt(str),
 });
 
@@ -338,6 +340,9 @@ const plan = obj({
   includes: arr(obj({ text: str, comingSoon: opt(bool) }), 1),
   monthly: nullable(num),
   yearly: nullable(num),
+  display: opt(str),
+  note: opt(str),
+  launchLabel: opt(str),
   placeholder: opt(str),
   unitLabel: opt(str),
   highlighted: opt(bool),
@@ -348,6 +353,8 @@ const plan = obj({
 const pricing = obj({
   plans: arr(plan, 1),
   annualDiscount: str,
+  launchNote: opt(str),
+  plansNote: opt(str),
   businessThreshold: int,
   thresholdFlag: str,
   labels: record(unknown),

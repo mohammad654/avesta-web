@@ -1,6 +1,8 @@
 {
-  "annualDiscount": "{?ANNUAL_DISCOUNT|[ANNUAL_DISCOUNT]}",
-  "businessThreshold": 3,
+  "annualDiscount": "17%",
+  "launchNote": "Launch pricing: valid for the first 10 clients or until 31 March 2027.",
+  "plansNote": "14-day free trial on Team. No credit card needed.",
+  "businessThreshold": 4,
   "thresholdFlag": "[CONFIRM_THRESHOLD]",
   "plans": [
     {
@@ -10,7 +12,8 @@
       "includes": [{ "text": "Command-line tool" }, { "text": "Local reports" }],
       "monthly": null,
       "yearly": null,
-      "placeholder": "[PRICE_COMMUNITY]",
+      "display": "Free",
+      "note": "Open-source CLI, forever free",
       "cta": { "label": "Get started", "href": "/contact?topic=demo", "variant": "ghost" }
     },
     {
@@ -24,9 +27,10 @@
         { "text": "History vault", "comingSoon": true },
         { "text": "Email alerts for newly exploited CVEs", "comingSoon": true }
       ],
-      "monthly": null,
-      "yearly": null,
-      "placeholder": "[PRICE_TEAM]",
+      "monthly": 149,
+      "yearly": 1490,
+      "note": "Launch price. Regular €199.",
+      "launchLabel": "Launch offer",
       "unitLabel": "per product / month",
       "highlighted": true,
       "highlightLabel": "Most teams start here",
@@ -43,9 +47,8 @@
         { "text": "Plug-ins" },
         { "text": "SSO", "comingSoon": true }
       ],
-      "monthly": null,
-      "yearly": null,
-      "placeholder": "[PRICE_BUSINESS]",
+      "monthly": 499,
+      "yearly": 4990,
       "cta": { "label": "Book a demo", "href": "/contact?topic=demo", "variant": "ghost" }
     },
     {
@@ -59,6 +62,8 @@
       ],
       "monthly": null,
       "yearly": null,
+      "display": "Custom pricing",
+      "note": "From €15,000 / year, air-gapped and on-prem",
       "cta": { "label": "Talk to us", "href": "/contact", "variant": "ghost" }
     }
   ],
@@ -78,7 +83,7 @@
     "calculatorLabel": "Number of products",
     "calculatorTotal": "Team plan × {count}: {total} / month",
     "calculatorContact": "Team plan × {count}: Contact us",
-    "calculatorSuggest": "Above {threshold} products, the Business plan is usually the better fit.",
+    "calculatorSuggest": "Business is cheaper from {threshold} products.",
     "announce": "Showing {billing} prices"
   }
 }

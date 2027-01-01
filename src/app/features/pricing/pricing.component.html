@@ -1,4 +1,7 @@
 <h2 class="visually-hidden">{{ labels.viewLabel }}</h2>
+@if (pricing.launchNote) {
+  <p class="micro">{{ pricing.launchNote }}</p>
+}
 <app-tabs [tabs]="tabs" [label]="labels.viewLabel" prefix="pricing" [(selected)]="view">
   @if (view() === 'plans') {
     <div
@@ -30,6 +33,9 @@
         <li><app-plan-card [plan]="plan" [billing]="billing()" [labels]="labels" /></li>
       }
     </ul>
+    @if (pricing.plansNote) {
+      <p class="micro">{{ pricing.plansNote }}</p>
+    }
     <app-product-calculator
       [team]="team"
       [billing]="billing()"
