@@ -229,8 +229,8 @@
       "slug": "test-suite-in-a-week",
       "serviceType": "Test automation",
       "name": "Test suite in a week",
-      "card": "A working Playwright or pytest suite for your web app, your API or your AI assistant, running in your GitHub Actions or GitLab pipeline, with a handover session for your team.",
-      "promise": "A working Playwright or pytest suite for your web app, your API or your AI assistant, running in your GitHub Actions or GitLab pipeline, with a handover session for your team.",
+      "card": "Release with less manual testing: a Playwright or pytest suite for your web app, API or AI assistant, running in your pipeline, with a handover for your team.",
+      "promise": "Work with a test automation consultant who builds you a working Playwright or pytest suite for your web app, API or AI assistant, running in GitHub Actions or GitLab, with a handover.",
       "whoFor": [
         "Start-ups that just raised and have no tests",
         "Teams moving from manual testing",
@@ -252,7 +252,7 @@
       "steps": [
         {
           "day": "Step 1",
-          "text": "Kick-off call and scope: we pick the user flows that matter most — for an assistant, its languages and what it must never say."
+          "text": "Kick-off call and scope: we pick the user flows that matter most. For an assistant, also its languages and what it must never say."
         },
         {
           "day": "Step 2",
@@ -274,10 +274,10 @@
         "display": "from €2,450",
         "note": "AI assistant suite from €2,450 · web or API suite from €4,500"
       },
-      "faqIds": ["G6", "P3", "P4"],
+      "faqIds": ["S2", "S1", "P3"],
       "seo": {
-        "title": "Test suite in a week: Playwright or pytest | Avesta Tech",
-        "description": "Get a working Playwright or pytest suite for your app, API or AI assistant, running in your CI pipeline, with a handover for your team. Fixed price.",
+        "title": "Test automation consultant: suite in a week | Avesta Tech",
+        "description": "Test automation consultant for your team: a Playwright or pytest suite for your app, API or AI assistant, running in your CI pipeline, with handover.",
         "path": "/services/test-suite-in-a-week",
         "breadcrumb": "Test suite in a week",
         "parent": {
@@ -286,7 +286,49 @@
         },
         "priority": 0.8,
         "schema": ["service"]
-      }
+      },
+      "heading": "Test automation consultant: your suite in a week",
+      "problem": {
+        "heading": "No tests, or tests nobody trusts?",
+        "body": "Manual testing slows every release and lets the same bugs back in. Without tests in your pipeline, each change is a risk."
+      },
+      "topics": [
+        {
+          "heading": "CI/CD pipeline setup for your tests",
+          "body": "We set up the pipeline that runs your tests on every pull request, in GitHub Actions or GitLab, with the tools you already use."
+        },
+        {
+          "heading": "AI chatbot testing, also in Arabic",
+          "body": "We build a test set of realistic questions in your customers' languages, Arabic included, and score the answers for accuracy, safety and data leakage."
+        }
+      ],
+      "proof": {
+        "heading": "Founder experience",
+        "body": "Before Avesta Tech, our founder automated end-to-end tests with Selenium and Robot Framework, using test-driven development. We work with your existing tools, and you own every account and all code we build.{?CLIENT_RESULT_2| [CLIENT_RESULT_2]}"
+      },
+      "quote": "Get a quote",
+      "related": [
+        {
+          "label": "Keep-it-green",
+          "href": "/services/keep-it-green",
+          "variant": "link"
+        },
+        {
+          "label": "Quality & Accessibility Audit",
+          "href": "/services/quality-scan",
+          "variant": "link"
+        },
+        {
+          "label": "Founder experience: end-to-end testing",
+          "href": "/about#founder",
+          "variant": "link"
+        },
+        {
+          "label": "Contact us",
+          "href": "/contact",
+          "variant": "link"
+        }
+      ]
     },
     {
       "slug": "keep-it-green",
