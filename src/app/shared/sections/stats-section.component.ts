@@ -1,19 +1,29 @@
-import { ChangeDetectionStrategy, Component, afterNextRender, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  afterNextRender,
+  inject,
+  input,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { countUpOnView } from '../../core/a11y/count-up';
 import { injectReducedMotion } from '../../core/a11y/reduced-motion';
 import { StatsSection } from '../../core/content/content.models';
 import { SectionHeadingComponent } from './section-heading.component';
 import { SectionComponent } from './section.component';
 
-/** How long the figures take to count up to their value, in milliseconds. */
-const COUNT_UP_MS = 900;
 /** Most bars a tally draws, however large the figure. */
 const MAX_BARS = 12;
 
 /**
  * Four figures from the brief. Under each number, a tally of the logo's rounded Farenji bars,
  * one bar per unit, so the count reads as the brand's own mark rather than a bare numeral.
- * The figures count up once, when the section hydrates on scrolling into view; the prerendered
- * page and a visitor who asks for less motion get the final figure straight away.
+ * The figures count up once, when the row itself is on screen — watched here rather than left to
+ * the section's hydration, which happens at load time when the page is served without SSR. The
+ * prerendered page and a visitor who asks for less motion get the final figure straight away.
  */
 @Component({
   selector: 'app-stats-section',
@@ -82,7 +92,7 @@ const MAX_BARS = 12;
     @let s = section();
     <app-section [sectionId]="s.id" [tone]="s.tone" [compact]="true">
       <app-section-heading [sectionId]="s.id" [heading]="s.heading" [hidden]="!!s.hideHeading" />
-      <dl>
+      <dl #figures>
         @for (item of s.items; track item.label; let i = $index) {
           @let shown = figure(i, item.value);
           <div class="stat">
@@ -106,9 +116,11 @@ export class StatsSectionComponent {
   /** The figures while they are counting; null means "show the real value" (server, and after). */
   private readonly counting = signal<readonly number[] | null>(null);
   private readonly reducedMotion = injectReducedMotion();
+  private readonly figures = viewChild.required<ElementRef<HTMLElement>>('figures');
+  private readonly destroyRef = inject(DestroyRef);
 
   constructor() {
-    afterNextRender(() => this.countUp());
+    afterNextRender(() => this.start());
   }
 
   protected figure(index: number, value: number): number {
@@ -119,19 +131,15 @@ export class StatsSectionComponent {
     return Array.from({ length: Math.min(count, MAX_BARS) }, () => null);
   }
 
-  /** Runs once in the browser, from 0 to each figure on an ease-out curve. */
-  private countUp(): void {
+  /** Counts the figures up the first time the row is on screen, a refresh onto it included. */
+  private start(): void {
     if (this.reducedMotion()) return;
     const targets = this.section().items.map((item) => item.value);
-    this.counting.set(targets.map(() => 0));
-    const started = performance.now();
-    const frame = (now: number): void => {
-      const progress = Math.min((now - started) / COUNT_UP_MS, 1);
-      const eased = 1 - (1 - progress) ** 3;
-      this.counting.set(targets.map((value) => Math.round(value * eased)));
-      if (progress < 1) requestAnimationFrame(frame);
-      else this.counting.set(null);
-    };
-    requestAnimationFrame(frame);
+    countUpOnView(
+      this.figures().nativeElement,
+      targets,
+      (v) => this.counting.set(v),
+      this.destroyRef,
+    );
   }
 }
