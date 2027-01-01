@@ -9,6 +9,14 @@
   background: var(--color-white);
   color: var(--color-navy);
   overflow-y: auto;
+  /*
+   * `.floating-actions` turns pointer events off so the fixed stack cannot swallow clicks meant
+   * for the page, and each button turns them back on for itself. This dialog lives in that stack
+   * too, and the top layer does not stop an inherited property: without this every tick, the
+   * close button and the link itself were click-through, and the backdrop let clicks reach the
+   * page behind it.
+   */
+  pointer-events: auto;
 
   &::backdrop {
     background: rgb(14 26 51 / 55%);
