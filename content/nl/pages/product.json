@@ -7,7 +7,9 @@
     "path": "/nl/product",
     "breadcrumb": "Avesta Proof",
     "priority": 0.9,
-    "schema": ["softwareApplication"]
+    "schema": [
+      "softwareApplication"
+    ]
   },
   "sections": [
     {
@@ -18,7 +20,11 @@
       "heading": "Maak van codescans bewijs voor je audit.",
       "sub": "Avesta Proof scant een repository, koppelt wat het vindt aan ISO/IEC 27001, IEC 62443-4-1 en de EU Cyber Resilience Act, en levert een ondertekend rapport waarin knoeien opvalt, met een oplossing bij elke bevinding. Je code blijft op je eigen machine.",
       "ctas": [
-        { "label": "Plan een demo", "href": "/nl/contact?topic=demo", "variant": "primary" },
+        {
+          "label": "Plan een demo",
+          "href": "/nl/contact?topic=demo",
+          "variant": "primary"
+        },
         {
           "label": "Open het voorbeeldrapport",
           "href": "/nl/product/sample-report",
@@ -31,7 +37,10 @@
       "id": "comparison",
       "heading": "Wat een gewone scanner je geeft, en wat Avesta Proof je geeft.",
       "caption": "Een gewone scanner naast Avesta Proof",
-      "columns": ["Gewone scanner", "Avesta Proof"],
+      "columns": [
+        "Gewone scanner",
+        "Avesta Proof"
+      ],
       "rows": [
         {
           "label": "Uitkomst",
@@ -122,15 +131,39 @@
       "heading": "Wat er draait",
       "caption": "De scanners die Avesta Proof draait en wat elk van ze vindt",
       "hideCaption": true,
-      "columns": ["Scanner", "Vindt"],
+      "columns": [
+        "Scanner",
+        "Vindt"
+      ],
       "rows": [
-        ["Semgrep", "Kwetsbaarheden in code in veel talen, met offline regels meegeleverd"],
-        ["Bandit", "Securityproblemen in Python"],
-        ["cppcheck", "Geheugen- en logicafouten in C en C++"],
-        ["Lizard", "Complexiteit, functielengte, aantal parameters"],
-        ["Trivy", "CVE's in dependencies, verkeerd ingestelde containers en infrastructuur"],
-        ["Gitleaks", "Secrets die in de code staan"],
-        ["Coverage", "Zijn er tests, en hoeveel dekken ze"],
+        [
+          "Semgrep",
+          "Kwetsbaarheden in code in veel talen, met offline regels meegeleverd"
+        ],
+        [
+          "Bandit",
+          "Securityproblemen in Python"
+        ],
+        [
+          "cppcheck",
+          "Geheugen- en logicafouten in C en C++"
+        ],
+        [
+          "Lizard",
+          "Complexiteit, functielengte, aantal parameters"
+        ],
+        [
+          "Trivy",
+          "CVE's in dependencies, verkeerd ingestelde containers en infrastructuur"
+        ],
+        [
+          "Gitleaks",
+          "Secrets die in de code staan"
+        ],
+        [
+          "Coverage",
+          "Zijn er tests, en hoeveel dekken ze"
+        ],
         [
           "Hygiëne",
           "SECURITY.md, SBOM, CI, lockbestanden, updates van dependencies, licentie, CODEOWNERS, .env-bestanden"
@@ -165,10 +198,43 @@
       ]
     },
     {
+      "kind": "richText",
+      "id": "compare",
+      "requires": "SLOT_ANY_COMPARE",
+      "centered": true,
+      "heading": "Vergelijk Avesta Proof",
+      "paragraphs": [],
+      "ctas": [
+        {
+          "label": "Avesta Proof vs SonarQube",
+          "href": "/nl/product/compare/sonarqube",
+          "variant": "link",
+          "requires": "SLOT_COMPARE_SONARQUBE"
+        },
+        {
+          "label": "Avesta Proof vs Aikido",
+          "href": "/nl/product/compare/aikido",
+          "variant": "link",
+          "requires": "SLOT_COMPARE_AIKIDO"
+        },
+        {
+          "label": "Avesta Proof vs ONEKEY",
+          "href": "/nl/product/compare/onekey",
+          "variant": "link",
+          "requires": "SLOT_COMPARE_ONEKEY"
+        }
+      ]
+    },
+    {
       "kind": "faq",
       "id": "faq",
       "heading": "Veelgestelde vragen",
-      "faqIds": ["G2", "G3", "G7", "G8"]
+      "faqIds": [
+        "G2",
+        "G3",
+        "G7",
+        "G8"
+      ]
     },
     {
       "kind": "ctaBand",
@@ -177,7 +243,11 @@
       "heading": "Zie het op je eigen code.",
       "body": "Plan een demo van 30 minuten, of begin met een CRA-readinessscan voor een vaste prijs.",
       "ctas": [
-        { "label": "Plan een demo", "href": "/nl/contact?topic=demo", "variant": "primary" },
+        {
+          "label": "Plan een demo",
+          "href": "/nl/contact?topic=demo",
+          "variant": "primary"
+        },
         {
           "label": "CRA-readinessscan",
           "href": "/nl/services/cra-readiness-scan",

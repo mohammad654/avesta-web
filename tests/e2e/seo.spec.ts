@@ -75,6 +75,15 @@ function absolute(path: string): string {
   return `${ORIGIN}${clean}${languageHome ? '/' : ''}`;
 }
 
+/** Case, hyphens, non-breaking spaces and repeated spaces do not make a different word. */
+function normalise(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[\u00a0\u2011-\u2015-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 const seenTitles = new Map<string, string>();
 const seenDescriptions = new Map<string, string>();
 const seenKeywords = new Map<string, string>();
@@ -178,6 +187,25 @@ for (const route of routes) {
     expect(source).toContain('rel="manifest"');
   });
 
+  // Every twin a page names must be a real page, canonical to itself, and name this page back.
+  test(`hreflang returns ${route}`, () => {
+    for (const alternate of links(head(route), 'alternate')) {
+      expect(alternate.href, 'hreflang must be absolute, on the one host').toMatch(
+        new RegExp(`^${ORIGIN}/`),
+      );
+      const target = alternate.href.slice(ORIGIN.length);
+      expect(existsSync(distFileFor(target)), `${alternate.href} is not a built page`).toBe(true);
+      const theirs = head(target);
+      expect(links(theirs, 'canonical')[0]?.href, `${alternate.href} is not canonical`).toBe(
+        alternate.href,
+      );
+      expect(
+        links(theirs, 'alternate').map((a) => a.href),
+        `${alternate.href} does not link back to ${route}`,
+      ).toContain(absolute(route));
+    }
+  });
+
   test(`headings ${route}`, async ({ page }) => {
     await page.goto(route);
     const levels = await page.$$eval('main h1, main h2, main h3, main h4, main h5, main h6', (hs) =>
@@ -194,6 +222,11 @@ for (const route of routes) {
     });
     const h1 = (await page.locator('main h1').first().innerText()).trim();
     expect(h1.length, `h1 says too little: "${h1}"`).toBeGreaterThan(8);
+    const keyword = keywords[english]?.[lang] ?? '';
+    const heading = normalise(h1);
+    for (const word of normalise(keyword).split(' ')) {
+      expect(heading, `h1 "${h1}" lacks "${word}" of the keyword "${keyword}"`).toContain(word);
+    }
   });
 
   test(`images ${route}`, () => {

@@ -1,0 +1,51 @@
+{
+  "id": "sample-report-latest",
+  "seo": {
+    "title": "Latest Avesta Proof sample report | Avesta Tech",
+    "description": "Open or download the newest sample report from Avesta Proof, with a verdict per control, every finding and the signature your auditor can check.",
+    "path": "/product/sample-report/latest",
+    "breadcrumb": "Latest report",
+    "priority": 0.6,
+    "parent": {
+      "name": "Sample report",
+      "path": "/product/sample-report"
+    },
+    "schema": ["aboutSoftware"]
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "The latest Avesta Proof sample report.",
+      "sub": "The newest report Avesta Proof produces, in full. Open it in your browser or download the PDF.",
+      "ctas": []
+    },
+    {
+      "kind": "richText",
+      "id": "files",
+      "centered": true,
+      "paragraphs": [],
+      "ctas": [
+        {
+          "label": "Open the report",
+          "href": "[SAMPLE_REPORT_URL]",
+          "variant": "primary",
+          "requires": "SAMPLE_REPORT_URL"
+        },
+        {
+          "label": "Download the PDF",
+          "href": "[SAMPLE_REPORT_PDF]",
+          "variant": "ghost",
+          "requires": "SAMPLE_REPORT_PDF"
+        },
+        {
+          "label": "Book a free 30-minute call",
+          "href": "/contact?topic=demo",
+          "variant": "link"
+        }
+      ],
+      "note": "{?SAMPLE_REPORT_DATE|Updated on [SAMPLE_REPORT_DATE].}"
+    }
+  ]
+}

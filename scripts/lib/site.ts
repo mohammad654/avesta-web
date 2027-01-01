@@ -118,7 +118,14 @@ function reverseSlug(slugs: Record<string, string>, slug: string): string | unde
   return Object.entries(slugs).find(([, nl]) => nl === slug)?.[0];
 }
 
+/** `content/slots.json`: optional pages that stay unpublished until switched on. */
+function slotEnabled(id: string): boolean {
+  const slots = readJson<{ pages: Record<string, { enabled: boolean }> }>(join(CONTENT, 'slots.json'));
+  return slots.pages[id]?.enabled !== false;
+}
+
 interface PageJson {
+  id: string;
   enabled?: boolean;
   seo: { title: string; path: string; noindex?: boolean; priority?: number };
   sections: { kind: string; heading?: string; sub?: string }[];
@@ -143,7 +150,7 @@ export function routes(): RouteEntry[] {
     const pages = readdirSync(pagesDir)
       .filter((f) => f.endsWith('.json'))
       .map((f) => ({ file: join(pagesDir, f), page: readJson<PageJson>(join(pagesDir, f)) }))
-      .filter(({ page }) => page.enabled !== false)
+      .filter(({ page }) => page.enabled !== false && slotEnabled(page.id))
       .map(({ file, page }) => {
         const hero = page.sections.find((s) => s.kind === 'hero');
         return {

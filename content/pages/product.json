@@ -6,7 +6,9 @@
     "path": "/product",
     "breadcrumb": "Avesta Proof",
     "priority": 0.9,
-    "schema": ["softwareApplication"]
+    "schema": [
+      "softwareApplication"
+    ]
   },
   "sections": [
     {
@@ -17,8 +19,16 @@
       "heading": "Turn code scans into audit evidence.",
       "sub": "Avesta Proof scans a repository, maps what it finds to ISO/IEC 27001, IEC 62443-4-1 and the EU Cyber Resilience Act, and produces a signed, tamper-evident report with a fix for every finding. Your code never leaves your machine.",
       "ctas": [
-        { "label": "Book a demo", "href": "/contact?topic=demo", "variant": "primary" },
-        { "label": "Open the sample report", "href": "/product/sample-report", "variant": "ghost" }
+        {
+          "label": "Book a demo",
+          "href": "/contact?topic=demo",
+          "variant": "primary"
+        },
+        {
+          "label": "Open the sample report",
+          "href": "/product/sample-report",
+          "variant": "ghost"
+        }
       ]
     },
     {
@@ -26,7 +36,10 @@
       "id": "comparison",
       "heading": "What a typical scanner gives you, and what Avesta Proof gives you.",
       "caption": "A typical scanner compared with Avesta Proof",
-      "columns": ["Typical scanner", "Avesta Proof"],
+      "columns": [
+        "Typical scanner",
+        "Avesta Proof"
+      ],
       "rows": [
         {
           "label": "Output",
@@ -58,7 +71,11 @@
           "a": "A blog post",
           "b": "Technical-file draft (Annex VII), SBOM, key-date clock, support-period check"
         },
-        { "label": "Sales", "a": "n/a", "b": "One-page trust statement and badge for customers" },
+        {
+          "label": "Sales",
+          "a": "n/a",
+          "b": "One-page trust statement and badge for customers"
+        },
         {
           "label": "Honesty",
           "a": "Green when a tool is missing",
@@ -113,15 +130,39 @@
       "heading": "What runs",
       "caption": "Scanners Avesta Proof runs and what each one finds",
       "hideCaption": true,
-      "columns": ["Scanner", "Finds"],
+      "columns": [
+        "Scanner",
+        "Finds"
+      ],
       "rows": [
-        ["Semgrep", "Code vulnerabilities in many languages, with bundled offline rules"],
-        ["Bandit", "Python security issues"],
-        ["cppcheck", "C and C++ memory and logic errors"],
-        ["Lizard", "Complexity, function length, parameter count"],
-        ["Trivy", "Dependency CVEs, container and infrastructure misconfiguration"],
-        ["Gitleaks", "Hard-coded secrets"],
-        ["Coverage", "Test presence and coverage"],
+        [
+          "Semgrep",
+          "Code vulnerabilities in many languages, with bundled offline rules"
+        ],
+        [
+          "Bandit",
+          "Python security issues"
+        ],
+        [
+          "cppcheck",
+          "C and C++ memory and logic errors"
+        ],
+        [
+          "Lizard",
+          "Complexity, function length, parameter count"
+        ],
+        [
+          "Trivy",
+          "Dependency CVEs, container and infrastructure misconfiguration"
+        ],
+        [
+          "Gitleaks",
+          "Hard-coded secrets"
+        ],
+        [
+          "Coverage",
+          "Test presence and coverage"
+        ],
         [
           "Hygiene",
           "SECURITY.md, SBOM, CI, lock files, dependency updates, licence, CODEOWNERS, .env files"
@@ -156,10 +197,43 @@
       ]
     },
     {
+      "kind": "richText",
+      "id": "compare",
+      "requires": "SLOT_ANY_COMPARE",
+      "centered": true,
+      "heading": "Compare Avesta Proof",
+      "paragraphs": [],
+      "ctas": [
+        {
+          "label": "Avesta Proof vs SonarQube",
+          "href": "/product/compare/sonarqube",
+          "variant": "link",
+          "requires": "SLOT_COMPARE_SONARQUBE"
+        },
+        {
+          "label": "Avesta Proof vs Aikido",
+          "href": "/product/compare/aikido",
+          "variant": "link",
+          "requires": "SLOT_COMPARE_AIKIDO"
+        },
+        {
+          "label": "Avesta Proof vs ONEKEY",
+          "href": "/product/compare/onekey",
+          "variant": "link",
+          "requires": "SLOT_COMPARE_ONEKEY"
+        }
+      ]
+    },
+    {
       "kind": "faq",
       "id": "faq",
       "heading": "Frequently asked questions",
-      "faqIds": ["G2", "G3", "G7", "G8"]
+      "faqIds": [
+        "G2",
+        "G3",
+        "G7",
+        "G8"
+      ]
     },
     {
       "kind": "ctaBand",
@@ -168,7 +242,11 @@
       "heading": "See it on your own code.",
       "body": "Book a 30-minute demo, or start with a fixed-price CRA Readiness Scan.",
       "ctas": [
-        { "label": "Book a demo", "href": "/contact?topic=demo", "variant": "primary" },
+        {
+          "label": "Book a demo",
+          "href": "/contact?topic=demo",
+          "variant": "primary"
+        },
         {
           "label": "CRA Readiness Scan",
           "href": "/services/cra-readiness-scan",

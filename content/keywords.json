@@ -1,34 +1,130 @@
 {
-  "note": "One search keyword per page per language, the single source for go-live/SEO.md and for the keyword check in tests/e2e/seo.spec.ts. Keyed by the English path, as content/route-map.json spells it. A keyword must appear in that page's <title> and start within the first 40 characters, and no two pages of the same language may chase the same keyword. Drawn from the keyword lists in the build prompt (section 14), narrowed to the pages this site actually publishes.",
+  "note": "One main search keyword per page per language, the single source for go-live/SEO-KEYWORDS.md and the keyword checks in tests/e2e/seo.spec.ts. Keyed by the English path, as content/route-map.json spells it. A keyword must appear in that page's <title> starting within the first 40 characters, its words must appear in the <h1>, and no two pages of the same language may chase the same keyword. Arabic keywords are [AR_REVIEW], Dutch ones [NL_REVIEW].",
   "pages": {
-    "/": { "en": "audit-ready evidence", "nl": "auditklaar bewijs" },
-    "/product": { "en": "Avesta Proof", "nl": "Avesta Proof" },
-    "/product/sample-report": { "en": "sample evidence report", "nl": "voorbeeldrapport" },
-    "/services": { "en": "software testing services", "nl": "softwaretesten" },
-    "/pricing": { "en": "pricing per product", "nl": "tarieven per product" },
-    "/how-it-works": { "en": "how Avesta Proof works", "nl": "hoe Avesta Proof werkt" },
-    "/cra-readiness": { "en": "CRA readiness check", "nl": "CRA-readinesscheck" },
-    "/trust": { "en": "trust and security", "nl": "vertrouwen en security" },
-    "/about": { "en": "software quality", "nl": "softwarekwaliteit" },
-    "/contact": { "en": "contact", "nl": "contact opnemen" },
-    "/services/cra-readiness-scan": { "en": "CRA Readiness Scan", "nl": "CRA-readinessscan" },
-    "/services/quality-scan": { "en": "code quality audit", "nl": "audit codekwaliteit" },
+    "/": {
+      "en": "software testing company",
+      "nl": "softwaretesten bedrijf",
+      "ar": "شركة اختبار برمجيات"
+    },
+    "/product": {
+      "en": "CRA compliance software",
+      "nl": "Cyber Resilience Act software",
+      "ar": "برنامج أدلة الجاهزية"
+    },
+    "/product/sample-report": {
+      "en": "CRA evidence sample report",
+      "nl": "voorbeeldrapport CRA",
+      "ar": "نموذج تقرير أدلة CRA"
+    },
+    "/product/sample-report/latest": {
+      "en": "latest Avesta Proof sample report",
+      "nl": "nieuwste voorbeeldrapport",
+      "ar": "أحدث تقرير نموذجي"
+    },
+    "/product/compare/sonarqube": {
+      "en": "SonarQube CRA report alternative",
+      "nl": "alternatief voor SonarQube",
+      "ar": "بديل تقرير CRA من SonarQube"
+    },
+    "/product/compare/aikido": {
+      "en": "Aikido alternative CRA",
+      "nl": "Aikido alternatief",
+      "ar": "بديل Aikido لقانون CRA"
+    },
+    "/product/compare/onekey": {
+      "en": "ONEKEY alternative source code",
+      "nl": "ONEKEY alternatief",
+      "ar": "بديل ONEKEY للشيفرة المصدرية"
+    },
+    "/services": {
+      "en": "software testing and development services",
+      "nl": "software laten testen en ontwikkelen",
+      "ar": "خدمات اختبار البرمجيات وتطويرها"
+    },
+    "/services/cra-readiness-scan": {
+      "en": "CRA Readiness Scan",
+      "nl": "CRA-readinessscan",
+      "ar": "تقييم جاهزية CRA"
+    },
+    "/services/quality-scan": {
+      "en": "C++ code quality audit",
+      "nl": "codekwaliteit audit C++",
+      "ar": "تدقيق جودة الكود"
+    },
     "/services/test-suite-in-a-week": {
-      "en": "test suite in a week",
-      "nl": "testsuite in een week"
+      "en": "test automation consultant",
+      "nl": "testautomatisering freelancer",
+      "ar": "أتمتة اختبار البرمجيات"
     },
     "/services/keep-it-green": {
       "en": "test suite maintenance",
-      "nl": "onderhoud van je testsuite"
+      "nl": "onderhoud van je testsuite",
+      "ar": "صيانة الاختبارات الآلية"
     },
-    "/legal/privacy": { "en": "privacy policy", "nl": "privacyverklaring" },
-    "/legal/terms": { "en": "terms of service", "nl": "algemene voorwaarden" },
-    "/legal/cookies": { "en": "cookie policy", "nl": "cookiebeleid" },
-    "/legal/imprint": { "en": "imprint", "nl": "colofon" },
-    "/legal/disclosure": { "en": "vulnerability disclosure", "nl": "kwetsbaarheden melden" },
+    "/pricing": {
+      "en": "pricing per product",
+      "nl": "tarieven per product",
+      "ar": "الأسعار لكل منتج"
+    },
+    "/how-it-works": {
+      "en": "how Avesta Proof works",
+      "nl": "hoe Avesta Proof werkt",
+      "ar": "كيف يعمل Avesta Proof"
+    },
+    "/cra-readiness": {
+      "en": "Cyber Resilience Act readiness check",
+      "nl": "Cyber Resilience Act MKB",
+      "ar": "فحص الجاهزية لقانون المرونة السيبرانية"
+    },
+    "/trust": {
+      "en": "trust and security",
+      "nl": "vertrouwen en security",
+      "ar": "الثقة والأمان"
+    },
+    "/about": {
+      "en": "Avesta Tech",
+      "nl": "Avesta Tech",
+      "ar": "Avesta Tech"
+    },
+    "/global": {
+      "en": "software testing partner for Gulf companies",
+      "nl": "internationale klanten",
+      "ar": "شريك اختبار برمجيات للشركات الخليجية"
+    },
+    "/contact": {
+      "en": "contact",
+      "nl": "contact opnemen",
+      "ar": "تواصل معنا"
+    },
+    "/legal/privacy": {
+      "en": "privacy policy",
+      "nl": "privacyverklaring",
+      "ar": "سياسة الخصوصية"
+    },
+    "/legal/terms": {
+      "en": "terms of service",
+      "nl": "algemene voorwaarden",
+      "ar": "شروط الخدمة"
+    },
+    "/legal/cookies": {
+      "en": "cookie policy",
+      "nl": "cookiebeleid",
+      "ar": "سياسة ملفات تعريف الارتباط"
+    },
+    "/legal/imprint": {
+      "en": "imprint",
+      "nl": "colofon",
+      "ar": "بيانات الشركة"
+    },
+    "/legal/disclosure": {
+      "en": "vulnerability disclosure",
+      "nl": "kwetsbaarheden melden",
+      "ar": "الإبلاغ عن الثغرات"
+    },
     "/legal/accessibility": {
       "en": "accessibility statement",
-      "nl": "toegankelijkheidsverklaring"
+      "nl": "toegankelijkheidsverklaring",
+      "ar": "بيان إمكانية الوصول"
     }
   }
 }

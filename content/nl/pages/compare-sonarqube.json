@@ -1,0 +1,100 @@
+{
+  "id": "compare-sonarqube",
+  "seo": {
+    "title": "Alternatief voor SonarQube: CRA-bewijs | Avesta Tech",
+    "description": "Alternatief voor SonarQube zonder Enterprise-editie: ondertekend bewijs met oordelen voor IEC 62443 en ISO 27001, naast je eigen tools.",
+    "path": "/nl/product/compare/sonarqube",
+    "breadcrumb": "Avesta Proof vs SonarQube",
+    "priority": 0.6,
+    "parent": {
+      "name": "Avesta Proof",
+      "path": "/nl/product"
+    },
+    "schema": ["aboutSoftware"]
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "eyebrow": "Vergelijking",
+      "heading": "Een alternatief voor SonarQube? Houd Sonar.",
+      "sub": "Zoek je een alternatief voor SonarQube voor je CRA-rapport? Het rapport van Sonar zit alleen in de Enterprise-editie. Zet Avesta Proof naast SonarQube en lever ondertekend bewijs per maatregel.",
+      "ctas": [
+        {
+          "label": "Plan een gratis gesprek van 30 minuten",
+          "href": "/nl/contact?topic=demo",
+          "variant": "primary"
+        },
+        {
+          "label": "Doe de gratis CRA-check",
+          "href": "/nl/cra-readiness",
+          "variant": "ghost"
+        }
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "does-well",
+      "heading": "Wat SonarQube goed doet",
+      "paragraphs": [
+        "SonarQube controleert code in meer dan 45 talen, geeft commentaar op pull requests en heeft een gratis IDE-plug-in. Het maakt compliancerapporten, onder meer voor OWASP Top 10, PCI DSS, MISRA C++:2023 en, in de Enterprise-editie, de Cyber Resilience Act. Gebruikt je team het al? Houd het."
+      ],
+      "note": "Gecontroleerd op 1 januari 2027: [de compliancerapporten van Sonar](https://docs.sonarsource.com/sonarqube-server/2026.5/user-guide/viewing-reports/compliance-reports), [de CRA-pagina van Sonar](https://docs.sonarsource.com/work-with-sonarqube/cyber-resilience-act) en [de prijzen van Sonar](https://www.sonarsource.com/pricing)."
+    },
+    {
+      "kind": "table",
+      "id": "side-by-side",
+      "tone": "quiet",
+      "heading": "Naast elkaar",
+      "caption": "SonarQube en Avesta Proof vergeleken voor bewijs voor de Cyber Resilience Act",
+      "hideCaption": true,
+      "columns": ["Wat je nodig hebt", "SonarQube", "Avesta Proof"],
+      "rows": [
+        ["Leest broncode", "Ja", "Ja"],
+        ["CRA-rapport", "Ja, alleen Enterprise-editie", "Ja"],
+        ["Oordelen voor IEC 62443-4-1", "Niet gevonden", "Ja"],
+        ["Bewijs voor ISO/IEC 27001-maatregelen", "Niet gevonden", "Ja"],
+        ["Concept technisch dossier CRA (bijlage VII)", "Niet gevonden", "Ja, als concept"],
+        [
+          "Ondertekend rapport waarin wijzigen opvalt",
+          "Niet gevonden",
+          "Ja, offline te controleren"
+        ],
+        ["Gekoppeld aan een uitgeleverde release", "Niet gevonden", "Gepland"],
+        ["Importeert SARIF van andere tools", "Ja", "Gepland"],
+        ["Je code blijft bij jou", "Met de zelf gehoste Server-editie", "Altijd"],
+        ["Je betaalt per", "Regels code", "Product"]
+      ],
+      "note": "“Niet gevonden” betekent dat we het op 1 januari 2027 niet op de openbare pagina’s van Sonar vonden, niet dat het niet kan bestaan. Functies en prijzen veranderen. Avesta Tech heeft geen samenwerking met Sonar."
+    },
+    {
+      "kind": "richText",
+      "id": "when",
+      "heading": "Wanneer voeg je Avesta Proof toe",
+      "paragraphs": [
+        "Gebruik SonarQube voor de dagelijkse codekwaliteit. Voeg Avesta Proof toe als een klant, auditor of de Cyber Resilience Act om bewijs vraagt: een oordeel per maatregel en een ondertekend rapport dat zij zelf kunnen controleren.",
+        "Avesta Proof leest de resultaten van SonarQube nog niet in. Het importeren van SARIF-bestanden is gepland."
+      ]
+    },
+    {
+      "kind": "ctaBand",
+      "id": "cta",
+      "heading": "Bekijk het bewijs op je eigen code.",
+      "body": "Plan een gratis gesprek van 30 minuten, of doe eerst de gratis CRA-check.",
+      "ctas": [
+        {
+          "label": "Plan een gratis gesprek van 30 minuten",
+          "href": "/nl/contact?topic=demo",
+          "variant": "primary"
+        },
+        {
+          "label": "Doe de gratis CRA-check",
+          "href": "/nl/cra-readiness",
+          "variant": "ghost"
+        }
+      ]
+    }
+  ],
+  "nlReview": "[NL_REVIEW] Dutch written during the Arabic and SEO job. Mohammad: read every line."
+}

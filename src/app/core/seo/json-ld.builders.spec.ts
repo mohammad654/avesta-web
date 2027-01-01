@@ -73,7 +73,12 @@ describe('JSON-LD builders (brief 5.3)', () => {
     expect(organization(FILLED, COPY, false)['@type']).toBe('Organization');
     const business = organization(FILLED, COPY, true);
     expect(business['@type']).toBe('ProfessionalService');
-    expect(business['areaServed']).toEqual(['NL', 'EU']);
+    expect(business['areaServed']).toEqual([
+      'Netherlands',
+      'European Union',
+      'Gulf states',
+      'Worldwide',
+    ]);
     expect(business['knowsLanguage']).toEqual(['en', 'nl']);
     expect(
       CONTACT_LANGUAGE,
@@ -132,7 +137,7 @@ describe('JSON-LD builders (brief 5.3)', () => {
       '@id': 'https://avesta.example/services/s#service',
       serviceType: 'Software quality assessment',
       description: 'A fixed audit.',
-      areaServed: ['NL', 'EU'],
+      areaServed: ['Netherlands', 'European Union', 'Gulf states', 'Worldwide'],
       offers: { price: '1500' },
     });
     expect(

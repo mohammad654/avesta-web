@@ -100,7 +100,7 @@ const seo = obj({
   breadcrumb: opt(str),
   parent: opt(obj({ name: str, path: str })),
   ogTitle: opt(str),
-  schema: opt(arr(enumOf('person', 'softwareApplication', 'service'))),
+  schema: opt(arr(enumOf('person', 'softwareApplication', 'aboutSoftware', 'service'))),
 });
 
 const gridItem = obj({
@@ -540,6 +540,8 @@ const routeMap = obj({
 
 const keywords = obj({ note: str, pages: record(record(str)) });
 
+const slots = obj({ note: str, pages: record(obj({ enabled: bool })) });
+
 /** Written by `npm run sync:proof` from the Avesta Proof repo, never by hand. */
 const standards = openObj({
   _note: str,
@@ -632,6 +634,7 @@ export const FILE_SCHEMAS: Readonly<Record<string, Schema>> = {
   craChecker,
   routeMap,
   keywords,
+  slots,
   standards,
   report,
   reportSummary,

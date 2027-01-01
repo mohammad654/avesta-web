@@ -28,6 +28,11 @@
   "placeholders": {
     "DOMAIN": "avestatech.nl",
     "CONFIRM_HOST": "",
+    "SAMPLE_REPORT_URL": "",
+    "SAMPLE_REPORT_PDF": "",
+    "SAMPLE_REPORT_DATE": "",
+    "OVERLAP_HOURS": "",
+    "CONFIRM_QUOTE_DAYS": "",
     "KVK_NUMBER": "42249968",
     "BTW_NUMBER": "",
     "CONFIRM_LEGAL_FORM": "",

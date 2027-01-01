@@ -6,7 +6,10 @@
     "description": "Bekijk een echt Avesta Proof-rapport op een demoproject: bevindingen, oordelen per maatregel, SBOM en een handtekening die je zelf kunt controleren.",
     "path": "/nl/product/sample-report",
     "breadcrumb": "Voorbeeldrapport",
-    "parent": { "name": "Avesta Proof", "path": "/nl/product" },
+    "parent": {
+      "name": "Avesta Proof",
+      "path": "/nl/product"
+    },
     "priority": 0.8,
     "ogImageAlt": "Samenvatting van een Avesta Proof-rapport met score 68, cijfer C en 10 bevindingen op een demoproject"
   },
@@ -19,7 +22,11 @@
       "sub": "Dit is wat Avesta Proof oplevert voor \"Demo Controller\", een klein testproject dat we hebben gebouwd om het formaat te laten zien. Filter de bevindingen, open een maatregel, controleer de handtekening.",
       "ctas": []
     },
-    { "kind": "feature", "id": "report", "feature": "sampleReport" },
+    {
+      "kind": "feature",
+      "id": "report",
+      "feature": "sampleReport"
+    },
     {
       "kind": "feature",
       "id": "explorer",
@@ -43,6 +50,12 @@
           "label": "Plan een demo",
           "href": "/nl/contact?topic=demo",
           "variant": "ghost"
+        },
+        {
+          "label": "Open het nieuwste rapport",
+          "href": "/nl/product/sample-report/latest",
+          "variant": "link",
+          "requires": "SLOT_SAMPLE_REPORT_LATEST"
         }
       ]
     }

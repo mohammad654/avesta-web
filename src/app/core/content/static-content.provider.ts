@@ -24,6 +24,7 @@ import {
 } from './content.models';
 import { ContentLoader, ContentProvider } from './content-provider.token';
 import { filledValues, resolvePlaceholders } from './placeholders';
+import { slotValues } from './slots';
 
 const FEATURE_KEY: Record<keyof FeatureCopy, ContentKey> = {
   standards: 'copy:standards',
@@ -46,7 +47,10 @@ const CHROME: Record<Locale, SiteContent> = {
 export class StaticContentProvider implements ContentProvider, ContentLoader {
   /** The language of the page being rendered; it picks the chrome and the content folder. */
   private readonly locale = inject(APP_LOCALE, { optional: true }) ?? DEFAULT_LOCALE;
-  private readonly values = filledValues((siteJson as SiteContent).placeholders);
+  private readonly values = filledValues({
+    ...(siteJson as SiteContent).placeholders,
+    ...slotValues(),
+  });
   private readonly siteContent = resolvePlaceholders(CHROME[this.locale], this.values);
   private readonly store = new Map<ContentKey, unknown>();
   private readonly pending = new Map<ContentKey, Promise<void>>();

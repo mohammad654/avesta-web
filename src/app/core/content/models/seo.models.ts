@@ -13,8 +13,11 @@ export interface Seo {
   parent?: { name: string; path: string };
   /** Open Graph title; defaults to the title without the " | Avesta …" suffix. */
   ogTitle?: string;
-  /** Extra JSON-LD kinds this page carries, besides Organization/WebSite/Breadcrumb/FAQ. */
-  schema?: readonly ('person' | 'softwareApplication' | 'service')[];
+  /**
+   * Extra JSON-LD kinds this page carries, besides Organization/WebSite/Breadcrumb/FAQ.
+   * `aboutSoftware` only points at Avesta Proof; the product page is where it is described.
+   */
+  schema?: readonly ('person' | 'softwareApplication' | 'aboutSoftware' | 'service')[];
 }
 
 export interface Cta {

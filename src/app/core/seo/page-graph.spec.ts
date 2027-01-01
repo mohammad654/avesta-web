@@ -57,7 +57,7 @@ const BUSINESS_FACTS = {
     contactType: 'customer service',
     telephone: '+31 6 00000000',
     email: 'hi@avesta.example',
-    areaServed: ['NL', 'EU'],
+    areaServed: ['Netherlands', 'European Union', 'Gulf states', 'Worldwide'],
     availableLanguage: ['English', 'Dutch'],
   },
   identifier: { '@type': 'PropertyValue', propertyID: 'KvK', value: '12345678' },
@@ -78,7 +78,7 @@ const ORGANIZATION: Organization = { '@type': 'Organization', ...BUSINESS_FACTS 
 const BUSINESS: ProfessionalService = {
   '@type': 'ProfessionalService',
   ...BUSINESS_FACTS,
-  areaServed: ['NL', 'EU'],
+  areaServed: ['Netherlands', 'European Union', 'Gulf states', 'Worldwide'],
   knowsLanguage: ['en', 'nl'],
 };
 
@@ -202,6 +202,24 @@ describe('the page graph (phase schema)', () => {
     ).toEqual(expected);
   });
 
+  it('points a report page at Avesta Proof without describing it a second time', () => {
+    const page: Page = {
+      id: 'sample-report-latest',
+      seo: {
+        title: 'Latest report | Avesta Tech',
+        description: 'The newest report.',
+        path: '/product/sample-report/latest',
+        schema: ['aboutSoftware'],
+      },
+      sections: [hero('s')],
+    };
+    const graph = JSON.stringify(
+      graphForPage(EN, page, { name: 'Latest report', trail: [], faq: [] }),
+    );
+    expect(graph).toContain(`"about":{"@id":"${BASE}/#avesta-proof"}`);
+    expect(graph).not.toContain('SoftwareApplication');
+  });
+
   it('takes the product description and the feature list from the product page itself', () => {
     const page: Page = {
       id: 'product',
@@ -251,7 +269,7 @@ describe('the page graph (phase schema)', () => {
       serviceType: 'Software quality assessment',
       description: 'A fixed audit.',
       provider: { '@id': `${BASE}/#organization` },
-      areaServed: ['NL', 'EU'],
+      areaServed: ['Netherlands', 'European Union', 'Gulf states', 'Worldwide'],
       url: `${BASE}/services/s`,
       offers: { '@type': 'Offer', price: '1500', priceCurrency: 'EUR' },
     };
