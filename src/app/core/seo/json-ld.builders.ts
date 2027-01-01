@@ -20,8 +20,13 @@ import {
 /** Brief 5.3. Pure builders; `sanitizeJsonLd` drops any property still holding a placeholder. */
 const CONTEXT = 'https://schema.org';
 
-/** What the site claims: nothing promises worldwide delivery, so the markup does not either. */
-const AREA_SERVED: readonly string[] = ['NL', 'EU'];
+/** Where the site offers work: home market, the EU, the Gulf (/global) and remote work anywhere. */
+const AREA_SERVED: readonly string[] = [
+  'Netherlands',
+  'European Union',
+  'Gulf states',
+  'Worldwide',
+];
 
 /** The languages the business works in — exactly the languages the site is published in. */
 const KNOWS_LANGUAGE: readonly string[] = LANGUAGES.map((language) => language.code);
