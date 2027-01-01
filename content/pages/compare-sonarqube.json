@@ -1,8 +1,8 @@
 {
   "id": "compare-sonarqube",
   "seo": {
-    "title": "Avesta Proof and SonarQube compared | Avesta Tech",
-    "description": "A dated, factual comparison of Avesta Proof and SonarQube for Cyber Resilience Act evidence, built on public pages.",
+    "title": "SonarQube CRA report alternative | Avesta Tech",
+    "description": "A SonarQube CRA report alternative without the Enterprise edition: signed evidence with IEC 62443 and ISO 27001 verdicts, next to your own tools.",
     "path": "/product/compare/sonarqube",
     "breadcrumb": "Avesta Proof vs SonarQube",
     "priority": 0.6,
@@ -16,9 +16,79 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "Avesta Proof and SonarQube.",
-      "sub": "A factual comparison of Avesta Proof and SonarQube.",
-      "ctas": []
+      "eyebrow": "Compare",
+      "heading": "A SonarQube CRA report alternative? Keep Sonar.",
+      "sub": "Looking for a SonarQube CRA report alternative? Sonar’s own report needs the Enterprise edition. Put Avesta Proof next to SonarQube and hand over signed evidence per control.",
+      "ctas": [
+        {
+          "label": "Book a free 30-minute call",
+          "href": "/contact?topic=demo",
+          "variant": "primary"
+        },
+        {
+          "label": "Try the free CRA readiness check",
+          "href": "/cra-readiness",
+          "variant": "ghost"
+        }
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "does-well",
+      "heading": "What SonarQube does well",
+      "paragraphs": [
+        "SonarQube checks code in more than 45 languages, comments on pull requests and has a free IDE plug-in. It prints compliance reports, among them OWASP Top 10, PCI DSS, MISRA C++:2023 and, in the Enterprise edition, the EU Cyber Resilience Act. If your team already runs it, keep it."
+      ],
+      "note": "Checked on 1 January 2027: [Sonar’s compliance reports](https://docs.sonarsource.com/sonarqube-server/2026.5/user-guide/viewing-reports/compliance-reports), [Sonar’s CRA page](https://docs.sonarsource.com/work-with-sonarqube/cyber-resilience-act) and [Sonar’s pricing](https://www.sonarsource.com/pricing)."
+    },
+    {
+      "kind": "table",
+      "id": "side-by-side",
+      "tone": "quiet",
+      "heading": "Side by side",
+      "caption": "SonarQube and Avesta Proof compared for Cyber Resilience Act evidence",
+      "hideCaption": true,
+      "columns": ["What you need", "SonarQube", "Avesta Proof"],
+      "rows": [
+        ["Reads source code", "Yes", "Yes"],
+        ["CRA report", "Yes, Enterprise edition only", "Yes"],
+        ["IEC 62443-4-1 verdicts", "Not found", "Yes"],
+        ["ISO/IEC 27001 control evidence", "Not found", "Yes"],
+        ["CRA technical-file draft (Annex VII)", "Not found", "Yes, as a draft"],
+        ["Signed, tamper-evident report", "Not found", "Yes, checkable offline"],
+        ["Tied to a shipped release", "Not found", "Planned"],
+        ["Imports other tools’ SARIF results", "Yes", "Planned"],
+        ["Your code stays with you", "With the self-hosted Server edition", "Always"],
+        ["What you pay for", "Lines of code", "Products"]
+      ],
+      "note": "“Not found” means we did not find it on Sonar’s public pages on 1 January 2027, not that it cannot exist. Features and prices change. Avesta Tech has no partnership with Sonar."
+    },
+    {
+      "kind": "richText",
+      "id": "when",
+      "heading": "When to add Avesta Proof",
+      "paragraphs": [
+        "Use SonarQube for everyday code quality. Add Avesta Proof when a customer, an auditor or the Cyber Resilience Act asks for evidence: a verdict per control and a signed report they can check themselves.",
+        "Avesta Proof does not read SonarQube’s results yet. Importing SARIF files is planned."
+      ]
+    },
+    {
+      "kind": "ctaBand",
+      "id": "cta",
+      "heading": "See the evidence on your own code.",
+      "body": "Book a free 30-minute call, or try the free CRA readiness check first.",
+      "ctas": [
+        {
+          "label": "Book a free 30-minute call",
+          "href": "/contact?topic=demo",
+          "variant": "primary"
+        },
+        {
+          "label": "Try the free CRA readiness check",
+          "href": "/cra-readiness",
+          "variant": "ghost"
+        }
+      ]
     }
   ]
 }

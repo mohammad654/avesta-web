@@ -1,8 +1,8 @@
 {
   "id": "compare-onekey",
   "seo": {
-    "title": "Avesta Proof en ONEKEY vergeleken | Avesta Tech",
-    "description": "Een gedateerde, feitelijke vergelijking van Avesta Proof en ONEKEY voor bewijs voor de Cyber Resilience Act.",
+    "title": "ONEKEY alternatief voor je broncode | Avesta Tech",
+    "description": "ONEKEY alternatief voor broncode: ONEKEY leest firmware, Avesta Proof leest je repository en ontwikkelproces. Broncode plus binary.",
     "path": "/nl/product/compare/onekey",
     "breadcrumb": "Avesta Proof vs ONEKEY",
     "priority": 0.6,
@@ -16,9 +16,82 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "Avesta Proof en ONEKEY.",
-      "sub": "Een feitelijke vergelijking van Avesta Proof en ONEKEY.",
-      "ctas": []
+      "eyebrow": "Vergelijking",
+      "heading": "Een ONEKEY alternatief voor je broncode",
+      "sub": "Zoek je een ONEKEY alternatief dat broncode leest? ONEKEY analyseert gecompileerde firmware. Avesta Proof leest je broncode en hoe je die bouwt. Gebruik er één, of allebei.",
+      "ctas": [
+        {
+          "label": "Plan een gratis gesprek van 30 minuten",
+          "href": "/nl/contact?topic=demo",
+          "variant": "primary"
+        },
+        {
+          "label": "Doe de gratis CRA-check",
+          "href": "/nl/cra-readiness",
+          "variant": "ghost"
+        }
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "does-well",
+      "heading": "Wat ONEKEY goed doet",
+      "paragraphs": [
+        "ONEKEY uit Duitsland analyseert gecompileerde firmware: het somt componenten op, vindt bekende kwetsbaarheden, hardgecodeerde geheimen en zwakke cryptografie, en loopt elke eis langs van 15 richtlijnen, waaronder de CRA, IEC 62443-4-2 en EN 18031-1. Het ziet de image die je echt uitlevert."
+      ],
+      "note": "Gecontroleerd op 1 januari 2027: [de Compliance Wizard van ONEKEY](https://onekey.com/compliance-wizard)."
+    },
+    {
+      "kind": "table",
+      "id": "side-by-side",
+      "tone": "quiet",
+      "heading": "Naast elkaar",
+      "caption": "ONEKEY en Avesta Proof vergeleken voor bewijs voor de Cyber Resilience Act",
+      "hideCaption": true,
+      "columns": ["Wat je nodig hebt", "ONEKEY", "Avesta Proof"],
+      "rows": [
+        ["Wat het leest", "Gecompileerde firmware", "Broncode en de repository"],
+        ["Wijst bestand en regel aan", "Nee", "Ja"],
+        ["Oordelen voor de CRA", "Per eis", "Per gekoppelde maatregel"],
+        ["IEC 62443", "Deel 4-2, het product", "Deel 4-1, het ontwikkelproces"],
+        ["Bewijs voor ISO/IEC 27001", "Niet gevonden", "Ja"],
+        ["Concept technisch dossier CRA (bijlage VII)", "Niet gevonden", "Ja, als concept"],
+        [
+          "Ondertekend rapport waarin wijzigen opvalt",
+          "Niet gevonden",
+          "Ja, offline te controleren"
+        ],
+        ["Volgt versies", "Elke firmwareversie", "Koppeling aan releases is gepland"],
+        ["Analyseert firmwarebinaries", "Ja", "Nee"],
+        ["Prijs", "Op aanvraag", "Per product, op de tarievenpagina"]
+      ],
+      "note": "“Niet gevonden” betekent dat we het op 1 januari 2027 niet op de openbare pagina’s van ONEKEY vonden, niet dat het niet kan bestaan. Functies en prijzen veranderen. Avesta Tech heeft geen samenwerking met ONEKEY."
+    },
+    {
+      "kind": "richText",
+      "id": "when",
+      "heading": "Broncode plus binary",
+      "paragraphs": [
+        "ONEKEY controleert de firmware-image die je uitlevert. Avesta Proof controleert de broncode en het ontwikkelproces erachter. Een maker van apparaten kan beide nodig hebben."
+      ]
+    },
+    {
+      "kind": "ctaBand",
+      "id": "cta",
+      "heading": "Bekijk het bewijs op je eigen code.",
+      "body": "Plan een gratis gesprek van 30 minuten, of doe eerst de gratis CRA-check.",
+      "ctas": [
+        {
+          "label": "Plan een gratis gesprek van 30 minuten",
+          "href": "/nl/contact?topic=demo",
+          "variant": "primary"
+        },
+        {
+          "label": "Doe de gratis CRA-check",
+          "href": "/nl/cra-readiness",
+          "variant": "ghost"
+        }
+      ]
     }
   ],
   "nlReview": "[NL_REVIEW] Dutch written during the Arabic and SEO job. Mohammad: read every line."

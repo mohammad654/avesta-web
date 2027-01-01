@@ -1,8 +1,8 @@
 {
   "id": "compare-aikido",
   "seo": {
-    "title": "Avesta Proof en Aikido vergeleken | Avesta Tech",
-    "description": "Een gedateerde, feitelijke vergelijking van Avesta Proof en Aikido voor bewijs voor de Cyber Resilience Act.",
+    "title": "Aikido alternatief voor CRA-bewijs | Avesta Tech",
+    "description": "Aikido alternatief voor CRA-bewijs: Avesta Proof koppelt bewijs aan elke eis, ondertekent het rapport en draait op je eigen machine.",
     "path": "/nl/product/compare/aikido",
     "breadcrumb": "Avesta Proof vs Aikido",
     "priority": 0.6,
@@ -16,9 +16,98 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "Avesta Proof en Aikido.",
-      "sub": "Een feitelijke vergelijking van Avesta Proof en Aikido.",
-      "ctas": []
+      "eyebrow": "Vergelijking",
+      "heading": "Een Aikido alternatief voor CRA-bewijs",
+      "sub": "Zoek je een Aikido alternatief voor de CRA? Aikido koppelt je producten aan CRA-eisen. Avesta Proof koppelt bewijs aan elke eis, ondertekent het rapport en werkt offline.",
+      "ctas": [
+        {
+          "label": "Plan een gratis gesprek van 30 minuten",
+          "href": "/nl/contact?topic=demo",
+          "variant": "primary"
+        },
+        {
+          "label": "Doe de gratis CRA-check",
+          "href": "/nl/cra-readiness",
+          "variant": "ghost"
+        }
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "does-well",
+      "heading": "Wat Aikido goed doet",
+      "paragraphs": [
+        "Aikido is een Belgisch bedrijf met één platform voor code, afhankelijkheden, geheimen, containers en cloud. Voor de CRA heeft het een helppagina die bijlage I aan zijn scanners koppelt, een filter voor kwetsbaarheden die nu worden misbruikt, SBOM’s en auditrapporten voor SOC 2 en ISO 27001."
+      ],
+      "note": "Gecontroleerd op 1 januari 2027: [de CRA-helppagina van Aikido](https://help.aikido.dev/compliance-and-reporting/cra-compliance)."
+    },
+    {
+      "kind": "table",
+      "id": "side-by-side",
+      "tone": "quiet",
+      "heading": "Naast elkaar",
+      "caption": "Aikido en Avesta Proof vergeleken voor bewijs voor de Cyber Resilience Act",
+      "hideCaption": true,
+      "columns": ["Wat je nodig hebt", "Aikido", "Avesta Proof"],
+      "rows": [
+        ["Leest broncode", "Ja", "Ja"],
+        [
+          "CRA-ondersteuning",
+          "Bijlage I gekoppeld aan zijn scanners",
+          "Een oordeel per gekoppelde eis"
+        ],
+        ["Oordelen voor IEC 62443-4-1", "Niet gevonden", "Ja"],
+        [
+          "ISO/IEC 27001",
+          "Auditrapporten, koppeling met Vanta en Drata",
+          "Oordelen per maatregel uit de scan"
+        ],
+        ["Concept technisch dossier CRA (bijlage VII)", "Niet gevonden", "Ja, als concept"],
+        [
+          "Ondertekend rapport waarin wijzigen opvalt",
+          "Niet gevonden",
+          "Ja, offline te controleren"
+        ],
+        ["Actief misbruikte kwetsbaarheden (CISA KEV)", "Ja", "Ja"],
+        ["SBOM", "CycloneDX, SPDX of CSV", "CycloneDX, uit lockfiles van Python, npm en Cargo"],
+        [
+          "Gekoppeld aan een uitgeleverde release",
+          "SBOM per release in betaalde plannen",
+          "Gepland"
+        ],
+        [
+          "Waar de scan draait",
+          "Cloud; op eigen servers vanaf het Pro-plan",
+          "Je eigen machine of CI"
+        ]
+      ],
+      "note": "“Niet gevonden” betekent dat we het op 1 januari 2027 niet op de openbare pagina’s van Aikido vonden, niet dat het niet kan bestaan. Functies en prijzen veranderen. Avesta Tech heeft geen samenwerking met Aikido."
+    },
+    {
+      "kind": "richText",
+      "id": "when",
+      "heading": "Welke past bij jou",
+      "paragraphs": [
+        "Kies Aikido als je één cloudplatform wilt voor applicatie- en cloudsecurity. Kies Avesta Proof als je bewijs per eis nodig hebt dat je klant offline kan controleren."
+      ]
+    },
+    {
+      "kind": "ctaBand",
+      "id": "cta",
+      "heading": "Bekijk het bewijs op je eigen code.",
+      "body": "Plan een gratis gesprek van 30 minuten, of doe eerst de gratis CRA-check.",
+      "ctas": [
+        {
+          "label": "Plan een gratis gesprek van 30 minuten",
+          "href": "/nl/contact?topic=demo",
+          "variant": "primary"
+        },
+        {
+          "label": "Doe de gratis CRA-check",
+          "href": "/nl/cra-readiness",
+          "variant": "ghost"
+        }
+      ]
     }
   ],
   "nlReview": "[NL_REVIEW] Dutch written during the Arabic and SEO job. Mohammad: read every line."
