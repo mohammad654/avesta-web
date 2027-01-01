@@ -93,7 +93,31 @@
   "whatsapp": {
     "label": "Chat on WhatsApp",
     "newTabHint": "(opens in a new tab)",
-    "message": "Hey Avesta Tech, I found you on [DOMAIN]. I'd like to talk about testing and code analysis for our product. Could we set up a short call?"
+    "message": "Hey Avesta Tech, I found you on [DOMAIN]. I'd like to talk about testing and code analysis for our product. Could we set up a short call?",
+    "prechat": {
+      "title": "Before you message",
+      "intro": "Tick what fits and it writes the first message for you. Nothing is sent until you open WhatsApp yourself.",
+      "reasonsLabel": "Why are you writing?",
+      "reasons": [
+        "A website or app I want tested",
+        "Code analysis or a quality scan",
+        "CRA readiness evidence",
+        "Test automation for our pipeline",
+        "Freelance engineering",
+        "Something else"
+      ],
+      "whenLabel": "When suits you?",
+      "whenOptions": ["Today", "This week", "Next week", "No rush"],
+      "preferLabel": "Do you prefer a call or a message?",
+      "preferOptions": ["A call", "A WhatsApp message", "Either is fine"],
+      "submit": "Open WhatsApp",
+      "close": "Close",
+      "greeting": "Hey Avesta Tech, I found you on [DOMAIN].",
+      "reasonsLine": "I am writing about: {list}.",
+      "whenLine": "Best for me: {when}.",
+      "preferLine": "I prefer: {prefer}.",
+      "closingLine": "Could we arrange a short meeting?"
+    }
   },
   "nav": {
     "label": "Main",
