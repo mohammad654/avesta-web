@@ -1,0 +1,21 @@
+{
+  "id": "global",
+  "seo": {
+    "title": "Softwaretesten voor internationale klanten | Avesta Tech",
+    "description": "Softwaretesten voor internationale klanten: Arabisch en rechts-naar-links testen, Europese kwaliteit en werken op afstand.",
+    "path": "/nl/global",
+    "breadcrumb": "Internationaal",
+    "priority": 0.8
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "Softwaretesten voor internationale klanten.",
+      "sub": "Testen voor teams in de Golfregio en de Arabische wereld, vanuit Nederland.",
+      "ctas": []
+    }
+  ],
+  "nlReview": "[NL_REVIEW] Dutch written during the Arabic and SEO job. Mohammad: read every line."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "compare-aikido",
+  "seo": {
+    "title": "Avesta Proof and Aikido compared | Avesta Tech",
+    "description": "A dated, factual comparison of Avesta Proof and Aikido for Cyber Resilience Act evidence, built on public pages.",
+    "path": "/product/compare/aikido",
+    "breadcrumb": "Avesta Proof vs Aikido",
+    "priority": 0.6,
+    "parent": {
+      "name": "Avesta Proof",
+      "path": "/product"
+    }
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "Avesta Proof and Aikido.",
+      "sub": "A factual comparison of Avesta Proof and Aikido.",
+      "ctas": []
+    }
+  ]
+}

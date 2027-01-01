@@ -5,7 +5,10 @@
     "description": "Explore a real Avesta Proof report on a demo project — findings, verdicts, SBOM, signature — and the control map for ISO 27001, 62443 and the CRA.",
     "path": "/product/sample-report",
     "breadcrumb": "Sample report",
-    "parent": { "name": "Avesta Proof", "path": "/product" },
+    "parent": {
+      "name": "Avesta Proof",
+      "path": "/product"
+    },
     "priority": 0.8,
     "ogImageAlt": "Avesta Proof report summary showing score 68, grade C, and 10 findings on a demo project"
   },
@@ -18,7 +21,11 @@
       "sub": "This is Avesta Proof's output for \"Demo Controller\", a small test project we built to show the format. Filter the findings, open a control, check the signature.",
       "ctas": []
     },
-    { "kind": "feature", "id": "report", "feature": "sampleReport" },
+    {
+      "kind": "feature",
+      "id": "report",
+      "feature": "sampleReport"
+    },
     {
       "kind": "feature",
       "id": "explorer",
@@ -42,6 +49,12 @@
           "label": "Book a demo",
           "href": "/contact?topic=demo",
           "variant": "ghost"
+        },
+        {
+          "label": "Open the latest report",
+          "href": "/product/sample-report/latest",
+          "variant": "link",
+          "requires": "SLOT_SAMPLE_REPORT_LATEST"
         }
       ]
     }

@@ -1,0 +1,25 @@
+{
+  "id": "compare-onekey",
+  "seo": {
+    "title": "Avesta Proof en ONEKEY vergeleken | Avesta Tech",
+    "description": "Een gedateerde, feitelijke vergelijking van Avesta Proof en ONEKEY voor bewijs voor de Cyber Resilience Act.",
+    "path": "/nl/product/compare/onekey",
+    "breadcrumb": "Avesta Proof vs ONEKEY",
+    "priority": 0.6,
+    "parent": {
+      "name": "Avesta Proof",
+      "path": "/nl/product"
+    }
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "Avesta Proof en ONEKEY.",
+      "sub": "Een feitelijke vergelijking van Avesta Proof en ONEKEY.",
+      "ctas": []
+    }
+  ],
+  "nlReview": "[NL_REVIEW] Dutch written during the Arabic and SEO job. Mohammad: read every line."
+}

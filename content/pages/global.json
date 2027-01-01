@@ -1,0 +1,20 @@
+{
+  "id": "global",
+  "seo": {
+    "title": "Software testing partner for Gulf companies | Avesta Tech",
+    "description": "A software testing partner for Gulf companies: Arabic and right-to-left testing, EU quality and remote work from the Netherlands.",
+    "path": "/global",
+    "breadcrumb": "Global",
+    "priority": 0.8
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "Software testing partner for Gulf companies.",
+      "sub": "Testing for teams in the Gulf and the wider Arab world, from the Netherlands.",
+      "ctas": []
+    }
+  ]
+}
