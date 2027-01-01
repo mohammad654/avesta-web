@@ -224,7 +224,7 @@ test('long Dutch words wrap instead of pushing the page sideways', async ({ page
 
 test('a Dutch page hyphenates its headings and an English one does not', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 900 });
-  await page.goto('/nl/freelance');
+  await page.goto('/nl/about');
   const dutch = await page.evaluate(() => {
     const h1 = document.querySelector('h1')!;
     return {
@@ -234,7 +234,7 @@ test('a Dutch page hyphenates its headings and an English one does not', async (
   });
   expect(dutch.hyphens, 'Dutch headings hyphenate').toBe('auto');
   expect(dutch.width, 'the heading stays inside a 320px screen').toBeLessThanOrEqual(320);
-  await page.goto('/freelance');
+  await page.goto('/about');
   expect(
     await page.evaluate(() => getComputedStyle(document.querySelector('h1')!).hyphens),
     'English keeps its own word breaks',
@@ -370,13 +370,7 @@ test('a dark operating system does not repaint the page', async ({ browser }) =>
 // 5. Print: the CV-like pages and the legal pages on A4.
 // ---------------------------------------------------------------------------
 
-for (const route of [
-  '/freelance',
-  '/about',
-  '/legal/privacy',
-  '/nl/freelance',
-  '/nl/legal/terms',
-]) {
+for (const route of ['/about', '/legal/privacy', '/nl/about', '/nl/legal/terms']) {
   test(`${route} prints without the menu and fits A4`, async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(route);

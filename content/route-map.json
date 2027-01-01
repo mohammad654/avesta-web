@@ -1,5 +1,5 @@
 {
-  "note": "The one mapping table between the English and the Dutch URL of the same page. The language switch, the hreflang links, the sitemap and the parity test all read this file, so a URL can never be translated in one place and not in another. Dutch keeps the English slugs today (only the /nl prefix is added): the English URLs are the ones the site already uses and renaming a live URL is a separate decision. `aliases` are short URLs that were never published as pages: the host 301s them, in every language, to the page they mean. To translate a slug later, change it here only - for example \"nl\": \"/nl/diensten\" - and add the service slugs under patterns[].slugs.",
+  "note": "The one mapping table between the English and the Dutch URL of the same page. The language switch, the hreflang links, the sitemap and the parity test all read this file, so a URL can never be translated in one place and not in another. Dutch keeps the English slugs today (only the /nl prefix is added): the English URLs are the ones the site already uses and renaming a live URL is a separate decision. `aliases` are URLs that are not pages of their own: the host 301s them, in every language, to the page they mean. Two were never published; `/freelance` was a page until its content moved onto `/about`. To translate a slug later, change it here only - for example \"nl\": \"/nl/diensten\" - and add the service slugs under patterns[].slugs.",
   "pages": [
     { "en": "/", "nl": "/nl/" },
     { "en": "/product", "nl": "/nl/product" },
@@ -11,7 +11,6 @@
     { "en": "/cra-readiness", "nl": "/nl/cra-readiness" },
     { "en": "/trust", "nl": "/nl/trust" },
     { "en": "/about", "nl": "/nl/about" },
-    { "en": "/freelance", "nl": "/nl/freelance" },
     { "en": "/contact", "nl": "/nl/contact" },
     { "en": "/legal/privacy", "nl": "/nl/legal/privacy" },
     { "en": "/legal/terms", "nl": "/nl/legal/terms" },
@@ -23,6 +22,7 @@
   ],
   "aliases": [
     { "from": "/websites", "to": "/services" },
+    { "from": "/freelance", "to": "/about" },
     { "from": "/ai", "to": "/services/ai-assistant-testing" }
   ],
   "patterns": [

@@ -1,6 +1,6 @@
 {
   "id": "about",
-  "nlReview": "[NL_REVIEW] Dutch about page written during the go-live run. Mohammad: confirm the wording, the founder paragraphs and the quote.",
+  "nlReview": "[NL_REVIEW] Dutch about page written during the go-live run. Mohammad: confirm the wording, the founder paragraphs and the quote. The freelance sections were moved here unchanged from the retired /nl/freelance page: check that they still read well in this place, and that the meta description still covers them.",
   "seo": {
     "title": "Softwarekwaliteit en security in Utrecht | Avesta Tech",
     "description": "Avesta Tech helpt engineers aantonen wat ze al goed doen. Maak kennis met het bedrijf en met oprichter Mohammad Ali Shikhi, testengineer in Utrecht.",
@@ -117,12 +117,54 @@
           "label": "Praat met Mohammad",
           "href": "/nl/contact",
           "variant": "primary"
+        }
+      ]
+    },
+    {
+      "kind": "featureGrid",
+      "id": "freelance",
+      "tone": "navy",
+      "heading": "Huur hem in als freelancer.",
+      "intro": "Huur de oprichter van Avesta Tech in voor testautomatisering en Python-engineering, voor één sprint of voor een paar maanden. Op locatie in Nederland of op afstand.",
+      "columns": 3,
+      "items": [
+        {
+          "title": "Testautomatisering",
+          "body": "pytest, Robot Framework, Selenium, Playwright{?CONFIRM_PLAYWRIGHT| [CONFIRM_PLAYWRIGHT]}, JUnit, Google Test, Postman. Van nul naar een suite waar je team op vertrouwt.",
+          "icon": "check"
         },
         {
-          "label": "Huur hem in als freelancer",
-          "href": "/nl/freelance",
+          "title": "Python-engineering",
+          "body": "Tooling, dataverwerking en testbanken voor hightech software en software dicht tegen de hardware aan.",
+          "icon": "code"
+        },
+        {
+          "title": "CI/CD en kwaliteit",
+          "body": "Pipelines in Docker, Jenkins, GitHub Actions en GitLab CI, met kwaliteitspoorten die problemen vroeg vangen.",
+          "icon": "branch"
+        }
+      ],
+      "footnote": "{?AVAILABLE_FROM|Beschikbaar vanaf [AVAILABLE_FROM] · }{?DAYS_PER_WEEK|[DAYS_PER_WEEK] dagen per week · }{?HOURLY_RATE|Tarief [HOURLY_RATE] excl. btw · }{?CV_PDF|Cv: [CV_PDF]}",
+      "ctas": [
+        {
+          "label": "Vraag beschikbaarheid op",
+          "href": "/nl/contact?topic=freelance",
+          "variant": "primary"
+        },
+        {
+          "label": "Download cv",
+          "href": "[CV_PDF]",
+          "requires": "CV_PDF",
           "variant": "ghost"
         }
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "how-i-work",
+      "heading": "Hoe hij werkt.",
+      "paragraphs": [
+        "Heldere resultaten, vooraf afgesproken. Korte schriftelijke updates. Hij werkt met eigen apparatuur en eigen tools, en hij werkt voor meer dan één opdrachtgever, zoals het een zelfstandig bedrijf betaamt. Een modelovereenkomst is op verzoek beschikbaar{?CONFIRM_MODEL_AGREEMENT| [CONFIRM_MODEL_AGREEMENT]}."
       ]
     },
     {
@@ -147,6 +189,15 @@
         {
           "label": "Talen",
           "value": "EN, NL, AR, KU, TR"
+        },
+        {
+          "label": "Certificaat",
+          "value": "PSM I"
+        },
+        {
+          "label": "ISTQB Foundation",
+          "value": "[ISTQB_STATUS]",
+          "requires": "ISTQB_STATUS"
         }
       ]
     }

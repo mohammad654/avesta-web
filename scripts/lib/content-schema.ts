@@ -169,7 +169,7 @@ export const SECTION_SCHEMAS: Readonly<Record<string, Schema>> = {
     kind: str,
     heading: opt(str),
     // May be empty: a heading-less, paragraph-less richText is the "buttons only" band used to
-    // close /freelance and /sample-report.
+    // close /sample-report.
     paragraphs: arr(str),
     ctas: opt(arr(cta)),
     note: opt(str),

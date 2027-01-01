@@ -11,10 +11,6 @@
     "/cra-readiness": { "en": "CRA readiness check", "nl": "CRA-readinesscheck" },
     "/trust": { "en": "trust and security", "nl": "vertrouwen en security" },
     "/about": { "en": "software quality", "nl": "softwarekwaliteit" },
-    "/freelance": {
-      "en": "freelance test automation",
-      "nl": "freelance testautomatiseerder"
-    },
     "/contact": { "en": "contact", "nl": "contact opnemen" },
     "/services/cra-readiness-scan": { "en": "CRA Readiness Scan", "nl": "CRA-readinessscan" },
     "/services/quality-scan": { "en": "code quality audit", "nl": "audit codekwaliteit" },

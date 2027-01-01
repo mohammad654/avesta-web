@@ -164,7 +164,7 @@ export function person(site: SiteSettings, copy: SchemaCopy): JsonLd {
       : `${origin(site)}${site.founderPhoto}`,
     knowsLanguage: ['ar', 'ku', 'nl', 'en', 'tr'],
     knowsAbout: ['Test automation', 'Python', 'pytest', 'Robot Framework', 'Selenium', 'CI/CD'],
-    // The one credential the About and Freelance pages actually name.
+    // The one credential the About page actually names.
     hasCredential: {
       '@type': 'EducationalOccupationalCredential',
       name: 'Professional Scrum Master I (PSM I)',

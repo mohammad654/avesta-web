@@ -38,7 +38,6 @@ const PAGE_TYPES = [
   '/cra-readiness',
   '/trust',
   '/about',
-  '/freelance',
   '/contact',
   '/legal/privacy',
   '/404',
@@ -80,8 +79,8 @@ function contentSeo(): Map<string, { title: string; description: string; file: s
         href?: string;
       }[];
     }>(file).services) {
-      // A service with `href` points at a page of its own (/freelance): that page's content file
-      // owns the head tags, not the services entry.
+      // A service with `href` points at a page that already exists (/about): that page's content
+      // file owns the head tags, not the services entry.
       if (service.enabled !== false && !service.href) add(service.seo, file);
     }
   }

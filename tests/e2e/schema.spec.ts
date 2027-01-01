@@ -266,12 +266,7 @@ test('each extra type sits on the page that shows it, and nowhere else', () => {
     '/nl/contact',
   ]);
   expect(where('WebSite').length, 'the site, on every page').toBe(INDEXABLE.length);
-  expect(where('Person'), 'the founder').toEqual([
-    '/about',
-    '/freelance',
-    '/nl/about',
-    '/nl/freelance',
-  ]);
+  expect(where('Person'), 'the founder').toEqual(['/about', '/nl/about']);
   expect(where('SoftwareApplication'), 'Avesta Proof').toEqual(['/nl/product', '/product']);
   const services = where('Service');
   expect(services.length, 'one Service per service page per language').toBe(12);

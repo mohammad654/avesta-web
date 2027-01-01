@@ -62,7 +62,7 @@ page component ──► inject(CONTENT_PROVIDER).page(id)  (synchronous, typed)
 `SeoService` writes title, description, canonical, hreflang, robots, Open Graph and Twitter
 tags and JSON-LD into `<head>` during prerender (via the route resolver, so the tags are in
 the static HTML). JSON-LD builders (pure functions) produce Organization + WebSite (every
-page), Person (about, freelance), SoftwareApplication (product), Service (service pages),
+page), Person (about), SoftwareApplication (product), Service (service pages),
 FAQPage (from the same `faq.json` that renders the accordion) and BreadcrumbList (every page
 below the root). Properties whose value is still a placeholder are omitted.
 

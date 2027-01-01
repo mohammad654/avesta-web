@@ -168,10 +168,6 @@
           {
             "label": "About Avesta",
             "href": "/about"
-          },
-          {
-            "label": "Freelance engineering",
-            "href": "/freelance"
           }
         ]
       }
@@ -234,10 +230,6 @@
           {
             "label": "About",
             "href": "/about"
-          },
-          {
-            "label": "Freelance",
-            "href": "/freelance"
           },
           {
             "label": "Trust",

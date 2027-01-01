@@ -368,7 +368,7 @@
       "slug": "freelance-engineering",
       "serviceType": "Freelance software engineering",
       "name": "Freelance engineering",
-      "href": "/nl/freelance",
+      "href": "/nl/about",
       "card": "Een extra engineer nodig? Huur onze oprichter in voor testautomatisering en Python-werk, op locatie in Nederland of op afstand.",
       "promise": "Een extra engineer nodig? Huur onze oprichter in voor testautomatisering en Python-werk, op locatie in Nederland of op afstand.",
       "whoFor": [],
@@ -384,7 +384,7 @@
       "seo": {
         "title": "Freelance testautomatiserings- en Python-engineer | Avesta Tech",
         "description": "Huur een ervaren testautomatiserings- en Python-engineer in Nederland in: pytest, Robot Framework, Selenium, CI/CD. Op locatie of op afstand.",
-        "path": "/nl/freelance",
+        "path": "/nl/about",
         "noindex": false
       }
     }

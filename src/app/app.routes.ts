@@ -35,7 +35,6 @@ function pageTree(): Routes {
     page('cra-readiness', 'cra-readiness'),
     page('trust', 'trust'),
     page('about', 'about'),
-    page('freelance', 'freelance'),
     page('contact', 'contact'),
     { path: 'legal/:doc', loadComponent: contentPage, resolve: { page: pageResolver } },
     page('404', 'not-found'),

@@ -128,7 +128,6 @@ const PAGE_TYPES = [
   '/cra-readiness',
   '/trust',
   '/about',
-  '/freelance',
   '/contact',
   '/legal/privacy',
 ] as const;
@@ -509,17 +508,17 @@ for (const lang of LANGS) {
     expectClean(watcher, `the ${PAGE_TYPES.length} page types in ${lang}`);
   });
 
-  test(`pages: the freelance CV link points at a real file (${lang})`, async ({
+  test(`pages: the CV link on the about page points at a real file (${lang})`, async ({
     page,
     request,
   }) => {
     const watcher = watch(page);
-    const route = pathIn('/freelance', lang);
+    const route = pathIn('/about', lang);
     await page.goto(route);
-    const cta = pageFile(lang, 'freelance')
+    const cta = pageFile(lang, 'about')
       .sections.flatMap((section) => section.ctas ?? [])
       .find((item) => /cv/i.test(item.href) || /cv/i.test(item.label));
-    expect(cta, 'the freelance page offers a CV').toBeTruthy();
+    expect(cta, 'the about page offers a CV').toBeTruthy();
     if (cta!.href.startsWith('[')) {
       // The CV file itself is a placeholder the founder still has to supply. The button waits for
       // it (`requires`), so it is not published at all: no dead link, and no token for a visitor to

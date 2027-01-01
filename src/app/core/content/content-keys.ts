@@ -11,7 +11,6 @@ export const PAGE_IDS = [
   'cra-readiness',
   'trust',
   'about',
-  'freelance',
   'contact',
   'not-found',
   'legal-privacy',
