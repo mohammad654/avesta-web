@@ -42,7 +42,7 @@ const SHOW_AFTER = 600;
       height: 48px;
       padding: 0;
       border: 0;
-      border-radius: 0;
+      border-radius: var(--radius-sm);
       background: var(--color-gold);
       color: var(--color-navy);
       font-size: 1.5rem;
