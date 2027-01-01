@@ -21,11 +21,6 @@
       "en": "test suite maintenance",
       "nl": "onderhoud van je testsuite"
     },
-    "/services/accessibility-audit": {
-      "en": "accessibility audit",
-      "nl": "toegankelijkheidsaudit"
-    },
-    "/services/ai-assistant-testing": { "en": "AI chatbot testing", "nl": "AI-chatbots testen" },
     "/legal/privacy": { "en": "privacy policy", "nl": "privacyverklaring" },
     "/legal/terms": { "en": "terms of service", "nl": "algemene voorwaarden" },
     "/legal/cookies": { "en": "cookie policy", "nl": "cookiebeleid" },

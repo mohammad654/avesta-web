@@ -1,5 +1,5 @@
 {
-  "nlReview": "[NL_REVIEW] Dutch service copy written during the go-live run. Mohammad: confirm the names, the step wording and the delivery times. The slugs are deliberately the same as the English ones (see content/route-map.json). Every service now also has a \"serviceType\" category.",
+  "nlReview": "[NL_REVIEW] Dutch service copy written during the go-live run. Mohammad: confirm the names, the step wording and the delivery times. The slugs are deliberately the same as the English ones (see content/route-map.json). Every service now also has a \"serviceType\" category. De toegankelijkheidsaudit en het testen van AI-assistenten zijn samengevoegd met de kwaliteitsscan en de testsuite: controleer de samengestelde zinnen, de prijsregels en de namen.",
   "labels": {
     "whoFor": "Voor wie het is",
     "deliverables": "Wat je krijgt",
@@ -86,14 +86,17 @@
     },
     {
       "slug": "quality-scan",
-      "serviceType": "Beoordeling van softwarekwaliteit",
-      "name": "Kwaliteitsscan",
-      "card": "Een audit van je code en tests voor een vaste prijs: statische controles, dekking, wisselvallige tests, securityproblemen en je CI-inrichting. Een rapport in je eigen huisstijl en een lijst met oplossingen op volgorde, in 5 werkdagen.",
-      "promise": "Een audit van je code en tests voor een vaste prijs: statische controles, dekking, wisselvallige tests, securityproblemen en je CI-inrichting.",
+      "serviceType": "Beoordeling van softwarekwaliteit en toegankelijkheid",
+      "name": "Kwaliteits- en toegankelijkheidsaudit",
+      "card": "Een audit van je code en tests voor een vaste prijs: statische controles, dekking, wisselvallige tests, securityproblemen en je CI-inrichting. Een rapport in je eigen huisstijl en een lijst met oplossingen op volgorde, in 5 werkdagen. Met daarbij, als je dat nodig hebt, een scan op WCAG 2.1 AA.",
+      "promise": "Een audit van je code en tests voor een vaste prijs: statische controles, dekking, wisselvallige tests, securityproblemen en je CI-inrichting, met een scan op WCAG 2.1 AA als extra scope.",
       "whoFor": [
         "Scale-ups met 5 tot 50 ontwikkelaars en geen testteam",
         "Teams die elke release met ingehouden adem uitbrengen",
-        "CTO's die zich voorbereiden op een due diligence"
+        "CTO's die zich voorbereiden op een due diligence",
+        "Makers van publieke websites en apps die onder de European Accessibility Act vallen",
+        "Teams die hun product nooit met een toetsenbord of schermlezer hebben getest",
+        "Leveranciers aan wie in een aanbesteding om een verklaring over WCAG 2.1 AA wordt gevraagd"
       ],
       "deliverables": [
         "Een rapport als pdf en HTML, in je eigen huisstijl",
@@ -101,20 +104,23 @@
         "Doorlichting van wisselvallige tests en je CI",
         "Securitybevindingen met de oplossing erbij",
         "Een lijst met oplossingen op volgorde van prioriteit",
+        "Toegankelijkheidsscope: een geautomatiseerde scan van elke pagina",
+        "Toegankelijkheidsscope: een handmatige controle van je belangrijkste stromen met toetsenbord en schermlezer",
+        "Een samenvatting in gewone taal voor het management",
         "Een nabespreking van 45 minuten"
       ],
       "steps": [
         {
           "day": "Stap 1",
-          "text": "Startgesprek en scope: welke repository's, tests en pipelines we bekijken."
+          "text": "Startgesprek en scope: welke repository's, tests, pipelines, pagina's en stromen we bekijken."
         },
         {
           "day": "Stap 2",
-          "text": "Scannen: statische controles, complexiteit, duplicatie, dekking, security en je CI-inrichting."
+          "text": "Scannen: statische controles, complexiteit, duplicatie, dekking, security en je CI-inrichting — en elke pagina met Playwright en axe-core als toegankelijkheid in scope zit."
         },
         {
           "day": "Stap 3",
-          "text": "Doornemen: we lezen de bevindingen, kijken naar de wisselvallige tests en zetten de lijst op volgorde."
+          "text": "Doornemen: we lezen de bevindingen, kijken naar de wisselvallige tests, lopen je belangrijkste stromen na met toetsenbord en schermlezer en zetten de lijst op volgorde."
         },
         {
           "day": "Stap 4",
@@ -126,36 +132,44 @@
       "price": {
         "amount": null,
         "unit": "fixed",
-        "placeholder": "[PRICE_QUALITY_SCAN]"
+        "placeholder": "[PRICE_A11Y]",
+        "note": "toegankelijkheidsscope, per site tot 10 belangrijke pagina’s{?PRICE_QUALITY_SCAN| · code en tests vanaf [PRICE_QUALITY_SCAN]}"
       },
       "faqIds": ["G3", "G4", "G5", "G6", "P3", "P4"],
       "seo": {
-        "title": "Audit codekwaliteit en tests, vaste prijs | Avesta Tech",
-        "description": "Een audit van vijf dagen op je code, tests en CI: securityproblemen, wisselvallige tests, dekking en complexiteit, met een lijst op volgorde.",
+        "title": "Audit codekwaliteit en WCAG 2.1 AA | Avesta Tech",
+        "description": "Een audit van vijf dagen op je code, tests en CI, met WCAG 2.1 AA als extra scope: securityproblemen, wisselvallige tests en een lijst op volgorde.",
         "path": "/nl/services/quality-scan",
-        "breadcrumb": "Kwaliteitsscan",
+        "breadcrumb": "Kwaliteits- en toegankelijkheidsaudit",
         "parent": {
           "name": "Diensten",
           "path": "/nl/services"
         },
         "priority": 0.8,
         "schema": ["service"]
-      }
+      },
+      "deliverablesNote": "We rapporteren technische bevindingen tegen WCAG 2.1 AA. We geven geen juridisch advies."
     },
     {
       "slug": "test-suite-in-a-week",
       "serviceType": "Testautomatisering",
       "name": "Testsuite in een week",
-      "card": "Een werkende suite in Playwright of pytest voor je webapp of API, draaiend in je eigen GitHub Actions- of GitLab-pipeline, met een overdrachtssessie voor je team.",
-      "promise": "Een werkende suite in Playwright of pytest voor je webapp of API, draaiend in je eigen GitHub Actions- of GitLab-pipeline, met een overdrachtssessie voor je team.",
+      "card": "Een werkende suite in Playwright of pytest voor je webapp, je API of je AI-assistent, draaiend in je eigen GitHub Actions- of GitLab-pipeline, met een overdrachtssessie voor je team.",
+      "promise": "Een werkende suite in Playwright of pytest voor je webapp, je API of je AI-assistent, draaiend in je eigen GitHub Actions- of GitLab-pipeline, met een overdrachtssessie voor je team.",
       "whoFor": [
         "Start-ups die net hebben opgehaald en nog geen tests hebben",
         "Teams die van handmatig testen af willen",
-        "Teams die naar Playwright overstappen"
+        "Teams die naar Playwright overstappen",
+        "Teams die een chatbot of AI-assistent voor klanten lanceren",
+        "Bedrijven van wie de assistent in meer dan één taal antwoordt",
+        "Teams die moeten laten zien dat hun assistent geen klantgegevens lekt"
       ],
       "deliverables": [
         "Tests voor je belangrijkste gebruikersstromen",
         "Page objects en testdata",
+        "AI-assistent: een testset met realistische vragen in de talen van je klanten",
+        "AI-assistent: antwoorden beoordeeld op juistheid, veiligheid en het lekken van gegevens",
+        "Beoordeling door moedertaalsprekers van de Nederlandse, Arabische en Turkse gevallen{?CONFIRM_LANGUAGE_REVIEWERS| [CONFIRM_LANGUAGE_REVIEWERS]}",
         "CI-configuratie die op elke pull request draait",
         "Een README waar je team mee verder kan",
         "Een overdrachtssessie"
@@ -163,31 +177,32 @@
       "steps": [
         {
           "day": "Stap 1",
-          "text": "Startgesprek en scope: we kiezen de gebruikersstromen die er het meest toe doen."
+          "text": "Startgesprek en scope: we kiezen de gebruikersstromen die er het meest toe doen — en bij een assistent: zijn talen en wat hij nooit mag zeggen."
         },
         {
           "day": "Stap 2",
-          "text": "Inrichten: Playwright of pytest in je repository, met page objects en testdata."
+          "text": "Inrichten: Playwright of pytest in je repository, met page objects en testdata, of een testset met realistische vragen in de talen van je klanten."
         },
         {
           "day": "Stap 3",
-          "text": "Tests: je belangrijkste stromen geautomatiseerd en draaiend op elke pull request."
+          "text": "Tests: je belangrijkste stromen geautomatiseerd en draaiend op elke pull request; antwoorden van de assistent beoordeeld op juistheid, veiligheid en datalekken."
         },
         {
           "day": "Stap 4",
-          "text": "Overdracht: een README waar je team mee verder kan, en een sessie om die door te lopen."
+          "text": "Overdracht: een README waar je team mee verder kan, en een sessie om die door te lopen, met een rapport over de risico’s die we vonden."
         }
       ],
       "needs": [],
       "price": {
         "amount": null,
         "unit": "fixed",
-        "placeholder": "[PRICE_TEST_SUITE]"
+        "placeholder": "[PRICE_AI_TESTING]",
+        "note": "{?PRICE_AI_TESTING|AI-assistent vanaf [PRICE_AI_TESTING] · }{?PRICE_TEST_SUITE|webapp of API vanaf [PRICE_TEST_SUITE]}"
       },
       "faqIds": ["G6", "P3", "P4"],
       "seo": {
         "title": "Testsuite in een week: Playwright of pytest | Avesta Tech",
-        "description": "Krijg een werkende testsuite in Playwright of pytest voor je app of API, draaiend in je eigen CI-pipeline, met een overdracht voor je team. Vaste prijs.",
+        "description": "Een werkende Playwright- of pytest-testsuite voor je app, API of AI-assistent, draaiend in je CI-pipeline, met overdracht aan je team. Vaste prijs.",
         "path": "/nl/services/test-suite-in-a-week",
         "breadcrumb": "Testsuite in een week",
         "parent": {
@@ -249,143 +264,6 @@
         },
         "priority": 0.8,
         "schema": ["service"]
-      }
-    },
-    {
-      "slug": "accessibility-audit",
-      "serviceType": "Toegankelijkheidsaudit",
-      "name": "Toegankelijkheidsaudit",
-      "card": "Een geautomatiseerde scan op WCAG 2.1 AA met Playwright en axe-core, een handmatige controle van je belangrijkste stromen met toetsenbord en schermlezer, en een lijst met oplossingen in gewone taal. De European Accessibility Act geldt sinds 28 juni 2025.",
-      "promise": "Een geautomatiseerde scan op WCAG 2.1 AA met Playwright en axe-core, een handmatige controle van je belangrijkste stromen met toetsenbord en schermlezer, en een lijst met oplossingen in gewone taal.",
-      "whoFor": [
-        "Makers van publieke websites en apps die onder de European Accessibility Act vallen",
-        "Teams die hun product nooit met een toetsenbord of schermlezer hebben getest",
-        "Leveranciers aan wie in een aanbesteding om een verklaring over WCAG 2.1 AA wordt gevraagd"
-      ],
-      "deliverables": [
-        "Een geautomatiseerde scan van elke pagina",
-        "Een handmatige controle van je belangrijkste stromen met toetsenbord en schermlezer",
-        "Problemen gegroepeerd naar impact",
-        "Oplossingen tot in de code",
-        "Een samenvatting in gewone taal voor het management"
-      ],
-      "deliverablesNote": "We rapporteren technische bevindingen tegen WCAG 2.1 AA. We geven geen juridisch advies.",
-      "steps": [
-        {
-          "day": "Stap 1",
-          "text": "Startgesprek en scope: welke pagina's en stromen we testen."
-        },
-        {
-          "day": "Stap 2",
-          "text": "Geautomatiseerde scan: elke pagina gecontroleerd met Playwright en axe-core."
-        },
-        {
-          "day": "Stap 3",
-          "text": "Handmatige controle: je belangrijkste stromen met toetsenbord en schermlezer."
-        },
-        {
-          "day": "Stap 4",
-          "text": "Rapport: problemen gegroepeerd naar impact, met oplossingen tot in de code en een samenvatting voor het management."
-        }
-      ],
-      "needs": [],
-      "price": {
-        "amount": null,
-        "unit": "fixed",
-        "placeholder": "[PRICE_A11Y]"
-      },
-      "faqIds": ["G6", "P3", "P4"],
-      "seo": {
-        "title": "Toegankelijkheidsaudit op WCAG 2.1 AA (EAA) | Avesta Tech",
-        "description": "Geautomatiseerd en handmatig testen op toegankelijkheid tegen WCAG 2.1 AA voor de European Accessibility Act, met een lijst met oplossingen in gewone taal.",
-        "path": "/nl/services/accessibility-audit",
-        "breadcrumb": "Toegankelijkheidsaudit",
-        "parent": {
-          "name": "Diensten",
-          "path": "/nl/services"
-        },
-        "priority": 0.8,
-        "schema": ["service"]
-      }
-    },
-    {
-      "slug": "ai-assistant-testing",
-      "serviceType": "Testen van AI-assistenten",
-      "name": "AI-assistenten testen",
-      "card": "We testen je chatbot op verkeerde antwoorden, onveilige reacties en datalekken, in het Nederlands, Engels, Arabisch en Turks, en dragen een herbruikbare testset over die je bij elke release kunt draaien.",
-      "promise": "We testen je chatbot op verkeerde antwoorden, onveilige reacties en datalekken, in het Nederlands, Engels, Arabisch en Turks, en dragen een herbruikbare testset over die je bij elke release kunt draaien.",
-      "whoFor": [
-        "Teams die een chatbot of AI-assistent voor klanten lanceren",
-        "Bedrijven van wie de assistent in meer dan één taal antwoordt",
-        "Teams die moeten laten zien dat hun assistent geen klantgegevens lekt"
-      ],
-      "deliverables": [
-        "Een testset met realistische vragen in de talen van je klanten",
-        "Antwoorden beoordeeld op juistheid, veiligheid en het lekken van gegevens",
-        "Beoordeling door moedertaalsprekers van de Nederlandse, Arabische en Turkse gevallen{?CONFIRM_LANGUAGE_REVIEWERS| [CONFIRM_LANGUAGE_REVIEWERS]}",
-        "Een rapport over de risico's",
-        "Een testset die je bij elke release opnieuw kunt draaien"
-      ],
-      "steps": [
-        {
-          "day": "Stap 1",
-          "text": "Startgesprek en scope: je assistent, de talen en wat hij nooit mag zeggen."
-        },
-        {
-          "day": "Stap 2",
-          "text": "Testset: realistische vragen, geschreven in de talen van je klanten."
-        },
-        {
-          "day": "Stap 3",
-          "text": "Draaien en beoordelen: antwoorden beoordeeld op juistheid, veiligheid en het lekken van gegevens."
-        },
-        {
-          "day": "Stap 4",
-          "text": "Overdracht: een rapport over de risico's en een testset die je bij elke release opnieuw draait."
-        }
-      ],
-      "needs": [],
-      "price": {
-        "amount": null,
-        "unit": "fixed",
-        "placeholder": "[PRICE_AI_TESTING]"
-      },
-      "faqIds": ["G6", "P3", "P4"],
-      "seo": {
-        "title": "AI-chatbots testen in het Nederlands | Avesta Tech",
-        "description": "Test je AI-assistent op verkeerde antwoorden, onveilige reacties en datalekken in het Nederlands, Engels, Arabisch en Turks. Met een herbruikbare testset.",
-        "path": "/nl/services/ai-assistant-testing",
-        "breadcrumb": "AI-assistenten testen",
-        "parent": {
-          "name": "Diensten",
-          "path": "/nl/services"
-        },
-        "priority": 0.8,
-        "schema": ["service"]
-      }
-    },
-    {
-      "slug": "freelance-engineering",
-      "serviceType": "Freelance software engineering",
-      "name": "Freelance engineering",
-      "href": "/nl/about",
-      "card": "Een extra engineer nodig? Huur onze oprichter in voor testautomatisering en Python-werk, op locatie in Nederland of op afstand.",
-      "promise": "Een extra engineer nodig? Huur onze oprichter in voor testautomatisering en Python-werk, op locatie in Nederland of op afstand.",
-      "whoFor": [],
-      "deliverables": [],
-      "steps": [],
-      "needs": [],
-      "price": {
-        "amount": null,
-        "unit": "hour",
-        "placeholder": "[HOURLY_RATE]"
-      },
-      "faqIds": [],
-      "seo": {
-        "title": "Freelance testautomatiserings- en Python-engineer | Avesta Tech",
-        "description": "Huur een ervaren testautomatiserings- en Python-engineer in Nederland in: pytest, Robot Framework, Selenium, CI/CD. Op locatie of op afstand.",
-        "path": "/nl/about",
-        "noindex": false
       }
     }
   ]

@@ -92,13 +92,13 @@ describe('StaticContentProvider (brief 7.4, 8.1 step 3)', () => {
   });
 
   it('provides services with shared needs, and only real detail pages via service()', () => {
-    expect(content.services()).toHaveLength(7);
+    expect(content.services()).toHaveLength(4);
     expect(content.service('cra-readiness-scan')!.needs).toEqual([
       'Access',
       'A contact person',
       'Written permission to scan',
     ]);
-    expect(content.service('freelance-engineering')).toBeUndefined();
+    expect(content.service('accessibility-audit'), 'a retired slug').toBeUndefined();
     expect(content.serviceLabels().book).toBe('Book a call');
   });
 

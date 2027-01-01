@@ -51,6 +51,7 @@
     "PRICE_RETAINER": "",
     "PRICE_A11Y": "",
     "PRICE_AI_TESTING": "",
+    "PRICE_AUDIT_BOTH": "",
     "HOURLY_RATE": "",
     "NOTICE_PERIOD": "",
     "CONFIRM_NOTICE_PERIOD": "",
@@ -113,10 +114,6 @@
             "href": "/product/sample-report"
           },
           {
-            "label": "Standards explorer",
-            "href": "/product/standards"
-          },
-          {
             "label": "How it works",
             "href": "/how-it-works"
           }
@@ -131,7 +128,7 @@
             "href": "/services/cra-readiness-scan"
           },
           {
-            "label": "Quality Scan",
+            "label": "Quality & Accessibility Audit",
             "href": "/services/quality-scan"
           },
           {
@@ -141,14 +138,6 @@
           {
             "label": "Keep-it-green",
             "href": "/services/keep-it-green"
-          },
-          {
-            "label": "Accessibility audit",
-            "href": "/services/accessibility-audit"
-          },
-          {
-            "label": "AI assistant testing",
-            "href": "/services/ai-assistant-testing"
           }
         ]
       },
@@ -198,10 +187,6 @@
           {
             "label": "Sample report",
             "href": "/product/sample-report"
-          },
-          {
-            "label": "Standards explorer",
-            "href": "/product/standards"
           },
           {
             "label": "CRA readiness checker",

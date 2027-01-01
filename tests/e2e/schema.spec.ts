@@ -269,7 +269,7 @@ test('each extra type sits on the page that shows it, and nowhere else', () => {
   expect(where('Person'), 'the founder').toEqual(['/about', '/nl/about']);
   expect(where('SoftwareApplication'), 'Avesta Proof').toEqual(['/nl/product', '/product']);
   const services = where('Service');
-  expect(services.length, 'one Service per service page per language').toBe(12);
+  expect(services.length, 'one Service per service page per language').toBe(8);
   expect(
     services.every((path) => /^(\/nl)?\/services\/[a-z-]+$/.test(path)),
     `Service markup outside a service page: ${services.join(', ')}`,

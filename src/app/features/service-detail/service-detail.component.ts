@@ -86,8 +86,6 @@ export class ServiceDetailComponent {
     const map: Record<string, string> = {
       'cra-readiness-scan': 'cra-scan',
       'quality-scan': 'quality-scan',
-      'accessibility-audit': 'accessibility',
-      'ai-assistant-testing': 'ai-testing',
     };
     return map[slug] ?? 'test-automation';
   });

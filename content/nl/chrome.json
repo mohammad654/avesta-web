@@ -48,7 +48,7 @@
             "href": "/nl/services/cra-readiness-scan"
           },
           {
-            "label": "Kwaliteitsscan",
+            "label": "Kwaliteits- en toegankelijkheidsaudit",
             "href": "/nl/services/quality-scan"
           },
           {
@@ -58,14 +58,6 @@
           {
             "label": "Keep-it-green",
             "href": "/nl/services/keep-it-green"
-          },
-          {
-            "label": "Toegankelijkheidsaudit",
-            "href": "/nl/services/accessibility-audit"
-          },
-          {
-            "label": "AI-assistenten testen",
-            "href": "/nl/services/ai-assistant-testing"
           }
         ]
       },

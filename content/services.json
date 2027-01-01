@@ -86,35 +86,41 @@
     },
     {
       "slug": "quality-scan",
-      "serviceType": "Software quality assessment",
-      "name": "Quality Scan",
-      "card": "A fixed-price audit of your code and tests: static checks, coverage, flaky tests, security issues and CI setup. A branded report and a prioritised fix list in 5 working days.",
-      "promise": "A fixed-price audit of your code and tests: static checks, coverage, flaky tests, security issues and CI setup.",
+      "serviceType": "Software quality and accessibility assessment",
+      "name": "Quality & Accessibility Audit",
+      "card": "A fixed-price audit of your code and tests — static checks, coverage, flaky tests, security and CI — and, when you need it, of your accessibility against WCAG 2.1 AA. A branded report and a prioritised fix list in 5 working days.",
+      "promise": "A fixed-price audit of your code and tests: static checks, coverage, flaky tests, security issues and CI setup, with an optional WCAG 2.1 AA accessibility scope.",
       "whoFor": [
         "Scale-ups with 5 to 50 developers and no QA team",
         "Teams whose releases feel risky",
-        "CTOs preparing for due diligence"
+        "CTOs preparing for due diligence",
+        "Makers of public-facing websites and apps covered by the European Accessibility Act",
+        "Teams who have never tested their product with a keyboard or a screen reader",
+        "Suppliers asked for a WCAG 2.1 AA statement in a tender"
       ],
       "deliverables": [
         "A branded PDF and HTML report",
         "Complexity, duplication and coverage overview",
         "Flaky-test and CI review",
         "Security findings with fixes",
-        "A prioritised fix list",
+        "Accessibility scope: an automated WCAG 2.1 AA scan of every page",
+        "Accessibility scope: a manual keyboard and screen-reader check of your key flows",
+        "A prioritised fix list, grouped by impact",
+        "A plain-language summary for management",
         "A 45-minute debrief"
       ],
       "steps": [
         {
           "day": "Step 1",
-          "text": "Kick-off call and scope: which repositories, tests and pipelines we look at."
+          "text": "Kick-off call and scope: which repositories, tests, pipelines, pages and flows we look at."
         },
         {
           "day": "Step 2",
-          "text": "Scan: static checks, complexity, duplication, coverage, security and your CI setup."
+          "text": "Scan: static checks, complexity, duplication, coverage, security and your CI setup — and every page with Playwright and axe-core when accessibility is in scope."
         },
         {
           "day": "Step 3",
-          "text": "Review: we read the findings, check the flaky tests and put the fix list in priority order."
+          "text": "Review: we read the findings, check the flaky tests, walk your key flows by keyboard and screen reader, and put the fix list in priority order."
         },
         {
           "day": "Step 4",
@@ -126,36 +132,44 @@
       "price": {
         "amount": null,
         "unit": "fixed",
-        "display": "from €2,950"
+        "display": "from €1,450",
+        "note": "accessibility scope, per site up to 10 key pages · code and tests from €2,950{?PRICE_AUDIT_BOTH| · both scopes [PRICE_AUDIT_BOTH]}"
       },
       "faqIds": ["G3", "G4", "G5", "G6", "P3", "P4"],
       "seo": {
-        "title": "Code quality audit, fixed price | Avesta Tech",
-        "description": "A five-day audit of your code, tests and CI: security issues, flaky tests, coverage and complexity, with a prioritised fix list and debrief.",
+        "title": "Code quality audit and WCAG 2.1 AA | Avesta Tech",
+        "description": "A five-day audit of your code, tests and CI, with an optional WCAG 2.1 AA scope: security issues, flaky tests and a prioritised fix list.",
         "path": "/services/quality-scan",
-        "breadcrumb": "Quality Scan",
+        "breadcrumb": "Quality & Accessibility Audit",
         "parent": {
           "name": "Services",
           "path": "/services"
         },
         "priority": 0.8,
         "schema": ["service"]
-      }
+      },
+      "deliverablesNote": "We report technical findings against WCAG 2.1 AA. We do not give legal advice."
     },
     {
       "slug": "test-suite-in-a-week",
       "serviceType": "Test automation",
       "name": "Test suite in a week",
-      "card": "A working Playwright or pytest suite for your web app or API, running in your GitHub Actions or GitLab pipeline, with a handover session for your team.",
-      "promise": "A working Playwright or pytest suite for your web app or API, running in your GitHub Actions or GitLab pipeline, with a handover session for your team.",
+      "card": "A working Playwright or pytest suite for your web app, your API or your AI assistant, running in your GitHub Actions or GitLab pipeline, with a handover session for your team.",
+      "promise": "A working Playwright or pytest suite for your web app, your API or your AI assistant, running in your GitHub Actions or GitLab pipeline, with a handover session for your team.",
       "whoFor": [
         "Start-ups that just raised and have no tests",
         "Teams moving from manual testing",
-        "Teams migrating to Playwright"
+        "Teams migrating to Playwright",
+        "Teams launching a chatbot or an AI assistant for customers",
+        "Companies whose assistant answers in more than one language",
+        "Teams who need to show their assistant does not leak customer data"
       ],
       "deliverables": [
         "Tests for your key user flows",
         "Page objects and test data",
+        "AI assistant: a test set of realistic questions in your customers' languages",
+        "AI assistant: answers scored for accuracy, safety and data leakage",
+        "Native-speaker review of Dutch, Arabic and Turkish cases{?CONFIRM_LANGUAGE_REVIEWERS| [CONFIRM_LANGUAGE_REVIEWERS]}",
         "CI configuration that runs on every pull request",
         "A README your team can follow",
         "A handover session"
@@ -163,31 +177,32 @@
       "steps": [
         {
           "day": "Step 1",
-          "text": "Kick-off call and scope: we pick the user flows that matter most."
+          "text": "Kick-off call and scope: we pick the user flows that matter most — for an assistant, its languages and what it must never say."
         },
         {
           "day": "Step 2",
-          "text": "Setup: Playwright or pytest in your repository, with page objects and test data."
+          "text": "Setup: Playwright or pytest in your repository with page objects and test data, or a test set of realistic questions in your customers' languages."
         },
         {
           "day": "Step 3",
-          "text": "Tests: your key flows automated and running on every pull request."
+          "text": "Tests: your key flows automated and running on every pull request; assistant answers scored for accuracy, safety and data leakage."
         },
         {
           "day": "Step 4",
-          "text": "Handover: a README your team can follow and a session to walk through it."
+          "text": "Handover: a README your team can follow, a report on the risks we found, and a session to walk through it."
         }
       ],
       "needs": [],
       "price": {
         "amount": null,
         "unit": "fixed",
-        "display": "from €4,500"
+        "display": "from €2,450",
+        "note": "AI assistant suite from €2,450 · web or API suite from €4,500"
       },
       "faqIds": ["G6", "P3", "P4"],
       "seo": {
         "title": "Test suite in a week: Playwright or pytest | Avesta Tech",
-        "description": "Get a working Playwright or pytest test suite for your app or API, running in your CI pipeline, with a handover for your team. Fixed price.",
+        "description": "Get a working Playwright or pytest suite for your app, API or AI assistant, running in your CI pipeline, with a handover for your team. Fixed price.",
         "path": "/services/test-suite-in-a-week",
         "breadcrumb": "Test suite in a week",
         "parent": {
@@ -250,145 +265,6 @@
         },
         "priority": 0.8,
         "schema": ["service"]
-      }
-    },
-    {
-      "slug": "accessibility-audit",
-      "serviceType": "Accessibility audit",
-      "name": "Accessibility audit",
-      "card": "An automated WCAG 2.1 AA scan with Playwright and axe-core, a manual keyboard and screen-reader check of your key flows, and a plain-language fix list. The European Accessibility Act has applied since 28 June 2025.",
-      "promise": "An automated WCAG 2.1 AA scan with Playwright and axe-core, a manual keyboard and screen-reader check of your key flows, and a plain-language fix list.",
-      "whoFor": [
-        "Makers of public-facing websites and apps covered by the European Accessibility Act",
-        "Teams who have never tested their product with a keyboard or a screen reader",
-        "Suppliers asked for a WCAG 2.1 AA statement in a tender"
-      ],
-      "deliverables": [
-        "An automated scan of every page",
-        "A manual check of key flows with keyboard and screen reader",
-        "Issues grouped by impact",
-        "Code-level fixes",
-        "A plain-language summary for management"
-      ],
-      "deliverablesNote": "We report technical findings against WCAG 2.1 AA. We do not give legal advice.",
-      "steps": [
-        {
-          "day": "Step 1",
-          "text": "Kick-off call and scope: which pages and flows we test."
-        },
-        {
-          "day": "Step 2",
-          "text": "Automated scan: every page checked with Playwright and axe-core."
-        },
-        {
-          "day": "Step 3",
-          "text": "Manual check: your key flows by keyboard and screen reader."
-        },
-        {
-          "day": "Step 4",
-          "text": "Report: issues grouped by impact, with code-level fixes and a summary for management."
-        }
-      ],
-      "needs": [],
-      "price": {
-        "amount": null,
-        "unit": "fixed",
-        "display": "from €1,450",
-        "note": "per site, up to 10 key pages"
-      },
-      "faqIds": ["G6", "P3", "P4"],
-      "seo": {
-        "title": "WCAG 2.1 AA accessibility audit (EAA) | Avesta Tech",
-        "description": "Automated and manual accessibility testing against WCAG 2.1 AA for the European Accessibility Act, with a plain-language fix list.",
-        "path": "/services/accessibility-audit",
-        "breadcrumb": "Accessibility audit",
-        "parent": {
-          "name": "Services",
-          "path": "/services"
-        },
-        "priority": 0.8,
-        "schema": ["service"]
-      }
-    },
-    {
-      "slug": "ai-assistant-testing",
-      "serviceType": "AI assistant testing",
-      "name": "AI assistant testing",
-      "card": "We test your chatbot for wrong answers, unsafe replies and data leaks, in Dutch, English, Arabic and Turkish, and hand over a repeatable test set you can run on every release.",
-      "promise": "We test your chatbot for wrong answers, unsafe replies and data leaks, in Dutch, English, Arabic and Turkish, and hand over a repeatable test set you can run on every release.",
-      "whoFor": [
-        "Teams launching a chatbot or an AI assistant for customers",
-        "Companies whose assistant answers in more than one language",
-        "Teams who need to show their assistant does not leak customer data"
-      ],
-      "deliverables": [
-        "A test set of realistic questions in your customers' languages",
-        "Scored answers for accuracy, safety and data leakage",
-        "Native-speaker review of Dutch, Arabic and Turkish cases{?CONFIRM_LANGUAGE_REVIEWERS| [CONFIRM_LANGUAGE_REVIEWERS]}",
-        "A report on risks",
-        "A test set you can re-run on every release"
-      ],
-      "steps": [
-        {
-          "day": "Step 1",
-          "text": "Kick-off call and scope: your assistant, its languages and what it must never say."
-        },
-        {
-          "day": "Step 2",
-          "text": "Test set: realistic questions written in your customers' languages."
-        },
-        {
-          "day": "Step 3",
-          "text": "Run and score: answers scored for accuracy, safety and data leakage."
-        },
-        {
-          "day": "Step 4",
-          "text": "Handover: a report on the risks and a test set you can re-run on every release."
-        }
-      ],
-      "needs": [],
-      "price": {
-        "amount": null,
-        "unit": "fixed",
-        "display": "from €2,450"
-      },
-      "faqIds": ["G6", "P3", "P4"],
-      "seo": {
-        "title": "AI chatbot testing in Dutch and English | Avesta Tech",
-        "description": "Test your AI assistant for wrong answers, unsafe replies and data leaks in Dutch, English, Arabic and Turkish. Get a reusable test set.",
-        "path": "/services/ai-assistant-testing",
-        "breadcrumb": "AI assistant testing",
-        "parent": {
-          "name": "Services",
-          "path": "/services"
-        },
-        "priority": 0.8,
-        "schema": ["service"]
-      }
-    },
-    {
-      "slug": "freelance-engineering",
-      "serviceType": "Freelance software engineering",
-      "name": "Freelance engineering",
-      "href": "/about",
-      "card": "Need an extra engineer? Hire our founder for test automation and Python work, on site in the Netherlands or remote.",
-      "promise": "Need an extra engineer? Hire our founder for test automation and Python work, on site in the Netherlands or remote.",
-      "whoFor": [],
-      "deliverables": [],
-      "steps": [],
-      "needs": [],
-      "price": {
-        "amount": null,
-        "unit": "hour",
-        "display": "€85",
-        "note": "or €650 / day · on site in NL or remote"
-      },
-      "faqIds": [],
-      "seo": {
-        "title": "Freelance test automation & Python engineer | Avesta Tech",
-        "description": "Hire an experienced test automation and Python engineer in the Netherlands: pytest, Robot Framework, Selenium, CI/CD. On site or remote.",
-        "path": "/about",
-        "noindex": false
       }
     }
   ]
