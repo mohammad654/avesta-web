@@ -334,8 +334,8 @@
       "slug": "keep-it-green",
       "serviceType": "Software quality maintenance",
       "name": "Keep-it-green",
-      "card": "Monthly care for your test suite: we fix flaky tests, update tests when the app changes, and send a short quality report every month.",
-      "promise": "Monthly care for your test suite: we fix flaky tests, update tests when the app changes, and send a short quality report every month.",
+      "card": "Keep your tests worth trusting: flaky tests fixed, tests updated as your app changes and a short quality report every month.",
+      "promise": "Monthly test suite maintenance: we fix flaky tests, update tests when your app changes and send a short quality report.",
       "whoFor": [
         "Teams with a test suite and nobody who has time to maintain it",
         "Teams whose pipeline is red often enough that people have stopped looking",
@@ -370,10 +370,10 @@
         "display": "from €650",
         "note": "cancel monthly"
       },
-      "faqIds": ["G6", "P3", "P4", "P5"],
+      "faqIds": ["P5", "S1", "S2"],
       "seo": {
-        "title": "Test suite maintenance retainer | Avesta Tech",
-        "description": "We keep your test suite green every month: flaky tests fixed, tests updated as your app changes, and a monthly quality report.",
+        "title": "Test suite maintenance, month by month | Avesta Tech",
+        "description": "Test suite maintenance every month: flaky tests fixed, tests updated as your app changes and a short quality report. Cancel monthly.",
         "path": "/services/keep-it-green",
         "breadcrumb": "Keep-it-green",
         "parent": {
@@ -382,7 +382,39 @@
         },
         "priority": 0.8,
         "schema": ["service"]
-      }
+      },
+      "heading": "Test suite maintenance that keeps CI green",
+      "problem": {
+        "heading": "Nobody owns your test suite maintenance?",
+        "body": "Tests break when your app changes. If nobody fixes them, your team stops trusting the results and ignores a red pipeline."
+      },
+      "proof": {
+        "heading": "Founder experience",
+        "body": "Before Avesta Tech, our founder put quality checks into Jenkins, GitHub Actions and GitLab pipelines. We work with your existing tools, and you approve every change."
+      },
+      "quote": "Get a quote",
+      "related": [
+        {
+          "label": "Test suite in a week",
+          "href": "/services/test-suite-in-a-week",
+          "variant": "link"
+        },
+        {
+          "label": "Quality & Accessibility Audit",
+          "href": "/services/quality-scan",
+          "variant": "link"
+        },
+        {
+          "label": "Founder experience: CI/CD quality checks",
+          "href": "/about#founder",
+          "variant": "link"
+        },
+        {
+          "label": "Contact us",
+          "href": "/contact",
+          "variant": "link"
+        }
+      ]
     }
   ]
 }
