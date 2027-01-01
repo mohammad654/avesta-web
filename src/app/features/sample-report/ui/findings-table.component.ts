@@ -25,8 +25,8 @@ const EXPLORER = new Set(['ISO27001', 'IEC62443', 'CRA']);
 })
 export class FindingsTableComponent {
   readonly findings = input.required<readonly ReportFinding[]>();
-  /** The standards explorer in the page's own language. */
-  protected readonly standardsPath = injectLocalUrl()('/product/standards');
+  /** The standards explorer, further down this same page, in the page's own language. */
+  protected readonly standardsPath = injectLocalUrl()('/product/sample-report');
   readonly copy = input.required<SampleReportCopy>();
   readonly sortLabel = input.required<string>();
   protected readonly open = signal<ReadonlySet<string>>(new Set());

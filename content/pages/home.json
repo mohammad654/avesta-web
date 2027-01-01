@@ -226,7 +226,7 @@
       "ctas": [
         {
           "label": "Open the standards explorer",
-          "href": "/product/standards",
+          "href": "/product/sample-report",
           "variant": "ghost"
         }
       ],

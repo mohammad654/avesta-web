@@ -444,7 +444,7 @@ test('the longest title on the site fits a 320px screen', async ({ page }) => {
 for (const lang of LANGS) {
   test(`the standards explorer shows a finished empty state in ${lang}`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 900 });
-    await page.goto(pathIn('/product/standards', lang as Lang));
+    await page.goto(pathIn('/product/sample-report', lang as Lang));
     await settle(page);
     // Narrow the list to nothing: type a term no control carries.
     const search = page.locator('#explorer-search');
@@ -461,7 +461,7 @@ for (const lang of LANGS) {
 
 test('a page of many cards stacks cleanly on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 900 });
-  for (const route of ['/services', '/nl/services', '/product/standards']) {
+  for (const route of ['/services', '/nl/services', '/product/sample-report']) {
     await page.goto(route);
     await settle(page);
     const cards = await page.evaluate(() => {

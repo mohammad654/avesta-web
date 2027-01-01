@@ -4,7 +4,6 @@
     "/": { "en": "audit-ready evidence", "nl": "auditklaar bewijs" },
     "/product": { "en": "Avesta Proof", "nl": "Avesta Proof" },
     "/product/sample-report": { "en": "sample evidence report", "nl": "voorbeeldrapport" },
-    "/product/standards": { "en": "ISO 27001 control map", "nl": "ISO 27001-maatregelen" },
     "/services": { "en": "software testing services", "nl": "softwaretesten" },
     "/pricing": { "en": "pricing per product", "nl": "tarieven per product" },
     "/how-it-works": { "en": "how Avesta Proof works", "nl": "hoe Avesta Proof werkt" },

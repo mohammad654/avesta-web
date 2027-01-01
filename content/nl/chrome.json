@@ -34,10 +34,6 @@
             "href": "/nl/product/sample-report"
           },
           {
-            "label": "Normenverkenner",
-            "href": "/nl/product/standards"
-          },
-          {
             "label": "Hoe het werkt",
             "href": "/nl/how-it-works"
           }
@@ -119,10 +115,6 @@
           {
             "label": "Voorbeeldrapport",
             "href": "/nl/product/sample-report"
-          },
-          {
-            "label": "Normenverkenner",
-            "href": "/nl/product/standards"
           },
           {
             "label": "CRA-readinesscheck",

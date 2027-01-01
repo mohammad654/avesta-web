@@ -20,7 +20,6 @@ function pageTree(): Routes {
     page('', 'home'),
     page('product', 'product'),
     page('product/sample-report', 'sample-report'),
-    page('product/standards', 'standards'),
     page('services', 'services'),
     {
       path: 'services/:slug',

@@ -4,7 +4,6 @@ export const PAGE_IDS = [
   'home',
   'product',
   'sample-report',
-  'standards',
   'services',
   'pricing',
   'how-it-works',

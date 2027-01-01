@@ -282,6 +282,7 @@ export const SECTION_SCHEMAS: Readonly<Record<string, Schema>> = {
       'contactForm',
     ),
     heading: opt(str),
+    intro: opt(str),
   }),
 };
 

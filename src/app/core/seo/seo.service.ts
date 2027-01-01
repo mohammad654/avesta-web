@@ -144,7 +144,7 @@ export class SeoService {
   }
 }
 
-/** `/` → "home", `/nl/` → "nl", `/product/standards` → "product-standards". */
+/** `/` → "home", `/nl/` → "nl", `/product/sample-report` → "product-sample-report". */
 function ogSlug(path: string): string {
   const clean = path.replace(/\/+$/, '');
   return clean ? clean.slice(1).replace(/\//g, '-') : 'home';

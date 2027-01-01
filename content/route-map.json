@@ -1,10 +1,9 @@
 {
-  "note": "The one mapping table between the English and the Dutch URL of the same page. The language switch, the hreflang links, the sitemap and the parity test all read this file, so a URL can never be translated in one place and not in another. Dutch keeps the English slugs today (only the /nl prefix is added): the English URLs are the ones the site already uses and renaming a live URL is a separate decision. `aliases` are URLs that are not pages of their own: the host 301s them, in every language, to the page they mean. Two were never published; `/freelance` was a page until its content moved onto `/about`. To translate a slug later, change it here only - for example \"nl\": \"/nl/diensten\" - and add the service slugs under patterns[].slugs.",
+  "note": "The one mapping table between the English and the Dutch URL of the same page. The language switch, the hreflang links, the sitemap and the parity test all read this file, so a URL can never be translated in one place and not in another. Dutch keeps the English slugs today (only the /nl prefix is added): the English URLs are the ones the site already uses and renaming a live URL is a separate decision. `aliases` are URLs that are not pages of their own: the host 301s them, in every language, to the page they mean. Two were never published; `/freelance` and `/product/standards` were pages until their content moved onto `/about` and `/product/sample-report`. To translate a slug later, change it here only - for example \"nl\": \"/nl/diensten\" - and add the service slugs under patterns[].slugs.",
   "pages": [
     { "en": "/", "nl": "/nl/" },
     { "en": "/product", "nl": "/nl/product" },
     { "en": "/product/sample-report", "nl": "/nl/product/sample-report" },
-    { "en": "/product/standards", "nl": "/nl/product/standards" },
     { "en": "/services", "nl": "/nl/services" },
     { "en": "/pricing", "nl": "/nl/pricing" },
     { "en": "/how-it-works", "nl": "/nl/how-it-works" },
@@ -23,6 +22,7 @@
   "aliases": [
     { "from": "/websites", "to": "/services" },
     { "from": "/freelance", "to": "/about" },
+    { "from": "/product/standards", "to": "/product/sample-report" },
     { "from": "/ai", "to": "/services/ai-assistant-testing" }
   ],
   "patterns": [

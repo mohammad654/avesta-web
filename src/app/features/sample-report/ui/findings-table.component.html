@@ -76,9 +76,13 @@
                         @let link = controlLink(c);
                         <li>
                           @if (link) {
-                            <a class="chip" [routerLink]="standardsPath" [queryParams]="link">{{
-                              c
-                            }}</a>
+                            <a
+                              class="chip"
+                              [routerLink]="standardsPath"
+                              [queryParams]="link"
+                              fragment="explorer-title"
+                              >{{ c }}</a
+                            >
                           } @else {
                             <span class="chip">{{ c }}</span>
                           }

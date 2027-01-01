@@ -19,7 +19,7 @@ test('CRA checker: full keyboard run-through to a result', async ({ page }) => {
 });
 
 test('standards explorer: deep link restores tab and search', async ({ page }) => {
-  await page.goto('/product/standards?std=CRA&q=SBOM');
+  await page.goto('/product/sample-report?std=CRA&q=SBOM');
   await expect(page.getByRole('tab', { name: /EU CRA/ })).toHaveAttribute('aria-selected', 'true');
   await expect(page.locator('#explorer-search')).toHaveValue('SBOM');
   await expect(page.locator('app-control-row')).toHaveCount(1);

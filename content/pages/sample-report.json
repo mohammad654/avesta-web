@@ -2,7 +2,7 @@
   "id": "sample-report",
   "seo": {
     "title": "Sample evidence report from Avesta Proof | Avesta Tech",
-    "description": "Explore a real Avesta Proof report on a demo project: findings, control verdicts, SBOM and a signature you can verify yourself. Filter by standard.",
+    "description": "Explore a real Avesta Proof report on a demo project — findings, verdicts, SBOM, signature — and the control map for ISO 27001, 62443 and the CRA.",
     "path": "/product/sample-report",
     "breadcrumb": "Sample report",
     "parent": { "name": "Avesta Proof", "path": "/product" },
@@ -20,6 +20,14 @@
     },
     { "kind": "feature", "id": "report", "feature": "sampleReport" },
     {
+      "kind": "feature",
+      "id": "explorer",
+      "tone": "quiet",
+      "heading": "Explore the controls we map.",
+      "intro": "See which automated scans and manual attestations support each control in ISO/IEC 27001, IEC 62443-4-1 and the EU Cyber Resilience Act.",
+      "feature": "standards"
+    },
+    {
       "kind": "richText",
       "id": "next",
       "centered": true,
@@ -29,6 +37,11 @@
           "label": "Get a report on your own code",
           "href": "/services/cra-readiness-scan",
           "variant": "primary"
+        },
+        {
+          "label": "Book a demo",
+          "href": "/contact?topic=demo",
+          "variant": "ghost"
         }
       ]
     }

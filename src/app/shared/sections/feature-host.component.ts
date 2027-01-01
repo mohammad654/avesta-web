@@ -30,7 +30,7 @@ import { SectionComponent } from './section.component';
     @let s = section();
     <app-section [sectionId]="s.id" [tone]="s.tone" [labelled]="!!s.heading">
       @if (s.heading) {
-        <app-section-heading [sectionId]="s.id" [heading]="s.heading" />
+        <app-section-heading [sectionId]="s.id" [heading]="s.heading" [intro]="s.intro" />
       }
       @switch (s.feature) {
         @case ('craChecker') {

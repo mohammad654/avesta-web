@@ -197,6 +197,8 @@ export interface FeatureSection extends SectionBase {
   kind: 'feature';
   feature: FeatureId;
   heading?: string;
+  /** Lead line under the heading; only read when there is a heading. */
+  intro?: string;
 }
 
 export type Section =

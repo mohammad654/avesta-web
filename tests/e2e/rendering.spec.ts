@@ -30,7 +30,6 @@ const PAGE_TYPES = [
   '/',
   '/product',
   '/product/sample-report',
-  '/product/standards',
   '/services',
   '/services/cra-readiness-scan',
   '/pricing',
