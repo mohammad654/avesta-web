@@ -2,7 +2,7 @@
   "nlReview": "[NL_REVIEW] Dutch chrome written during the go-live run. Mohammad: read every line and confirm the wording before launch. The JSON-LD strings under \"schema\" are new.",
   "schema": {
     "organizationDescription": "Bedrijf uit Utrecht voor softwarekwaliteit, beveiliging en testautomatisering. Maker van Avesta Proof.",
-    "founderJobTitle": "Oprichter",
+    "founderJobTitle": "Oprichter en CEO",
     "founderLocation": "Utrecht, Nederland"
   },
   "utilityBar": {

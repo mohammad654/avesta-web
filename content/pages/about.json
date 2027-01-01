@@ -113,7 +113,7 @@
       "id": "founder",
       "heading": "Meet the founder.",
       "name": "Mohammad Ali Shikhi",
-      "role": "Founder{?CONFIRM_TITLE| [CONFIRM_TITLE]}",
+      "role": "Founder and CEO",
       "paragraphs": [
         {
           "confirm": "CONFIRM_EMPLOYER_NAMES",

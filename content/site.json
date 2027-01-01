@@ -22,7 +22,7 @@
   },
   "schema": {
     "organizationDescription": "Software quality, security and test automation company in Utrecht. Makers of Avesta Proof.",
-    "founderJobTitle": "Founder",
+    "founderJobTitle": "Founder and CEO",
     "founderLocation": "Utrecht, Netherlands"
   },
   "placeholders": {
@@ -70,7 +70,6 @@
     "EMPLOYER_PRIMARY": "",
     "EMPLOYER_CLIENT": "",
     "ANALYSIS_SPEEDUP": "",
-    "CONFIRM_TITLE": "",
     "CONFIRM_QUOTE": "",
     "FOUNDER_PHOTO": "/assets/img/founder.webp",
     "AVAILABLE_FROM": "",

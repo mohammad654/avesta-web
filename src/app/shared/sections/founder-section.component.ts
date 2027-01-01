@@ -19,9 +19,8 @@ import { SectionComponent } from './section.component';
     InlineTextComponent,
     PhTagComponent,
   ],
-  // The portrait has no frame: the studio photo is shot on pure white, and multiply turns that
-  // white into the section ground, so the founder stands in the page on a gold rule. Only use
-  // this section on a light tone; on navy the cream ground would show as a box.
+  // The portrait is a studio photo on its own navy ground, shown as a plain framed picture
+  // above the gold rule of the caption.
   styles: `
     .founder {
       display: grid;
@@ -34,19 +33,15 @@ import { SectionComponent } from './section.component';
         gap: var(--space-8);
       }
     }
-    /* Sections use content-visibility, which isolates blending from the body's cream, so the
-       figure carries its own ground for the photo to multiply onto. */
     .founder__figure {
       margin: 0;
       max-width: 360px;
-      background: var(--color-cream);
-      isolation: isolate;
     }
     .founder__photo {
       display: block;
       width: 100%;
       height: auto;
-      mix-blend-mode: multiply;
+      border-radius: var(--radius-sm);
     }
     .founder__empty {
       display: grid;
