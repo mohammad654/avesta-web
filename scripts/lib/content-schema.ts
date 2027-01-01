@@ -426,7 +426,31 @@ const navItem = obj({
 const CHROME_FIELDS: Readonly<Record<string, Schema>> = {
   schema: obj({ organizationDescription: str, founderJobTitle: str, founderLocation: str }),
   utilityBar: obj({ label: str, emailLabel: str, location: str }),
-  whatsapp: obj({ label: str, newTabHint: str, message: str }),
+  whatsapp: obj({
+    label: str,
+    newTabHint: str,
+    message: str,
+    // Optional: a language whose pre-chat copy is not written yet links straight to WhatsApp.
+    prechat: opt(
+      obj({
+        title: str,
+        intro: str,
+        reasonsLabel: str,
+        reasons: arr(str, 2),
+        whenLabel: str,
+        whenOptions: arr(str, 2),
+        preferLabel: str,
+        preferOptions: arr(str, 2),
+        submit: str,
+        close: str,
+        greeting: str,
+        reasonsLine: str,
+        whenLine: str,
+        preferLine: str,
+        closingLine: str,
+      }),
+    ),
+  }),
   nav: obj({
     items: arr(navItem, 1),
     ctas: arr(cta),

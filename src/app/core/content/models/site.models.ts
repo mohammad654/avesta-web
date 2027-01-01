@@ -25,6 +25,26 @@ export interface SiteSettings {
   founderPhoto: string;
 }
 
+/** Copy for the pre-chat checklist: the questions, the answers and the lines they compose. */
+export interface WhatsappPrechat {
+  title: string;
+  intro: string;
+  reasonsLabel: string;
+  reasons: string[];
+  whenLabel: string;
+  whenOptions: string[];
+  preferLabel: string;
+  preferOptions: string[];
+  submit: string;
+  close: string;
+  /** Message lines. `{list}`, `{when}` and `{prefer}` carry what the visitor ticked. */
+  greeting: string;
+  reasonsLine: string;
+  whenLine: string;
+  preferLine: string;
+  closingLine: string;
+}
+
 export interface SiteContent {
   settings: SiteSettings;
   /** The JSON-LD strings that depend on the language (phase schema). */
@@ -37,7 +57,14 @@ export interface SiteContent {
   placeholders: Record<string, string>;
   utilityBar: { label: string; emailLabel: string; location: string };
   /** Floating WhatsApp button; the number is `settings.phone`. `message` pre-fills the chat. */
-  whatsapp: { label: string; newTabHint: string; message: string };
+  whatsapp: {
+    label: string;
+    newTabHint: string;
+    message: string;
+    /** The pre-chat checklist. Absent in a language whose copy is not written yet: there the
+        button is a plain link to WhatsApp with `message` prefilled. */
+    prechat?: WhatsappPrechat;
+  };
   nav: {
     items: NavItem[];
     ctas: Cta[];
