@@ -125,8 +125,8 @@
       "slug": "quality-scan",
       "serviceType": "Software quality and accessibility assessment",
       "name": "Quality & Accessibility Audit",
-      "card": "A fixed-price audit of your code and tests — static checks, coverage, flaky tests, security and CI — and, when you need it, of your accessibility against WCAG 2.1 AA. A branded report and a prioritised fix list in 5 working days.",
-      "promise": "A fixed-price audit of your code and tests: static checks, coverage, flaky tests, security issues and CI setup, with an optional WCAG 2.1 AA accessibility scope.",
+      "card": "Find what makes your releases risky: a fixed-price audit of your code, tests and CI with a prioritised fix list, plus a WCAG 2.1 AA check if you need it. 5 working days.",
+      "promise": "A fixed-price C++ code quality audit, for Python and other languages too: static checks, coverage, flaky tests, security and CI, with an optional WCAG 2.1 AA scope.",
       "whoFor": [
         "Scale-ups with 5 to 50 developers and no QA team",
         "Teams whose releases feel risky",
@@ -153,11 +153,11 @@
         },
         {
           "day": "Step 2",
-          "text": "Scan: static checks, complexity, duplication, coverage, security and your CI setup — and every page with Playwright and axe-core when accessibility is in scope."
+          "text": "Scan: static checks, complexity, duplication, coverage, security and your CI setup. With the accessibility scope, also every page with Playwright and axe-core."
         },
         {
           "day": "Step 3",
-          "text": "Review: we read the findings, check the flaky tests, walk your key flows by keyboard and screen reader, and put the fix list in priority order."
+          "text": "Review: we read the findings, check the flaky tests and put the fix list in priority order. With the accessibility scope, we also check your key flows by keyboard and screen reader."
         },
         {
           "day": "Step 4",
@@ -172,10 +172,10 @@
         "display": "from €1,450",
         "note": "accessibility scope, per site up to 10 key pages · code and tests from €2,950{?PRICE_AUDIT_BOTH| · both scopes [PRICE_AUDIT_BOTH]}"
       },
-      "faqIds": ["G3", "G4", "G5", "G6", "P3", "P4"],
+      "faqIds": ["G4", "G3", "S1", "P3"],
       "seo": {
-        "title": "Code quality audit and WCAG 2.1 AA | Avesta Tech",
-        "description": "A five-day audit of your code, tests and CI, with an optional WCAG 2.1 AA scope: security issues, flaky tests and a prioritised fix list.",
+        "title": "C++ code quality audit and code review | Avesta Tech",
+        "description": "C++ code quality audit in 5 working days: code review, static checks, coverage, security and CI, with a prioritised fix list. Optional WCAG 2.1 AA.",
         "path": "/services/quality-scan",
         "breadcrumb": "Quality & Accessibility Audit",
         "parent": {
@@ -185,7 +185,45 @@
         "priority": 0.8,
         "schema": ["service"]
       },
-      "deliverablesNote": "We report technical findings against WCAG 2.1 AA. We do not give legal advice."
+      "deliverablesNote": "We report technical findings against WCAG 2.1 AA. We do not give legal advice.",
+      "heading": "C++ code quality audit with a fix list",
+      "problem": {
+        "heading": "Releases feel risky, and nobody knows why",
+        "body": "Tests fail at random, findings pile up and someone asks whether the code is good enough. In C++, memory errors and complexity can hide until a release breaks."
+      },
+      "topics": [
+        {
+          "heading": "Code review and audit in 5 working days",
+          "body": "We read your code and the findings, then rank the fixes by impact. You get a written report and a 45-minute debrief with your team."
+        }
+      ],
+      "proof": {
+        "heading": "Founder experience",
+        "body": "Before Avesta Tech, our founder built a C/C++ code-quality platform with Docker and CI/CD for codebases of over a million lines. We work with your existing tools and pipeline.{?CLIENT_RESULT_1| [CLIENT_RESULT_1]}"
+      },
+      "quote": "Get a quote",
+      "related": [
+        {
+          "label": "Test suite in a week",
+          "href": "/services/test-suite-in-a-week",
+          "variant": "link"
+        },
+        {
+          "label": "Keep-it-green",
+          "href": "/services/keep-it-green",
+          "variant": "link"
+        },
+        {
+          "label": "Founder experience: code-quality platform",
+          "href": "/about#founder",
+          "variant": "link"
+        },
+        {
+          "label": "Contact us",
+          "href": "/contact",
+          "variant": "link"
+        }
+      ]
     },
     {
       "slug": "test-suite-in-a-week",
