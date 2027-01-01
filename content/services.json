@@ -8,11 +8,11 @@
     "price": "Price",
     "delivery": "Delivery",
     "faq": "Frequently asked questions",
-    "book": "Book a call",
+    "book": "Book a free 30-minute call",
     "details": "Read more about {name}",
     "related": "Related",
     "relatedProduct": "Explore Avesta Proof",
-    "relatedChecker": "Try the free CRA readiness checker",
+    "relatedChecker": "Try the free CRA readiness check",
     "tableCaption": "Services and prices",
     "colService": "Service",
     "colDescription": "What you get",
@@ -20,7 +20,7 @@
     "colAction": "Book",
     "pricingNote": "All prices exclude 21% BTW. Fixed scope and price agreed in writing before we start.",
     "ctaBandHeading": "Ready to start with {name}?",
-    "ctaBandBody": "A 20-minute call to understand your product, then a written scope with a fixed price and a date.",
+    "ctaBandBody": "In a free 30-minute call we learn about your product. Then you get a written scope with a fixed price and a date.",
     "ctaBandSecondary": "See all services"
   },
   "needs": ["Access", "A contact person", "Written permission to scan"],
@@ -29,8 +29,8 @@
       "slug": "cra-readiness-scan",
       "serviceType": "CRA readiness assessment",
       "name": "CRA Readiness Scan",
-      "card": "One Avesta Proof run on your product, a CRA technical-file draft, an SBOM, and a one-hour review with an engineer. You leave knowing your gaps and the order to close them.",
-      "promise": "One Avesta Proof run on your product, a CRA technical-file draft, an SBOM, and a one-hour review with an engineer.",
+      "card": "Know your Cyber Resilience Act gaps and the order to close them: a signed report, a technical-file draft, an SBOM and a one-hour review. 5 working days.",
+      "promise": "The CRA Readiness Scan shows where your product stands against the Cyber Resilience Act: one Avesta Proof run, a technical-file draft, an SBOM and a one-hour review with an engineer.",
       "whoFor": [
         "Makers of software or connected hardware sold in the EU",
         "Teams with no compliance specialist",
@@ -73,7 +73,7 @@
       "faqIds": ["C1", "C3", "C4", "G3", "P4"],
       "seo": {
         "title": "CRA Readiness Scan for software makers | Avesta Tech",
-        "description": "One scan, a CRA technical-file draft, an SBOM and a one-hour review. Know your Cyber Resilience Act gaps and the order to close them. Fixed price.",
+        "description": "CRA Readiness Scan: a technical-file draft, an SBOM and a one-hour review. Know your Cyber Resilience Act gaps and the order to close them.",
         "path": "/services/cra-readiness-scan",
         "breadcrumb": "CRA Readiness Scan",
         "parent": {
@@ -82,7 +82,44 @@
         },
         "priority": 0.8,
         "schema": ["service"]
-      }
+      },
+      "heading": "CRA Readiness Scan: your gaps, in order",
+      "problem": {
+        "heading": "Unsure about your CRA readiness?",
+        "body": "Reporting duties under the Cyber Resilience Act started on 11 September 2026, and most other duties apply from 11 December 2027. A list of scanner findings does not show where you stand.",
+        "note": "Dates and amounts: verify with counsel."
+      },
+      "proof": {
+        "heading": "Evidence your auditor can check",
+        "body": "The report is signed, and anyone can verify it offline with one command and our public key. Open the [sample report](/product/sample-report) to see the format."
+      },
+      "related": [
+        {
+          "label": "Try the free CRA readiness check",
+          "href": "/cra-readiness",
+          "variant": "link"
+        },
+        {
+          "label": "Quality & Accessibility Audit",
+          "href": "/services/quality-scan",
+          "variant": "link"
+        },
+        {
+          "label": "Test suite in a week",
+          "href": "/services/test-suite-in-a-week",
+          "variant": "link"
+        },
+        {
+          "label": "Founder experience: high-tech testing",
+          "href": "/about#founder",
+          "variant": "link"
+        },
+        {
+          "label": "Contact us",
+          "href": "/contact",
+          "variant": "link"
+        }
+      ]
     },
     {
       "slug": "quality-scan",
