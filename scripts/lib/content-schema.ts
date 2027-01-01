@@ -306,9 +306,12 @@ const price = obj({
   placeholder: opt(str),
 });
 
+const serviceNote = obj({ heading: str, body: str, note: opt(str) });
+
 const service = obj({
   slug: str,
   name: str,
+  heading: opt(str),
   serviceType: str,
   card: str,
   promise: str,
@@ -325,6 +328,11 @@ const service = obj({
   price,
   seo,
   faqIds: arr(str),
+  problem: opt(serviceNote),
+  topics: opt(arr(serviceNote, 1)),
+  proof: opt(serviceNote),
+  quote: opt(str),
+  related: opt(arr(cta, 1)),
 });
 
 const services = obj({

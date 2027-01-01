@@ -1,8 +1,8 @@
 {
   "id": "sample-report",
   "seo": {
-    "title": "Sample evidence report from Avesta Proof | Avesta Tech",
-    "description": "Explore a real Avesta Proof report on a demo project — findings, verdicts, SBOM, signature — and the control map for ISO 27001, 62443 and the CRA.",
+    "title": "CRA evidence sample report: Avesta Proof | Avesta Tech",
+    "description": "CRA evidence sample report from Avesta Proof on a demo project: findings, verdicts, SBOM and signature, plus the control map behind them.",
     "path": "/product/sample-report",
     "breadcrumb": "Sample report",
     "parent": {
@@ -17,8 +17,8 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "A real report, on a demo project.",
-      "sub": "This is Avesta Proof's output for \"Demo Controller\", a small test project we built to show the format. Filter the findings, open a control, check the signature.",
+      "heading": "CRA evidence sample report from a demo project",
+      "sub": "This CRA evidence sample report is Avesta Proof's real output for \"Demo Controller\", a small test project we built to show the format. Filter the findings, open a control, check the signature.",
       "ctas": []
     },
     {
@@ -30,7 +30,7 @@
       "kind": "feature",
       "id": "explorer",
       "tone": "quiet",
-      "heading": "Explore the controls we map.",
+      "heading": "The controls behind the CRA evidence",
       "intro": "See which automated scans and manual attestations support each control in ISO/IEC 27001, IEC 62443-4-1 and the EU Cyber Resilience Act.",
       "feature": "standards"
     },
@@ -41,13 +41,13 @@
       "paragraphs": [],
       "ctas": [
         {
-          "label": "Get a report on your own code",
-          "href": "/services/cra-readiness-scan",
+          "label": "Book a free 30-minute call",
+          "href": "/contact?topic=demo",
           "variant": "primary"
         },
         {
-          "label": "Book a demo",
-          "href": "/contact?topic=demo",
+          "label": "CRA Readiness Scan",
+          "href": "/services/cra-readiness-scan",
           "variant": "ghost"
         },
         {
@@ -56,7 +56,8 @@
           "variant": "link",
           "requires": "SLOT_SAMPLE_REPORT_LATEST"
         }
-      ]
+      ],
+      "heading": "Get CRA evidence for your own code"
     }
   ]
 }

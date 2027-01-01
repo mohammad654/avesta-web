@@ -1,10 +1,10 @@
 {
   "id": "cra-readiness",
   "seo": {
-    "title": "Free CRA readiness check (8 questions) | Avesta Tech",
-    "description": "How ready is your product for the EU Cyber Resilience Act? Answer eight questions and get an honest readiness picture with next steps.",
+    "title": "Free Cyber Resilience Act readiness check | Avesta Tech",
+    "description": "Cyber Resilience Act readiness check for your product: 8 questions, about 3 minutes, an honest picture of your gaps and your next three steps.",
     "path": "/cra-readiness",
-    "breadcrumb": "CRA readiness checker",
+    "breadcrumb": "CRA readiness check",
     "priority": 0.9
   },
   "sections": [
@@ -12,8 +12,27 @@
     {
       "kind": "faq",
       "id": "faq",
-      "heading": "Frequently asked questions",
+      "heading": "Cyber Resilience Act readiness: your questions",
       "faqIds": ["C1", "C2", "C3", "C4"]
+    },
+    {
+      "kind": "ctaBand",
+      "id": "cta",
+      "tone": "navy",
+      "heading": "Want help with your result?",
+      "body": "In a free 30-minute call we go through your result and agree the next step.",
+      "ctas": [
+        {
+          "label": "Book a free 30-minute call",
+          "href": "/contact?topic=cra-scan",
+          "variant": "primary"
+        },
+        {
+          "label": "CRA Readiness Scan",
+          "href": "/services/cra-readiness-scan",
+          "variant": "ghost"
+        }
+      ]
     }
   ]
 }

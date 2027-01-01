@@ -75,14 +75,11 @@ export class ServicesTableComponent {
   protected readonly excl = this.content.chrome().microcopy.excludingVat;
   protected readonly labels = computed(() => this.content.serviceLabels());
   protected readonly rows = computed(() =>
-    this.content.services().map((service) => ({
-      service,
-      cta: {
-        label: this.labels().book,
-        href: this.localUrl('/contact'),
-        variant: 'ghost',
-        ariaLabel: `${this.labels().book}: ${service.name}`,
-      } satisfies Cta,
-    })),
+    this.content.services().map((service) => {
+      const label = service.quote ?? this.labels().book;
+      const href = this.localUrl('/contact');
+      const cta: Cta = { label, href, variant: 'ghost', ariaLabel: `${label}: ${service.name}` };
+      return { service, cta };
+    }),
   );
 }

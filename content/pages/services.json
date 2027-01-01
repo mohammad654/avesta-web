@@ -1,8 +1,8 @@
 {
   "id": "services",
   "seo": {
-    "title": "Software testing services, fixed price | Avesta Tech",
-    "description": "Fixed-price CRA readiness scans, code quality audits, test automation, accessibility audits and AI chatbot testing. Clear scope, clear price.",
+    "title": "Software testing and development services | Avesta Tech",
+    "description": "Software testing and development services at a fixed price: CRA readiness scans, code quality audits, test automation and monthly upkeep.",
     "path": "/services",
     "breadcrumb": "Services",
     "priority": 0.9
@@ -12,27 +12,74 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "Engineering services with a fixed scope and a fixed price.",
-      "sub": "Every service ends in something you can use: a report, a test suite, a fix list, a working pipeline. You know the price and the delivery date before we start.",
+      "heading": "Software testing and development services",
+      "sub": "Our software testing and development services end in something you can use: a report, a test suite, a fix list or a working pipeline. You know the price and the date before we start.",
       "ctas": [
-        { "label": "Book a 20-minute call", "href": "/contact?topic=call", "variant": "primary" }
+        {
+          "label": "Book a free 30-minute call",
+          "href": "/contact?topic=call",
+          "variant": "primary"
+        },
+        {
+          "label": "Get a quote",
+          "href": "/contact",
+          "variant": "ghost"
+        }
       ]
     },
-    { "kind": "services", "id": "services", "heading": "Services", "layout": "cards" },
+    {
+      "kind": "services",
+      "id": "services",
+      "heading": "Choose your software testing service",
+      "layout": "cards"
+    },
+    {
+      "kind": "featureGrid",
+      "id": "expect",
+      "layout": "strip",
+      "heading": "What you can count on",
+      "columns": 4,
+      "items": [
+        {
+          "title": "A clear price",
+          "body": "Published prices, and a written scope and date before we start{?CONFIRM_QUOTE_DAYS|, with your quote within two working days}."
+        },
+        {
+          "title": "A free first call",
+          "body": "30 minutes at no charge. You decide after it."
+        },
+        {
+          "title": "You stay in control",
+          "body": "You own every account and all code we build."
+        },
+        {
+          "title": "Your tools stay",
+          "body": "We work with your existing tools: your repository, your CI and your test stack."
+        }
+      ]
+    },
     {
       "kind": "ctaBand",
       "id": "cta",
       "tone": "navy",
       "heading": "Start with a CRA Readiness Scan.",
-      "body": "One scan, one technical-file draft, one hour with an engineer to walk you through the gaps. Fixed price, delivered in days.",
+      "body": "One scan, one technical-file draft and one hour with an engineer to walk you through the gaps. Fixed price, delivered in 5 working days.",
       "ctas": [
         {
-          "label": "Book a readiness scan",
+          "label": "Book a free 30-minute call",
           "href": "/contact?topic=cra-scan",
           "variant": "primary"
         },
-        { "label": "Try the free checker first", "href": "/cra-readiness", "variant": "ghost" },
-        { "label": "Explore Avesta Proof", "href": "/product", "variant": "link" }
+        {
+          "label": "Try the free CRA readiness check",
+          "href": "/cra-readiness",
+          "variant": "ghost"
+        },
+        {
+          "label": "Explore Avesta Proof",
+          "href": "/product",
+          "variant": "link"
+        }
       ]
     }
   ]

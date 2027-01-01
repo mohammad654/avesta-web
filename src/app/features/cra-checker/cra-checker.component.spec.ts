@@ -31,7 +31,7 @@ describe('CraCheckerComponent (brief 4.1)', () => {
     const { el } = await setup();
     expect(el.querySelectorAll('h1')).toHaveLength(1);
     expect(text(el.querySelector('h1'))).toBe(
-      'How ready is your product for the Cyber Resilience Act?',
+      'Cyber Resilience Act readiness check for your product',
     );
     expect(text(el.querySelector('.cra__start'))).toBe('Start the check');
   });
@@ -54,7 +54,7 @@ describe('CraCheckerComponent (brief 4.1)', () => {
       'Publish a vulnerability disclosure policy and a security.txt file.',
     );
     expect(el.querySelector('.result__critical')).toBeNull();
-    expect(text(el.querySelector('app-cra-result'))).toContain('Book a CRA Readiness Scan');
+    expect(text(el.querySelector('app-cra-result'))).toContain('Book a free 30-minute call');
     expect(text(el.querySelector('app-cra-result'))).toContain(
       'not legal advice or an assessment of conformity',
     );
