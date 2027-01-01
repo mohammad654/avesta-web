@@ -9,7 +9,8 @@
     "parent": {
       "name": "Avesta Proof",
       "path": "/product"
-    }
+    },
+    "schema": ["aboutSoftware"]
   },
   "sections": [
     {

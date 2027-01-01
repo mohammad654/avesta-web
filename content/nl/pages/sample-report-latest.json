@@ -9,7 +9,8 @@
     "parent": {
       "name": "Voorbeeldrapport",
       "path": "/nl/product/sample-report"
-    }
+    },
+    "schema": ["aboutSoftware"]
   },
   "sections": [
     {

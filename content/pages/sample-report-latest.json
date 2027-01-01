@@ -9,7 +9,8 @@
     "parent": {
       "name": "Sample report",
       "path": "/product/sample-report"
-    }
+    },
+    "schema": ["aboutSoftware"]
   },
   "sections": [
     {
