@@ -34,7 +34,11 @@
       "unitLabel": "per product / month",
       "highlighted": true,
       "highlightLabel": "Most teams start here",
-      "cta": { "label": "Book a demo", "href": "/contact?topic=demo", "variant": "primary" }
+      "cta": {
+        "label": "Book a free 30-minute call",
+        "href": "/contact?topic=demo",
+        "variant": "primary"
+      }
     },
     {
       "id": "business",
@@ -49,7 +53,7 @@
       ],
       "monthly": 499,
       "yearly": 4990,
-      "cta": { "label": "Book a demo", "href": "/contact?topic=demo", "variant": "ghost" }
+      "cta": { "label": "Get a quote", "href": "/contact?topic=demo", "variant": "ghost" }
     },
     {
       "id": "enterprise",
@@ -64,7 +68,7 @@
       "yearly": null,
       "display": "Custom pricing",
       "note": "From €15,000 / year, air-gapped and on-prem",
-      "cta": { "label": "Talk to us", "href": "/contact", "variant": "ghost" }
+      "cta": { "label": "Get a quote", "href": "/contact", "variant": "ghost" }
     }
   ],
   "labels": {
