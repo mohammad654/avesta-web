@@ -8,10 +8,6 @@
       @if (!canSend) {
         <app-contact-note [note]="copy.offline" />
       }
-      @if (errors().length) {
-        <app-error-summary [errors]="errors()" [copy]="copy" />
-      }
-
       <div class="field">
         <label for="contact-name">{{ f.name }} <span aria-hidden="true">*</span></label>
         <input

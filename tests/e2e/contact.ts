@@ -10,7 +10,6 @@ export interface ContactCopy {
   subject: string;
   success: string;
   error: string;
-  errorSummary: string;
   noScript: { text: string; linkLabel: string };
   offline: { text: string; linkLabel: string };
   errors: Record<string, string>;

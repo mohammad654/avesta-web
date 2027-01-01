@@ -268,26 +268,18 @@ for (const lang of LANGS) {
     expect(unlabelled, 'every control has a label').toEqual([]);
 
     await page.locator('form.contact__form button[type=submit]').click();
-    const summary = page.getByRole('alert');
-    await expect(summary, 'the error summary is announced').toBeVisible();
-    await expect(summary).toContainText(
-      copy.errorSummary
-        .replace(/\{\w+\}/g, '')
-        .trim()
-        .slice(0, 12),
-    );
     await expect(page.locator('#contact-name')).toHaveAttribute('aria-invalid', 'true');
     await expect(page.locator('#contact-name')).toHaveAttribute(
       'aria-describedby',
       'contact-name-error',
     );
-    // The summary itself takes focus and links to each field in error, so the keyboard reaches
-    // the first problem in one more press rather than being thrown into the form.
-    await expect(summary, 'focus goes to the error summary').toBeFocused();
-    const links = summary.getByRole('link');
-    expect(await links.count(), 'one link per field in error').toBeGreaterThan(0);
-    await links.first().click();
-    await expect(page.locator('#contact-name')).toBeFocused();
+    await expect(page.locator('#contact-name-error')).toHaveText(copy.errors['name']!);
+    // There is no summary band: focus lands on the first field in error, so a screen reader
+    // reads its label and its message together and the keyboard is already where the fix is.
+    await expect(
+      page.locator('#contact-name'),
+      'focus goes to the first field in error',
+    ).toBeFocused();
 
     await fill(page);
     await expect(page.locator('#contact-name')).not.toHaveAttribute('aria-invalid', 'true');

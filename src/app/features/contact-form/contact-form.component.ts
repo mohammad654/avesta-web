@@ -16,14 +16,13 @@ import { FORM_GATEWAY } from '../../core/forms/form-gateway';
 import { InlineTextComponent } from '../../shared/ui/inline-text.component';
 import { looksLikeSpam } from './domain/spam';
 import { ContactSideComponent } from './contact-side.component';
-import { ErrorSummaryComponent } from './error-summary.component';
 import { ContactNoteComponent } from './contact-note.component';
 import { ContactStatusComponent } from './contact-status.component';
 
 type Status = 'idle' | 'sending' | 'success' | 'error' | 'offline';
 type FieldName = 'name' | 'email' | 'need' | 'message' | 'consent';
 
-/** Contact form (brief 3.9): typed reactive form, linked errors, focusable error summary. */
+/** Contact form (brief 3.9): typed reactive form, errors linked to the field they belong to. */
 @Component({
   selector: 'app-contact-form',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -31,7 +30,6 @@ type FieldName = 'name' | 'email' | 'need' | 'message' | 'consent';
     ReactiveFormsModule,
     InlineTextComponent,
     ContactSideComponent,
-    ErrorSummaryComponent,
     ContactNoteComponent,
     ContactStatusComponent,
   ],
@@ -91,7 +89,9 @@ export class ContactFormComponent {
     if (this.status() === 'sending') return;
     this.submitted.set(true);
     if (this.form.invalid) {
-      this.focus('#contact-errors');
+      // No summary band: focus goes straight to the first field in error, and its message is
+      // announced with it through aria-describedby.
+      this.focus(`#contact-${this.errors()[0]}`);
       return;
     }
     const values = this.form.getRawValue();

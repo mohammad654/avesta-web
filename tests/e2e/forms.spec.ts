@@ -165,11 +165,10 @@ for (const lang of LANGS) {
       const posted = await mockService(page);
       await openForm(page, lang);
       await submit(page);
-      const summary = page.locator('#contact-errors');
-      await expect(summary).toHaveAttribute('role', 'alert');
-      await expect(summary).toContainText(copy.errorSummary);
-      await expect(summary.locator('li')).toHaveCount(5);
-      await expect(summary, 'focus moves to the summary').toBeFocused();
+      await expect(
+        page.locator('#contact-name'),
+        'focus moves to the first field in error',
+      ).toBeFocused();
       for (const field of ['name', 'email', 'need', 'message', 'consent']) {
         const input = page.locator(`#contact-${field}`);
         await expect(input).toHaveAttribute('aria-invalid', 'true');
@@ -190,7 +189,6 @@ for (const lang of LANGS) {
       await fill(page, { email: 'ada@@example' });
       await submit(page);
       await expect(page.locator('#contact-email-error')).toHaveText(copy.errors['email']!);
-      await expect(page.locator('#contact-errors li')).toHaveCount(1);
       await page.locator('#contact-email').fill('ada@example.com');
       await expect(page.locator('#contact-email-error')).toHaveCount(0);
       expect(posted.bodies).toEqual([]);
@@ -260,7 +258,6 @@ for (const lang of LANGS) {
       await fill(page, { consent: 'skip' });
       await submit(page);
       await expect(page.locator('#contact-consent-error')).toHaveText(copy.errors['consent']!);
-      await expect(page.locator('#contact-errors li')).toHaveCount(1);
       expect(posted.bodies, 'without consent nothing is posted').toEqual([]);
       await page.locator('#contact-consent').check();
       await expect(page.locator('#contact-consent-error')).toHaveCount(0);

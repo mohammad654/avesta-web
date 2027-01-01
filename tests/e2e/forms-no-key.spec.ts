@@ -93,8 +93,9 @@ for (const lang of LANGS) {
       const copy = copyFor(lang);
       const g = await guard(page, lang);
       await submit(page);
-      await expect(page.locator('#contact-errors')).toContainText(copy.errorSummary);
-      await expect(page.locator('#contact-errors li')).toHaveCount(5);
+      for (const field of ['name', 'email', 'need', 'message', 'consent']) {
+        await expect(page.locator(`#contact-${field}-error`)).toHaveText(copy.errors[field]!);
+      }
       await fill(page, { email: 'ada@@example' });
       await submit(page);
       await expect(page.locator('#contact-email-error')).toHaveText(copy.errors['email']!);

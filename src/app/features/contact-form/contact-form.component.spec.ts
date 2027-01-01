@@ -68,10 +68,10 @@ describe('ContactFormComponent (brief 3.9)', () => {
     expect(el.querySelector('#contact-email')!.getAttribute('autocomplete')).toBe('email');
   });
 
-  it('shows an error summary and linked field errors on an empty submit', async () => {
+  it('shows a linked error on every field after an empty submit', async () => {
     const { el, submit, send } = await setup();
     await submit();
-    expect(el.querySelectorAll('#contact-errors li')).toHaveLength(5);
+    expect(el.querySelector('#contact-errors')).toBeNull();
     expect(text(el.querySelector('#contact-name-error'))).toBe('Please enter your name.');
     expect(el.querySelector('#contact-name')!.getAttribute('aria-describedby')).toBe(
       'contact-name-error',
