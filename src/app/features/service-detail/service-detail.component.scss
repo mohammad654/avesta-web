@@ -10,7 +10,7 @@
   }
 }
 
-.detail__main > section + section {
+.detail__main > * + * {
   margin-top: var(--space-7);
 }
 

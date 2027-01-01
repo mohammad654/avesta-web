@@ -14,9 +14,18 @@ export interface Price {
   placeholder?: string;
 }
 
+/** A headed paragraph on a service page; `note` is its footnote line. */
+export interface ServiceNote {
+  heading: string;
+  body: string;
+  note?: string;
+}
+
 export interface Service extends HasSeo, HasFaq {
   slug: string;
   name: string;
+  /** The H1, when it says more than `name`; cards, menu and breadcrumbs keep `name`. */
+  heading?: string;
   /** Schema.org `serviceType`: the category the service belongs to, in the page's language. */
   serviceType: string;
   card: string;
@@ -33,6 +42,16 @@ export interface Service extends HasSeo, HasFaq {
   microcopy?: string;
   delivery?: string;
   price: Price;
+  /** What the reader is struggling with, before the offer. */
+  problem?: ServiceNote;
+  /** Further headed blocks for the other searches this page answers. */
+  topics?: ServiceNote[];
+  /** Why to believe it; founder experience is labelled as such. */
+  proof?: ServiceNote;
+  /** Label of the price box button, e.g. "Get a quote"; falls back to `labels.book`. */
+  quote?: string;
+  /** Related services, the founder's case and Contact; replaces the two product links. */
+  related?: Cta[];
 }
 
 interface PlanInclude {
