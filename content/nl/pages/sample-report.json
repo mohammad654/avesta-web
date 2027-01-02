@@ -2,11 +2,14 @@
   "id": "sample-report",
   "nlReview": "[NL_REVIEW] Dutch sample-report page written during the go-live run. The report data itself stays English: it is the product's own evidence output, synced from the Avesta Proof repository. The standards explorer was moved here unchanged from the retired /nl/product/standards page: check that the meta description still covers both halves.",
   "seo": {
-    "title": "Voorbeeldrapport van Avesta Proof | Avesta Tech",
-    "description": "Bekijk een echt Avesta Proof-rapport op een demoproject: bevindingen, oordelen per maatregel, SBOM en een handtekening die je zelf kunt controleren.",
+    "title": "Voorbeeldrapport CRA-bewijs: Avesta Proof | Avesta Tech",
+    "description": "Voorbeeldrapport CRA van Avesta Proof op een demoproject: bevindingen, oordelen, SBOM en een handtekening die je zelf controleert.",
     "path": "/nl/product/sample-report",
     "breadcrumb": "Voorbeeldrapport",
-    "parent": { "name": "Avesta Proof", "path": "/nl/product" },
+    "parent": {
+      "name": "Avesta Proof",
+      "path": "/nl/product"
+    },
     "priority": 0.8,
     "ogImageAlt": "Samenvatting van een Avesta Proof-rapport met score 68, cijfer C en 10 bevindingen op een demoproject"
   },
@@ -15,16 +18,20 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "Een echt rapport, op een demoproject.",
-      "sub": "Dit is wat Avesta Proof oplevert voor \"Demo Controller\", een klein testproject dat we hebben gebouwd om het formaat te laten zien. Filter de bevindingen, open een maatregel, controleer de handtekening.",
+      "heading": "Voorbeeldrapport CRA-bewijs van een demoproject",
+      "sub": "Dit voorbeeldrapport CRA-bewijs is de echte uitvoer van Avesta Proof voor \"Demo Controller\", een klein testproject dat we hebben gebouwd om het formaat te laten zien. Filter de bevindingen, open een maatregel, controleer de handtekening.",
       "ctas": []
     },
-    { "kind": "feature", "id": "report", "feature": "sampleReport" },
+    {
+      "kind": "feature",
+      "id": "report",
+      "feature": "sampleReport"
+    },
     {
       "kind": "feature",
       "id": "explorer",
       "tone": "quiet",
-      "heading": "Verken de maatregelen die we koppelen.",
+      "heading": "De maatregelen achter het ondertekende securityrapport",
       "intro": "Bekijk welke geautomatiseerde scans en handmatige verklaringen elke maatregel onderbouwen in ISO/IEC 27001, IEC 62443-4-1 en de EU Cyber Resilience Act.",
       "feature": "standards"
     },
@@ -35,16 +42,23 @@
       "paragraphs": [],
       "ctas": [
         {
-          "label": "Krijg een rapport op je eigen code",
-          "href": "/nl/services/cra-readiness-scan",
+          "label": "Plan een gratis gesprek van 30 minuten",
+          "href": "/nl/contact?topic=demo",
           "variant": "primary"
         },
         {
-          "label": "Plan een demo",
-          "href": "/nl/contact?topic=demo",
+          "label": "CRA-readinessscan",
+          "href": "/nl/services/cra-readiness-scan",
           "variant": "ghost"
+        },
+        {
+          "label": "Open het nieuwste rapport",
+          "href": "/nl/product/sample-report/latest",
+          "variant": "link",
+          "requires": "SLOT_SAMPLE_REPORT_LATEST"
         }
-      ]
+      ],
+      "heading": "Verzamel CRA-bewijs voor je eigen code"
     }
   ]
 }

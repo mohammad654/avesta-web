@@ -109,10 +109,8 @@ describe('ContactFormComponent (brief 3.9)', () => {
         email: 'ada@example.com',
         need: 'demo',
         consent: true,
-        // The service reads `subject` for the e-mail subject line and `botcheck` as its own
-        // honeypot, so both travel with every message the gateway sends.
-        subject: 'Avesta Tech website: Avesta Proof demo',
         botcheck: '',
+        elapsedMs: expect.any(Number),
       }),
     );
     expect(send).toHaveBeenCalledTimes(1);
@@ -131,7 +129,11 @@ describe('ContactFormComponent (brief 3.9)', () => {
     set('contact-name', evil);
     set('contact-message', evil);
     await submit();
-    expect(send).toHaveBeenCalledWith('contact', expect.objectContaining({ name: evil }));
+    expect(send, 'a name holds no markup').not.toHaveBeenCalled();
+    expect(el.querySelector('#contact-name-error')).not.toBeNull();
+    set('contact-name', 'Ada Lovelace');
+    await submit();
+    expect(send).toHaveBeenCalledWith('contact', expect.objectContaining({ message: evil }));
     expect(el.querySelector('img')).toBeNull();
     expect(el.querySelector('script')).toBeNull();
     expect(el.innerHTML).not.toContain('onerror');

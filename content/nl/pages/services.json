@@ -2,8 +2,8 @@
   "id": "services",
   "nlReview": "[NL_REVIEW] Dutch services page written during the go-live run. Mohammad: confirm the wording.",
   "seo": {
-    "title": "Softwaretesten en kwaliteit: diensten | Avesta Tech",
-    "description": "CRA-readinessscans, audits op codekwaliteit, testautomatisering, toegankelijkheidsaudits en het testen van AI-chatbots, voor een vaste prijs.",
+    "title": "Software laten testen en ontwikkelen | Avesta Tech",
+    "description": "Software laten testen en ontwikkelen: testautomatisering, code-audits, CRA-scans, websites en AI-advies. Plan een gratis gesprek.",
     "path": "/nl/services",
     "breadcrumb": "Diensten",
     "priority": 0.9
@@ -13,35 +13,136 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "Engineering-diensten met een vaste scope en een vaste prijs.",
-      "sub": "Elke dienst eindigt in iets waar je mee verder kunt: een rapport, een testsuite, een lijst met oplossingen, een werkende pipeline. Je kent de prijs en de opleverdatum voordat we beginnen.",
+      "heading": "Software laten testen en ontwikkelen",
+      "sub": "Laat je software laten testen en ontwikkelen door engineers: elke opdracht eindigt in iets waar je mee verder kunt, zoals een rapport, een testsuite, een lijst met oplossingen of een werkende pipeline. Je kent de prijs en de datum voordat we beginnen.",
       "ctas": [
         {
-          "label": "Plan een gesprek van 20 minuten",
+          "label": "Plan een gratis gesprek van 30 minuten",
           "href": "/nl/contact?topic=call",
+          "variant": "primary"
+        },
+        {
+          "label": "Vraag een offerte aan",
+          "href": "/nl/contact",
+          "variant": "ghost"
+        }
+      ]
+    },
+    {
+      "kind": "services",
+      "id": "services",
+      "heading": "Testautomatisering, code-audits en CRA-scans",
+      "layout": "cards"
+    },
+    {
+      "kind": "featureGrid",
+      "id": "development",
+      "tone": "quiet",
+      "heading": "Software ontwikkelen in Nederland, ook buiten het testen",
+      "intro": "Hiervoor is er geen vaste prijslijst. Vertel ons wat je nodig hebt en je krijgt een schriftelijke scope en een offerte.",
+      "columns": 3,
+      "items": [
+        {
+          "title": "Website laten maken met AI",
+          "body": "Een zakelijke website, gebouwd met AI en getest als echte software: SEO, contactformulier, statistieken en hosting.",
+          "icon": "code"
+        },
+        {
+          "title": "Maatwerk software laten maken",
+          "body": "Webapps en tools in Angular, Spring Boot en Python, met tests vanaf dag één en elke week voortgang.",
+          "icon": "wrench"
+        },
+        {
+          "title": "CI/CD-pipeline en kwaliteitspoorten",
+          "body": "Pipelines in GitHub Actions, GitLab CI of Jenkins die elke wijziging bouwen, testen en controleren.",
+          "icon": "branch"
+        },
+        {
+          "title": "Bedrijfsprocessen automatiseren",
+          "body": "Scripts, koppelingen en AI-automatiseringen voor het herhaalwerk dat niemand met de hand hoort te doen.",
+          "icon": "refresh"
+        },
+        {
+          "title": "QA-advies en teststrategie",
+          "body": "Wat je test, hoe en wanneer: een workshop of een beoordeling die eindigt in een praktisch plan.",
+          "icon": "list"
+        },
+        {
+          "title": "AI-advies en AI-training",
+          "body": "Welke AI-tools bij je bedrijf passen, en praktische training voor teams en ontwikkelaars om ze veilig te gebruiken.",
+          "icon": "flag"
+        },
+        {
+          "title": "AI Code Rescue",
+          "body": "Je app gebouwd met AI-tools? Een controle van security, tests en onderhoudbaarheid vóór de lancering, met een lijst met oplossingen.",
+          "icon": "alert"
+        },
+        {
+          "title": "Embedded en hightech software",
+          "body": "Engineering in C/C++ en Python voor complexe machines, inclusief testen voordat de hardware er is.",
+          "icon": "server"
+        },
+        {
+          "title": "Website laten maken en techsupport voor zzp'ers",
+          "body": "Een website, automatiseringen en een techpartner op afroep voor zzp'ers en kleine bedrijven.",
+          "icon": "badge"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Vraag een offerte aan",
+          "href": "/nl/contact",
           "variant": "primary"
         }
       ]
     },
-    { "kind": "services", "id": "services", "heading": "Diensten", "layout": "cards" },
+    {
+      "kind": "featureGrid",
+      "id": "expect",
+      "layout": "strip",
+      "heading": "Waar je op kunt rekenen",
+      "columns": 4,
+      "items": [
+        {
+          "title": "Een heldere prijs",
+          "body": "Gepubliceerde prijzen, en een schriftelijke scope en datum voordat we beginnen{?CONFIRM_QUOTE_DAYS|, met je offerte binnen twee werkdagen}."
+        },
+        {
+          "title": "Een gratis eerste gesprek",
+          "body": "30 minuten, zonder kosten. Daarna beslis jij."
+        },
+        {
+          "title": "Jij houdt de regie",
+          "body": "Alle accounts en alle code die we bouwen zijn van jou."
+        },
+        {
+          "title": "Je tools blijven",
+          "body": "We werken met je bestaande tools: je repository, je CI en je teststack."
+        }
+      ]
+    },
     {
       "kind": "ctaBand",
       "id": "cta",
       "tone": "navy",
       "heading": "Begin met een CRA-readinessscan.",
-      "body": "Eén scan, één concept technisch dossier, één uur met een engineer die je langs de gaten loopt. Vaste prijs, binnen een paar dagen klaar.",
+      "body": "Eén scan, één concept technisch dossier en een uur met een engineer die je langs de hiaten loopt. Vaste prijs, opgeleverd in 5 werkdagen.",
       "ctas": [
         {
-          "label": "Plan een readinessscan",
+          "label": "Plan een gratis gesprek van 30 minuten",
           "href": "/nl/contact?topic=cra-scan",
           "variant": "primary"
         },
         {
-          "label": "Probeer eerst de gratis check",
+          "label": "Doe de gratis CRA-check",
           "href": "/nl/cra-readiness",
           "variant": "ghost"
         },
-        { "label": "Ontdek Avesta Proof", "href": "/nl/product", "variant": "link" }
+        {
+          "label": "Ontdek Avesta Proof",
+          "href": "/nl/product",
+          "variant": "link"
+        }
       ]
     }
   ]

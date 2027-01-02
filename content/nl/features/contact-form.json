@@ -56,7 +56,6 @@
     "ai-assistant-testing": "ai-testing",
     "freelance-engineering": "freelance"
   },
-  "subject": "Website Avesta Tech: {need}",
   "submit": "Verstuur bericht",
   "sending": "Versturen…",
   "success": "Dank je. Je bericht is bij ons en we antwoorden binnen één werkdag.",
@@ -71,6 +70,7 @@
   },
   "errors": {
     "name": "Vul je naam in.",
+    "nameMarkup": "Vul je naam in zonder de tekens < en >.",
     "email": "Vul een geldig e-mailadres in.",
     "need": "Kies waar we je mee kunnen helpen.",
     "message": "Vertel ons kort iets over je project.",

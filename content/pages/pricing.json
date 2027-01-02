@@ -1,8 +1,8 @@
 {
   "id": "pricing",
   "seo": {
-    "title": "Pricing per product, not per developer | Avesta Tech",
-    "description": "Avesta Proof plans from free Community to Enterprise, priced per product. Fixed prices for readiness scans, audits and test automation.",
+    "title": "Software testing pricing and product plans | Avesta Tech",
+    "description": "Software testing pricing: fixed prices for readiness scans, audits and test automation, and Avesta Proof plans priced per product.",
     "path": "/pricing",
     "breadcrumb": "Pricing",
     "priority": 0.8
@@ -12,15 +12,19 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "Priced per product, not per developer.",
-      "sub": "Your price follows the thing that is regulated: the product. Add developers without adding cost.",
+      "heading": "Software testing pricing, with no surprises",
+      "sub": "Software testing pricing you can read before you call: fixed prices for services, and Avesta Proof priced per product, so adding developers does not raise your bill.",
       "ctas": []
     },
-    { "kind": "feature", "id": "pricing", "feature": "pricing" },
+    {
+      "kind": "feature",
+      "id": "pricing",
+      "feature": "pricing"
+    },
     {
       "kind": "faq",
       "id": "faq",
-      "heading": "Frequently asked questions",
+      "heading": "Test automation cost and plan questions",
       "faqIds": ["P1", "P2", "P3", "P4", "P5"]
     },
     {
@@ -28,8 +32,19 @@
       "id": "cta",
       "tone": "navy",
       "heading": "Not sure which plan fits?",
-      "body": "Tell us about your product in a 20-minute call. We will tell you honestly if Community is enough.",
-      "ctas": [{ "label": "Book a call", "href": "/contact?topic=call", "variant": "primary" }]
+      "body": "Tell us about your product in a free 30-minute call. We will tell you honestly if Community is enough.",
+      "ctas": [
+        {
+          "label": "Book a free 30-minute call",
+          "href": "/contact?topic=call",
+          "variant": "primary"
+        },
+        {
+          "label": "Get a quote",
+          "href": "/contact",
+          "variant": "ghost"
+        }
+      ]
     }
   ]
 }

@@ -23,6 +23,7 @@
             [attr.aria-checked]="type() === option.id"
             [tabIndex]="type() === option.id ? 0 : -1"
             (click)="type.set(option.id)"
+            (keydown)="onTypeKey($event)"
           >
             {{ option.label }}
           </button>

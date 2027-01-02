@@ -1,6 +1,6 @@
 {
-  "heading": "How ready is your product for the Cyber Resilience Act?",
-  "sub": "Eight questions. Three minutes. An honest picture of where you stand and what to do next.",
+  "heading": "Cyber Resilience Act readiness check for your product",
+  "sub": "This free Cyber Resilience Act readiness check takes 8 questions and about 3 minutes. You get an honest picture of where you stand and your next 3 steps.",
   "start": "Start the check",
   "micro": "Your answers stay in your browser. This is a self-check, not legal advice.",
   "progress": "Question {current} of {total}",
@@ -119,15 +119,15 @@
   "exit": {
     "body": "The CRA may not apply to you. Check with counsel.",
     "cta": {
-      "label": "See the Quality Scan",
+      "label": "See the Quality & Accessibility Audit",
       "href": "/services/quality-scan",
       "variant": "primary"
     }
   },
   "ctas": {
     "book": {
-      "label": "Book a CRA Readiness Scan",
-      "href": "/services/cra-readiness-scan",
+      "label": "Book a free 30-minute call",
+      "href": "/contact?topic=cra-scan",
       "variant": "primary"
     },
     "email": "Email me this result",
@@ -138,7 +138,6 @@
     "legend": "Email me this result",
     "emailLabel": "Work email",
     "consent": "I agree that Avesta Tech may use these details to reply to me. See the [privacy policy](/legal/privacy).",
-    "subject": "Avesta Tech website: CRA self-check result",
     "submit": "Send my result",
     "sending": "Sending…",
     "success": "Thank you. Your result is on its way.",

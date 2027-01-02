@@ -9,10 +9,10 @@ import { publishedRoutes } from './routes';
 export const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 /**
- * Every published route in both languages, plus both 404 pages, which are `noindex` and so are
+ * Every published route in every language, plus the three 404 pages, which are `noindex` and so are
  * not in the sitemap. `/404.html` is the same document under the host's error-page name.
  */
-export const A11Y_ROUTES = [...publishedRoutes(), '/404', '/nl/404'];
+export const A11Y_ROUTES = [...publishedRoutes(), '/404', '/nl/404', '/ar/404'];
 
 /** Load a page and hydrate everything that defers until it nears the viewport. */
 export async function openFully(page: Page, path: string): Promise<void> {
@@ -34,39 +34,117 @@ export function axeLines(
   );
 }
 
+interface ReviewRule {
+  id: string;
+  impact?: string | null;
+  nodes: { target: unknown[]; any: { data?: unknown }[] }[];
+}
+
+const keyOf = (node: ReviewRule['nodes'][number]): string =>
+  node.any
+    .map((check) => (check.data as { messageKey?: string } | undefined)?.messageKey ?? '')
+    .find(Boolean) ?? '';
+
 /**
- * axe's "needs review" list, minus the two contrast cases this suite measures itself, in the same
- * run, on the same page: axe gives up on an element whose background carries an image ("could not
+ * axe's "needs review" list, minus the contrast cases this suite measures itself, in the same
+ * run, on the same page. axe gives up on an element whose background carries an image ("could not
  * be determined due to a background image" — the site's one decorative texture), on one whose
  * label is a single character ("content is too short to determine if it is actual text") and on
- * one that sits over an image node (the readiness score inside its ring), while
- * `contrastFailures` measures all three, the texture against its own darkest and lightest pixel.
- * Every other review item is reported, contrast included.
+ * one that sits over an image node (the readiness score inside its ring): `contrastFailures`
+ * measures all three, the texture against its own darkest and lightest pixel. It also gives up
+ * when it thinks another box or a pseudo-element may lie behind the text (`bgOverlap`,
+ * `pseudoContent`): those are measured here against the pixels actually painted behind them, and
+ * are dropped only when they pass. Every other review item is reported, contrast included.
  */
-export function reviewLines(
-  incomplete: {
-    id: string;
-    impact?: string | null;
-    nodes: { target: unknown[]; any: { data?: unknown }[] }[];
-  }[],
-) {
-  const left = incomplete
-    .map((rule) => ({
-      ...rule,
-      nodes:
-        rule.id === 'color-contrast'
-          ? rule.nodes.filter(
-              (node) =>
-                !node.any.some((check) =>
-                  ['bgImage', 'shortTextContent', 'imgNode'].includes(
-                    (check.data as { messageKey?: string } | undefined)?.messageKey ?? '',
-                  ),
-                ),
-            )
-          : rule.nodes,
-    }))
-    .filter((rule) => rule.nodes.length > 0);
+export async function reviewLines(page: Page, incomplete: ReviewRule[]) {
+  const left: ReviewRule[] = [];
+  for (const rule of incomplete) {
+    const nodes: ReviewRule['nodes'] = [];
+    for (const node of rule.nodes) {
+      if (rule.id === 'color-contrast') {
+        const key = keyOf(node);
+        if (['bgImage', 'shortTextContent', 'imgNode'].includes(key)) continue;
+        if (
+          ['bgOverlap', 'pseudoContent'].includes(key) &&
+          (await passesOnPaintedPixels(page, node.target.join(' ')))
+        ) {
+          continue;
+        }
+      }
+      nodes.push(node);
+    }
+    if (nodes.length) left.push({ ...rule, nodes });
+  }
   return axeLines(left);
+}
+
+/**
+ * WCAG 1.4.3 for one element, from the screen itself: the glyphs are made transparent, the boxes
+ * the text occupies are photographed, and the text colour is compared with the worst pixel found
+ * there. False when something lies on top of the text or when any pixel is under the ratio.
+ */
+async function passesOnPaintedPixels(page: Page, selector: string): Promise<boolean> {
+  const element = page.locator(selector).first();
+  await element.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const text = await element.evaluate((el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const boxes = [...range.getClientRects()]
+      .filter((r) => r.width >= 1 && r.height >= 1)
+      .map((r) => ({ x: r.x, y: r.y, width: r.width, height: r.height }));
+    const covered = boxes.some((b) => {
+      const top = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
+      return !top || !(el === top || el.contains(top));
+    });
+    const style = getComputedStyle(el);
+    const size = parseFloat(style.fontSize);
+    const large = size >= 24 || (size >= 18.66 && Number(style.fontWeight) >= 700);
+    return { boxes, covered, color: style.color, need: large ? 3 : 4.5 };
+  });
+  if (text.covered || !text.boxes.length) return false;
+
+  const hidden = await page.addStyleTag({
+    content: `${selector}, ${selector} * {
+      -webkit-text-fill-color: transparent !important;
+      text-shadow: none !important;
+      text-decoration-color: transparent !important;
+      transition: none !important;
+    }`,
+  });
+  const shots: string[] = [];
+  for (const clip of text.boxes) {
+    shots.push((await page.screenshot({ clip, animations: 'disabled' })).toString('base64'));
+  }
+  await hidden.evaluate((style) => (style as Element).remove());
+
+  return page.evaluate(
+    async ({ shots, color, need }) => {
+      const [r = 0, g = 0, b = 0, a = 1] = (color.match(/[\d.]+/g) ?? []).map(Number);
+      const lum = (rgb: number[]) => {
+        const [x = 0, y = 0, z = 0] = rgb.map((v) => {
+          const c = v / 255;
+          return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * x + 0.7152 * y + 0.0722 * z;
+      };
+      for (const shot of shots) {
+        const bytes = Uint8Array.from(atob(shot), (ch) => ch.charCodeAt(0));
+        const image = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
+        const canvas = new OffscreenCanvas(image.width, image.height);
+        const context = canvas.getContext('2d')!;
+        context.drawImage(image, 0, 0);
+        const { data } = context.getImageData(0, 0, image.width, image.height);
+        for (let i = 0; i < data.length; i += 4) {
+          const back = [data[i] ?? 0, data[i + 1] ?? 0, data[i + 2] ?? 0];
+          const front = [r, g, b].map((v, n) => v * a + (back[n] ?? 0) * (1 - a));
+          const [hi, lo] = [lum(front), lum(back)].sort((p, q) => q - p) as [number, number];
+          if ((hi + 0.05) / (lo + 0.05) + 0.005 < need) return false;
+        }
+      }
+      return true;
+    },
+    { shots, color: text.color, need: text.need },
+  );
 }
 
 /**

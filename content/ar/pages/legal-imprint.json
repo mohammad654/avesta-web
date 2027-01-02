@@ -1,0 +1,48 @@
+{
+  "id": "legal-imprint",
+  "arReview": "[AR_REVIEW]",
+  "seo": {
+    "title": "بيانات الشركة والمعلومات القانونية | Avesta Tech",
+    "description": "بيانات الشركة لـ Avesta Tech في أوترخت: الشكل القانوني، ورقم غرفة التجارة (KvK)، ورقم ضريبة BTW، والعنوان، وبيانات التواصل.",
+    "path": "/ar/legal/imprint",
+    "breadcrumb": "بيانات الشركة",
+    "priority": 0.2
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "بيانات الشركة والمعلومات القانونية",
+      "sub": "من نحن رسميًا. هذه ترجمة عربية للاطلاع، والنص الملزم هو الإنجليزي أو الهولندي.",
+      "ctas": []
+    },
+    {
+      "kind": "richText",
+      "id": "review",
+      "requires": "LEGAL_REVIEW",
+      "paragraphs": ["[LEGAL_REVIEW]"]
+    },
+    {
+      "kind": "richText",
+      "id": "s1",
+      "heading": "بيانات الشركة",
+      "paragraphs": [
+        {
+          "confirm": "CONFIRM_LEGAL_FORM",
+          "yes": "Avesta Tech، منشأة فردية (eenmanszaak)",
+          "no": "Avesta Tech"
+        },
+        "KvK: [KVK_NUMBER]",
+        "{?BTW_NUMBER|BTW: [BTW_NUMBER]}",
+        {
+          "confirm": "BUSINESS_ADDRESS",
+          "yes": "العنوان: [BUSINESS_ADDRESS]، أوترخت، هولندا",
+          "no": "العنوان: متاح عند الطلب. أوترخت، هولندا"
+        },
+        "البريد الإلكتروني: [EMAIL]",
+        "الهاتف: [PHONE]"
+      ]
+    }
+  ]
+}

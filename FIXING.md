@@ -82,8 +82,7 @@ from there. Editing the copies in `dist/` changes nothing that survives the next
 
 - The CSP lists the hash of every inline script in the prerendered HTML. Add or change an inline
   script and the build recomputes the hashes; hand-written hashes go stale silently.
-- `connect-src` and `form-action` name `https://api.web3forms.com`. Remove that origin and every
-  contact-form post is blocked by the browser while the form still reports that it is sending.
+- `connect-src` and `form-action` are `'self'`: the forms post to `/api/contact` on this origin.
 - A `_redirects` status is a plain number. Netlify's forced form (`301!`) is not a number, and Pages
   ignores a line it cannot parse — the rule disappears without an error.
 - Pages **joins** a header that two blocks both set rather than letting the later block win, so each
@@ -95,12 +94,11 @@ from there. Editing the copies in `dist/` changes nothing that survives the next
 
 ## The contact form
 
-It posts to Web3Forms with a public access key (`WEB3FORMS_KEY` in `content/site.json →
-placeholders`). Both the key and the endpoint are baked into the bundle and into the CSP, so
-**changing either needs a rebuild and a new deploy**, not just a change at the service.
+It posts to `/api/contact` (`functions/api/contact.ts`, logic in `server/contact/`), which sends
+the e-mails through Resend. Setup: `docs/CONTACT-EMAIL.md`. `npm run test:server` tests it.
 
-If the key is empty the form does not post at all: it shows the `mailto:info@avestatech.nl` link
-instead. That is the designed behaviour, and `npm run e2e:forms` is its test.
+If `formEndpoint` in `content/site.json` is left as a placeholder, the form does not post at all: it
+shows the `mailto:info@avestatech.nl` link instead, and `npm run e2e:forms` is its test.
 
 ## Reverting a code change
 

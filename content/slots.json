@@ -1,0 +1,17 @@
+{
+  "note": "Optional pages, switched on by Mohammad. While `enabled` is false a page is not built, not in the sitemap and no link to it is published (a link carries \"requires\": \"SLOT_<ID>\").",
+  "pages": {
+    "sample-report-latest": {
+      "enabled": false
+    },
+    "compare-sonarqube": {
+      "enabled": false
+    },
+    "compare-aikido": {
+      "enabled": false
+    },
+    "compare-onekey": {
+      "enabled": false
+    }
+  }
+}

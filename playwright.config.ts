@@ -7,6 +7,8 @@ import { defineConfig, devices } from '@playwright/test';
  * BASE_URL=https://… runs the same tests against a deployed site instead (post-deploy smoke).
  */
 const remote = process.env['BASE_URL'];
+/** Parallel worktrees each need their own port, or one would test another's build. */
+const port = process.env['E2E_PORT'] ?? '4300';
 /**
  * `npm run e2e:forms` builds a second site in `tmp/form-fixture` with the Web3Forms access key
  * blanked and serves it on 4301, so `tests/e2e/forms-no-key.spec.ts` can drive the branch where
@@ -25,19 +27,26 @@ export default defineConfig({
   forbidOnly: !!process.env['CI'],
   reporter: process.env['CI'] ? [['list'], ['html', { open: 'never' }]] : [['list']],
   // No trace is kept for a passing test; a failing one keeps one, so `show-trace` works at once.
-  use: { baseURL: remote ?? 'http://localhost:4300', trace: 'retain-on-failure' },
+  use: { baseURL: remote ?? `http://localhost:${port}`, trace: 'retain-on-failure' },
   /**
    * Chrome runs the whole suite. WebKit and Firefox run the main flows only (`@main` in
    * `tests/e2e/flows.spec.ts`): the second and third engine confirm the journeys, not the
-   * Chrome-only checks such as network throttling or the pixel baselines.
+   * Chrome-only checks such as network throttling or the pixel baselines. `iphone` runs the five
+   * `@iphone` flows of `tests/e2e/pages.spec.ts` in WebKit at a phone size.
    */
   projects: [
-    { name: 'chrome', testIgnore: FIXTURE_ONLY, use: { channel: 'chrome' } },
+    { name: 'chrome', testIgnore: FIXTURE_ONLY, grepInvert: /@iphone/, use: { channel: 'chrome' } },
     {
       name: 'webkit',
       grep: /@main/,
       testIgnore: FIXTURE_ONLY,
       use: { ...devices['Desktop Safari'] },
+    },
+    {
+      name: 'iphone',
+      grep: /@iphone/,
+      testIgnore: FIXTURE_ONLY,
+      use: { ...devices['iPhone 13'] },
     },
     {
       name: 'firefox',
@@ -60,9 +69,9 @@ export default defineConfig({
     : [
         {
           command: 'npx tsx scripts/serve-dist.ts',
-          url: 'http://localhost:4300/',
+          url: `http://localhost:${port}/`,
           reuseExistingServer: !process.env['CI'],
-          env: { PORT: '4300' },
+          env: { PORT: port },
         },
         ...(withFixture
           ? [

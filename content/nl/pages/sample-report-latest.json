@@ -1,0 +1,52 @@
+{
+  "id": "sample-report-latest",
+  "seo": {
+    "title": "Nieuwste voorbeeldrapport van Avesta Proof | Avesta Tech",
+    "description": "Open of download het nieuwste voorbeeldrapport van Avesta Proof, met een oordeel per maatregel, elke bevinding en de handtekening.",
+    "path": "/nl/product/sample-report/latest",
+    "breadcrumb": "Nieuwste rapport",
+    "priority": 0.6,
+    "parent": {
+      "name": "Voorbeeldrapport",
+      "path": "/nl/product/sample-report"
+    },
+    "schema": ["aboutSoftware"]
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "Het nieuwste voorbeeldrapport van Avesta Proof.",
+      "sub": "Het nieuwste rapport van Avesta Proof, volledig. Open het in je browser of download de PDF.",
+      "ctas": []
+    },
+    {
+      "kind": "richText",
+      "id": "files",
+      "centered": true,
+      "paragraphs": [],
+      "ctas": [
+        {
+          "label": "Open het rapport",
+          "href": "[SAMPLE_REPORT_URL]",
+          "variant": "primary",
+          "requires": "SAMPLE_REPORT_URL"
+        },
+        {
+          "label": "Download de PDF",
+          "href": "[SAMPLE_REPORT_PDF]",
+          "variant": "ghost",
+          "requires": "SAMPLE_REPORT_PDF"
+        },
+        {
+          "label": "Plan een gratis gesprek van 30 minuten",
+          "href": "/nl/contact?topic=demo",
+          "variant": "link"
+        }
+      ],
+      "note": "{?SAMPLE_REPORT_DATE|Bijgewerkt op [SAMPLE_REPORT_DATE].}"
+    }
+  ],
+  "nlReview": "[NL_REVIEW] Dutch written during the Arabic and SEO job. Mohammad: read every line."
+}

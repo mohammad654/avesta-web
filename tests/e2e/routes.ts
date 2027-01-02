@@ -8,12 +8,15 @@ export function publishedRoutes(): string[] {
 }
 
 /** The languages the site publishes, in the order the switch shows them. */
-export const LANGS = ['en', 'nl'] as const;
+export const LANGS = ['en', 'nl', 'ar'] as const;
 export type Lang = (typeof LANGS)[number];
 
+/** One URL per language. */
+type Urls = Record<Lang, string>;
+
 interface RouteMap {
-  pages: { en: string; nl: string }[];
-  patterns: { en: string; nl: string; slugs: Record<string, string> }[];
+  pages: Urls[];
+  patterns: (Urls & { slugs: Partial<Record<Lang, Record<string, string>>> })[];
 }
 
 /** `content/route-map.json`: the one table the app, the sitemap and these tests all read. */
@@ -25,21 +28,19 @@ function routeMap(): RouteMap {
 export function pathIn(path: string, lang: Lang): string {
   const map = routeMap();
   const bare = path.replace(/\/+$/, '') || '/';
-  const row = map.pages.find((p) => tidy(p.en) === bare || tidy(p.nl) === bare);
+  const row = map.pages.find((p) => LANGS.some((side) => tidy(p[side]) === bare));
   if (row) return row[lang];
   for (const pattern of map.patterns) {
     for (const side of LANGS) {
       const base = tidy(pattern[side]);
       if (!bare.startsWith(`${base}/`)) continue;
       const slug = bare.slice(base.length + 1);
-      const en =
-        side === 'en'
-          ? slug
-          : (Object.entries(pattern.slugs).find(([, nl]) => nl === slug)?.[0] ?? slug);
-      return `${tidy(pattern[lang])}/${lang === 'en' ? en : (pattern.slugs[en] ?? en)}`;
+      const own = pattern.slugs[side] ?? {};
+      const en = Object.entries(own).find(([, translated]) => translated === slug)?.[0] ?? slug;
+      return `${tidy(pattern[lang])}/${pattern.slugs[lang]?.[en] ?? en}`;
     }
   }
-  return lang === 'en' ? bare : `/nl${bare === '/' ? '/' : bare}`;
+  return lang === 'en' ? bare : `/${lang}${bare === '/' ? '/' : bare}`;
 }
 
 function tidy(path: string): string {
@@ -80,6 +81,15 @@ export function allExpectedRoutes(): { lang: Lang; path: string }[] {
 export const DIST = join(__dirname, '../../dist/avesta-web/browser');
 export const CONTENT = join(__dirname, '../../content');
 
+/**
+ * The Arabic copy is still the English draft until the Arabic copy job rewrites it. Checks that
+ * only make sense on Arabic text ask this first, and switch themselves on with the first title.
+ */
+export function arabicIsWritten(): boolean {
+  const title = readContent<{ seo: { title: string } }>('ar/pages/pricing.json').seo.title;
+  return /\p{Script=Arabic}/u.test(title);
+}
+
 export function readContent<T>(file: string): T {
   return JSON.parse(readFileSync(join(CONTENT, file), 'utf8')) as T;
 }
@@ -112,7 +122,7 @@ export function distFileFor(path: string): string {
 
 /** The language a published URL belongs to. */
 export function langOf(path: string): Lang {
-  return path === '/nl' || path.startsWith('/nl/') ? 'nl' : 'en';
+  return LANGS.find((l) => l !== 'en' && (path === `/${l}` || path.startsWith(`/${l}/`))) ?? 'en';
 }
 
 /** dist/.../product/index.html → /product */
@@ -125,17 +135,22 @@ export function pathOf(file: string): string {
 
 /** Visible text of a rendered page: scripts, styles and tags removed, entities decoded. */
 export function visibleText(html: string): string {
-  return html
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&#x27;/g, "'")
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/\s+/g, ' ');
+  return (
+    html
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      // <bdi> wraps Latin runs on Arabic pages, inside a word's own spacing: drop, do not space.
+      .replace(/<!--[\s\S]*?-->/g, '')
+      .replace(/<\/?bdi[^>]*>/g, '')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&nbsp;/g, ' ')
+      .replace(/&amp;/g, '&')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;|&#x27;/g, "'")
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/\s+/g, ' ')
+  );
 }
 
 export function jsonLdBlocks(html: string): string[] {

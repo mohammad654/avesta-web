@@ -1,0 +1,251 @@
+{
+  "arReview": "[AR_REVIEW]",
+  "schema": {
+    "organizationDescription": "شركة برمجيات في أوترخت تختبر البرمجيات وتبنيها وتؤتمتها. صانعة Avesta Proof.",
+    "founderJobTitle": "المؤسس والرئيس التنفيذي",
+    "founderLocation": "أوترخت، هولندا"
+  },
+  "utilityBar": {
+    "label": "التواصل",
+    "emailLabel": "البريد الإلكتروني:",
+    "location": "أوترخت، هولندا"
+  },
+  "whatsapp": {
+    "label": "راسلنا عبر واتساب",
+    "newTabHint": "(يفتح في علامة تبويب جديدة)",
+    "message": "مرحبًا Avesta Tech، وجدتكم على [DOMAIN]. أودّ التحدث عن اختبار منتجنا وتحليل كوده. هل يمكننا ترتيب مكالمة قصيرة؟",
+    "prechat": {
+      "title": "قبل أن تراسلنا",
+      "intro": "اختر ما يناسبك فتُكتب رسالتك الأولى تلقائيًا. لا يُرسل شيء حتى تفتح واتساب بنفسك.",
+      "reasonsLabel": "ما سبب تواصلك؟",
+      "reasons": [
+        "موقع أو تطبيق أريد اختباره",
+        "تحليل الكود أو فحص الجودة",
+        "أدلة الجاهزية لقانون CRA",
+        "أتمتة الاختبارات لخط التكامل لدينا",
+        "عمل هندسي حر",
+        "أمر آخر"
+      ],
+      "whenLabel": "متى يناسبك؟",
+      "whenOptions": ["اليوم", "هذا الأسبوع", "الأسبوع القادم", "لا عجلة"],
+      "preferLabel": "هل تفضّل مكالمة أم رسالة؟",
+      "preferOptions": ["مكالمة", "رسالة واتساب", "كلاهما مناسب"],
+      "submit": "افتح واتساب",
+      "close": "إغلاق",
+      "greeting": "مرحبًا Avesta Tech، وجدتكم على [DOMAIN].",
+      "reasonsLine": "أكتب إليكم بخصوص: {list}.",
+      "whenLine": "الأنسب لي: {when}.",
+      "preferLine": "أفضّل: {prefer}.",
+      "closingLine": "هل يمكننا ترتيب اجتماع قصير؟"
+    }
+  },
+  "nav": {
+    "label": "الرئيسية",
+    "menu": "القائمة",
+    "close": "إغلاق القائمة",
+    "submenu": "صفحات {label}",
+    "items": [
+      {
+        "label": "المنتج",
+        "href": "/ar/product",
+        "children": [
+          {
+            "label": "Avesta Proof",
+            "href": "/ar/product"
+          },
+          {
+            "label": "تقرير نموذجي",
+            "href": "/ar/product/sample-report"
+          },
+          {
+            "label": "طريقة العمل",
+            "href": "/ar/how-it-works"
+          }
+        ]
+      },
+      {
+        "label": "الخدمات",
+        "href": "/ar/services",
+        "children": [
+          {
+            "label": "تقييم جاهزية CRA",
+            "href": "/ar/services/cra-readiness-scan"
+          },
+          {
+            "label": "تدقيق الجودة وإمكانية الوصول",
+            "href": "/ar/services/quality-scan"
+          },
+          {
+            "label": "حزمة اختبارات في أسبوع",
+            "href": "/ar/services/test-suite-in-a-week"
+          },
+          {
+            "label": "صيانة الاختبارات (Keep-it-green)",
+            "href": "/ar/services/keep-it-green"
+          }
+        ]
+      },
+      {
+        "label": "الأسعار",
+        "href": "/ar/pricing"
+      },
+      {
+        "label": "الثقة",
+        "href": "/ar/trust"
+      },
+      {
+        "label": "من نحن",
+        "href": "/ar/about"
+      }
+    ],
+    "ctas": [
+      {
+        "label": "فحص CRA",
+        "href": "/ar/cra-readiness",
+        "variant": "ghost"
+      },
+      {
+        "label": "احجز مكالمة",
+        "href": "/ar/contact",
+        "variant": "primary"
+      }
+    ]
+  },
+  "footer": {
+    "brandLine": "نختبر. نبني. نؤتمت. شركة برمجيات في أوترخت.",
+    "ctas": [
+      {
+        "label": "احجز مكالمة",
+        "href": "/ar/contact",
+        "variant": "primary"
+      }
+    ],
+    "columns": [
+      {
+        "heading": "المنتج والخدمات",
+        "links": [
+          {
+            "label": "Avesta Proof",
+            "href": "/ar/product"
+          },
+          {
+            "label": "تقرير نموذجي",
+            "href": "/ar/product/sample-report"
+          },
+          {
+            "label": "أداة فحص الجاهزية لقانون CRA",
+            "href": "/ar/cra-readiness"
+          },
+          {
+            "label": "الخدمات",
+            "href": "/ar/services"
+          },
+          {
+            "label": "الأسعار",
+            "href": "/ar/pricing"
+          }
+        ]
+      },
+      {
+        "heading": "الشركة",
+        "links": [
+          {
+            "label": "من نحن",
+            "href": "/ar/about"
+          },
+          {
+            "label": "الثقة",
+            "href": "/ar/trust"
+          },
+          {
+            "label": "التواصل",
+            "href": "/ar/contact"
+          },
+          {
+            "label": "الإبلاغ عن الثغرات",
+            "href": "/ar/legal/disclosure"
+          }
+        ]
+      }
+    ],
+    "bottom": "© 2026 Avesta Tech · KvK [KVK_NUMBER]{?BTW_NUMBER| · BTW [BTW_NUMBER]} · أوترخت، هولندا",
+    "legal": [
+      {
+        "label": "الخصوصية",
+        "href": "/ar/legal/privacy"
+      },
+      {
+        "label": "الشروط",
+        "href": "/ar/legal/terms"
+      },
+      {
+        "label": "ملفات تعريف الارتباط",
+        "href": "/ar/legal/cookies"
+      },
+      {
+        "label": "بيانات الشركة",
+        "href": "/ar/legal/imprint"
+      },
+      {
+        "label": "إمكانية الوصول",
+        "href": "/ar/legal/accessibility"
+      }
+    ],
+    "social": [
+      {
+        "label": "LinkedIn",
+        "href": "[LINKEDIN_URL]",
+        "requires": "LINKEDIN_URL"
+      },
+      {
+        "label": "GitHub",
+        "href": "[GITHUB_URL]",
+        "requires": "GITHUB_URL"
+      }
+    ],
+    "languageLabel": "اللغة",
+    "disclaimer": "يقدّم Avesta Proof أدلة جاهزة للتدقيق. أما الشهادات فلا تصدرها إلا هيئات الاعتماد المخوّلة.",
+    "backToTop": "العودة إلى الأعلى",
+    "logoAlt": "Avesta Tech"
+  },
+  "microcopy": {
+    "skipLink": "تخطَّ إلى المحتوى",
+    "craFootnote": "التواريخ والمبالغ: تحقّق منها مع مستشار قانوني.",
+    "evidenceDisclaimer": "يقدّم Avesta Proof أدلة جاهزة للتدقيق. أما الشهادات فلا تصدرها إلا هيئات الاعتماد المخوّلة.",
+    "demoBadge": "بيانات تجريبية",
+    "copy": "نسخ",
+    "copied": "تم النسخ",
+    "copyLabel": "نسخ الأمر",
+    "comingSoon": "{?ROADMAP_DATE|قريبًا: [ROADMAP_DATE]}{!ROADMAP_DATE|قريبًا}",
+    "loading": "جارٍ التحميل…",
+    "homeLogoAlt": "الصفحة الرئيسية لـ Avesta Tech",
+    "breadcrumbHome": "الرئيسية",
+    "exampleTag": "مثال",
+    "excludingVat": "دون ضريبة BTW",
+    "contactUs": "تواصل معنا",
+    "perHour": "/ ساعة",
+    "perMonth": "/ شهر",
+    "fixed": "ثابت",
+    "reportScore": "النتيجة",
+    "reportGrade": "الدرجة",
+    "reportFindings": "الملاحظات: {count}",
+    "faqFootnoteAria": "حاشية",
+    "tableTopic": "الموضوع",
+    "reportStandards": {
+      "ISO27001": "ISO/IEC 27001",
+      "IEC62443": "IEC 62443-4-1",
+      "CRA": "EU CRA"
+    },
+    "reportStatuses": {
+      "pass": "ناجح",
+      "partial": "جزئي",
+      "warn": "تحذير",
+      "fail": "راسب",
+      "not-assessed": "غير مُقيَّم"
+    },
+    "reportVerdicts": "حكم لكل ضابط",
+    "reportSignature": "توقيع Ed25519",
+    "reportRow": "{standard}: {counts}",
+    "breadcrumbLabel": "مسار التنقل"
+  }
+}

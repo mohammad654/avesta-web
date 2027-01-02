@@ -66,7 +66,7 @@ export function graphForPage(ctx: GraphContext, page: Page, common: PageCommon):
   const kinds = page.seo.schema ?? [];
   const about = kinds.includes('person')
     ? founderId(ctx.site)
-    : kinds.includes('softwareApplication')
+    : kinds.includes('softwareApplication') || kinds.includes('aboutSoftware')
       ? softwareId(ctx.site)
       : undefined;
   const nodes = shell(ctx, page.seo, common, about);

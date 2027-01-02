@@ -4,6 +4,8 @@ import { expect, test } from '@playwright/test';
 import {
   CONTENT,
   DIST,
+  LANGS,
+  distFileFor,
   htmlFiles,
   jsonLdBlocks,
   pathOf,
@@ -80,18 +82,39 @@ test('every enabled service page has all nine sections (prompt 4), in both langu
 });
 
 test('the fresh-air closing line appears exactly once per language, on Home', () => {
-  const line = "Hi, everyone, it's time to get some fresh air!";
-  const dutch = 'Hoi allemaal, tijd voor een frisse neus!';
+  const arabic = readContent<{ sections: { kind: string; line?: string }[] }>(
+    'ar/pages/home.json',
+  ).sections.find((section) => section.kind === 'closingLine')!.line!;
+  expect(arabic, 'the Arabic line is written in Arabic').toMatch(/\p{Script=Arabic}/u);
+  const lines = [
+    "Hi, everyone, it's time to get some fresh air!",
+    'Hoi allemaal, tijd voor een frisse neus!',
+    arabic,
+  ];
   const found = [...pages()].flatMap(([path, text]) =>
-    Array(text.split(line).length - 1 + (text.split(dutch).length - 1)).fill(path),
+    lines.flatMap((line) => Array<string>(text.split(line).length - 1).fill(path)),
   );
-  expect(found.sort(), 'pages carrying the closing line').toEqual(['/', '/nl']);
+  expect(found.sort(), 'pages carrying the closing line').toEqual(['/', '/ar', '/nl']);
 });
 
+/**
+ * Forbidden words in all three languages, everywhere a reader or a crawler can meet them: the
+ * visible text, the title, the meta descriptions and the JSON-LD. The legal pages and FAQ G2,
+ * which answers the question "is this a certificate?", are the two exceptions (brief 8.2).
+ */
 test('no page claims Avesta Proof is certified or compliant', () => {
-  const banned = /\b(certified|compliant|guaranteed|military-grade)\b/gi;
+  const banned =
+    /\b(certified|compliant|guaranteed|military-grade|gecertificeerd|gegarandeerd)\b|100% (secure|veilig)|(?<!\p{L})(?:ال)?(?:معتمد|متوافق|مضمون)(?:ة|ون|ين|ات)?(?![\p{L}\p{M}])|آمن 100%/giu;
   const hits: string[] = [];
-  for (const [path, text] of pages()) {
+  for (const file of htmlFiles()) {
+    const path = pathOf(file);
+    if (/^(\/nl|\/ar)?\/legal\//.test(path)) continue;
+    const html = readFileSync(file, 'utf8').replace(
+      /<details[^>]*id="faq-G2"[\s\S]*?<\/details>/g,
+      '',
+    );
+    const head = [...html.matchAll(/<meta [^>]*content="([^"]*)"/g)].map((m) => m[1]);
+    const text = [visibleText(html), ...head, ...jsonLdBlocks(html)].join(' ');
     for (const word of new Set((text.match(banned) ?? []).map((w) => w.toLowerCase()))) {
       hits.push(`${path}: "${word}"`);
     }
@@ -99,6 +122,26 @@ test('no page claims Avesta Proof is certified or compliant', () => {
   expect(hits, 'certification claims in the published copy').toEqual([]);
   // The Avesta Proof pages say what the evidence is worth instead.
   expect(pages().get('/product')).toContain('audit-ready evidence');
+});
+
+test('a page slot that is switched off is published nowhere', () => {
+  const slots = readContent<{ pages: Record<string, { enabled: boolean }> }>('slots.json').pages;
+  const off = Object.keys(slots).filter((id) => !slots[id]!.enabled);
+  const paths = off.flatMap((id) =>
+    LANGS.map((lang) => {
+      const file = lang === 'en' ? `pages/${id}.json` : `${lang}/pages/${id}.json`;
+      return readContent<{ seo: { path: string } }>(file).seo.path;
+    }),
+  );
+  const published = [...htmlFiles(), join(DIST, 'sitemap.xml'), join(DIST, '_redirects')].map(
+    (file) => readFileSync(file, 'utf8'),
+  );
+  const found = paths.filter(
+    (path) =>
+      existsSync(distFileFor(path)) ||
+      published.some((text) => new RegExp(`${path}(?![\\w/-])`).test(text)),
+  );
+  expect(found, 'switched-off pages that are built or linked').toEqual([]);
 });
 
 test('CONFIRM_EMPLOYER_NAMES=false keeps the employers and the 70% figure out of the build', () => {

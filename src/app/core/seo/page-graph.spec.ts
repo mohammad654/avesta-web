@@ -13,7 +13,7 @@ import type {
 import { Page } from '../content/content.models';
 import { sanitizeJsonLd } from './json-ld.sanitize';
 import { GraphContext, graphForPage, graphForService } from './page-graph';
-import { COPY, FILLED, SERVICE } from './json-ld.builders.spec';
+import { COPY, FILLED, SERVICE } from '../../testing/seo-fixtures';
 
 /**
  * Phase schema's proof that the graph obeys Schema.org and not just our own idea of it: every
@@ -57,8 +57,8 @@ const BUSINESS_FACTS = {
     contactType: 'customer service',
     telephone: '+31 6 00000000',
     email: 'hi@avesta.example',
-    areaServed: ['NL', 'EU'],
-    availableLanguage: ['English', 'Dutch'],
+    areaServed: ['Netherlands', 'European Union', 'Gulf states', 'Worldwide'],
+    availableLanguage: ['en', 'nl', 'ar'],
   },
   identifier: { '@type': 'PropertyValue', propertyID: 'KvK', value: '12345678' },
   vatID: 'NL001',
@@ -78,8 +78,8 @@ const ORGANIZATION: Organization = { '@type': 'Organization', ...BUSINESS_FACTS 
 const BUSINESS: ProfessionalService = {
   '@type': 'ProfessionalService',
   ...BUSINESS_FACTS,
-  areaServed: ['NL', 'EU'],
-  knowsLanguage: ['en', 'nl'],
+  areaServed: ['Netherlands', 'European Union', 'Gulf states', 'Worldwide'],
+  knowsLanguage: ['en', 'nl', 'ar'],
 };
 
 const WEBSITE_EN: WebSite = {
@@ -202,6 +202,24 @@ describe('the page graph (phase schema)', () => {
     ).toEqual(expected);
   });
 
+  it('points a report page at Avesta Proof without describing it a second time', () => {
+    const page: Page = {
+      id: 'sample-report-latest',
+      seo: {
+        title: 'Latest report | Avesta Tech',
+        description: 'The newest report.',
+        path: '/product/sample-report/latest',
+        schema: ['aboutSoftware'],
+      },
+      sections: [hero('s')],
+    };
+    const graph = JSON.stringify(
+      graphForPage(EN, page, { name: 'Latest report', trail: [], faq: [] }),
+    );
+    expect(graph).toContain(`"about":{"@id":"${BASE}/#avesta-proof"}`);
+    expect(graph).not.toContain('SoftwareApplication');
+  });
+
   it('takes the product description and the feature list from the product page itself', () => {
     const page: Page = {
       id: 'product',
@@ -251,7 +269,7 @@ describe('the page graph (phase schema)', () => {
       serviceType: 'Software quality assessment',
       description: 'A fixed audit.',
       provider: { '@id': `${BASE}/#organization` },
-      areaServed: ['NL', 'EU'],
+      areaServed: ['Netherlands', 'European Union', 'Gulf states', 'Worldwide'],
       url: `${BASE}/services/s`,
       offers: { '@type': 'Offer', price: '1500', priceCurrency: 'EUR' },
     };

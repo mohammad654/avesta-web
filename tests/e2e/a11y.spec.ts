@@ -28,13 +28,15 @@ for (const path of A11Y_ROUTES) {
     await openFully(page, path);
     const light = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();
     expect(axeLines(light.violations), 'violations (light)').toEqual([]);
-    expect(reviewLines(light.incomplete), 'needs review (light)').toEqual([]);
+    expect(await reviewLines(page, light.incomplete), 'needs review (light)').toEqual([]);
 
     await page.emulateMedia({ colorScheme: 'dark' });
     await page.waitForTimeout(100);
     const dark = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();
     expect(axeLines(dark.violations), 'violations (dark OS preference)').toEqual([]);
-    expect(reviewLines(dark.incomplete), 'needs review (dark OS preference)').toEqual([]);
+    expect(await reviewLines(page, dark.incomplete), 'needs review (dark OS preference)').toEqual(
+      [],
+    );
   });
 
   /**

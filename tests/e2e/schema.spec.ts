@@ -11,7 +11,16 @@
  */
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { Lang, htmlFiles, jsonLdBlocks, langOf, pathOf, visibleText } from './routes';
+import {
+  LANGS,
+  Lang,
+  htmlFiles,
+  jsonLdBlocks,
+  langOf,
+  pathOf,
+  publishedRoutes,
+  visibleText,
+} from './routes';
 
 const ORIGIN = 'https://avestatech.nl';
 
@@ -46,6 +55,9 @@ function readPages(): PageGraph[] {
     };
   });
 }
+
+const homeOf = (lang: Lang) => (lang === 'en' ? `${ORIGIN}/` : `${ORIGIN}/${lang}/`);
+const isHome = (path: string) => LANGS.some((l) => path === (l === 'en' ? '/' : `/${l}`));
 
 const PAGES = readPages();
 const INDEXABLE = PAGES.filter((page) => !page.noindex);
@@ -112,11 +124,11 @@ function references(value: unknown, into = new Set<string>()): Set<string> {
 }
 
 test('the site built the pages this check reads', () => {
-  // 25 routes x 2 languages. The 404 route is written twice per language — as `/404/index.html`
-  // for a client-side hop and as `404.html` for the host's own error page — so 52 files hold
-  // 48 indexable pages.
-  expect(PAGES.length, 'prerendered pages').toBe(52);
-  expect(INDEXABLE.length, 'indexable pages').toBe(48);
+  // The 404 route is written twice per language: as `/404/index.html` for a client-side hop and
+  // as `404.html` for the host's own error page. Neither is indexable.
+  const routes = publishedRoutes().length;
+  expect(INDEXABLE.length, 'indexable pages').toBe(routes);
+  expect(PAGES.length, 'prerendered pages').toBe(routes + 2 * LANGS.length);
 });
 
 test('every indexable page carries exactly one JSON-LD block, holding one @graph', () => {
@@ -194,11 +206,11 @@ test('every page describes the business, its language site and itself', () => {
     if (!site) faults.push(`${page.path}: no WebSite`);
     if (!self) faults.push(`${page.path}: no WebPage`);
     if (!site || !self) continue;
-    const home = page.lang === 'en' ? `${ORIGIN}/` : `${ORIGIN}/nl/`;
+    const home = homeOf(page.lang);
     expect(site['@id'], `${page.path} WebSite`).toBe(`${home}#website`);
     expect(self['isPartOf'], `${page.path} isPartOf`).toEqual({ '@id': `${home}#website` });
     expect(self['url'], `${page.path} url`).toBe(
-      page.path === '/' || page.path === '/nl' ? home : `${ORIGIN}${page.path}`,
+      isHome(page.path) ? home : `${ORIGIN}${page.path}`,
     );
     expect(String(self['@id']), `${page.path} @id`).toBe(`${String(self['url'])}#webpage`);
   }
@@ -208,7 +220,7 @@ test('every page describes the business, its language site and itself', () => {
 test('every page below its language home carries a breadcrumb that reads like the visible one', () => {
   const faults: string[] = [];
   for (const page of INDEXABLE) {
-    const home = page.path === '/' || page.path === '/nl';
+    const home = isHome(page.path);
     const crumbs = nodeOf(page, 'BreadcrumbList');
     if (home) {
       if (crumbs) faults.push(`${page.path}: a home page needs no BreadcrumbList`);
@@ -227,9 +239,7 @@ test('every page below its language home carries a breadcrumb that reads like th
       items.map((i) => i.position),
       `${page.path} positions`,
     ).toEqual(items.map((_, index) => index + 1));
-    expect(items[0]!.item, `${page.path} first crumb`).toBe(
-      page.lang === 'en' ? `${ORIGIN}/` : `${ORIGIN}/nl/`,
-    );
+    expect(items[0]!.item, `${page.path} first crumb`).toBe(homeOf(page.lang));
     expect(items[items.length - 1]!.item, `${page.path} last crumb`).toBe(`${ORIGIN}${page.path}`);
     for (const crumb of items) {
       if (!page.text.includes(crumb.name)) {
@@ -261,20 +271,41 @@ test('each extra type sits on the page that shows it, and nowhere else', () => {
       .sort();
   expect(where('ProfessionalService'), 'the business listing').toEqual([
     '/',
+    '/ar',
+    '/ar/contact',
     '/contact',
     '/nl',
     '/nl/contact',
   ]);
   expect(where('WebSite').length, 'the site, on every page').toBe(INDEXABLE.length);
-  expect(where('Person'), 'the founder').toEqual(['/about', '/nl/about']);
-  expect(where('SoftwareApplication'), 'Avesta Proof').toEqual(['/nl/product', '/product']);
+  expect(where('Person'), 'the founder').toEqual(['/about', '/ar/about', '/nl/about']);
+  expect(where('SoftwareApplication'), 'Avesta Proof').toEqual([
+    '/ar/product',
+    '/nl/product',
+    '/product',
+  ]);
   const services = where('Service');
-  expect(services.length, 'one Service per service page per language').toBe(8);
+  expect(services.length, 'one Service per service page per language').toBe(4 * LANGS.length);
   expect(
-    services.every((path) => /^(\/nl)?\/services\/[a-z-]+$/.test(path)),
+    services.every((path) => /^(\/nl|\/ar)?\/services\/[a-z-]+$/.test(path)),
     `Service markup outside a service page: ${services.join(', ')}`,
   ).toBe(true);
 });
+
+/** How a reader of each language sees a number: Arabic pages keep Latin digits. */
+const NUMBER_LOCALE: Record<Lang, string> = { en: 'en-GB', nl: 'nl-NL', ar: 'ar-u-nu-latn' };
+
+/**
+ * Whether the page prints this amount as its own number. schema.org wants `1950`; the page shows
+ * it grouped the way its language writes it. The amount must stand alone, so a `950` inside
+ * `1,950` does not count.
+ */
+function prints(page: PageGraph, price: string): boolean {
+  const amount = new Intl.NumberFormat(NUMBER_LOCALE[page.lang]).format(Number(price));
+  return [price, amount].some((written) =>
+    new RegExp(`(?<!\\d[.,]?)${written.replace('.', '\\.')}(?![.,]?\\d)`).test(page.text),
+  );
+}
 
 test('no rating, no review, and no price or claim the page does not show', () => {
   const faults: string[] = [];
@@ -286,7 +317,7 @@ test('no rating, no review, and no price or claim the page does not show', () =>
     }
     for (const node of page.nodes) {
       const offer = node['offers'] as { price?: string } | undefined;
-      if (offer?.price && !page.text.includes(offer.price)) {
+      if (offer?.price && !prints(page, offer.price)) {
         faults.push(`${page.path}: offers ${offer.price}, which the page never prints`);
       }
       // A street address is only published once the founder fills one in (F15).

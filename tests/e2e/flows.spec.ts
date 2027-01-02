@@ -99,10 +99,12 @@ interface PageFile {
 }
 
 function chrome(lang: Lang): Chrome {
-  const site = readContent<Chrome>('site.json');
-  if (lang === 'en') return site;
-  const other = readContent<Partial<Chrome>>(`${lang}/chrome.json`);
-  return { ...site, ...other, microcopy: { ...site.microcopy, ...other.microcopy } } as Chrome;
+  const site = readContent<Chrome & { placeholders: { DOMAIN: string } }>('site.json');
+  const other = lang === 'en' ? {} : readContent<Partial<Chrome>>(`${lang}/chrome.json`);
+  const merged = { ...site, ...other, microcopy: { ...site.microcopy, ...other.microcopy } };
+  // The page publishes the message with the domain filled in, so compare it that way.
+  const message = merged.whatsapp.message.replace('[DOMAIN]', site.placeholders.DOMAIN);
+  return { ...merged, whatsapp: { ...merged.whatsapp, message } } as Chrome;
 }
 
 function pageFile(lang: Lang, id: string): PageFile {
@@ -472,7 +474,7 @@ test('services: the short URLs /websites and /ai land on the right page', async 
   const { aliases } = readContent<{ aliases: { from: string; to: string }[] }>('route-map.json');
   for (const alias of aliases) {
     for (const lang of LANGS) {
-      const from = lang === 'en' ? alias.from : `/nl${alias.from}`;
+      const from = lang === 'en' ? alias.from : `/${lang}${alias.from}`;
       const response = await request.get(from, { maxRedirects: 0 });
       expect(response.status(), `${from} is a permanent redirect`).toBe(301);
       expect(response.headers()['location'], `${from} points at the page it means`).toContain(
@@ -678,7 +680,7 @@ test('language switch: the twin link is right from the first paint, before hydra
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   for (const lang of LANGS) {
-    const other = lang === 'en' ? 'nl' : 'en';
+    const others = LANGS.filter((other) => other !== lang);
     for (const route of expectedRoutes(lang)) {
       await page.goto(route);
       const hrefs = await page
@@ -687,7 +689,7 @@ test('language switch: the twin link is right from the first paint, before hydra
           nodes.map((node) => (node as HTMLAnchorElement).getAttribute('href')),
         );
       expect(hrefs.length, `${route} shows the switch`).toBeGreaterThan(0);
-      expect(new Set(hrefs), route).toEqual(new Set([pathIn(route, other)]));
+      expect(new Set(hrefs), route).toEqual(new Set(others.map((other) => pathIn(route, other))));
     }
   }
   await context.close();
@@ -704,7 +706,11 @@ for (const lang of LANGS) {
     // The one allowed console line is the browser's own note that the document came back 404,
     // which is exactly what this flow asks the host for.
     const watcher = watch(page, DOCUMENT_404);
-    const unknown = lang === 'en' ? '/no-such-page-here' : '/nl/geen-pagina-hier';
+    const unknown = {
+      en: '/no-such-page-here',
+      nl: '/nl/geen-pagina-hier',
+      ar: '/ar/no-such-page-here',
+    }[lang];
     const response = await page.goto(unknown);
     expect(response?.status(), 'the host answers 404, not 200').toBe(404);
     await expect(page.locator('html')).toHaveAttribute('lang', lang);

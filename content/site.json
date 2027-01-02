@@ -8,8 +8,7 @@
     "phone": "[PHONE]",
     "securityEmail": "[SECURITY_EMAIL]",
     "bookingUrl": "[BOOKING_URL]",
-    "formEndpoint": "https://api.web3forms.com/submit",
-    "formKey": "[WEB3FORMS_KEY]",
+    "formEndpoint": "/api/contact",
     "social": {
       "linkedin": "[LINKEDIN_URL]",
       "github": "[GITHUB_URL]",
@@ -21,13 +20,18 @@
     "founderPhoto": "[FOUNDER_PHOTO]"
   },
   "schema": {
-    "organizationDescription": "Software quality, security and test automation company in Utrecht. Makers of Avesta Proof.",
+    "organizationDescription": "Software company in Utrecht that tests, builds and automates software. Makers of Avesta Proof.",
     "founderJobTitle": "Founder and CEO",
     "founderLocation": "Utrecht, Netherlands"
   },
   "placeholders": {
     "DOMAIN": "avestatech.nl",
     "CONFIRM_HOST": "",
+    "SAMPLE_REPORT_URL": "",
+    "SAMPLE_REPORT_PDF": "",
+    "SAMPLE_REPORT_DATE": "",
+    "OVERLAP_HOURS": "",
+    "CONFIRM_QUOTE_DAYS": "",
     "KVK_NUMBER": "42249968",
     "BTW_NUMBER": "",
     "CONFIRM_LEGAL_FORM": "",
@@ -39,7 +43,6 @@
     "FOUNDER_LINKEDIN_URL": "",
     "GITHUB_URL": "",
     "BOOKING_URL": "",
-    "WEB3FORMS_KEY": "5c8a6199-15f2-4697-9c4b-9e9495eb9dcb",
     "PRICE_COMMUNITY": "",
     "PRICE_TEAM": "",
     "PRICE_BUSINESS": "",
@@ -83,7 +86,9 @@
     "HOSTING_PROVIDER": "Cloudflare Pages",
     "ANALYTICS_TOOL": "none",
     "A11Y_STATEMENT_DATE": "",
-    "LEGAL_REVIEW": ""
+    "LEGAL_REVIEW": "",
+    "CLIENT_RESULT_1": "",
+    "CLIENT_RESULT_2": ""
   },
   "utilityBar": {
     "label": "Contact",
@@ -192,7 +197,7 @@
     ]
   },
   "footer": {
-    "brandLine": "Proof, not promises. Software quality, security and test automation from Utrecht.",
+    "brandLine": "We test. We build. We automate. A software company in Utrecht.",
     "ctas": [
       {
         "label": "Book a call",

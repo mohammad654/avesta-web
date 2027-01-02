@@ -3,11 +3,12 @@ import { ActivatedRouteSnapshot, RedirectCommand, ResolveFn, Router } from '@ang
 import { CONTENT_LOADER, CONTENT_PROVIDER } from '../content/content-provider.token';
 import { Page, Service } from '../content/content.models';
 import { PageId, contentKeysForPage, isPageId } from '../content/content-keys';
+import { isPublished } from '../content/slots';
 import { SeoService } from './seo.service';
 
 function pageIdFor(route: ActivatedRouteSnapshot): string {
   const doc = route.paramMap.get('doc');
-  return doc ? `legal-${doc}` : String(route.data['pageId'] ?? '');
+  return doc ? `${route.data['idPrefix']}${doc}` : String(route.data['pageId'] ?? '');
 }
 
 function notFound(): RedirectCommand {
@@ -18,7 +19,7 @@ function notFound(): RedirectCommand {
 /** Loads a page's content (and the data its sections need), then writes its head tags. */
 export const pageResolver: ResolveFn<Page | RedirectCommand> = async (route) => {
   const id = pageIdFor(route);
-  if (!isPageId(id)) return notFound();
+  if (!isPageId(id) || !isPublished(id)) return notFound();
   const loader = inject(CONTENT_LOADER);
   const content = inject(CONTENT_PROVIDER);
   const seo = inject(SeoService);
@@ -29,7 +30,7 @@ export const pageResolver: ResolveFn<Page | RedirectCommand> = async (route) => 
   // Say which page, instead of handing `undefined` on and failing somewhere else.
   if (!page) throw new Error(`No content for page "${id}". Check content-loaders.ts and content/.`);
   await loader.ensure(contentKeysForPage(page));
-  seo.applyPage(page);
+  await seo.applyPage(page);
   return page;
 };
 
@@ -42,6 +43,6 @@ export const serviceResolver: ResolveFn<Service | RedirectCommand> = async (rout
   await loader.ensure(['services', 'faq']);
   const item = content.service(route.paramMap.get('slug') ?? '');
   if (!item) return redirect;
-  seo.applyService(item);
+  await seo.applyService(item);
   return item;
 };

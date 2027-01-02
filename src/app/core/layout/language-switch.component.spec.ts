@@ -9,7 +9,7 @@ import { LanguageSwitchComponent } from './language-switch.component';
 /** `testProviders()` has no routes; the switch only needs the router's current URL. */
 const anyRoute = { provide: ROUTES, multi: true, useValue: [{ path: '**', children: [] }] };
 
-async function render(locale: 'en' | 'nl', url?: string) {
+async function render(locale: 'en' | 'nl' | 'ar', url?: string) {
   TestBed.configureTestingModule({
     providers: [...testProviders(), anyRoute, { provide: APP_LOCALE, useValue: locale }],
   });
@@ -21,16 +21,22 @@ async function render(locale: 'en' | 'nl', url?: string) {
 }
 
 describe('LanguageSwitchComponent', () => {
-  it('marks the current language and links the other one to the same page', async () => {
+  it('marks the current language and links the others to the same page', async () => {
     const el = await render('en');
     expect(text(el.querySelector('.is-current'))).toBe('English');
     expect(el.querySelector('.is-current')?.getAttribute('aria-current')).toBe('true');
-    const other = el.querySelector<HTMLAnchorElement>('a.lang-switch__item')!;
-    // A plain href, not routerLink: the other language needs a fresh document.
-    expect(other.getAttribute('href')).toBe('/nl/');
-    expect(other.getAttribute('hreflang')).toBe('nl');
-    expect(other.getAttribute('lang')).toBe('nl');
-    expect(text(other)).toBe('Nederlands');
+    // A plain href, not routerLink: another language needs a fresh document.
+    expect(
+      [...el.querySelectorAll<HTMLAnchorElement>('a.lang-switch__item')].map((a) => [
+        text(a),
+        a.getAttribute('href'),
+        a.getAttribute('hreflang'),
+        a.getAttribute('lang'),
+      ]),
+    ).toEqual([
+      ['Nederlands', '/nl/', 'nl', 'nl'],
+      ['العربية', '/ar/', 'ar', 'ar'],
+    ]);
     expect(el.querySelector('ul')?.getAttribute('aria-label')).toBe('Language');
   });
 

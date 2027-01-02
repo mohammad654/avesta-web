@@ -1,0 +1,95 @@
+{
+  "id": "how-it-works",
+  "arReview": "[AR_REVIEW]",
+  "seo": {
+    "title": "كيف يعمل Avesta Proof خطوة بخطوة | Avesta Tech",
+    "description": "كيف يعمل Avesta Proof في ثماني خطوات: الفحص، ثم CISA KEV وEPSS، ثم الربط بالضوابط والتقييم والتوقيع والربط ونشر الأدلة.",
+    "path": "/ar/how-it-works",
+    "breadcrumb": "طريقة العمل",
+    "priority": 0.8
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "كيف يعمل Avesta Proof: من الإيداع إلى الدليل",
+      "sub": "إليك كيف يعمل Avesta Proof: يعمل حيث يوجد كودك أصلًا، ويحوّل عملية git push إلى تقرير يستطيع مدققك التحقق منه.",
+      "ctas": []
+    },
+    {
+      "kind": "feature",
+      "id": "pipeline",
+      "feature": "pipeline",
+      "tone": "navy",
+      "heading": "كيف يعمل Avesta Proof في ثماني خطوات"
+    },
+    {
+      "kind": "table",
+      "id": "status-legend",
+      "heading": "دليل حالات الضوابط",
+      "caption": "معنى كل حالة من حالات الضوابط",
+      "hideCaption": true,
+      "columns": ["الحالة", "المعنى"],
+      "rows": [
+        ["ناجح", "كل أداة تقدم دليلًا عملت ولم تجد شيئًا."],
+        ["جزئي", "لم يُعثر على شيء، لكن بعض تلك الأدوات لم تعمل."],
+        ["تحذير", "ملاحظات منخفضة الخطورة فقط."],
+        ["راسب", "ملاحظة متوسطة أو أسوأ، أو دليل يدوي منتهي الصلاحية."],
+        ["غير مُقيَّم", "لا أدلة بعد."]
+      ]
+    },
+    {
+      "kind": "steps",
+      "id": "engagement",
+      "heading": "طريقة عملنا في المشاريع البرمجية",
+      "steps": [
+        {
+          "title": "",
+          "body": "مكالمة مجانية لمدة 30 دقيقة لفهم منتجك."
+        },
+        {
+          "title": "",
+          "body": "نطاق مكتوب بسعر ثابت وتاريخ محدد{?CONFIRM_QUOTE_DAYS|، خلال يومَي عمل}."
+        },
+        {
+          "title": "",
+          "body": "تنفيذ العمل مع تحديث قصير في منتصف الطريق."
+        },
+        {
+          "title": "",
+          "body": "التسليم وجلسة شرح. أنت تملك كل حساب وكل كود نبنيه."
+        },
+        {
+          "title": "",
+          "body": "اختياري: نُبقي أدلتك محدّثة كل شهر."
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "id": "ci",
+      "tone": "navy",
+      "heading": "أضفه إلى خط التكامل.",
+      "language": "yaml",
+      "snippet": "githubAction",
+      "ctas": [
+        {
+          "label": "احجز مكالمة مجانية لمدة 30 دقيقة",
+          "href": "/ar/contact?topic=demo",
+          "variant": "primary"
+        },
+        {
+          "label": "افتح التقرير النموذجي",
+          "href": "/ar/product/sample-report",
+          "variant": "ghost"
+        },
+        {
+          "label": "تقييم جاهزية CRA",
+          "href": "/ar/services/cra-readiness-scan",
+          "variant": "link"
+        }
+      ]
+    }
+  ]
+}

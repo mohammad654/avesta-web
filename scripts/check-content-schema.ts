@@ -32,6 +32,7 @@ const BY_NAME: Readonly<Record<string, keyof typeof FILE_SCHEMAS>> = {
   'cra-checker.json': 'craChecker',
   'route-map.json': 'routeMap',
   'keywords.json': 'keywords',
+  'slots.json': 'slots',
   'standards.json': 'standards',
   'sample-report.json': 'report',
   'sample-report.summary.json': 'reportSummary',

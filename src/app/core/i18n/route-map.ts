@@ -1,13 +1,18 @@
 import { inject } from '@angular/core';
-import routeMapJson from '../../../../content/route-map.json';
-import { APP_LOCALE, DEFAULT_LOCALE, LANGUAGES, Locale } from './locale';
+import { pages, patterns } from '../../../../content/route-map.json';
+import { APP_LOCALE, LANGUAGES, Locale, languageFor } from './locale';
 
-interface RouteMap {
-  pages: { en: string; nl: string }[];
-  patterns: { en: string; nl: string; slugs: Record<string, string> }[];
-}
+/** One URL per language. */
+type Urls = Readonly<Record<Locale, string>>;
 
-const MAP = routeMapJson as RouteMap;
+/** A family of URLs; `slugs` maps an English slug to its translation, per language. */
+type Pattern = Urls & {
+  readonly slugs: Readonly<Partial<Record<Locale, Readonly<Record<string, string>>>>>;
+};
+
+// Named imports, so the note at the top of the file stays out of the bundle.
+const PAGES: readonly Urls[] = pages;
+const PATTERNS: readonly Pattern[] = patterns;
 
 /** Strips a language prefix: `/nl/pricing` → `/pricing`, `/nl/` → `/`. Pure. */
 function withoutPrefix(path: string): string {
@@ -28,12 +33,13 @@ function tidy(path: string): string {
 /** The English path of a page, whatever language its URL is in. Pure. */
 export function canonicalPath(path: string): string {
   const bare = tidy(path);
-  const row = MAP.pages.find((p) => tidy(p.nl) === bare);
+  const row = PAGES.find((p) => LANGUAGES.some(({ code }) => tidy(p[code]) === bare));
   if (row) return row.en;
-  const pattern = MAP.patterns.find((p) => bare.startsWith(tidy(p.nl) + '/'));
-  if (pattern) {
-    const slug = bare.slice(tidy(pattern.nl).length + 1);
-    const back = Object.entries(pattern.slugs).find(([, nl]) => nl === slug)?.[0];
+  for (const { code } of LANGUAGES) {
+    const pattern = PATTERNS.find((p) => bare.startsWith(tidy(p[code]) + '/'));
+    if (!pattern) continue;
+    const slug = bare.slice(tidy(pattern[code]).length + 1);
+    const back = Object.entries(pattern.slugs[code] ?? {}).find(([, own]) => own === slug)?.[0];
     return `${tidy(pattern.en)}/${back ?? slug}`;
   }
   // Not a published page (a typo a visitor typed): drop the prefix and keep the rest.
@@ -47,17 +53,15 @@ export function canonicalPath(path: string): string {
  */
 export function pathIn(path: string, locale: Locale): string {
   const en = canonicalPath(path);
-  const row = MAP.pages.find((p) => p.en === en);
-  if (row) return locale === DEFAULT_LOCALE ? row.en : row[locale];
-  const pattern = MAP.patterns.find((p) => en.startsWith(tidy(p.en) + '/'));
+  const row = PAGES.find((p) => p.en === en);
+  if (row) return row[locale];
+  const pattern = PATTERNS.find((p) => en.startsWith(tidy(p.en) + '/'));
   if (pattern) {
     const slug = en.slice(tidy(pattern.en).length + 1);
-    const translated = locale === DEFAULT_LOCALE ? slug : (pattern.slugs[slug] ?? slug);
-    return `${tidy(locale === DEFAULT_LOCALE ? pattern.en : pattern[locale])}/${translated}`;
+    return `${tidy(pattern[locale])}/${pattern.slugs[locale]?.[slug] ?? slug}`;
   }
   // Unknown path (a typo a visitor typed): keep it, only move the language prefix.
-  const prefix = LANGUAGES.find((l) => l.code === locale)?.prefix ?? '';
-  return `${prefix}${en}` || '/';
+  return `${languageFor(locale).prefix}${en}` || '/';
 }
 
 /**
@@ -84,8 +88,5 @@ export function injectLocalUrl(): (url: string) => string {
 
 /** Every language's URL for this page, for the hreflang links. Pure. */
 export function alternates(path: string): { language: (typeof LANGUAGES)[number]; path: string }[] {
-  return LANGUAGES.map((language) => ({
-    language,
-    path: pathIn(path, language.code as Locale),
-  }));
+  return LANGUAGES.map((language) => ({ language, path: pathIn(path, language.code) }));
 }

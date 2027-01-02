@@ -1,0 +1,96 @@
+{
+  "id": "compare-sonarqube",
+  "arReview": "[AR_REVIEW]",
+  "seo": {
+    "title": "بديل تقرير CRA من SonarQube | Avesta Tech",
+    "description": "بديل تقرير CRA من SonarQube: أدلة موقّعة مع أحكام IEC 62443 وISO 27001 إلى جانب أدواتك. جرى التحقق في 1 يناير 2027.",
+    "path": "/ar/product/compare/sonarqube",
+    "breadcrumb": "Avesta Proof مقابل SonarQube",
+    "priority": 0.6,
+    "parent": {
+      "name": "Avesta Proof",
+      "path": "/ar/product"
+    },
+    "schema": ["aboutSoftware"]
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "eyebrow": "مقارنة",
+      "heading": "بديل تقرير CRA من SonarQube؟ أبقِ Sonar.",
+      "sub": "تبحث عن بديل تقرير CRA من SonarQube؟ تقرير Sonar نفسه يتطلب نسخة Enterprise. ضع Avesta Proof إلى جانب SonarQube وسلّم أدلة موقّعة لكل ضابط.",
+      "ctas": [
+        {
+          "label": "احجز مكالمة مجانية لمدة 30 دقيقة",
+          "href": "/ar/contact?topic=demo",
+          "variant": "primary"
+        },
+        {
+          "label": "جرّب فحص الجاهزية المجاني لقانون CRA",
+          "href": "/ar/cra-readiness",
+          "variant": "ghost"
+        }
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "does-well",
+      "heading": "ما يجيده SonarQube",
+      "paragraphs": [
+        "يفحص SonarQube الكود بأكثر من 45 لغة، ويعلّق على طلبات الدمج، وله إضافة مجانية لبيئات التطوير. ويطبع تقارير امتثال منها OWASP Top 10 وPCI DSS وMISRA C++‎:2023، وفي نسخة Enterprise قانون المرونة السيبرانية الأوروبي. إذا كان فريقك يستخدمه فأبقه."
+      ],
+      "note": "جرى التحقق في 1 يناير 2027: [تقارير الامتثال في Sonar](https://docs.sonarsource.com/sonarqube-server/2026.5/user-guide/viewing-reports/compliance-reports)، و[صفحة Sonar عن CRA](https://docs.sonarsource.com/work-with-sonarqube/cyber-resilience-act)، و[أسعار Sonar](https://www.sonarsource.com/pricing)."
+    },
+    {
+      "kind": "table",
+      "id": "side-by-side",
+      "tone": "quiet",
+      "heading": "جنبًا إلى جنب",
+      "caption": "مقارنة بين SonarQube وAvesta Proof في أدلة قانون المرونة السيبرانية",
+      "hideCaption": true,
+      "columns": ["ما تحتاج إليه", "SonarQube", "Avesta Proof"],
+      "rows": [
+        ["يقرأ الكود المصدري", "نعم", "نعم"],
+        ["تقرير CRA", "نعم، في نسخة Enterprise فقط", "نعم"],
+        ["أحكام IEC 62443-4-1", "لم نجده", "نعم"],
+        ["أدلة ضوابط ISO/IEC 27001", "لم نجده", "نعم"],
+        ["مسودة الملف الفني لقانون CRA (الملحق السابع)", "لم نجده", "نعم، كمسودة"],
+        ["تقرير موقّع يكشف أي تلاعب", "لم نجده", "نعم، ويمكن التحقق منه دون اتصال"],
+        ["مرتبط بإصدار مطروح", "لم نجده", "مخطط له"],
+        ["يستورد نتائج SARIF من أدوات أخرى", "نعم", "مخطط له"],
+        ["يبقى كودك لديك", "مع نسخة Server المستضافة ذاتيًا", "دائمًا"],
+        ["ما تدفع مقابله", "أسطر الكود", "المنتجات"]
+      ],
+      "note": "«لم نجده» تعني أننا لم نجده في صفحات Sonar العامة في 1 يناير 2027، لا أنه لا يمكن أن يوجد. تتغير الميزات والأسعار. لا توجد شراكة بين Avesta Tech وSonar."
+    },
+    {
+      "kind": "richText",
+      "id": "when",
+      "heading": "متى تضيف Avesta Proof",
+      "paragraphs": [
+        "استخدم SonarQube لجودة الكود اليومية. وأضف Avesta Proof حين يطلب عميل أو مدقق أو قانون المرونة السيبرانية أدلة: حكمًا لكل ضابط وتقريرًا موقّعًا يمكنهم التحقق منه بأنفسهم.",
+        "لا يقرأ Avesta Proof نتائج SonarQube بعد. استيراد ملفات SARIF مخطط له."
+      ]
+    },
+    {
+      "kind": "ctaBand",
+      "id": "cta",
+      "heading": "شاهد الأدلة على كودك.",
+      "body": "احجز مكالمة مجانية لمدة 30 دقيقة، أو جرّب أولًا فحص الجاهزية المجاني لقانون CRA.",
+      "ctas": [
+        {
+          "label": "احجز مكالمة مجانية لمدة 30 دقيقة",
+          "href": "/ar/contact?topic=demo",
+          "variant": "primary"
+        },
+        {
+          "label": "جرّب فحص الجاهزية المجاني لقانون CRA",
+          "href": "/ar/cra-readiness",
+          "variant": "ghost"
+        }
+      ]
+    }
+  ]
+}

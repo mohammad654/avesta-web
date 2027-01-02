@@ -1,0 +1,104 @@
+{
+  "arReview": "[AR_REVIEW]",
+  "fields": {
+    "name": "الاسم",
+    "email": "بريد العمل",
+    "company": "الشركة",
+    "need": "ما الذي تحتاج إليه؟",
+    "needPlaceholder": "اختر واحدًا",
+    "message": "الرسالة",
+    "messagePlaceholder": "بضعة أسطر عن منتجك والجدول الزمني",
+    "consent": "أوافق على أن تستخدم Avesta Tech هذه البيانات للرد عليّ. راجع [سياسة الخصوصية](/ar/legal/privacy).",
+    "honeypot": "اترك هذا الحقل فارغًا",
+    "required": "إلزامي"
+  },
+  "needs": [
+    {
+      "value": "cra-scan",
+      "label": "تقييم جاهزية CRA"
+    },
+    {
+      "value": "demo",
+      "label": "عرض توضيحي لـ Avesta Proof"
+    },
+    {
+      "value": "quality-scan",
+      "label": "فحص الجودة"
+    },
+    {
+      "value": "test-automation",
+      "label": "أتمتة الاختبارات"
+    },
+    {
+      "value": "accessibility",
+      "label": "تدقيق إمكانية الوصول"
+    },
+    {
+      "value": "ai-testing",
+      "label": "اختبار مساعد الذكاء الاصطناعي"
+    },
+    {
+      "value": "freelance",
+      "label": "مهندس مستقل"
+    },
+    {
+      "value": "other",
+      "label": "أمر آخر"
+    }
+  ],
+  "topicAliases": {
+    "call": "other",
+    "avesta-proof": "demo",
+    "cra-readiness-scan": "cra-scan",
+    "test-suite-in-a-week": "test-automation",
+    "keep-it-green": "test-automation",
+    "accessibility-audit": "accessibility",
+    "ai-assistant-testing": "ai-testing",
+    "freelance-engineering": "freelance"
+  },
+  "submit": "إرسال الرسالة",
+  "sending": "جارٍ الإرسال…",
+  "success": "شكرًا لك. وصلتنا رسالتك وسنرد خلال يوم عمل واحد.",
+  "error": "تعذّر الإرسال، وما زالت رسالتك هنا. جرّب الإرسال مرة أخرى، أو [راسلنا بالبريد](mailto:[EMAIL]).",
+  "noScript": {
+    "text": "يحتاج هذا النموذج إلى JavaScript للإرسال. تواصل معنا مباشرة:",
+    "linkLabel": "راسلنا عبر واتساب"
+  },
+  "offline": {
+    "text": "لا يستطيع هذا النموذج إرسال الرسائل بعد، فلا تكتب رسالتك هنا. تواصل معنا مباشرة:",
+    "linkLabel": "راسلنا عبر واتساب"
+  },
+  "errors": {
+    "name": "يرجى إدخال اسمك.",
+    "nameMarkup": "يرجى إدخال اسمك دون الرمزين < و >.",
+    "email": "يرجى إدخال بريد إلكتروني صحيح.",
+    "need": "يرجى اختيار ما تحتاج إليه.",
+    "message": "يرجى إخبارنا بقليل عن مشروعك.",
+    "consent": "يرجى الموافقة على إشعار الخصوصية كي نتمكن من الرد."
+  },
+  "side": {
+    "heading": "{?BOOKING_URL|تفضّل اختيار موعد؟}{!BOOKING_URL|تفضّل التواصل معنا مباشرة؟}",
+    "book": {
+      "label": "احجز مكالمة",
+      "href": "[BOOKING_URL]",
+      "requires": "BOOKING_URL",
+      "variant": "primary"
+    },
+    "details": [
+      {
+        "label": "البريد الإلكتروني",
+        "value": "[EMAIL]",
+        "href": "mailto:[EMAIL]"
+      },
+      {
+        "label": "الهاتف",
+        "value": "[PHONE]",
+        "href": "tel:[PHONE]"
+      },
+      {
+        "label": "العنوان",
+        "value": "أوترخت، هولندا"
+      }
+    ]
+  }
+}

@@ -59,7 +59,9 @@ import { InlineTextComponent } from '../../shared/ui/inline-text.component';
             <dt>{{ d.label }}</dt>
             <dd>
               @if (h && h.kind === 'external') {
-                <a [href]="h.href">{{ d.value }}</a>
+                <a [href]="h.href"
+                  ><bdi>{{ d.value }}</bdi></a
+                >
               } @else if (h && h.kind === 'placeholder') {
                 <app-ph [token]="d.value" />
               } @else {

@@ -7,6 +7,7 @@ import {
   LANGS,
   Lang,
   allExpectedRoutes,
+  arabicIsWritten,
   distFileFor,
   expectedRoutes,
   langOf,
@@ -16,7 +17,7 @@ import {
   visibleText,
 } from './routes';
 /**
- * Go-live phase `i18n`: the Dutch site is a full second site, not a translated copy of a few
+ * Go-live phase `i18n`: the Dutch and Arabic sites are full sites, not a translated copy of a few
  * pages. One parameterized test per rule, looping over every route in both languages, instead
  * of a test per page.
  */
@@ -41,7 +42,11 @@ function ownLanguageText(source: string): string {
     ' ',
   );
   // An unfilled [PLACEHOLDER] is a deliberate English token in both languages (brief 8.2).
-  return visibleText(withoutForeign)
+  const spoken = [...withoutForeign.matchAll(/ (?:alt|aria-label|placeholder)="([^"]*)"/g)].map(
+    (m) => m[1],
+  );
+
+  return `${visibleText(withoutForeign)} ${spoken.join(' ')}`
     .replace(/\[[A-Z0-9_]+\]/g, ' ')
     .toLowerCase();
 }
@@ -215,6 +220,19 @@ function hits(text: string, words: readonly string[]): string[] {
  */
 const H1_IS_A_PRODUCT_NAME = new Set(['/services/keep-it-green']);
 
+// Arabic parity: the twin exists, answers, and says something of its own once it is written.
+for (const path of expectedRoutes('en')) {
+  const twin = pathIn(path, 'ar');
+  test(`parity ${path} ↔ ${twin}`, async ({ request }) => {
+    const response = await request.get(twin);
+    expect(response.status(), `${twin} does not answer 200`).toBe(200);
+    const source = await response.text();
+    expect(source).toContain('<html lang="ar" dir="rtl"');
+    if (arabicIsWritten()) {
+      expect(/<title>([^<]*)<\/title>/.exec(source)?.[1]).toMatch(/\p{Script=Arabic}/u);
+    }
+  });
+}
 // 1. Parity: every English page has a Dutch twin, with its own title, description and H1.
 for (const path of expectedRoutes('en')) {
   const twin = pathIn(path, 'nl');
@@ -239,7 +257,10 @@ for (const path of expectedRoutes('en')) {
 test('every prerendered page declares its own lang and dir', () => {
   const wrong = allExpectedRoutes()
     .map(({ lang, path }) => ({ path, tag: /<html[^>]*>/.exec(html(path))?.[0] ?? '', lang }))
-    .filter(({ tag, lang }) => !tag.includes(`lang="${lang}"`) || !tag.includes('dir="ltr"'));
+    .filter(
+      ({ tag, lang }) =>
+        !tag.includes(`lang="${lang}"`) || !tag.includes(`dir="${lang === 'ar' ? 'rtl' : 'ltr'}"`),
+    );
   expect(wrong, 'pages whose <html> tag is wrong').toEqual([]);
 });
 // 3. hreflang: one link per language plus x-default, reciprocal, on every indexable page.
@@ -259,47 +280,53 @@ for (const path of publishedRoutes()) {
   });
 }
 // 4. No English left on Dutch pages, and no Dutch on English pages.
-test('no English copy on Dutch pages and no Dutch copy on English pages', () => {
+test('no English copy on Dutch or Arabic pages and no Dutch copy on English or Arabic', () => {
   const failures: string[] = [];
   for (const { lang, path } of allExpectedRoutes()) {
     const text = ownLanguageText(html(path));
-    const found = lang === 'nl' ? hits(text, ENGLISH_STOP_WORDS) : hits(text, DUTCH_STOP_WORDS);
+    const found = [
+      ...(lang === 'en' ? [] : hits(text, ENGLISH_STOP_WORDS)),
+      ...(lang === 'nl' ? [] : hits(text, DUTCH_STOP_WORDS)),
+    ];
     if (found.length) failures.push(`${path} (${lang}): ${found.join(', ')}`);
   }
   expect(failures, 'pages with words from the other language').toEqual([]);
 });
-// 5. Internal links on a Dutch page point at Dutch pages (the switch is the one exception).
-test('every internal link on a Dutch page stays in Dutch', () => {
-  const failures: string[] = [];
-  for (const path of expectedRoutes('nl')) {
-    const page = html(path);
-    // Links only: <base href="/"> in the head is not a link, and the language switch has to
-    // point at the English twin.
-    const source = page
-      .slice(page.indexOf('<body'))
-      .replace(/<a[^>]*class="lang-switch__item"[^>]*>[\s\S]*?<\/a>/g, ' ');
-    const stray = [...new Set([...source.matchAll(/href="(\/[^"]*)"/g)].map((m) => m[1]!))].filter(
-      (href) =>
-        !href.startsWith('/nl') &&
-        !/^\/(assets|\.well-known|favicon|apple-touch-icon|site\.webmanifest)/.test(href),
-    );
-    if (stray.length) failures.push(`${path}: ${stray.join(', ')}`);
-  }
-  expect(failures, 'Dutch pages linking to English pages').toEqual([]);
-});
+// 5. Internal links on a translated page stay in that language (the switch is the exception).
+for (const lang of ['nl', 'ar'] as const) {
+  test(`every internal link on a ${lang} page stays in ${lang}`, () => {
+    const failures: string[] = [];
+    for (const path of expectedRoutes(lang)) {
+      const page = html(path);
+      // Links only: <base href="/"> in the head is not a link, and the language switch has to
+      // point at the other languages.
+      const source = page
+        .slice(page.indexOf('<body'))
+        .replace(/<a[^>]*class="lang-switch__item"[^>]*>[\s\S]*?<\/a>/g, ' ');
+      const stray = [
+        ...new Set([...source.matchAll(/href="(\/[^"]*)"/g)].map((m) => m[1]!)),
+      ].filter(
+        (href) =>
+          !href.startsWith(`/${lang}`) &&
+          !/^\/(assets|\.well-known|favicon|apple-touch-icon|site\.webmanifest)/.test(href),
+      );
+      if (stray.length) failures.push(`${path}: ${stray.join(', ')}`);
+    }
+    expect(failures, `${lang} pages linking to another language`).toEqual([]);
+  });
+}
 // 6. The language switch: in the header and the footer, a real <a href> to the twin page.
 for (const { lang, path } of allExpectedRoutes()) {
-  const other = LANGS.find((l) => l !== lang)!;
+  const others = LANGS.filter((l) => l !== lang);
   test(`language switch ${path}`, () => {
     const source = html(path);
-    const twin = pathIn(path, other);
     const links = [
       ...source.matchAll(/<a[^>]*class="lang-switch__item"[^>]*href="([^"]*)"[^>]*>/g),
     ].map((m) => m[1]!);
     // Three places: the utility bar, the header and the footer.
     expect(links.length, 'language switch links in the delivered HTML').toBeGreaterThanOrEqual(2);
     expect(new Set(links), 'the switch must go to the same page, not Home').toEqual(
-      new Set([twin]),
+      new Set(others.map((other) => pathIn(path, other))),
     );
     expect(source, 'the current language is marked, not linked').toContain('aria-current="true"');
   });
@@ -361,14 +388,28 @@ test('every English content file has a Dutch twin marked [NL_REVIEW]', () => {
   );
   expect(unmarked, 'Dutch files not marked for the founder to review').toEqual([]);
 });
-test('the Dutch services keep the English slugs and the same on/off switches', () => {
-  const en = readContent<Services>('services.json').services;
-  const nl = readContent<Services>('nl/services.json').services;
-  expect(nl.map((s) => s.slug)).toEqual(en.map((s) => s.slug));
-  expect(nl.map((s) => s.enabled ?? true)).toEqual(en.map((s) => s.enabled ?? true));
-  expect(nl.map((s) => Boolean(s.href))).toEqual(en.map((s) => Boolean(s.href)));
+test('every English content file has an Arabic twin', () => {
+  const pages = readdirSync(join(CONTENT, 'pages')).filter((f) => f.endsWith('.json'));
+  const files = [
+    ...pages.map((f) => `pages/${f}`),
+    ...readdirSync(join(CONTENT, 'features')).map((f) => `features/${f}`),
+    'services.json',
+    'faq.json',
+    'pricing.json',
+    'cra-checker.json',
+  ];
+  expect(files.filter((f) => !existsSync(join(CONTENT, 'ar', f)))).toEqual([]);
 });
-// 10. Arabic is prepared: the layout uses logical CSS, so `dir="rtl"` is all it will need.
+test('the translated services keep the English slugs and the same on/off switches', () => {
+  const en = readContent<Services>('services.json').services;
+  for (const lang of ['nl', 'ar'] as const) {
+    const own = readContent<Services>(`${lang}/services.json`).services;
+    expect(own.map((s) => s.slug)).toEqual(en.map((s) => s.slug));
+    expect(own.map((s) => s.enabled ?? true)).toEqual(en.map((s) => s.enabled ?? true));
+    expect(own.map((s) => Boolean(s.href))).toEqual(en.map((s) => Boolean(s.href)));
+  }
+});
+// 10. Arabic reads right to left: the layout uses logical CSS, so `dir` turns it around.
 test('the stylesheets use logical properties, so an RTL language only needs dir', () => {
   const files: string[] = [];
   const walk = (dir: string) => {
@@ -381,8 +422,17 @@ test('the stylesheets use logical properties, so an RTL language only needs dir'
   };
   walk(SRC);
   const physical =
-    /\b(margin|padding|border)-(left|right)\s*:|(^|[^-\w])(left|right)\s*:|text-align:\s*(left|right)\b/;
-  const offenders = files.filter((file) => physical.test(readFileSync(file, 'utf8')));
+    /\b(margin|padding|border)-(left|right)\s*:|(^|[^-\w])(left|right)\s*:|(text-align|float|transform-origin):\s*(left|right)\b/;
+  /** A four-value shorthand whose left and right differ stays put when the page turns around. */
+  const lopsided = (source: string) =>
+    [...source.matchAll(/\b(?:margin|padding|inset|border-width):([^;{}]+);/g)].some((match) => {
+      const sides = match[1]!.trim().split(/\s+(?![^()]*\))/);
+      return sides.length === 4 && sides[1] !== sides[3];
+    });
+  const offenders = files.filter((file) => {
+    const source = readFileSync(file, 'utf8');
+    return physical.test(source) || lopsided(source);
+  });
   expect(
     offenders.map((f) => f.slice(SRC.length)),
     'files with physical CSS sides',
@@ -393,15 +443,17 @@ test('sitemap.xml lists every language for every URL', async ({ request }) => {
   const xml = await (await request.get('/sitemap.xml')).text();
   expect(xml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
   const locs = [...xml.matchAll(/<loc>https:\/\/[^/]*(\/[^<]*)<\/loc>/g)].map((m) => m[1]!);
-  expect(locs.filter((p) => p.startsWith('/nl')).length, 'Dutch URLs in the sitemap').toBe(
-    locs.filter((p) => !p.startsWith('/nl')).length,
-  );
+  for (const lang of LANGS) {
+    expect(locs.filter((p) => langOf(p) === lang).length, `${lang} URLs in the sitemap`).toBe(
+      locs.length / LANGS.length,
+    );
+  }
   for (const lang of [...LANGS, 'x-default'] as const) {
     expect(xml, `hreflang=${lang} in the sitemap`).toContain(`hreflang="${lang}"`);
   }
 });
 test('the route map is the only place a URL is translated', () => {
-  const map = readContent<{ pages: { en: string; nl: string }[] }>('route-map.json');
+  const map = readContent<{ pages: Record<Lang, string>[] }>('route-map.json');
   const expected = new Set(expectedRoutes('en'));
   const listed = new Set(map.pages.map((p) => p.en));
   const pattern = /^\/services\//;
@@ -412,8 +464,8 @@ test('the route map is the only place a URL is translated', () => {
   for (const lang of LANGS) {
     const seen = new Set<string>();
     for (const row of map.pages) {
-      expect(seen.has(row[lang as Lang]), `duplicate ${lang} URL ${row[lang as Lang]}`).toBe(false);
-      seen.add(row[lang as Lang]);
+      expect(seen.has(row[lang]), `duplicate ${lang} URL ${row[lang]}`).toBe(false);
+      seen.add(row[lang]);
     }
   }
 });

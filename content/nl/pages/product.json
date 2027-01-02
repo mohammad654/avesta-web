@@ -2,8 +2,8 @@
   "id": "product",
   "nlReview": "[NL_REVIEW] Dutch product page written during the go-live run. Mohammad: confirm the wording.",
   "seo": {
-    "title": "Avesta Proof: bewijs voor CRA en ISO 27001 | Avesta Tech",
-    "description": "Avesta Proof koppelt je scanresultaten aan drie normen, zet actief misbruikte CVE's vooraan en ondertekent elk rapport. Je code blijft bij jou.",
+    "title": "Cyber Resilience Act software: Avesta Proof | Avesta Tech",
+    "description": "Cyber Resilience Act software van Avesta Tech: scan je code, krijg een oordeel per maatregel en een ondertekend rapport. Lokaal.",
     "path": "/nl/product",
     "breadcrumb": "Avesta Proof",
     "priority": 0.9,
@@ -15,21 +15,26 @@
       "id": "hero",
       "tone": "navy",
       "eyebrow": "Avesta Proof",
-      "heading": "Maak van codescans bewijs voor je audit.",
-      "sub": "Avesta Proof scant een repository, koppelt wat het vindt aan ISO/IEC 27001, IEC 62443-4-1 en de EU Cyber Resilience Act, en levert een ondertekend rapport waarin knoeien opvalt, met een oplossing bij elke bevinding. Je code blijft op je eigen machine.",
+      "heading": "Bewijs, geen beloftes: Cyber Resilience Act software",
+      "sub": "Avesta Proof is Cyber Resilience Act software voor je eigen machines. Het scant een repository, koppelt de bevindingen aan ISO/IEC 27001, IEC 62443-4-1 en de EU Cyber Resilience Act en ondertekent een rapport met een oplossing bij elke bevinding. Je code blijft bij jou.",
       "ctas": [
-        { "label": "Plan een demo", "href": "/nl/contact?topic=demo", "variant": "primary" },
+        {
+          "label": "Plan een gratis gesprek van 30 minuten",
+          "href": "/nl/contact?topic=demo",
+          "variant": "primary"
+        },
         {
           "label": "Open het voorbeeldrapport",
           "href": "/nl/product/sample-report",
           "variant": "ghost"
         }
-      ]
+      ],
+      "micro": "Avesta Proof is in ontwikkeling. Onderdelen die als gepland staan aangegeven, zijn er nog niet."
     },
     {
       "kind": "comparison",
       "id": "comparison",
-      "heading": "Wat een gewone scanner je geeft, en wat Avesta Proof je geeft.",
+      "heading": "Cyber Resilience Act software naast een gewone scanner",
       "caption": "Een gewone scanner naast Avesta Proof",
       "columns": ["Gewone scanner", "Avesta Proof"],
       "rows": [
@@ -81,7 +86,7 @@
       "rows": [
         {
           "heading": "Elke week een oordeel per norm.",
-          "body": "Voldoet, deels, let op, voldoet niet of niet beoordeeld voor elke gekoppelde maatregel. Elke bevinding noemt het bestand, de regel en de oplossing. Draai het op elke pull request en wekelijks volgens schema, want er komen nieuwe CVE's bij ook als je code niet verandert.",
+          "body": "Voldoet, deels, let op, voldoet niet of niet beoordeeld voor elke gekoppelde maatregel. Elke bevinding noemt het bestand, de regel en de oplossing. Draai het op elke pull request en wekelijks volgens schema, want er komen nieuwe CVE's bij ook als je code niet verandert. Elke run geeft een score van 0 tot 100 met een cijfer van A tot F, en laat zien wat nieuw is en wat sinds de vorige scan is opgelost.",
           "icon": "check"
         },
         {
@@ -90,7 +95,7 @@
           "icon": "alert"
         },
         {
-          "heading": "Bewijs dat een auditor kan natrekken zonder jou te geloven.",
+          "heading": "Auditklaar securitybewijs dat je offline kunt controleren.",
           "body": "Elk rapport heeft een SHA-256-vingerafdruk en een Ed25519-handtekening. Elke scan verwijst naar de vorige in een ledger. Verwijder of wijzig een oude scan en de ketting breekt. Je auditor controleert het met één commando, offline.",
           "icon": "lock"
         },
@@ -100,12 +105,17 @@
           "icon": "clock"
         },
         {
-          "heading": "Je technisch dossier voor de CRA, uit echte data.",
-          "body": "Avesta Proof stelt de technische documentatie op volgens de indeling van bijlage VII van de verordening, maakt een CycloneDX 1.5-SBOM, telt af naar de sleuteldata van de CRA en controleert de ondersteuningsperiode die je opgeeft. Je team maakt het concept af en beoordeelt het; wij doen nooit alsof een concept het eindstuk is.",
+          "heading": "Technische documentatie voor de CRA, opgesteld uit echte data.",
+          "body": "Avesta Proof stelt de technische documentatie op volgens de indeling van bijlage VII van de verordening, telt af naar de sleuteldata van de CRA en controleert de ondersteuningsperiode die je opgeeft. Je team maakt het concept af en beoordeelt het; wij doen nooit alsof een concept het eindstuk is.",
           "icon": "file"
         },
         {
-          "heading": "Beantwoord security-vragenlijsten in minuten.",
+          "heading": "SBOM maken voor de CRA, uit je lockbestanden.",
+          "body": "Avesta Proof maakt een CycloneDX 1.5-SBOM uit je lockbestanden van Python, npm en Cargo, zodat je componentenlijst bij elke scan actueel blijft.",
+          "icon": "list"
+        },
+        {
+          "heading": "Beantwoord security-vragenlijsten sneller.",
           "body": "Deel een vertrouwensverklaring van één pagina en een badge met je klanten. Die laten je huidige oordeel zien en verwijzen naar het bewijs dat je zelf wilt publiceren.",
           "icon": "badge"
         },
@@ -159,9 +169,38 @@
       "heading": "Wat Avesta Proof niet doet.",
       "items": [
         "De koppelingen tussen maatregelen zijn indicatief. Laat ze door een expert naast de huidige normtekst leggen.",
-        "Geautomatiseerde tools missen ontwerpfouten en fouten in de bedrijfslogica. Combineer ze met dreigingsmodellen en pentests; onze diensten helpen daarbij.",
+        "Geautomatiseerde tools missen ontwerpfouten en fouten in de bedrijfslogica. Combineer ze met dreigingsmodellen en pentests.",
         "SBOM-ondersteuning vandaag: lockbestanden van Python, npm en Cargo. Maven, Gradle, Go, yarn, pnpm en NuGet staan op de planning.",
-        "Er is nog geen dashboard in de cloud. De ondertekende JSON en de ledger zijn jouw data."
+        "Er is nog geen dashboard in de cloud. De ondertekende JSON en de ledger zijn jouw data.",
+        "Het is geen certificaat. Je krijgt auditklaar bewijs; over certificering en conformiteit wordt elders beslist."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "compare",
+      "requires": "SLOT_ANY_COMPARE",
+      "centered": true,
+      "heading": "Vergelijk Avesta Proof",
+      "paragraphs": [],
+      "ctas": [
+        {
+          "label": "Avesta Proof vs SonarQube",
+          "href": "/nl/product/compare/sonarqube",
+          "variant": "link",
+          "requires": "SLOT_COMPARE_SONARQUBE"
+        },
+        {
+          "label": "Avesta Proof vs Aikido",
+          "href": "/nl/product/compare/aikido",
+          "variant": "link",
+          "requires": "SLOT_COMPARE_AIKIDO"
+        },
+        {
+          "label": "Avesta Proof vs ONEKEY",
+          "href": "/nl/product/compare/onekey",
+          "variant": "link",
+          "requires": "SLOT_COMPARE_ONEKEY"
+        }
       ]
     },
     {
@@ -175,13 +214,22 @@
       "id": "cta",
       "tone": "navy",
       "heading": "Zie het op je eigen code.",
-      "body": "Plan een demo van 30 minuten, of begin met een CRA-readinessscan voor een vaste prijs.",
+      "body": "In een gratis gesprek van 30 minuten laten we Avesta Proof zien en beantwoorden we je vragen. Of begin met een CRA-readinessscan voor een vaste prijs.",
       "ctas": [
-        { "label": "Plan een demo", "href": "/nl/contact?topic=demo", "variant": "primary" },
+        {
+          "label": "Plan een gratis gesprek van 30 minuten",
+          "href": "/nl/contact?topic=demo",
+          "variant": "primary"
+        },
         {
           "label": "CRA-readinessscan",
           "href": "/nl/services/cra-readiness-scan",
           "variant": "ghost"
+        },
+        {
+          "label": "Doe de gratis CRA-check",
+          "href": "/nl/cra-readiness",
+          "variant": "link"
         }
       ]
     }

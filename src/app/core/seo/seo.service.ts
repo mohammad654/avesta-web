@@ -6,9 +6,8 @@ import { APP_LANGUAGE, DEFAULT_LOCALE, LANGUAGES } from '../i18n/locale';
 import { alternates, pathIn } from '../i18n/route-map';
 import { Page, Seo, Service } from '../content/content.models';
 import { toPlainText } from '../content/inline-markup';
-import { sanitizeJsonLd } from './json-ld.sanitize';
 import { JsonLd, absoluteUrl, origin } from './json-ld.ids';
-import { GraphContext, PageCommon, graphForPage, graphForService } from './page-graph';
+import type { GraphContext, PageCommon } from './page-graph';
 import { Crumb, breadcrumbTrail } from './breadcrumb-trail';
 
 /** Every title ends in the brand (go-live phase seo); the social card drops it. */
@@ -25,18 +24,21 @@ export class SeoService {
   private readonly trailState = signal<readonly Crumb[]>([]);
   /** The current page's breadcrumb trail, set with the head tags (empty on Home and 404). */
   readonly trail = this.trailState.asReadonly();
+  private graphRequest = 0;
 
-  applyPage(page: Page): void {
+  applyPage(page: Page): Promise<void> {
     const faqIds = page.sections.flatMap((s) => (s.kind === 'faq' ? s.faqIds : []));
     const hero = page.sections.find((s) => s.kind === 'hero');
     const h1 = hero?.kind === 'hero' ? hero.heading : page.seo.title;
-    const graph = graphForPage(this.graphContext(), page, this.common(page.seo, faqIds));
-    this.apply(page.seo, h1, graph);
+    const common = this.common(page.seo, faqIds);
+    this.apply(page.seo, h1);
+    return this.setJsonLd(page.seo, (g) => g.graphForPage(this.graphContext(), page, common));
   }
 
-  applyService(item: Service): void {
-    const graph = graphForService(this.graphContext(), item, this.common(item.seo, item.faqIds));
-    this.apply(item.seo, item.name, graph);
+  applyService(item: Service): Promise<void> {
+    const common = this.common(item.seo, item.faqIds);
+    this.apply(item.seo, item.name);
+    return this.setJsonLd(item.seo, (g) => g.graphForService(this.graphContext(), item, common));
   }
 
   /** The breadcrumb trail and the FAQ items, which every page's node needs. */
@@ -66,7 +68,7 @@ export class SeoService {
     };
   }
 
-  private apply(seo: Seo, h1: string, graph: JsonLd): void {
+  private apply(seo: Seo, h1: string): void {
     const site = this.content.site();
     const url = absoluteUrl(site, seo.path);
     const slug = ogSlug(seo.path);
@@ -95,7 +97,6 @@ export class SeoService {
         this.setLink('alternate', absoluteUrl(site, path), 'x-default');
       }
     }
-    this.setJsonLd(seo.noindex ? undefined : graph);
   }
 
   private setName(name: string, content: string): void {
@@ -131,10 +132,21 @@ export class SeoService {
     link.setAttribute('href', href);
   }
 
-  /** One block per page, holding one `@graph`; a noindex page gets none. */
-  private setJsonLd(graph: JsonLd | undefined): void {
+  /**
+   * One block per page, holding one `@graph`; a noindex page gets none. The builders are not in
+   * the first download (initial JS budget): the prerender waits for them, and so does the route.
+   */
+  private async setJsonLd(seo: Seo, build: (graphs: Graphs) => JsonLd): Promise<void> {
     this.doc.head.querySelectorAll('script[data-seo]').forEach((node) => node.remove());
-    const clean = graph && sanitizeJsonLd(graph);
+    const request = ++this.graphRequest;
+    if (seo.noindex) return;
+    const [graphs, { sanitizeJsonLd }] = await Promise.all([
+      import('./page-graph'),
+      import('./json-ld.sanitize'),
+    ]);
+    // A later page may have been applied while the builders were on their way.
+    if (request !== this.graphRequest) return;
+    const clean = sanitizeJsonLd(build(graphs));
     if (!clean) return;
     const script = this.doc.createElement('script');
     script.setAttribute('type', 'application/ld+json');
@@ -143,6 +155,8 @@ export class SeoService {
     this.doc.head.appendChild(script);
   }
 }
+
+type Graphs = typeof import('./page-graph');
 
 /** `/` → "home", `/nl/` → "nl", `/product/sample-report` → "product-sample-report". */
 function ogSlug(path: string): string {

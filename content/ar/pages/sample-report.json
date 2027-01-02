@@ -1,0 +1,64 @@
+{
+  "id": "sample-report",
+  "arReview": "[AR_REVIEW]",
+  "seo": {
+    "title": "نموذج تقرير أدلة CRA من Avesta Proof | Avesta Tech",
+    "description": "نموذج تقرير أدلة CRA من Avesta Proof على مشروع تجريبي: الملاحظات والأحكام وSBOM والتوقيع، مع خريطة الضوابط خلفها.",
+    "path": "/ar/product/sample-report",
+    "breadcrumb": "تقرير نموذجي",
+    "parent": {
+      "name": "Avesta Proof",
+      "path": "/ar/product"
+    },
+    "priority": 0.8,
+    "ogImageAlt": "ملخص تقرير Avesta Proof يعرض النتيجة 68 والدرجة C وعشر ملاحظات على مشروع تجريبي"
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "نموذج تقرير أدلة CRA من مشروع تجريبي",
+      "sub": "نموذج تقرير أدلة CRA هذا هو المخرجات الفعلية لـ Avesta Proof على «Demo Controller»، وهو مشروع اختباري صغير بنيناه لعرض الشكل. صفِّ الملاحظات، وافتح ضابطًا، وتحقّق من التوقيع.",
+      "ctas": []
+    },
+    {
+      "kind": "feature",
+      "id": "report",
+      "feature": "sampleReport"
+    },
+    {
+      "kind": "feature",
+      "id": "explorer",
+      "tone": "quiet",
+      "heading": "الضوابط خلف التقرير الأمني الموقّع رقميًا",
+      "intro": "اطّلع على الفحوص الآلية والإقرارات اليدوية التي تدعم كل ضابط في ISO/IEC 27001 وIEC 62443-4-1 وقانون المرونة السيبرانية الأوروبي.",
+      "feature": "standards"
+    },
+    {
+      "kind": "richText",
+      "id": "next",
+      "centered": true,
+      "paragraphs": [],
+      "ctas": [
+        {
+          "label": "احجز مكالمة مجانية لمدة 30 دقيقة",
+          "href": "/ar/contact?topic=demo",
+          "variant": "primary"
+        },
+        {
+          "label": "تقييم جاهزية CRA",
+          "href": "/ar/services/cra-readiness-scan",
+          "variant": "ghost"
+        },
+        {
+          "label": "افتح أحدث تقرير",
+          "href": "/ar/product/sample-report/latest",
+          "variant": "link",
+          "requires": "SLOT_SAMPLE_REPORT_LATEST"
+        }
+      ],
+      "heading": "احصل على أدلة CRA لكودك"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "compare-aikido",
+  "seo": {
+    "title": "Aikido alternative CRA: signed evidence | Avesta Tech",
+    "description": "An Aikido alternative for CRA evidence: evidence per requirement, a signed report, on your own machine. Checked 1 January 2027.",
+    "path": "/product/compare/aikido",
+    "breadcrumb": "Avesta Proof vs Aikido",
+    "priority": 0.6,
+    "parent": {
+      "name": "Avesta Proof",
+      "path": "/product"
+    },
+    "schema": ["aboutSoftware"]
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "eyebrow": "Compare",
+      "heading": "An Aikido alternative for CRA evidence",
+      "sub": "Looking for an Aikido alternative for CRA? Aikido maps your products to CRA requirements. Avesta Proof maps evidence to each requirement, signs the report and works offline.",
+      "ctas": [
+        {
+          "label": "Book a free 30-minute call",
+          "href": "/contact?topic=demo",
+          "variant": "primary"
+        },
+        {
+          "label": "Try the free CRA readiness check",
+          "href": "/cra-readiness",
+          "variant": "ghost"
+        }
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "does-well",
+      "heading": "What Aikido does well",
+      "paragraphs": [
+        "Aikido is a Belgian company with one platform for code, dependencies, secrets, containers and cloud. For the CRA it has a help page that maps Annex I to its scanners, a filter for vulnerabilities attackers are using now, SBOMs, and audit reports for SOC 2 and ISO 27001."
+      ],
+      "note": "Checked on 1 January 2027: [Aikido’s CRA help page](https://help.aikido.dev/compliance-and-reporting/cra-compliance)."
+    },
+    {
+      "kind": "table",
+      "id": "side-by-side",
+      "tone": "quiet",
+      "heading": "Side by side",
+      "caption": "Aikido and Avesta Proof compared for Cyber Resilience Act evidence",
+      "hideCaption": true,
+      "columns": ["What you need", "Aikido", "Avesta Proof"],
+      "rows": [
+        ["Reads source code", "Yes", "Yes"],
+        ["CRA support", "Annex I mapped to its scanners", "A verdict per mapped requirement"],
+        ["IEC 62443-4-1 verdicts", "Not found", "Yes"],
+        [
+          "ISO/IEC 27001",
+          "Audit reports, sync to Vanta and Drata",
+          "Control verdicts from the scan"
+        ],
+        ["CRA technical-file draft (Annex VII)", "Not found", "Yes, as a draft"],
+        ["Signed, tamper-evident report", "Not found", "Yes, checkable offline"],
+        ["Actively exploited vulnerabilities (CISA KEV)", "Yes", "Yes"],
+        ["SBOM", "CycloneDX, SPDX or CSV", "CycloneDX, from Python, npm and Cargo lock files"],
+        ["Tied to a shipped release", "SBOM per release on paid plans", "Planned"],
+        ["Where the scan runs", "Cloud; on premises from the Pro plan", "Your own machine or CI"]
+      ],
+      "note": "“Not found” means we did not find it on Aikido’s public pages on 1 January 2027, not that it cannot exist. Features and prices change. Avesta Tech has no partnership with Aikido."
+    },
+    {
+      "kind": "richText",
+      "id": "when",
+      "heading": "Which one fits",
+      "paragraphs": [
+        "Choose Aikido when you want one cloud platform for application and cloud security. Choose Avesta Proof when you need evidence per requirement that your customer can check offline."
+      ]
+    },
+    {
+      "kind": "ctaBand",
+      "id": "cta",
+      "heading": "See the evidence on your own code.",
+      "body": "Book a free 30-minute call, or try the free CRA readiness check first.",
+      "ctas": [
+        {
+          "label": "Book a free 30-minute call",
+          "href": "/contact?topic=demo",
+          "variant": "primary"
+        },
+        {
+          "label": "Try the free CRA readiness check",
+          "href": "/cra-readiness",
+          "variant": "ghost"
+        }
+      ]
+    }
+  ]
+}

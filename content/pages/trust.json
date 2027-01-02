@@ -2,7 +2,7 @@
   "id": "trust",
   "seo": {
     "title": "Trust and security: how we work | Avesta Tech",
-    "description": "How Avesta handles your code, our signing keys and your data. Local-first scanning, verifiable signatures and a public disclosure policy.",
+    "description": "Trust and security at Avesta Tech: how we handle your code, our signing keys and your data. Local-first scanning and a public disclosure policy.",
     "path": "/trust",
     "breadcrumb": "Trust",
     "priority": 0.7
@@ -12,8 +12,8 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "A compliance tool has to be trustworthy itself.",
-      "sub": "We ask you to trust our evidence, so we show you ours. Here is how we handle your code, our keys and your data.",
+      "heading": "Trust and security: our own tool has to earn it",
+      "sub": "Trust and security start with us. Here is how we handle your code, our keys and your data.",
       "ctas": []
     },
     {
@@ -68,7 +68,11 @@
           "requires": "LINK_OWN_TRUST_STATEMENT",
           "variant": "primary"
         },
-        { "label": "Read the disclosure policy", "href": "/legal/disclosure", "variant": "ghost" }
+        {
+          "label": "Read the disclosure policy",
+          "href": "/legal/disclosure",
+          "variant": "ghost"
+        }
       ]
     }
   ]

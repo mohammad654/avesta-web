@@ -1,0 +1,94 @@
+{
+  "id": "compare-onekey",
+  "seo": {
+    "title": "ONEKEY alternative source code | Avesta Tech",
+    "description": "A ONEKEY alternative for source code: ONEKEY reads firmware, Avesta Proof reads your repository and process. Checked 1 January 2027.",
+    "path": "/product/compare/onekey",
+    "breadcrumb": "Avesta Proof vs ONEKEY",
+    "priority": 0.6,
+    "parent": {
+      "name": "Avesta Proof",
+      "path": "/product"
+    },
+    "schema": ["aboutSoftware"]
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "eyebrow": "Compare",
+      "heading": "A ONEKEY alternative for your source code",
+      "sub": "Looking for a ONEKEY alternative that reads source code? ONEKEY analyses compiled firmware. Avesta Proof reads your source and how you build it. Use one, or both.",
+      "ctas": [
+        {
+          "label": "Book a free 30-minute call",
+          "href": "/contact?topic=demo",
+          "variant": "primary"
+        },
+        {
+          "label": "Try the free CRA readiness check",
+          "href": "/cra-readiness",
+          "variant": "ghost"
+        }
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "does-well",
+      "heading": "What ONEKEY does well",
+      "paragraphs": [
+        "ONEKEY, from Germany, analyses compiled firmware: it lists components, finds known vulnerabilities, hard-coded secrets and weak cryptography, and walks through each requirement of 15 guidelines, among them the CRA, IEC 62443-4-2 and EN 18031-1. It sees the image you actually ship."
+      ],
+      "note": "Checked on 1 January 2027: [ONEKEY’s Compliance Wizard](https://onekey.com/compliance-wizard)."
+    },
+    {
+      "kind": "table",
+      "id": "side-by-side",
+      "tone": "quiet",
+      "heading": "Side by side",
+      "caption": "ONEKEY and Avesta Proof compared for Cyber Resilience Act evidence",
+      "hideCaption": true,
+      "columns": ["What you need", "ONEKEY", "Avesta Proof"],
+      "rows": [
+        ["What it reads", "Compiled firmware", "Source code and the repository"],
+        ["Points to the file and line", "No", "Yes"],
+        ["CRA verdicts", "Per requirement", "Per mapped control"],
+        ["IEC 62443", "Part 4-2, the product", "Part 4-1, the development process"],
+        ["ISO/IEC 27001 evidence", "Not found", "Yes"],
+        ["CRA technical-file draft (Annex VII)", "Not found", "Yes, as a draft"],
+        ["Signed, tamper-evident report", "Not found", "Yes, checkable offline"],
+        ["Follows versions", "Each firmware version", "Release binding is planned"],
+        ["Analyses firmware binaries", "Yes", "No"],
+        ["Price", "On request", "Per product, on the pricing page"]
+      ],
+      "note": "“Not found” means we did not find it on ONEKEY’s public pages on 1 January 2027, not that it cannot exist. Features and prices change. Avesta Tech has no partnership with ONEKEY."
+    },
+    {
+      "kind": "richText",
+      "id": "when",
+      "heading": "Source plus binary",
+      "paragraphs": [
+        "ONEKEY checks the firmware image you ship. Avesta Proof checks the source and the development process behind it. A device maker may well need both."
+      ]
+    },
+    {
+      "kind": "ctaBand",
+      "id": "cta",
+      "heading": "See the evidence on your own code.",
+      "body": "Book a free 30-minute call, or try the free CRA readiness check first.",
+      "ctas": [
+        {
+          "label": "Book a free 30-minute call",
+          "href": "/contact?topic=demo",
+          "variant": "primary"
+        },
+        {
+          "label": "Try the free CRA readiness check",
+          "href": "/cra-readiness",
+          "variant": "ghost"
+        }
+      ]
+    }
+  ]
+}

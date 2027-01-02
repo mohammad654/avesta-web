@@ -1,0 +1,10 @@
+# Cloudflare Pages settings for avesta-web. While this file exists, bindings are set here and not
+# in the dashboard. Secrets (RESEND_API_KEY) stay in the dashboard and never go in this file.
+name = "avesta-web"
+compatibility_date = "2026-12-30"
+pages_build_output_dir = "dist/avesta-web/browser"
+
+# Spam limit of /api/contact (server/contact/rate-limit.ts). The id is not a secret.
+[[kv_namespaces]]
+binding = "RATE_LIMIT"
+id = "d9f38129855647298d55257087c6aeea"

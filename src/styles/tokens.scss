@@ -8,6 +8,10 @@
   // the scrollbars and Chrome's autofill dark on this cream page (F74).
   color-scheme: light;
 
+  // 1 where text runs from the left, -1 on right-to-left pages: for the rotations and
+  // translations that `dir` does not flip by itself.
+  --dir: 1;
+
   // Colour
   --color-navy: #0e1a33;
   --color-navy-2: #1b2d57;
@@ -81,4 +85,8 @@
   @media (min-width: $bp-lg) {
     --section-pad: var(--space-9);
   }
+}
+
+[dir='rtl'] {
+  --dir: -1;
 }

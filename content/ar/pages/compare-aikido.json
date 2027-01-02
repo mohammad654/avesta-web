@@ -1,0 +1,95 @@
+{
+  "id": "compare-aikido",
+  "arReview": "[AR_REVIEW]",
+  "seo": {
+    "title": "بديل Aikido لقانون CRA: أدلة موقّعة | Avesta Tech",
+    "description": "بديل Aikido لقانون CRA: أدلة لكل متطلب، وتقرير موقّع، على جهازك أنت. جرى التحقق في 1 يناير 2027.",
+    "path": "/ar/product/compare/aikido",
+    "breadcrumb": "Avesta Proof مقابل Aikido",
+    "priority": 0.6,
+    "parent": {
+      "name": "Avesta Proof",
+      "path": "/ar/product"
+    },
+    "schema": ["aboutSoftware"]
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "eyebrow": "مقارنة",
+      "heading": "بديل Aikido لقانون CRA",
+      "sub": "تبحث عن بديل Aikido لقانون CRA؟ يربط Aikido منتجاتك بمتطلبات CRA، أما Avesta Proof فيربط الأدلة بكل متطلب، ويوقّع التقرير، ويعمل دون اتصال.",
+      "ctas": [
+        {
+          "label": "احجز مكالمة مجانية لمدة 30 دقيقة",
+          "href": "/ar/contact?topic=demo",
+          "variant": "primary"
+        },
+        {
+          "label": "جرّب فحص الجاهزية المجاني لقانون CRA",
+          "href": "/ar/cra-readiness",
+          "variant": "ghost"
+        }
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "does-well",
+      "heading": "ما يجيده Aikido",
+      "paragraphs": [
+        "Aikido شركة بلجيكية تقدم منصة واحدة للكود والتبعيات والأسرار والحاويات والسحابة. وبالنسبة إلى قانون CRA لديها صفحة مساعدة تربط الملحق الأول بأدوات الفحص لديها، ومرشّح للثغرات التي يستغلها المهاجمون الآن، وقوائم SBOM، وتقارير تدقيق لـ SOC 2 وISO 27001."
+      ],
+      "note": "جرى التحقق في 1 يناير 2027: [صفحة Aikido عن قانون CRA](https://help.aikido.dev/compliance-and-reporting/cra-compliance)."
+    },
+    {
+      "kind": "table",
+      "id": "side-by-side",
+      "tone": "quiet",
+      "heading": "جنبًا إلى جنب",
+      "caption": "مقارنة بين Aikido وAvesta Proof في أدلة قانون المرونة السيبرانية",
+      "hideCaption": true,
+      "columns": ["ما تحتاج إليه", "Aikido", "Avesta Proof"],
+      "rows": [
+        ["يقرأ الكود المصدري", "نعم", "نعم"],
+        ["دعم CRA", "ربط الملحق الأول بأدوات الفحص", "حكم لكل متطلب مرتبط"],
+        ["أحكام IEC 62443-4-1", "لم نجده", "نعم"],
+        ["ISO/IEC 27001", "تقارير تدقيق ومزامنة مع Vanta وDrata", "أحكام على الضوابط من الفحص"],
+        ["مسودة الملف الفني لقانون CRA (الملحق السابع)", "لم نجده", "نعم، كمسودة"],
+        ["تقرير موقّع يكشف أي تلاعب", "لم نجده", "نعم، ويمكن التحقق منه دون اتصال"],
+        ["الثغرات المستغَلة فعليًا (CISA KEV)", "نعم", "نعم"],
+        ["SBOM", "CycloneDX أو SPDX أو CSV", "CycloneDX، من ملفات قفل Python وnpm وCargo"],
+        ["مرتبط بإصدار مطروح", "SBOM لكل إصدار في الباقات المدفوعة", "مخطط له"],
+        ["أين يجري الفحص", "السحابة، وداخل المؤسسة من باقة Pro", "جهازك أو خط التكامل لديك"]
+      ],
+      "note": "«لم نجده» تعني أننا لم نجده في صفحات Aikido العامة في 1 يناير 2027، لا أنه لا يمكن أن يوجد. تتغير الميزات والأسعار. لا توجد شراكة بين Avesta Tech وAikido."
+    },
+    {
+      "kind": "richText",
+      "id": "when",
+      "heading": "أيهما يناسبك",
+      "paragraphs": [
+        "اختر Aikido إذا أردت منصة سحابية واحدة لأمن التطبيقات والسحابة. واختر Avesta Proof إذا احتجت إلى أدلة لكل متطلب يستطيع عميلك التحقق منها دون اتصال."
+      ]
+    },
+    {
+      "kind": "ctaBand",
+      "id": "cta",
+      "heading": "شاهد الأدلة على كودك.",
+      "body": "احجز مكالمة مجانية لمدة 30 دقيقة، أو جرّب أولًا فحص الجاهزية المجاني لقانون CRA.",
+      "ctas": [
+        {
+          "label": "احجز مكالمة مجانية لمدة 30 دقيقة",
+          "href": "/ar/contact?topic=demo",
+          "variant": "primary"
+        },
+        {
+          "label": "جرّب فحص الجاهزية المجاني لقانون CRA",
+          "href": "/ar/cra-readiness",
+          "variant": "ghost"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+import type { Translation } from './content-loaders';
+
+/** The Arabic files: one lazy chunk per content file, listed in a chunk of their own. */
+export const translation: Translation = {
+  chrome: () => import('../../../../content/ar/chrome.json'),
+  pages: {
+    home: () => import('../../../../content/ar/pages/home.json'),
+    product: () => import('../../../../content/ar/pages/product.json'),
+    'sample-report': () => import('../../../../content/ar/pages/sample-report.json'),
+    services: () => import('../../../../content/ar/pages/services.json'),
+    pricing: () => import('../../../../content/ar/pages/pricing.json'),
+    'how-it-works': () => import('../../../../content/ar/pages/how-it-works.json'),
+    'cra-readiness': () => import('../../../../content/ar/pages/cra-readiness.json'),
+    trust: () => import('../../../../content/ar/pages/trust.json'),
+    about: () => import('../../../../content/ar/pages/about.json'),
+    contact: () => import('../../../../content/ar/pages/contact.json'),
+    global: () => import('../../../../content/ar/pages/global.json'),
+    'sample-report-latest': () => import('../../../../content/ar/pages/sample-report-latest.json'),
+    'compare-sonarqube': () => import('../../../../content/ar/pages/compare-sonarqube.json'),
+    'compare-aikido': () => import('../../../../content/ar/pages/compare-aikido.json'),
+    'compare-onekey': () => import('../../../../content/ar/pages/compare-onekey.json'),
+    'not-found': () => import('../../../../content/ar/pages/not-found.json'),
+    'legal-privacy': () => import('../../../../content/ar/pages/legal-privacy.json'),
+    'legal-terms': () => import('../../../../content/ar/pages/legal-terms.json'),
+    'legal-cookies': () => import('../../../../content/ar/pages/legal-cookies.json'),
+    'legal-imprint': () => import('../../../../content/ar/pages/legal-imprint.json'),
+    'legal-disclosure': () => import('../../../../content/ar/pages/legal-disclosure.json'),
+    'legal-accessibility': () => import('../../../../content/ar/pages/legal-accessibility.json'),
+  },
+  data: {
+    services: () => import('../../../../content/ar/services.json'),
+    pricing: () => import('../../../../content/ar/pricing.json'),
+    faq: () => import('../../../../content/ar/faq.json'),
+    cra: () => import('../../../../content/ar/cra-checker.json'),
+    'copy:standards': () => import('../../../../content/ar/features/standards-explorer.json'),
+    'copy:sampleReport': () => import('../../../../content/ar/features/sample-report.json'),
+    'copy:pipeline': () => import('../../../../content/ar/features/pipeline.json'),
+    'copy:contactForm': () => import('../../../../content/ar/features/contact-form.json'),
+  },
+};

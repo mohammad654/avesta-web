@@ -44,7 +44,7 @@ import { IconComponent } from '../../../shared/ui/icon.component';
           </div>
           <div class="summary__wide">
             <dt>{{ l.fingerprint }}</dt>
-            <dd class="mono" [attr.title]="r.fingerprint_sha256">{{ fingerprint() }}</dd>
+            <dd class="mono" dir="ltr" [attr.title]="r.fingerprint_sha256">{{ fingerprint() }}</dd>
           </div>
         </dl>
       </section>

@@ -1,0 +1,44 @@
+{
+  "id": "cra-readiness",
+  "arReview": "[AR_REVIEW]",
+  "seo": {
+    "title": "فحص الجاهزية لقانون المرونة السيبرانية مجانًا | Avesta Tech",
+    "description": "فحص الجاهزية لقانون المرونة السيبرانية مجانًا: 8 أسئلة ونحو 3 دقائق دون تسجيل. اعرف ثغراتك وخطواتك الثلاث التالية.",
+    "path": "/ar/cra-readiness",
+    "breadcrumb": "فحص الجاهزية لقانون CRA",
+    "priority": 0.9
+  },
+  "sections": [
+    {
+      "kind": "feature",
+      "id": "checker",
+      "feature": "craChecker",
+      "tone": "navy"
+    },
+    {
+      "kind": "faq",
+      "id": "faq",
+      "heading": "الجاهزية لقانون المرونة السيبرانية: أسئلتك",
+      "faqIds": ["C1", "C2", "C3", "C4"]
+    },
+    {
+      "kind": "ctaBand",
+      "id": "cta",
+      "tone": "navy",
+      "heading": "تريد المساعدة في نتيجتك؟",
+      "body": "في مكالمة مجانية لمدة 30 دقيقة نراجع نتيجتك ونتفق على الخطوة التالية.",
+      "ctas": [
+        {
+          "label": "احجز مكالمة مجانية لمدة 30 دقيقة",
+          "href": "/ar/contact?topic=cra-scan",
+          "variant": "primary"
+        },
+        {
+          "label": "تقييم جاهزية CRA",
+          "href": "/ar/services/cra-readiness-scan",
+          "variant": "ghost"
+        }
+      ]
+    }
+  ]
+}

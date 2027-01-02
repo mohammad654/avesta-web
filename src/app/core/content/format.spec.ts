@@ -21,6 +21,14 @@ describe('format (brief 1.6)', () => {
     expect(formatPrice({ amount: 1500, unit: 'month' }, 'body', 'nl')).toBe('€ 1.500');
   });
 
+  it('writes Arabic prices and dates with Latin digits, isolated from right-to-left text', () => {
+    expect(formatAmount(2500, 'body', 'ar')).toMatch(/^\u2066€ 2[,.]500\u2069$/);
+    const date = formatDate('2026-12-28', 'ar');
+    expect(date).toContain('28');
+    expect(date).toContain('2026');
+    expect(date).toContain('ديسمبر');
+  });
+
   it('writes a date in the language of the page', () => {
     expect(formatDate('2026-12-28', 'en')).toBe('28 December 2026');
     expect(formatDate('2026-12-28', 'nl')).toBe('28 december 2026');

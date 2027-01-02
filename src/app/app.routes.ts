@@ -10,6 +10,11 @@ function page(path: string, pageId: string) {
   return { path, loadComponent: contentPage, data: { pageId }, resolve: { page: pageResolver } };
 }
 
+/** Pages picked by a URL segment: legal documents and the optional pages of content/slots.json. */
+function document(path: string, idPrefix: string) {
+  return { path, loadComponent: contentPage, data: { idPrefix }, resolve: { page: pageResolver } };
+}
+
 /**
  * One tree per language. English is served from the root, every other language from its prefix
  * (`/nl/…`), with the same slugs — `content/route-map.json` is the one table that says which URL
@@ -20,6 +25,8 @@ function pageTree(): Routes {
     page('', 'home'),
     page('product', 'product'),
     page('product/sample-report', 'sample-report'),
+    document('product/sample-report/:doc', 'sample-report-'),
+    document('product/compare/:doc', 'compare-'),
     page('services', 'services'),
     {
       path: 'services/:slug',
@@ -35,7 +42,8 @@ function pageTree(): Routes {
     page('trust', 'trust'),
     page('about', 'about'),
     page('contact', 'contact'),
-    { path: 'legal/:doc', loadComponent: contentPage, resolve: { page: pageResolver } },
+    page('global', 'global'),
+    document('legal/:doc', 'legal-'),
     page('404', 'not-found'),
   ];
 }

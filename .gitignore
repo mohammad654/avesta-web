@@ -52,5 +52,13 @@ Thumbs.db
 # Go-live run (local only)
 /go-live/
 AVESTA-GO-LIVE.md
+AVESTA-KNOWLEDGE-SEO.md
 # Knowledge graph (local only)
 /graphify-out/
+
+# Arabic and SEO job (local only)
+ARABIC-SEO.md
+/.claude/worktrees/
+
+# Wrangler's local state
+/.wrangler/

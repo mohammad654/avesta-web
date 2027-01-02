@@ -1,8 +1,8 @@
 {
   "id": "services",
   "seo": {
-    "title": "Software testing services, fixed price | Avesta Tech",
-    "description": "Fixed-price CRA readiness scans, code quality audits, test automation, accessibility audits and AI chatbot testing. Clear scope, clear price.",
+    "title": "Software testing and development services | Avesta Tech",
+    "description": "Software testing and development services: test automation, code audits, CRA scans, CI/CD, websites and AI consulting. Book a free 30-minute call.",
     "path": "/services",
     "breadcrumb": "Services",
     "priority": 0.9
@@ -12,27 +12,136 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "Engineering services with a fixed scope and a fixed price.",
-      "sub": "Every service ends in something you can use: a report, a test suite, a fix list, a working pipeline. You know the price and the delivery date before we start.",
+      "heading": "Software testing and development services",
+      "sub": "Our software testing and development services end in something you can use: a report, a test suite, a fix list or a working pipeline. You know the price and the date before we start.",
       "ctas": [
-        { "label": "Book a 20-minute call", "href": "/contact?topic=call", "variant": "primary" }
+        {
+          "label": "Book a free 30-minute call",
+          "href": "/contact?topic=call",
+          "variant": "primary"
+        },
+        {
+          "label": "Get a quote",
+          "href": "/contact",
+          "variant": "ghost"
+        }
       ]
     },
-    { "kind": "services", "id": "services", "heading": "Services", "layout": "cards" },
+    {
+      "kind": "services",
+      "id": "services",
+      "heading": "Test automation services, code audits and CRA scans",
+      "layout": "cards"
+    },
+    {
+      "kind": "featureGrid",
+      "id": "development",
+      "tone": "quiet",
+      "heading": "Software development in the Netherlands and beyond testing",
+      "intro": "These have no fixed price list. Tell us what you need and you get a written scope and a quote.",
+      "columns": 3,
+      "items": [
+        {
+          "title": "AI website development",
+          "body": "A business website built with AI and tested like real software: SEO, contact form, analytics and hosting.",
+          "icon": "code"
+        },
+        {
+          "title": "Custom software development",
+          "body": "Web apps and tools in Angular, Spring Boot and Python, with tests from day one and weekly progress.",
+          "icon": "wrench"
+        },
+        {
+          "title": "CI/CD and quality gates",
+          "body": "Pipelines in GitHub Actions, GitLab CI or Jenkins that build, test and check every change.",
+          "icon": "branch"
+        },
+        {
+          "title": "Business process automation",
+          "body": "Scripts, integrations and AI automations for the repeat work nobody should do by hand.",
+          "icon": "refresh"
+        },
+        {
+          "title": "QA consulting and test strategy",
+          "body": "What to test, how and when: a workshop or an assessment that ends in a practical plan.",
+          "icon": "list"
+        },
+        {
+          "title": "AI consulting and training",
+          "body": "Which AI tools fit your company, and hands-on training for teams and developers to use them safely.",
+          "icon": "flag"
+        },
+        {
+          "title": "AI Code Rescue",
+          "body": "Built your app with AI tools? A check of security, tests and maintainability before launch, with a fix list.",
+          "icon": "alert"
+        },
+        {
+          "title": "Embedded and high-tech software",
+          "body": "C/C++ and Python engineering for complex machines, including testing before hardware exists.",
+          "icon": "server"
+        },
+        {
+          "title": "Websites and tech support for freelancers",
+          "body": "A website, automations and a tech partner on call for freelancers and small businesses.",
+          "icon": "badge"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Get a quote",
+          "href": "/contact",
+          "variant": "primary"
+        }
+      ]
+    },
+    {
+      "kind": "featureGrid",
+      "id": "expect",
+      "layout": "strip",
+      "heading": "What you can count on",
+      "columns": 4,
+      "items": [
+        {
+          "title": "A clear price",
+          "body": "Published prices, and a written scope and date before we start{?CONFIRM_QUOTE_DAYS|, with your quote within two working days}."
+        },
+        {
+          "title": "A free first call",
+          "body": "30 minutes at no charge. You decide after it."
+        },
+        {
+          "title": "You stay in control",
+          "body": "You own every account and all code we build."
+        },
+        {
+          "title": "Your tools stay",
+          "body": "We work with your existing tools: your repository, your CI and your test stack."
+        }
+      ]
+    },
     {
       "kind": "ctaBand",
       "id": "cta",
       "tone": "navy",
       "heading": "Start with a CRA Readiness Scan.",
-      "body": "One scan, one technical-file draft, one hour with an engineer to walk you through the gaps. Fixed price, delivered in days.",
+      "body": "One scan, one technical-file draft and one hour with an engineer to walk you through the gaps. Fixed price, delivered in 5 working days.",
       "ctas": [
         {
-          "label": "Book a readiness scan",
+          "label": "Book a free 30-minute call",
           "href": "/contact?topic=cra-scan",
           "variant": "primary"
         },
-        { "label": "Try the free checker first", "href": "/cra-readiness", "variant": "ghost" },
-        { "label": "Explore Avesta Proof", "href": "/product", "variant": "link" }
+        {
+          "label": "Try the free CRA readiness check",
+          "href": "/cra-readiness",
+          "variant": "ghost"
+        },
+        {
+          "label": "Explore Avesta Proof",
+          "href": "/product",
+          "variant": "link"
+        }
       ]
     }
   ]

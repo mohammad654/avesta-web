@@ -1,0 +1,144 @@
+{
+  "arReview": "[AR_REVIEW]",
+  "annualDiscount": "17%",
+  "launchNote": "أسعار الإطلاق: سارية لأول 10 عملاء أو حتى 31 مارس 2027.",
+  "plansNote": "تجربة مجانية لمدة 14 يومًا لباقة Team. لا حاجة إلى بطاقة ائتمان.",
+  "businessThreshold": 4,
+  "thresholdFlag": "[CONFIRM_THRESHOLD]",
+  "plans": [
+    {
+      "id": "community",
+      "name": "Community",
+      "for": "المطورون",
+      "includes": [
+        {
+          "text": "أداة سطر الأوامر"
+        },
+        {
+          "text": "تقارير محلية"
+        }
+      ],
+      "monthly": null,
+      "yearly": null,
+      "display": "مجانًا",
+      "note": "أداة سطر أوامر مفتوحة المصدر، مجانية دائمًا",
+      "cta": {
+        "label": "ابدأ الآن",
+        "href": "/ar/contact?topic=demo",
+        "variant": "ghost"
+      }
+    },
+    {
+      "id": "team",
+      "name": "Team",
+      "for": "منتج واحد",
+      "includes": [
+        {
+          "text": "أدلة موقّعة"
+        },
+        {
+          "text": "مسودة الملف الفني لقانون CRA"
+        },
+        {
+          "text": "صفحة الثقة"
+        },
+        {
+          "text": "خزانة السجل",
+          "comingSoon": true
+        },
+        {
+          "text": "تنبيهات بالبريد للثغرات المستغَلة حديثًا",
+          "comingSoon": true
+        }
+      ],
+      "monthly": 149,
+      "yearly": 1490,
+      "note": "سعر الإطلاق. السعر المعتاد \u2066€199\u2069.",
+      "launchLabel": "عرض الإطلاق",
+      "unitLabel": "لكل منتج / شهر",
+      "highlighted": true,
+      "highlightLabel": "تبدأ به أغلب الفرق",
+      "cta": {
+        "label": "احجز مكالمة مجانية لمدة 30 دقيقة",
+        "href": "/ar/contact?topic=demo",
+        "variant": "primary"
+      }
+    },
+    {
+      "id": "business",
+      "name": "Business",
+      "for": "حتى 10 منتجات",
+      "includes": [
+        {
+          "text": "كل ما في باقة Team"
+        },
+        {
+          "text": "لوحة متابعة المنتجات",
+          "comingSoon": true
+        },
+        {
+          "text": "بوابة المدقق",
+          "comingSoon": true
+        },
+        {
+          "text": "إضافات"
+        },
+        {
+          "text": "تسجيل دخول موحّد SSO",
+          "comingSoon": true
+        }
+      ],
+      "monthly": 499,
+      "yearly": 4990,
+      "cta": {
+        "label": "اطلب عرض سعر",
+        "href": "/ar/contact?topic=demo",
+        "variant": "ghost"
+      }
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "for": "منتجات كثيرة",
+      "includes": [
+        {
+          "text": "حزمة للبيئات المعزولة عن الشبكة"
+        },
+        {
+          "text": "ضوابط مخصصة"
+        },
+        {
+          "text": "اتفاقية مستوى الدعم SLA"
+        }
+      ],
+      "monthly": null,
+      "yearly": null,
+      "display": "سعر مخصص",
+      "note": "ابتداءً من \u2066€15,000\u2069 / سنة، للبيئات المعزولة والمحلية",
+      "cta": {
+        "label": "اطلب عرض سعر",
+        "href": "/ar/contact",
+        "variant": "ghost"
+      }
+    }
+  ],
+  "labels": {
+    "billingLegend": "الفوترة",
+    "monthly": "شهريًا",
+    "yearly": "سنويًا",
+    "save": "وفّر {discount}",
+    "viewLabel": "قائمة الأسعار",
+    "plansTab": "باقات Avesta Proof",
+    "servicesTab": "الخدمات",
+    "for": "مناسبة لـ",
+    "includes": "تشمل",
+    "billedYearly": "تُحصَّل سنويًا، EUR {amount}",
+    "perMonthShort": "/ شهر",
+    "calculatorHeading": "لكل منتج",
+    "calculatorLabel": "عدد المنتجات",
+    "calculatorTotal": "باقة Team × {count}: {total} / شهر",
+    "calculatorContact": "باقة Team × {count}: تواصل معنا",
+    "calculatorSuggest": "باقة Business أوفر ابتداءً من {threshold} منتجات.",
+    "announce": "عرض الأسعار: {billing}"
+  }
+}

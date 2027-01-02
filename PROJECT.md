@@ -5,14 +5,14 @@
 Marketing website for Avesta Tech (Mohammad Ali Shikhi, Utrecht, NL). It sells software
 quality, test automation and CRA-readiness services, and the "Avesta Proof" product.
 
-| | |
-| --- | --- |
-| Stack | Angular 22, standalone + zoneless + signals, **prerendered to static HTML** |
-| Backend | **None.** No database, no server. Static files on a CDN |
-| Languages | English at `/`, Dutch at `/nl/` — equal, full sites (25 routes each, 50 pages) |
-| Arabic | Prepared (logical CSS, `dir` from the language) but **not launched** |
-| Live | https://avestatech.nl on Cloudflare Pages, project `avesta-web` |
-| Repo | `main` is live. The pre-launch pass lives in branch `go-live`, tag `pre-go-live` |
+|           |                                                                                  |
+| --------- | -------------------------------------------------------------------------------- |
+| Stack     | Angular 22, standalone + zoneless + signals, **prerendered to static HTML**      |
+| Backend   | **None.** No database, no server. Static files on a CDN                          |
+| Languages | English at `/`, Dutch at `/nl/` — equal, full sites (25 routes each, 50 pages)   |
+| Arabic    | Prepared (logical CSS, `dir` from the language) but **not launched**             |
+| Live      | https://avestatech.nl on Cloudflare Pages, project `avesta-web`                  |
+| Repo      | `main` is live. The pre-launch pass lives in branch `go-live`, tag `pre-go-live` |
 
 Only two things leave the browser: the contact form post, and nothing else — **there is no
 analytics and there are no cookies at all.**
@@ -56,23 +56,22 @@ instead of printing the token — that is how the BTW line is currently hidden.
 
 ### To change X, edit Y
 
-| To change | Edit |
-| --- | --- |
-| KvK, BTW, email, phone, address | `content/site.json` → the values block |
-| The Web3Forms key | `content/site.json` → `WEB3FORMS_KEY` |
-| Any page's text (EN) | `content/pages/<page>.json` |
-| Any page's text (NL) | `content/nl/pages/<page>.json` |
-| A service | `content/services.json` + `content/nl/services.json` |
-| Prices | `content/pricing.json` + `content/nl/pricing.json` |
-| FAQ | `content/faq.json` + `content/nl/faq.json` |
-| Menu, footer, buttons, form labels | `content/site.json` (EN) · `content/nl/chrome.json` (NL) |
-| Routes, slugs, aliases, redirects | `content/route-map.json` (switch, hreflang, sitemap all read it) |
-| Title / description / keywords | the page's own JSON + `content/keywords.json` |
-| Structured data (JSON-LD) | `src/app/core/seo/json-ld.builders.ts` |
-| Security headers / caching | `scripts/build-headers.ts` → emits `_headers` |
-| Redirects (`/websites`, `/ai`, www) | `content/route-map.json` → emits `_redirects` |
-| Colours, fonts, spacing | `src/styles/` design tokens |
-| Turn a service/page off | set `"enabled": false` — it vanishes from menu, sitemap, links and JSON-LD |
+| To change                           | Edit                                                                       |
+| ----------------------------------- | -------------------------------------------------------------------------- |
+| KvK, BTW, email, phone, address     | `content/site.json` → the values block                                     |
+| Any page's text (EN)                | `content/pages/<page>.json`                                                |
+| Any page's text (NL)                | `content/nl/pages/<page>.json`                                             |
+| A service                           | `content/services.json` + `content/nl/services.json`                       |
+| Prices                              | `content/pricing.json` + `content/nl/pricing.json`                         |
+| FAQ                                 | `content/faq.json` + `content/nl/faq.json`                                 |
+| Menu, footer, buttons, form labels  | `content/site.json` (EN) · `content/nl/chrome.json` (NL)                   |
+| Routes, slugs, aliases, redirects   | `content/route-map.json` (switch, hreflang, sitemap all read it)           |
+| Title / description / keywords      | the page's own JSON + `content/keywords.json`                              |
+| Structured data (JSON-LD)           | `src/app/core/seo/json-ld.builders.ts`                                     |
+| Security headers / caching          | `scripts/build-headers.ts` → emits `_headers`                              |
+| Redirects (`/websites`, `/ai`, www) | `content/route-map.json` → emits `_redirects`                              |
+| Colours, fonts, spacing             | `src/styles/` design tokens                                                |
+| Turn a service/page off             | set `"enabled": false` — it vanishes from menu, sitemap, links and JSON-LD |
 
 ## 3. Hosting and domain
 
@@ -89,53 +88,54 @@ flowchart LR
   mx --> worker["Worker: avesta-autoreply"]
   worker --> inbox["nubihartv@gmail.com"]
 
-  form["Contact form"] --> w3f["api.web3forms.com"]
-  w3f --> inbox
+  form["Contact form"] --> fn["Pages Function /api/contact"]
+  fn --> resend["Resend"]
+  resend --> mx
 ```
 
 ### DNS records
 
-| Record | Value | What it is for | Touchable? |
-| --- | --- | --- | --- |
-| `avestatech.nl` CNAME | `avesta-web.pages.dev` (proxied) | The website | yes — website record |
-| `www` CNAME | `avesta-web.pages.dev` (proxied) | www → same site | yes — website record |
-| `avestatech.nl` MX ×3 | `route1/2/3.mx.cloudflare.net` | Receives mail for info@ | **NEVER TOUCH** |
-| `avestatech.nl` TXT | `v=spf1 …` | SPF, anti-spoofing | **NEVER TOUCH** |
-| `cf2024-1._domainkey` TXT | `v=DKIM1 …` | DKIM signing | **NEVER TOUCH** |
-| `_dmarc` TXT | `v=DMARC1 …` | DMARC policy | **NEVER TOUCH** |
+| Record                    | Value                            | What it is for          | Touchable?           |
+| ------------------------- | -------------------------------- | ----------------------- | -------------------- |
+| `avestatech.nl` CNAME     | `avesta-web.pages.dev` (proxied) | The website             | yes — website record |
+| `www` CNAME               | `avesta-web.pages.dev` (proxied) | www → same site         | yes — website record |
+| `avestatech.nl` MX ×3     | `route1/2/3.mx.cloudflare.net`   | Receives mail for info@ | **NEVER TOUCH**      |
+| `avestatech.nl` TXT       | `v=spf1 …`                       | SPF, anti-spoofing      | **NEVER TOUCH**      |
+| `cf2024-1._domainkey` TXT | `v=DKIM1 …`                      | DKIM signing            | **NEVER TOUCH**      |
+| `_dmarc` TXT              | `v=DMARC1 …`                     | DMARC policy            | **NEVER TOUCH**      |
 
 Also never touch: the **Email Routing** rule, the Worker **`avesta-autoreply`**, and the
 unrelated Pages project **`hajaro`**.
 
 ## 4. Contact form
 
-No backend, so the form posts straight to **Web3Forms**, which emails info@avestatech.nl.
+The forms post to **`/api/contact`**, a Cloudflare Pages Function (`functions/api/contact.ts`,
+logic in `server/contact/`). It e-mails info@avestatech.nl and sends the visitor an auto-reply,
+both through Resend. Setup and secrets: `docs/CONTACT-EMAIL.md`.
 
-| | |
-| --- | --- |
-| Endpoint | `https://api.web3forms.com/submit` |
-| Key | `content/site.json` → `WEB3FORMS_KEY`. **Public by design** (Web3Forms: "the Access Key is not a secret API Key"), so it is committed |
-| Sends | `access_key`, `name`, `email`, `subject`, `message`, `lang`, `botcheck` honeypot |
-| CSP | `api.web3forms.com` is in `connect-src` **and** `form-action` — remove it and every send is blocked while the form still reports success |
-| **Empty key** | The form does **not** post. It shows a `mailto:info@avestatech.nl` link instead |
-| No JavaScript | Says so plainly and offers the email + WhatsApp link. A message is never silently lost |
-| Tests | Always mock with `page.route`. A shared `refuseEverything` guard fails any test that reaches the real endpoint |
+|                 |                                                                                     |
+| --------------- | ----------------------------------------------------------------------------------- |
+| Secret          | `RESEND_API_KEY` in Cloudflare Pages, never in the repo                             |
+| Rate limit      | KV binding `RATE_LIMIT`: 5 posts per IP in 10 min, 3 mails per recipient per hour   |
+| Bots            | Honeypot, 2-second check, same-origin only                                          |
+| **No endpoint** | `formEndpoint` left as a token: the form does not post, it shows the e-mail address |
+| No JavaScript   | Says so plainly and offers the email + WhatsApp link                                |
+| Tests           | `npm run test:server` mocks Resend; e2e mocks `/api/contact`                        |
 
 ## 5. Open items
 
-| Item | Where | Note |
-| --- | --- | --- |
-| **BTW number** | `content/site.json` → `BTW_NUMBER` | Paste it, rebuild, deploy. The `· BTW …` line reappears in the footer and imprint of all 50 pages by itself |
-| LinkedIn / GitHub URLs | `site.json` → `LINKEDIN_URL`, `GITHUB_URL` | Footer links hidden until filled |
-| Prices | `content/pricing.json` + NL | Every plan reads "Contact us" while empty |
-| Legal form, address | `site.json` | Address deliberately not published — page says "address available on request" |
-| Processors list | `content/pages/legal-privacy.json` + NL | Must name Web3Forms and its DPA |
-| CV download | `site.json` → `CV_PDF` | Button disabled until filled |
-| A11y statement date, legal review | `site.json` | |
-| **`[NL_REVIEW]`** | every file under `content/nl/` | All 26 Dutch pages were written in one pass; **no native speaker has read them yet** |
-| Web3Forms settings | web3forms.com | Restrict the form to avestatech.nl, turn the spam filter on |
-| Live form test | https://avestatech.nl/contact | Send one message, confirm it lands in nubihartv@gmail.com |
-| HSTS `preload` | `scripts/build-headers.ts` | One word, once Mohammad agrees |
+| Item                              | Where                                      | Note                                                                                                        |
+| --------------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| **BTW number**                    | `content/site.json` → `BTW_NUMBER`         | Paste it, rebuild, deploy. The `· BTW …` line reappears in the footer and imprint of all 50 pages by itself |
+| LinkedIn / GitHub URLs            | `site.json` → `LINKEDIN_URL`, `GITHUB_URL` | Footer links hidden until filled                                                                            |
+| Prices                            | `content/pricing.json` + NL                | Every plan reads "Contact us" while empty                                                                   |
+| Legal form, address               | `site.json`                                | Address deliberately not published — page says "address available on request"                               |
+| Processors list                   | `content/pages/legal-privacy.json` + NL    | Must name Resend and its DPA                                                                                |
+| CV download                       | `site.json` → `CV_PDF`                     | Button disabled until filled                                                                                |
+| A11y statement date, legal review | `site.json`                                |                                                                                                             |
+| **`[NL_REVIEW]`**                 | every file under `content/nl/`             | All 26 Dutch pages were written in one pass; **no native speaker has read them yet**                        |
+| Live form test                    | https://avestatech.nl/contact              | Send one message, confirm it lands in nubihartv@gmail.com                                                   |
+| HSTS `preload`                    | `scripts/build-headers.ts`                 | One word, once Mohammad agrees                                                                              |
 
 Verdict of the pre-launch pass: **GO WITH CONDITIONS**, weighted 86/100. Full detail in
 `go-live/REPORT.md` and `go-live/STATE.md` (both gitignored, local only).
@@ -152,7 +152,7 @@ npx playwright test tests/e2e/content.spec.ts
 git checkout main && git merge --no-ff <branch> && git push origin main
 # 5. deploy
 npx wrangler login            # only if not authenticated
-npx wrangler pages deploy dist/avesta-web/browser --project-name=avesta-web
+npx wrangler pages deploy dist/avesta-web/browser --project-name=avesta-web   # from the repo root, or functions/ is left out
 npx wrangler logout           # always, when done
 ```
 

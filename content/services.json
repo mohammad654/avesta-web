@@ -8,11 +8,11 @@
     "price": "Price",
     "delivery": "Delivery",
     "faq": "Frequently asked questions",
-    "book": "Book a call",
+    "book": "Book a free 30-minute call",
     "details": "Read more about {name}",
     "related": "Related",
     "relatedProduct": "Explore Avesta Proof",
-    "relatedChecker": "Try the free CRA readiness checker",
+    "relatedChecker": "Try the free CRA readiness check",
     "tableCaption": "Services and prices",
     "colService": "Service",
     "colDescription": "What you get",
@@ -20,7 +20,7 @@
     "colAction": "Book",
     "pricingNote": "All prices exclude 21% BTW. Fixed scope and price agreed in writing before we start.",
     "ctaBandHeading": "Ready to start with {name}?",
-    "ctaBandBody": "A 20-minute call to understand your product, then a written scope with a fixed price and a date.",
+    "ctaBandBody": "In a free 30-minute call we learn about your product. Then you get a written scope with a fixed price and a date.",
     "ctaBandSecondary": "See all services"
   },
   "needs": ["Access", "A contact person", "Written permission to scan"],
@@ -29,8 +29,8 @@
       "slug": "cra-readiness-scan",
       "serviceType": "CRA readiness assessment",
       "name": "CRA Readiness Scan",
-      "card": "One Avesta Proof run on your product, a CRA technical-file draft, an SBOM, and a one-hour review with an engineer. You leave knowing your gaps and the order to close them.",
-      "promise": "One Avesta Proof run on your product, a CRA technical-file draft, an SBOM, and a one-hour review with an engineer.",
+      "card": "Know your Cyber Resilience Act gaps and the order to close them: a signed report, a technical-file draft, an SBOM and a one-hour review. 5 working days.",
+      "promise": "The CRA Readiness Scan shows where your product stands against the Cyber Resilience Act: one Avesta Proof run, a technical-file draft, an SBOM and a one-hour review with an engineer.",
       "whoFor": [
         "Makers of software or connected hardware sold in the EU",
         "Teams with no compliance specialist",
@@ -73,7 +73,7 @@
       "faqIds": ["C1", "C3", "C4", "G3", "P4"],
       "seo": {
         "title": "CRA Readiness Scan for software makers | Avesta Tech",
-        "description": "One scan, a CRA technical-file draft, an SBOM and a one-hour review. Know your Cyber Resilience Act gaps and the order to close them. Fixed price.",
+        "description": "CRA Readiness Scan: a technical-file draft, an SBOM and a one-hour review. Know your Cyber Resilience Act gaps and the order to close them.",
         "path": "/services/cra-readiness-scan",
         "breadcrumb": "CRA Readiness Scan",
         "parent": {
@@ -82,14 +82,51 @@
         },
         "priority": 0.8,
         "schema": ["service"]
-      }
+      },
+      "heading": "CRA Readiness Scan: your gaps, in order",
+      "problem": {
+        "heading": "Unsure about your CRA readiness?",
+        "body": "Reporting duties under the Cyber Resilience Act started on 11 September 2026, and most other duties apply from 11 December 2027. A list of scanner findings does not show where you stand.",
+        "note": "Dates and amounts: verify with counsel."
+      },
+      "proof": {
+        "heading": "Evidence your auditor can check",
+        "body": "The report is signed, and anyone can verify it offline with one command and our public key. Open the [sample report](/product/sample-report) to see the format."
+      },
+      "related": [
+        {
+          "label": "Try the free CRA readiness check",
+          "href": "/cra-readiness",
+          "variant": "link"
+        },
+        {
+          "label": "Quality & Accessibility Audit",
+          "href": "/services/quality-scan",
+          "variant": "link"
+        },
+        {
+          "label": "Test suite in a week",
+          "href": "/services/test-suite-in-a-week",
+          "variant": "link"
+        },
+        {
+          "label": "Founder experience: high-tech testing",
+          "href": "/about#founder",
+          "variant": "link"
+        },
+        {
+          "label": "Contact us",
+          "href": "/contact",
+          "variant": "link"
+        }
+      ]
     },
     {
       "slug": "quality-scan",
       "serviceType": "Software quality and accessibility assessment",
       "name": "Quality & Accessibility Audit",
-      "card": "A fixed-price audit of your code and tests — static checks, coverage, flaky tests, security and CI — and, when you need it, of your accessibility against WCAG 2.1 AA. A branded report and a prioritised fix list in 5 working days.",
-      "promise": "A fixed-price audit of your code and tests: static checks, coverage, flaky tests, security issues and CI setup, with an optional WCAG 2.1 AA accessibility scope.",
+      "card": "Find what makes your releases risky: a fixed-price audit of your code, tests and CI with a prioritised fix list, plus a WCAG 2.1 AA check if you need it. 5 working days.",
+      "promise": "A fixed-price C++ code quality audit, for Python and other languages too: static checks, coverage, flaky tests, security and CI, with an optional WCAG 2.1 AA scope.",
       "whoFor": [
         "Scale-ups with 5 to 50 developers and no QA team",
         "Teams whose releases feel risky",
@@ -116,11 +153,11 @@
         },
         {
           "day": "Step 2",
-          "text": "Scan: static checks, complexity, duplication, coverage, security and your CI setup — and every page with Playwright and axe-core when accessibility is in scope."
+          "text": "Scan: static checks, complexity, duplication, coverage, security and your CI setup. With the accessibility scope, also every page with Playwright and axe-core."
         },
         {
           "day": "Step 3",
-          "text": "Review: we read the findings, check the flaky tests, walk your key flows by keyboard and screen reader, and put the fix list in priority order."
+          "text": "Review: we read the findings, check the flaky tests and put the fix list in priority order. With the accessibility scope, we also check your key flows by keyboard and screen reader."
         },
         {
           "day": "Step 4",
@@ -135,10 +172,10 @@
         "display": "from €1,450",
         "note": "accessibility scope, per site up to 10 key pages · code and tests from €2,950{?PRICE_AUDIT_BOTH| · both scopes [PRICE_AUDIT_BOTH]}"
       },
-      "faqIds": ["G3", "G4", "G5", "G6", "P3", "P4"],
+      "faqIds": ["G4", "G3", "S1", "P3"],
       "seo": {
-        "title": "Code quality audit and WCAG 2.1 AA | Avesta Tech",
-        "description": "A five-day audit of your code, tests and CI, with an optional WCAG 2.1 AA scope: security issues, flaky tests and a prioritised fix list.",
+        "title": "C++ code quality audit and code review | Avesta Tech",
+        "description": "C++ code quality audit in 5 working days: code review, static checks, coverage, security and CI, with a prioritised fix list. Optional WCAG 2.1 AA.",
         "path": "/services/quality-scan",
         "breadcrumb": "Quality & Accessibility Audit",
         "parent": {
@@ -148,14 +185,56 @@
         "priority": 0.8,
         "schema": ["service"]
       },
-      "deliverablesNote": "We report technical findings against WCAG 2.1 AA. We do not give legal advice."
+      "deliverablesNote": "We report technical findings against WCAG 2.1 AA. We do not give legal advice.",
+      "heading": "C++ code quality audit with a fix list",
+      "problem": {
+        "heading": "Releases feel risky, and nobody knows why",
+        "body": "Tests fail at random, findings pile up and someone asks whether the code is good enough. In C++, memory errors and complexity can hide until a release breaks."
+      },
+      "topics": [
+        {
+          "heading": "Code review and audit service in 5 working days",
+          "body": "We read your code and the findings, then rank the fixes by impact. You get a written report and a 45-minute debrief with your team."
+        },
+        {
+          "heading": "C++ testing for high-tech and embedded software",
+          "body": "We look at memory errors, complexity and test coverage in C/C++ and Python codebases, including software that has to be tested before the hardware exists."
+        }
+      ],
+      "proof": {
+        "heading": "Founder experience",
+        "body": "Before Avesta Tech, our founder built a C/C++ code-quality platform with Docker and CI/CD for codebases of over a million lines. We work with your existing tools and pipeline.{?CLIENT_RESULT_1| [CLIENT_RESULT_1]}"
+      },
+      "quote": "Get a quote",
+      "related": [
+        {
+          "label": "Test suite in a week",
+          "href": "/services/test-suite-in-a-week",
+          "variant": "link"
+        },
+        {
+          "label": "Keep-it-green",
+          "href": "/services/keep-it-green",
+          "variant": "link"
+        },
+        {
+          "label": "Founder experience: code-quality platform",
+          "href": "/about#founder",
+          "variant": "link"
+        },
+        {
+          "label": "Contact us",
+          "href": "/contact",
+          "variant": "link"
+        }
+      ]
     },
     {
       "slug": "test-suite-in-a-week",
       "serviceType": "Test automation",
       "name": "Test suite in a week",
-      "card": "A working Playwright or pytest suite for your web app, your API or your AI assistant, running in your GitHub Actions or GitLab pipeline, with a handover session for your team.",
-      "promise": "A working Playwright or pytest suite for your web app, your API or your AI assistant, running in your GitHub Actions or GitLab pipeline, with a handover session for your team.",
+      "card": "Release with less manual testing: a Playwright or pytest suite for your web app, API or AI assistant, running in your pipeline, with a handover for your team.",
+      "promise": "Work with a test automation consultant in the Netherlands who builds you a working Playwright or pytest suite for your web app, API or AI assistant, running in GitHub Actions or GitLab, with a handover.",
       "whoFor": [
         "Start-ups that just raised and have no tests",
         "Teams moving from manual testing",
@@ -177,7 +256,7 @@
       "steps": [
         {
           "day": "Step 1",
-          "text": "Kick-off call and scope: we pick the user flows that matter most — for an assistant, its languages and what it must never say."
+          "text": "Kick-off call and scope: we pick the user flows that matter most. For an assistant, also its languages and what it must never say."
         },
         {
           "day": "Step 2",
@@ -199,10 +278,10 @@
         "display": "from €2,450",
         "note": "AI assistant suite from €2,450 · web or API suite from €4,500"
       },
-      "faqIds": ["G6", "P3", "P4"],
+      "faqIds": ["S2", "S1", "P3"],
       "seo": {
-        "title": "Test suite in a week: Playwright or pytest | Avesta Tech",
-        "description": "Get a working Playwright or pytest suite for your app, API or AI assistant, running in your CI pipeline, with a handover for your team. Fixed price.",
+        "title": "Test automation consultant: suite in a week | Avesta Tech",
+        "description": "Test automation consultant in the Netherlands: a Playwright or pytest suite for your app, API or AI assistant, running in CI, with handover.",
         "path": "/services/test-suite-in-a-week",
         "breadcrumb": "Test suite in a week",
         "parent": {
@@ -211,14 +290,60 @@
         },
         "priority": 0.8,
         "schema": ["service"]
-      }
+      },
+      "heading": "Test automation consultant: your suite in a week",
+      "problem": {
+        "heading": "No tests, or tests nobody trusts?",
+        "body": "Manual testing slows every release and lets the same bugs back in. Without tests in your pipeline, each change is a risk."
+      },
+      "topics": [
+        {
+          "heading": "Test automation services with pytest and Robot Framework",
+          "body": "Our founder tested with pytest, Robot Framework and Selenium. We pick the tool that fits your codebase, and your team keeps it."
+        },
+        {
+          "heading": "CI/CD pipeline setup for your tests",
+          "body": "We set up the pipeline that runs your tests on every pull request, in GitHub Actions or GitLab, with the tools you already use."
+        },
+        {
+          "heading": "AI chatbot and LLM testing, also in Arabic",
+          "body": "We build a test set of realistic questions in your customers' languages, Arabic included, and score the answers for accuracy, safety and data leakage."
+        }
+      ],
+      "proof": {
+        "heading": "Founder experience",
+        "body": "Before Avesta Tech, our founder automated end-to-end tests with Selenium and Robot Framework, using test-driven development. We work with your existing tools, and you own every account and all code we build.{?CLIENT_RESULT_2| [CLIENT_RESULT_2]}"
+      },
+      "quote": "Get a quote",
+      "related": [
+        {
+          "label": "Keep-it-green",
+          "href": "/services/keep-it-green",
+          "variant": "link"
+        },
+        {
+          "label": "Quality & Accessibility Audit",
+          "href": "/services/quality-scan",
+          "variant": "link"
+        },
+        {
+          "label": "Founder experience: end-to-end testing",
+          "href": "/about#founder",
+          "variant": "link"
+        },
+        {
+          "label": "Contact us",
+          "href": "/contact",
+          "variant": "link"
+        }
+      ]
     },
     {
       "slug": "keep-it-green",
       "serviceType": "Software quality maintenance",
       "name": "Keep-it-green",
-      "card": "Monthly care for your test suite: we fix flaky tests, update tests when the app changes, and send a short quality report every month.",
-      "promise": "Monthly care for your test suite: we fix flaky tests, update tests when the app changes, and send a short quality report every month.",
+      "card": "Keep your tests worth trusting: flaky tests fixed, tests updated as your app changes and a short quality report every month.",
+      "promise": "Monthly test suite maintenance: we fix flaky tests, update tests when your app changes and send a short quality report.",
       "whoFor": [
         "Teams with a test suite and nobody who has time to maintain it",
         "Teams whose pipeline is red often enough that people have stopped looking",
@@ -253,10 +378,10 @@
         "display": "from €650",
         "note": "cancel monthly"
       },
-      "faqIds": ["G6", "P3", "P4", "P5"],
+      "faqIds": ["P5", "S1", "S2"],
       "seo": {
-        "title": "Test suite maintenance retainer | Avesta Tech",
-        "description": "We keep your test suite green every month: flaky tests fixed, tests updated as your app changes, and a monthly quality report.",
+        "title": "Test suite maintenance, month by month | Avesta Tech",
+        "description": "Test suite maintenance every month: flaky tests fixed, tests updated as your app changes and a short quality report. Cancel monthly.",
         "path": "/services/keep-it-green",
         "breadcrumb": "Keep-it-green",
         "parent": {
@@ -265,7 +390,39 @@
         },
         "priority": 0.8,
         "schema": ["service"]
-      }
+      },
+      "heading": "Test suite maintenance that keeps CI green",
+      "problem": {
+        "heading": "Nobody owns your test suite maintenance?",
+        "body": "Tests break when your app changes. If nobody fixes them, your team stops trusting the results and ignores a red pipeline."
+      },
+      "proof": {
+        "heading": "Founder experience",
+        "body": "Before Avesta Tech, our founder put quality checks into Jenkins, GitHub Actions and GitLab pipelines. We work with your existing tools, and you approve every change."
+      },
+      "quote": "Get a quote",
+      "related": [
+        {
+          "label": "Test suite in a week",
+          "href": "/services/test-suite-in-a-week",
+          "variant": "link"
+        },
+        {
+          "label": "Quality & Accessibility Audit",
+          "href": "/services/quality-scan",
+          "variant": "link"
+        },
+        {
+          "label": "Founder experience: CI/CD quality checks",
+          "href": "/about#founder",
+          "variant": "link"
+        },
+        {
+          "label": "Contact us",
+          "href": "/contact",
+          "variant": "link"
+        }
+      ]
     }
   ]
 }

@@ -18,26 +18,22 @@ import { expectClean, watch, Watcher } from './watch';
 
 /**
  * Phase `forms` of the go-live run: both forms, in both languages, on the site as it is
- * published. There is no backend — a post goes to Web3Forms, which turns it into an e-mail to
- * info@avestatech.nl — so the post itself is the most fragile thing on the site, and every part
+ * published. A post goes to /api/contact (functions/api/contact.ts, unit-tested in
+ * server/contact), which sends the e-mails — so the post itself is the most fragile thing on the site, and every part
  * of it is driven here: the body, the success, 400, 429, 500, a timeout, no network, the spam
  * traps, the consent gate and the privacy of what a visitor types.
  *
  * **No test ever reaches the real service.** `test.beforeEach` routes *all* traffic and refuses
  * anything that is not a GET of this origin, before a test can add a mock of its own; a test that
- * wants the send path then answers `https://api.web3forms.com/**` itself. A forgotten mock shows
+ * wants the send path then answers `/api/contact` itself. A forgotten mock shows
  * up as a refused request and fails its test, instead of e-mailing the founder.
  *
- * The other half is `forms-no-key.spec.ts`: the same code built with no access key, which must
+ * The other half is `forms-no-key.spec.ts`: the same code built with no endpoint, which must
  * not post at all and must offer the address instead.
  */
-const SERVICE = 'https://api.web3forms.com/submit';
-const SERVICE_GLOB = 'https://api.web3forms.com/**';
-const site = readContent<{
-  settings: Record<string, string>;
-  placeholders: Record<string, string>;
-}>('site.json');
-const ACCESS_KEY = site.placeholders['WEB3FORMS_KEY']!;
+const SERVICE = '/api/contact';
+const SERVICE_GLOB = '**/api/contact';
+const site = readContent<{ settings: Record<string, string> }>('site.json');
 
 interface Posted {
   /** Every body the page posted to the service, parsed. */
@@ -49,12 +45,14 @@ interface Posted {
 async function mockService(
   page: Page,
   answer: (route: Route) => Promise<void> = (route) =>
-    route.fulfill({ status: 200, contentType: 'application/json', body: '{"success":true}' }),
+    route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }),
 ): Promise<Posted> {
   const bodies: Record<string, unknown>[] = [];
   await page.route(SERVICE_GLOB, async (route, request) => {
     expect(request.method(), 'the form posts').toBe('POST');
-    expect(request.url(), 'and only to the documented endpoint').toBe(SERVICE);
+    expect(request.url(), 'and only to the documented endpoint').toBe(
+      new URL(SERVICE, request.url()).href,
+    );
     bodies.push(JSON.parse(request.postData() ?? '{}') as Record<string, unknown>);
     await answer(route);
   });
@@ -69,7 +67,7 @@ async function mockService(
  */
 function expectCleanApartFromTheService(watcher: Watcher, where: string, asked: RegExp): void {
   const rest = watcher.problems.filter(
-    (problem) => !problem.includes('api.web3forms.com') && !asked.test(problem),
+    (problem) => !problem.includes(SERVICE) && !asked.test(problem),
   );
   expect(rest, `console, errors and requests on ${where}`).toEqual([]);
 }
@@ -93,33 +91,25 @@ test.beforeEach(async ({ page }) => {
   await refuseEverything(page, refused);
 });
 
-test('the site posts to the service named in site.json, with the key written in one place', () => {
+test('the site posts to its own endpoint, and holds no key', () => {
   expect(site.settings['formEndpoint']).toBe(SERVICE);
-  expect(site.settings['formKey'], 'read through the placeholder, never inlined').toBe(
-    '[WEB3FORMS_KEY]',
-  );
-  expect(ACCESS_KEY, 'a key is filled in, so the form really sends').toMatch(/^[0-9a-f-]{36}$/);
+  expect(site.settings['formKey']).toBeUndefined();
 });
 
-test('the Content-Security-Policy lets the form reach the service, and nothing wider', async ({
+test('the Content-Security-Policy lets the form reach this origin, and no other', async ({
   page,
 }) => {
   const headers = await (await page.request.get('/_headers')).text();
   const csp = /Content-Security-Policy: (.+)/.exec(headers)?.[1] ?? '';
-  expect(csp, 'connect-src must name the service, or the post is blocked').toContain(
-    `connect-src 'self' ${new URL(SERVICE).origin}`,
-  );
-  expect(csp).toContain(`form-action 'self' ${new URL(SERVICE).origin}`);
-  expect(csp, 'and nothing wider').not.toMatch(/connect-src[^;]*\*/);
+  expect(csp).toContain("connect-src 'self';");
+  expect(csp).toContain("form-action 'self';");
 });
 
 for (const lang of LANGS) {
   const at = (path: string) => pathIn(path, lang);
 
   test.describe(`contact form (${lang})`, () => {
-    test('posts every field, the key, the language and the preset, then says so', async ({
-      page,
-    }) => {
+    test('posts every field, the language and the preset, then says so', async ({ page }) => {
       const copy = copyFor(lang);
       const watcher = watch(page);
       const posted = await mockService(page);
@@ -137,7 +127,6 @@ for (const lang of LANGS) {
 
       expect(posted.bodies, 'exactly one post').toHaveLength(1);
       expect(posted.bodies[0]).toEqual({
-        access_key: ACCESS_KEY,
         form: 'contact',
         lang,
         name: 'Ada Lovelace',
@@ -146,12 +135,9 @@ for (const lang of LANGS) {
         need: 'cra-scan',
         message: MESSAGE,
         consent: true,
-        // The honeypot travels empty: the service drops the message if it ever arrives filled.
+        // The honeypot travels empty: the endpoint drops the message if it ever arrives filled.
         botcheck: '',
-        subject: copy.subject.replace(
-          '{need}',
-          copy.needs.find((need) => need.value === 'cra-scan')!.label,
-        ),
+        elapsedMs: expect.any(Number),
       });
       expect(refused, 'nothing else left the page').toEqual([]);
       expectClean(watcher, at('/contact'));
@@ -209,8 +195,9 @@ for (const lang of LANGS) {
 
     /**
      * Emoji, Arabic and Kurdish have to pass validation untouched — Arabic is prepared for a later
-     * launch and Kurdish is the founder's own language. HTML and a script tag must survive as the
-     * characters they are: accepted as typed, posted verbatim, and never parsed into markup.
+     * launch and Kurdish is the founder's own language. HTML and a script tag in the message must
+     * survive as the characters they are: accepted as typed, posted verbatim, and never parsed
+     * into markup. A name never holds markup, so there the same text is refused beside the field.
      */
     test.describe('difficult input', () => {
       const cases: [string, string][] = [
@@ -224,17 +211,18 @@ for (const lang of LANGS) {
           const watcher = watch(page);
           const posted = await mockService(page);
           await openForm(page, lang);
-          await fill(page, { name: value, message: value });
+          const name = what === 'HTML and script' ? 'Ada Lovelace' : value;
+          await fill(page, { name, message: value });
           // Accepted as typed: no field error, and the characters are still the characters.
           await expect(page.locator('#contact-name-error')).toHaveCount(0);
           await expect(page.locator('#contact-message-error')).toHaveCount(0);
-          await expect(page.locator('#contact-name')).toHaveValue(value);
+          await expect(page.locator('#contact-name')).toHaveValue(name);
           await expect(page.locator('#contact-message')).toHaveValue(value);
           await pastFillTime(page);
           await submit(page);
           await expect(page.locator('#contact-status')).toBeVisible();
           expect(posted.bodies[0], 'posted exactly as typed').toMatchObject({
-            name: value,
+            name,
             message: value,
           });
           // Never markup: no element the text asked for, and no handler anywhere on the page.
@@ -243,6 +231,24 @@ for (const lang of LANGS) {
           expectClean(watcher, at('/contact'));
         });
       }
+    });
+
+    test('refuses script text in the name, beside the field, and sends nothing', async ({
+      page,
+    }) => {
+      const copy = copyFor(lang);
+      const posted = await mockService(page);
+      await openForm(page, lang);
+      await fill(page, { name: '<script>alert(1)</script>' });
+      await pastFillTime(page);
+      await submit(page);
+      await expect(page.locator('#contact-name-error')).toHaveText(copy.errors['nameMarkup']!);
+      await expect(page.locator('#contact-name')).toHaveAttribute(
+        'aria-describedby',
+        'contact-name-error',
+      );
+      await expect(page.locator('#contact-name')).toBeFocused();
+      expect(posted.bodies).toHaveLength(0);
     });
 
     test('the consent box links to the privacy page of this language and gates Send', async ({
@@ -295,7 +301,7 @@ for (const lang of LANGS) {
       const held = new Promise<void>((resolve) => (release = resolve));
       const posted = await mockService(page, async (route) => {
         await held;
-        await route.fulfill({ status: 200, body: '{"success":true}' });
+        await route.fulfill({ status: 200, body: '{"ok":true}' });
       });
       await openForm(page, lang);
       await fill(page);
@@ -429,12 +435,10 @@ for (const lang of LANGS) {
       await expect(page.locator('app-cra-email-form [role=status]')).toHaveText(cra['success']!);
       expect(posted.bodies).toHaveLength(1);
       const body = posted.bodies[0]!;
-      expect(body['access_key']).toBe(ACCESS_KEY);
       expect(body['form']).toBe('cra-result');
       expect(body['lang']).toBe(lang);
       expect(body['email']).toBe('cto@example.com');
       expect(body['consent']).toBe(true);
-      expect(body['subject']).toBe(cra['subject']);
       expect(body['band']).toEqual(expect.any(String));
       expect(body['percent']).toEqual(expect.any(Number));
       expect(
@@ -442,15 +446,14 @@ for (const lang of LANGS) {
         'the eight questions the visitor answered',
       ).toHaveLength(8);
       expect(Object.keys(body).sort(), 'and nothing else about the visitor').toEqual([
-        'access_key',
         'answers',
         'band',
         'consent',
+        'elapsedMs',
         'email',
         'form',
         'lang',
         'percent',
-        'subject',
       ]);
       expect(refused).toEqual([]);
       expectClean(watcher, at('/cra-readiness'));

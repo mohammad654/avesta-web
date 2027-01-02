@@ -18,16 +18,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import {
-  CONTENT,
-  DIST,
-  SiteJson,
-  aliases,
-  htmlFiles,
-  readJson,
-  resolveValues,
-  routes,
-} from './lib/site';
+import { DIST, aliases, htmlFiles, routes } from './lib/site';
 
 const hashes = new Set<string>();
 for (const file of htmlFiles()) {
@@ -43,25 +34,15 @@ for (const file of htmlFiles()) {
   }
 }
 
-const site = readJson<SiteJson>(join(CONTENT, 'site.json'));
-const endpoint = resolveValues(site.settings.formEndpoint);
-const key = resolveValues(site.settings.formKey);
-/**
- * The site can only post once it has both the endpoint and the access key, so until then the
- * policy grants the form service nothing: a permission with no use is a permission to drop.
- * Phase 13 (security) must keep this origin here — without it every post is blocked silently.
- */
-const formOrigin =
-  /^https:\/\//.test(endpoint) && !/\[[A-Z0-9_]+\]/.test(key) ? new URL(endpoint).origin : '';
-
 const csp = [
   "default-src 'self'",
   `script-src 'self' ${[...hashes].sort().join(' ')}`.trim(),
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self'",
-  `connect-src 'self'${formOrigin ? ' ' + formOrigin : ''}`,
-  `form-action 'self'${formOrigin ? ' ' + formOrigin : ''}`,
+  // The forms post to /api/contact on this origin; no third party is named.
+  "connect-src 'self'",
+  "form-action 'self'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "object-src 'none'",
@@ -147,12 +128,11 @@ writeFileSync(join(DIST, '_headers'), headers);
  *   **308s `/about` to `/about/`** — measured on three unrelated Pages sites, so it is the host's
  *   own normalisation, not a framework's. Our canonical form has no trailing slash (phase `seo`),
  *   so without these rules every canonical, hreflang, `og:url` and sitemap entry would name a URL
- *   that redirects. A proxy rule answers the canonical URL itself: the docs say redirects "are
- *   always followed, regardless of whether or not an asset matches the incoming request", so the
- *   rule is reached before the normalisation. The slash form stays reachable and the canonical tag
- *   on the page names the slash-less one, which is what a canonical tag is for. If a preview
- *   deploy shows the 308 winning anyway, the site still works exactly as it does without these
- *   rules — nothing here can make it worse (see go-live/LAUNCH.md).
+ *   that redirects. A proxy rule answers the canonical URL itself. Its target is the folder
+ *   (`/about/`) and never `/about/index.html`: Pages 308s any `index.html` path to its folder, so
+ *   that target brings the redirect straight back (seen on the live site, and in
+ *   `wrangler pages dev`, which behaves the same). The slash form stays reachable and the
+ *   canonical tag on the page names the slash-less one, which is what a canonical tag is for.
  *
  * Two forms are **not** written, because Pages does not honour them:
  * - a domain-level rule (`https://www.…/* …`): the source of a Pages rule is a path, and the docs
@@ -177,7 +157,7 @@ const short = aliases()
 const canonicalPages = routes()
   .map(({ path }) => path)
   .filter((path) => !path.endsWith('/'))
-  .map((path) => `${path} ${path}/index.html 200\n`)
+  .map((path) => `${path} ${path}/ 200\n`)
   .join('');
 writeFileSync(join(DIST, '_redirects'), `${short}${canonicalPages}`);
 console.log(

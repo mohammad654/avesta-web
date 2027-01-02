@@ -3,7 +3,7 @@
   "nlReview": "[NL_REVIEW] Dutch how-it-works page written during the go-live run. Mohammad: confirm the wording.",
   "seo": {
     "title": "Hoe Avesta Proof werkt, stap voor stap | Avesta Tech",
-    "description": "Van commit naar ondertekend bewijs in acht stappen: scannen, verrijken met CISA KEV en EPSS, koppelen aan maatregelen, scoren, ondertekenen en publiceren.",
+    "description": "Hoe Avesta Proof werkt: van commit naar ondertekend bewijs in acht stappen, met scannen, CISA KEV en EPSS, maatregelen, scores en ondertekening.",
     "path": "/nl/how-it-works",
     "breadcrumb": "Hoe het werkt",
     "priority": 0.8
@@ -13,8 +13,8 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "Van commit naar bewijs, elke week.",
-      "sub": "Avesta Proof draait waar je code al staat. Dit gebeurt er tussen \"git push\" en een rapport dat je auditor kan natrekken.",
+      "heading": "Hoe Avesta Proof werkt, van commit naar bewijs",
+      "sub": "Lees hoe Avesta Proof werkt: het draait waar je code al staat en maakt van een git push een rapport dat je auditor kan natrekken.",
       "ctas": []
     },
     {
@@ -22,7 +22,7 @@
       "id": "pipeline",
       "feature": "pipeline",
       "tone": "navy",
-      "heading": "Van commit naar ondertekend bewijs in acht stappen."
+      "heading": "Hoe Avesta Proof werkt in acht stappen"
     },
     {
       "kind": "table",
@@ -45,13 +45,28 @@
     {
       "kind": "steps",
       "id": "engagement",
-      "heading": "Zo werken we samen.",
+      "heading": "Zo werken we: onze werkwijze per softwareproject",
       "steps": [
-        { "title": "", "body": "Een gesprek van 20 minuten om je product te leren kennen." },
-        { "title": "", "body": "Een schriftelijke scope met een vaste prijs en een datum." },
-        { "title": "", "body": "Het werk, met halverwege een korte update." },
-        { "title": "", "body": "Oplevering en samen een doorloop." },
-        { "title": "", "body": "Optioneel: we houden je bewijs elke maand actueel." }
+        {
+          "title": "",
+          "body": "Een gratis gesprek van 30 minuten om je product te leren kennen."
+        },
+        {
+          "title": "",
+          "body": "Een schriftelijke scope met een vaste prijs en een datum{?CONFIRM_QUOTE_DAYS|, binnen twee werkdagen}."
+        },
+        {
+          "title": "",
+          "body": "Het werk, met halverwege een korte update."
+        },
+        {
+          "title": "",
+          "body": "Oplevering en een doorloop. Alle accounts en alle code die we bouwen zijn van jou."
+        },
+        {
+          "title": "",
+          "body": "Optioneel: we houden je bewijs elke maand actueel."
+        }
       ]
     },
     {
@@ -63,13 +78,17 @@
       "snippet": "githubAction",
       "ctas": [
         {
-          "label": "Bekijk een voorbeeldrapport",
-          "href": "/nl/product/sample-report",
+          "label": "Plan een gratis gesprek van 30 minuten",
+          "href": "/nl/contact?topic=demo",
           "variant": "primary"
         },
-        { "label": "Plan een demo", "href": "/nl/contact?topic=demo", "variant": "ghost" },
         {
-          "label": "Bekijk de CRA-readinessscan",
+          "label": "Open het voorbeeldrapport",
+          "href": "/nl/product/sample-report",
+          "variant": "ghost"
+        },
+        {
+          "label": "CRA-readinessscan",
           "href": "/nl/services/cra-readiness-scan",
           "variant": "link"
         }

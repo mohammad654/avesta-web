@@ -1,8 +1,8 @@
 {
   "id": "home",
   "seo": {
-    "title": "Audit-ready evidence for secure software | Avesta Tech",
-    "description": "Turn code scans into signed, audit-ready evidence for ISO 27001, IEC 62443 and the EU Cyber Resilience Act. Software quality and testing from Utrecht.",
+    "title": "Software testing company in the Netherlands | Avesta Tech",
+    "description": "Software testing company in the Netherlands: we test, build and automate software. Test automation, websites and AI. Book a free 30-minute call.",
     "path": "/",
     "priority": 1
   },
@@ -11,23 +11,227 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "eyebrow": "Software quality · Security · CRA readiness",
-      "heading": "Proof, not promises.",
-      "sub": "Avesta Tech turns your code scans and tests into audit-ready evidence for ISO/IEC 27001, IEC 62443-4-1 and the EU Cyber Resilience Act. Signed, checkable, and with a fix for every finding.",
+      "eyebrow": "We test. We build. We automate.",
+      "heading": "Software testing company that tests, builds and automates",
+      "sub": "Software you can trust, built faster with AI and checked by people who care. We are a software testing company in the Netherlands for teams that ship software or connected products.",
       "ctas": [
         {
-          "label": "Run the free CRA check",
-          "href": "/cra-readiness",
+          "label": "Book a free 30-minute call",
+          "href": "/contact",
           "variant": "primary"
         },
         {
-          "label": "See a sample report",
-          "href": "/product/sample-report",
+          "label": "Try the free CRA readiness check",
+          "href": "/cra-readiness",
           "variant": "ghost"
         }
       ],
-      "micro": "8 questions · 3 minutes · no sign-up needed. Your code never leaves your machines.",
+      "micro": "Free check: 8 questions · 3 minutes · no sign-up. Your code never leaves your machines.",
       "visual": "reportCard"
+    },
+    {
+      "kind": "featureGrid",
+      "id": "who-we-help",
+      "tone": "quiet",
+      "heading": "Who we help",
+      "columns": 2,
+      "items": [
+        {
+          "title": "Owners and CEOs",
+          "body": "Testing and code audits at a clear price, done by the engineer you talk to.",
+          "icon": "wrench",
+          "cta": {
+            "label": "See our services",
+            "href": "/services",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "CTOs and engineering leads",
+          "body": "Tests in your CI/CD that work with your existing tools, documented and handed over.",
+          "icon": "branch",
+          "cta": {
+            "label": "Add tests to your pipeline",
+            "href": "/services/test-suite-in-a-week",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "High-tech and embedded makers",
+          "body": "Engineering-grade checks for large C/C++ and Python codebases.",
+          "icon": "code",
+          "cta": {
+            "label": "C++ code quality audit",
+            "href": "/services/quality-scan",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "Product owners facing the CRA",
+          "body": "Find your gaps first, then get audit-ready evidence for the Cyber Resilience Act.",
+          "icon": "shield",
+          "cta": {
+            "label": "Try the free CRA readiness check",
+            "href": "/cra-readiness",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "Founders who built an app with AI",
+          "body": "It works. We check whether it is safe and maintainable before you launch.",
+          "icon": "alert",
+          "cta": {
+            "label": "Get a launch check",
+            "href": "/contact",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "Teams launching an AI chatbot",
+          "body": "Your assistant tested for wrong, unsafe or leaking answers, also in Arabic and Dutch.",
+          "icon": "check",
+          "cta": {
+            "label": "Test your AI assistant",
+            "href": "/services/test-suite-in-a-week",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "Managers curious about AI",
+          "body": "Which AI tools fit your company, and how to use them safely.",
+          "icon": "flag",
+          "cta": {
+            "label": "Book an AI session",
+            "href": "/contact",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "Start-ups and freelancers",
+          "body": "No tests yet? Get a Playwright or pytest suite for your app or API, with a handover.",
+          "icon": "code",
+          "cta": {
+            "label": "Test suite in a week",
+            "href": "/services/test-suite-in-a-week",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "Recruiters and hiring managers",
+          "body": "A freelance test automation engineer in the Netherlands, with skills, languages and KvK on one page.",
+          "icon": "badge",
+          "cta": {
+            "label": "Hire a freelance engineer",
+            "href": "/about#freelance",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "Companies in the Gulf",
+          "body": "Arabic and right-to-left testing, contracts in English and remote work by default.",
+          "icon": "pin",
+          "cta": {
+            "label": "For Gulf companies",
+            "href": "/global",
+            "variant": "link"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "featureGrid",
+      "id": "pillars",
+      "heading": "Test automation, AI website development and AI consulting",
+      "intro": "Five ways our software testing company helps you. Start with one.",
+      "columns": 3,
+      "items": [
+        {
+          "title": "Test",
+          "body": "Test automation, QA consulting and AI chatbot testing, so releases stop being scary.",
+          "icon": "check",
+          "cta": {
+            "label": "Test automation",
+            "href": "/services/test-suite-in-a-week",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "Build",
+          "body": "AI-built websites and web apps, custom software and embedded software, tested like software should be.",
+          "icon": "code",
+          "cta": {
+            "label": "Get a quote",
+            "href": "/contact",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "Automate",
+          "body": "CI/CD pipelines, quality gates and business process automation that take repeat work off your team.",
+          "icon": "branch",
+          "cta": {
+            "label": "Development and automation",
+            "href": "/services#development",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "AI",
+          "body": "AI consulting and training for teams and developers, and a rescue check for AI-built code.",
+          "icon": "flag",
+          "cta": {
+            "label": "Book an AI session",
+            "href": "/contact",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "Prove",
+          "body": "A code quality audit, or Avesta Proof: signed, audit-ready evidence from your own code.",
+          "icon": "shield",
+          "cta": {
+            "label": "Explore Avesta Proof",
+            "href": "/product",
+            "variant": "link"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "featureGrid",
+      "id": "proof",
+      "tone": "navy",
+      "layout": "strip",
+      "heading": "Proof you can check",
+      "columns": 4,
+      "items": [
+        {
+          "title": "Five working languages",
+          "body": "English, Dutch, Arabic, Kurdish and Turkish."
+        },
+        {
+          "title": "A Dutch company",
+          "body": "Registered in Utrecht with the Chamber of Commerce (KvK [KVK_NUMBER])."
+        },
+        {
+          "title": "Founder experience",
+          "body": "Python calibration software for a semiconductor equipment maker, and a C/C++ code-quality platform for over a million lines.",
+          "cta": {
+            "label": "Meet the founder",
+            "href": "/about#founder",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "Open formats",
+          "body": "Signed JSON, SARIF and a CycloneDX SBOM. Your auditor can check the signature offline.",
+          "cta": {
+            "label": "See the sample report",
+            "href": "/product/sample-report",
+            "variant": "link"
+          }
+        }
+      ]
     },
     {
       "kind": "stats",
@@ -56,7 +260,7 @@
     {
       "kind": "featureGrid",
       "id": "problem",
-      "heading": "Regulation is here. Your scanner still only gives you a list.",
+      "heading": "Why a scanner report is not enough",
       "columns": 3,
       "items": [
         {
@@ -71,12 +275,19 @@
         },
         {
           "title": "Reports go stale",
-          "body": "A consultant's answer costs a lot and is out of date a month later. Your product keeps changing.",
+          "body": "A consultant's report costs a lot and is out of date a month later, while your product keeps changing.",
           "icon": "refresh"
         }
       ],
       "footnote": "* Dates and amounts: verify with counsel.",
-      "layout": "strip"
+      "layout": "strip",
+      "ctas": [
+        {
+          "label": "Try the free CRA readiness check",
+          "href": "/cra-readiness",
+          "variant": "ghost"
+        }
+      ]
     },
     {
       "kind": "imagePair",
@@ -94,7 +305,7 @@
           },
           "eyebrow": "Avesta Proof",
           "title": "The evidence engine for software regulation.",
-          "body": "Scan a repository, get a verdict per control in three standards, a signed report, an SBOM and a CRA technical-file draft. Every week, in your own CI.",
+          "body": "Scan your repository. Get a verdict per control in three standards, a signed report, an SBOM and a CRA technical-file draft, every week, in your own CI.",
           "cta": {
             "label": "Explore Avesta Proof",
             "href": "/product",
@@ -104,29 +315,26 @@
         {
           "media": {
             "kind": "timeline",
-            "label": "Working with us",
+            "label": "From first scan to monthly care",
             "steps": [
               {
-                "text": "A 20-minute call to understand your product."
+                "text": "CRA Readiness Scan: find your gaps."
               },
               {
-                "text": "A written scope with a fixed price and a date."
+                "text": "Quality & Accessibility Audit: get a prioritised fix list."
               },
               {
-                "text": "The work, with a short update at the halfway point."
+                "text": "Test suite in a week: tests in your pipeline."
               },
               {
-                "text": "Handover and a walkthrough."
-              },
-              {
-                "text": "Optional: we keep your evidence current every month.",
+                "text": "Optional: Keep-it-green looks after your tests every month.",
                 "optional": true
               }
             ]
           },
           "eyebrow": "Engineering services",
-          "title": "Quality work, done properly and at a fixed price.",
-          "body": "Readiness scans, test automation, accessibility audits and AI assistant testing, delivered by engineers who have built software for high-tech machines.",
+          "title": "Quality work at a fixed price.",
+          "body": "Readiness scans, code quality audits, test automation and AI assistant testing, done by the engineer you talk to.",
           "cta": {
             "label": "See our services",
             "href": "/services",
@@ -137,39 +345,36 @@
     },
     {
       "kind": "steps",
-      "id": "mini-pipeline",
+      "id": "how-it-works",
       "tone": "navy",
-      "heading": "From commit to evidence in four steps.",
+      "heading": "How it works: three clear steps",
+      "intro": "From first call to hand-over, you always know the next step. Monthly upkeep is optional.",
       "steps": [
         {
-          "title": "Scan.",
-          "body": "Eight scanners check code, dependencies, secrets, complexity, tests and repository hygiene."
+          "title": "A free call",
+          "body": "30 minutes about your product, your goals and your tools."
         },
         {
-          "title": "Prioritise.",
-          "body": "Findings that attackers are using right now (CISA KEV) come first, then likelihood (EPSS), then severity."
+          "title": "Plan and fixed quote",
+          "body": "A written scope with a fixed price and a date{?CONFIRM_QUOTE_DAYS|, within two working days}. We work with your existing tools."
         },
         {
-          "title": "Map.",
-          "body": "Each finding is tied to the controls it affects in ISO/IEC 27001, IEC 62443-4-1 and the CRA."
-        },
-        {
-          "title": "Prove.",
-          "body": "The report is signed and linked into a tamper-evident history your auditor can check offline."
+          "title": "Delivery and hand-over",
+          "body": "We do the work and update you halfway. You get a walkthrough, and you own every account and all code we build."
         }
       ],
       "ctas": [
         {
-          "label": "See how it works",
-          "href": "/how-it-works",
-          "variant": "ghost"
+          "label": "Book a free 30-minute call",
+          "href": "/contact?topic=call",
+          "variant": "primary"
         }
       ]
     },
     {
       "kind": "featureGrid",
       "id": "features",
-      "heading": "Everything an auditor asks for. Nothing they have to take on trust.",
+      "heading": "What your auditor gets, ready to check",
       "columns": 3,
       "items": [
         {
@@ -233,25 +438,6 @@
       "note": "Mappings are indicative and reviewed against the current standard text. Avesta produces audit-ready evidence; certification comes from accredited bodies."
     },
     {
-      "kind": "list",
-      "id": "who-for",
-      "heading": "Built for teams that ship regulated software.",
-      "items": [
-        {
-          "title": "Connected-product makers.",
-          "body": "Industrial IoT, building automation, energy, medical devices and automotive suppliers facing the CRA and IEC 62443."
-        },
-        {
-          "title": "B2B software companies.",
-          "body": "Answer enterprise ISO 27001 evidence requests without a two-week scramble."
-        },
-        {
-          "title": "Consultancies and audit partners.",
-          "body": "One repeatable evidence tool for every client."
-        }
-      ]
-    },
-    {
       "kind": "faq",
       "id": "faq",
       "heading": "Frequently asked questions",
@@ -267,22 +453,27 @@
       "kind": "ctaBand",
       "id": "cta",
       "tone": "navy",
-      "heading": "Start with a CRA Readiness Scan.",
-      "body": "One scan, one technical-file draft, one hour with an engineer to walk you through the gaps. Fixed price, delivered in days.",
+      "heading": "Start with a free 30-minute call",
+      "body": "Tell us about your product and we suggest the next step, such as a CRA Readiness Scan: one scan, a technical-file draft and a one-hour review with an engineer.",
       "ctas": [
         {
-          "label": "Book a readiness scan",
-          "href": "/contact?topic=cra-scan",
+          "label": "Book a free 30-minute call",
+          "href": "/contact?topic=call",
           "variant": "primary"
         },
         {
-          "label": "Try the free checker first",
+          "label": "Try the free CRA readiness check",
           "href": "/cra-readiness",
           "variant": "ghost"
+        },
+        {
+          "label": "CRA Readiness Scan",
+          "href": "/services/cra-readiness-scan",
+          "variant": "link"
         }
       ],
       "priceOf": "cra-readiness-scan",
-      "priceTemplate": "Price: {price} excl. BTW."
+      "priceTemplate": "CRA Readiness Scan: {price} excl. BTW, delivered in 5 working days."
     },
     {
       "kind": "closingLine",

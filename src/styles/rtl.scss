@@ -1,0 +1,52 @@
+// Arabic (`/ar/`). The layout itself uses logical properties and needs nothing here; this file
+// holds what does not follow from `dir`: the Arabic font, its type rules, and the few shapes
+// that a logical property cannot mirror (`--dir` flips them, see tokens.scss).
+//
+// The faces are declared for every page but named only in the Arabic font stacks, and a browser
+// downloads a face only when text asks for it: no English or Dutch page ever fetches one.
+
+@each $weight in 400, 500, 700 {
+  @font-face {
+    font-family: 'IBM Plex Sans Arabic';
+    font-style: normal;
+    font-weight: $weight;
+    font-display: swap;
+    src: url('/assets/fonts/ibm-plex-sans-arabic-arabic-#{$weight}-normal.woff2') format('woff2');
+    // In step with ARABIC in scripts/copy-fonts.ts.
+    unicode-range:
+      U+060C, U+061B-061F, U+0621-0655, U+0660-0671, U+067E, U+0686, U+0695, U+0698, U+06A4, U+06A9,
+      U+06AF, U+06B5, U+06C6, U+06CC, U+06CE, U+06D5, U+200C-200F;
+  }
+}
+
+// Latin letters and digits stay in the site's Latin faces; Arabic falls through to Plex Arabic,
+// which comes before the system fallbacks because Arial and Times carry Arabic glyphs too.
+// Labels use the body face, and code the system's monospace: two Latin files fewer to download.
+html[lang='ar'] {
+  --font-display: 'Cinzel', 'IBM Plex Sans Arabic', 'Cinzel Fallback', serif;
+  --font-sans: 'IBM Plex Sans', 'IBM Plex Sans Arabic', 'Plex Fallback', Arial, sans-serif;
+  --font-label: var(--font-sans);
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+html[lang='ar'] :is(body, h1, h2, h3, h4, p, li, dt, dd, th, td, summary, label, .display, .lead) {
+  line-height: 1.8;
+}
+
+// Arabic letters join: spacing them apart breaks the word, and the script has no capitals.
+// A region marked `lang="en"` (the wordmark, the synced report data) keeps its own type.
+html[lang='ar'] :not([lang='en'], [lang='en'] *) {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+// Left-to-right islands inside a right-to-left page.
+[dir='rtl'] :is(pre, code, kbd, samp, [lang='en']) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+[dir='rtl'] :is(input[type='email'], input[type='tel'], input[type='url']) {
+  direction: ltr;
+  text-align: end;
+}

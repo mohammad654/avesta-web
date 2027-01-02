@@ -1,0 +1,116 @@
+{
+  "arReview": "[AR_REVIEW]",
+  "labels": {
+    "banner": "بيانات تجريبية. لم يُستخدم أي كود لعميل.",
+    "summaryHeading": "الملخص",
+    "score": "النتيجة",
+    "grade": "الدرجة",
+    "verdict": "الحكم",
+    "findings": "ملاحظة",
+    "scanned": "تاريخ الفحص",
+    "fingerprint": "البصمة",
+    "project": "المشروع",
+    "verifyHeading": "لا تثق بكلامنا، تحقّق بنفسك.",
+    "verifyCommand": "avesta-proof verify report.json --pubkey avesta-proof.pub",
+    "downloadsHeading": "التنزيلات",
+    "reportHeading": "الملاحظات والضوابط",
+    "tablist": "طرق عرض التقرير",
+    "findingsTab": "الملاحظات",
+    "controlsTab": "الضوابط",
+    "filtersLegend": "تصفية الملاحظات",
+    "severity": "الخطورة",
+    "standard": "المعيار",
+    "standardAll": "الكل",
+    "scanner": "أداة الفحص",
+    "scannerAll": "كل أدوات الفحص",
+    "category": "الفئة",
+    "categoryAll": "كل الفئات",
+    "kev": "المستغَلة فقط (KEV)",
+    "isNew": "الجديدة منذ آخر فحص",
+    "needsBaseline": "يتطلب فحصًا سابقًا",
+    "search": "بحث",
+    "searchHint": "العنوان أو الملف أو معرّف القاعدة",
+    "sort": "الترتيب حسب",
+    "sortPriority": "الأولوية",
+    "sortSeverity": "الخطورة",
+    "sortFile": "الملف",
+    "count": "عرض {shown} من {total} ملاحظة",
+    "empty": "لا توجد ملاحظات تطابق هذه المرشحات.",
+    "clear": "مسح المرشحات",
+    "tableCaption": "ملاحظات التقرير التجريبي مرتبة حسب {sort}",
+    "colSeverity": "الخطورة",
+    "colFinding": "الملاحظة",
+    "colFile": "الملف",
+    "colScanner": "أداة الفحص",
+    "colDetails": "التفاصيل",
+    "expand": "إظهار تفاصيل {title}",
+    "collapse": "إخفاء تفاصيل {title}",
+    "description": "الوصف",
+    "location": "الموقع",
+    "rule": "معرّف القاعدة",
+    "controls": "الضوابط المرتبطة",
+    "remediation": "الإصلاح",
+    "references": "المراجع",
+    "controlsCaption": "{standard}: أحكام الضوابط في التقرير التجريبي",
+    "statusPass": "ناجح",
+    "statusPartial": "جزئي",
+    "statusWarn": "تحذير",
+    "statusFail": "راسب",
+    "statusNotAssessed": "غير مُقيَّم",
+    "sevCritical": "حرجة",
+    "sevHigh": "عالية",
+    "sevMedium": "متوسطة",
+    "sevLow": "منخفضة",
+    "sevInfo": "معلوماتية",
+    "kevBadge": "KEV",
+    "missing": "لم تعمل: {tools}"
+  },
+  "standards": [
+    {
+      "key": "ISO27001",
+      "label": "ISO 27001"
+    },
+    {
+      "key": "IEC62443",
+      "label": "IEC 62443"
+    },
+    {
+      "key": "CRA",
+      "label": "CRA"
+    }
+  ],
+  "downloads": [
+    {
+      "file": "report.html",
+      "label": "report.html"
+    },
+    {
+      "file": "report.json",
+      "label": "report.json"
+    },
+    {
+      "file": "report.sarif",
+      "label": "report.sarif"
+    },
+    {
+      "file": "sbom.cdx.json",
+      "label": "sbom.cdx.json"
+    },
+    {
+      "file": "trust-statement.html",
+      "label": "trust-statement.html"
+    },
+    {
+      "file": "badge.svg",
+      "label": "badge.svg"
+    },
+    {
+      "file": "cra-technical-file.md",
+      "label": "cra-technical-file.md"
+    },
+    {
+      "file": "avesta-proof.pub",
+      "label": "avesta-proof.pub"
+    }
+  ]
+}

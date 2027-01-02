@@ -1,0 +1,51 @@
+{
+  "id": "pricing",
+  "arReview": "[AR_REVIEW]",
+  "seo": {
+    "title": "الأسعار لكل منتج وباقات الخدمات | Avesta Tech",
+    "description": "الأسعار لكل منتج لـ Avesta Proof، وأسعار ثابتة لتقييمات الجاهزية والتدقيق وأتمتة الاختبارات. قارن الباقات واختر ما يناسبك.",
+    "path": "/ar/pricing",
+    "breadcrumb": "الأسعار",
+    "priority": 0.8
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "الأسعار لكل منتج، بلا مفاجآت",
+      "sub": "الأسعار لكل منتج تقرؤها قبل أن تتصل: أسعار ثابتة للخدمات، وAvesta Proof يُسعَّر لكل منتج، فلا ترتفع فاتورتك بزيادة المطورين.",
+      "ctas": []
+    },
+    {
+      "kind": "feature",
+      "id": "pricing",
+      "feature": "pricing"
+    },
+    {
+      "kind": "faq",
+      "id": "faq",
+      "heading": "أسئلة عن تكلفة أتمتة الاختبارات والباقات",
+      "faqIds": ["P1", "P2", "P3", "P4", "P5"]
+    },
+    {
+      "kind": "ctaBand",
+      "id": "cta",
+      "tone": "navy",
+      "heading": "لست متأكدًا من الباقة المناسبة؟",
+      "body": "حدّثنا عن منتجك في مكالمة مجانية لمدة 30 دقيقة، وسنخبرك بصدق إن كانت Community تكفي.",
+      "ctas": [
+        {
+          "label": "احجز مكالمة مجانية لمدة 30 دقيقة",
+          "href": "/ar/contact?topic=call",
+          "variant": "primary"
+        },
+        {
+          "label": "اطلب عرض سعر",
+          "href": "/ar/contact",
+          "variant": "ghost"
+        }
+      ]
+    }
+  ]
+}

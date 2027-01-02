@@ -100,7 +100,7 @@ const seo = obj({
   breadcrumb: opt(str),
   parent: opt(obj({ name: str, path: str })),
   ogTitle: opt(str),
-  schema: opt(arr(enumOf('person', 'softwareApplication', 'service'))),
+  schema: opt(arr(enumOf('person', 'softwareApplication', 'aboutSoftware', 'service'))),
 });
 
 const gridItem = obj({
@@ -295,6 +295,7 @@ const page = obj({
   seo,
   sections: arr(section, 1),
   nlReview: opt(str),
+  arReview: opt(str),
 });
 
 const price = obj({
@@ -306,9 +307,12 @@ const price = obj({
   placeholder: opt(str),
 });
 
+const serviceNote = obj({ heading: str, body: str, note: opt(str) });
+
 const service = obj({
   slug: str,
   name: str,
+  heading: opt(str),
   serviceType: str,
   card: str,
   promise: str,
@@ -325,6 +329,11 @@ const service = obj({
   price,
   seo,
   faqIds: arr(str),
+  problem: opt(serviceNote),
+  topics: opt(arr(serviceNote, 1)),
+  proof: opt(serviceNote),
+  quote: opt(str),
+  related: opt(arr(cta, 1)),
 });
 
 const services = obj({
@@ -332,6 +341,7 @@ const services = obj({
   needs: arr(str, 1),
   services: arr(service, 1),
   nlReview: opt(str),
+  arReview: opt(str),
 });
 
 const plan = obj({
@@ -360,11 +370,13 @@ const pricing = obj({
   thresholdFlag: str,
   labels: record(unknown),
   nlReview: opt(str),
+  arReview: opt(str),
 });
 
 const faq = obj({
   items: arr(obj({ id: str, question: str, answer: str, footnote: opt(str) }), 1),
   nlReview: opt(str),
+  arReview: opt(str),
 });
 
 const craChecker = obj({
@@ -404,7 +416,6 @@ const craChecker = obj({
     legend: str,
     emailLabel: str,
     consent: str,
-    subject: str,
     submit: str,
     sending: str,
     success: str,
@@ -414,6 +425,7 @@ const craChecker = obj({
     consentError: str,
   }),
   nlReview: opt(str),
+  arReview: opt(str),
 });
 
 const navItem = obj({
@@ -514,7 +526,6 @@ const site = obj({
     securityEmail: str,
     bookingUrl: str,
     formEndpoint: str,
-    formKey: str,
     social: obj({ linkedin: str, github: str, founderLinkedin: str }),
     domain: str,
     foundingDate: str,
@@ -529,16 +540,22 @@ const site = obj({
 const chrome = obj({
   ...Object.fromEntries(Object.entries(CHROME_FIELDS).map(([key, value]) => [key, opt(value)])),
   nlReview: opt(str),
+  arReview: opt(str),
 });
+
+/** One URL per published language (`LANGUAGES` in the app). */
+const URLS = { en: str, nl: str, ar: str };
 
 const routeMap = obj({
   note: str,
-  pages: arr(record(str), 1),
+  pages: arr(obj(URLS), 1),
   aliases: arr(obj({ from: str, to: str }), 1),
-  patterns: arr(obj({ en: str, nl: str, slugs: record(str) }), 1),
+  patterns: arr(obj({ ...URLS, slugs: record(record(str)) }), 1),
 });
 
 const keywords = obj({ note: str, pages: record(record(str)) });
+
+const slots = obj({ note: str, pages: record(obj({ enabled: bool })) });
 
 /** Written by `npm run sync:proof` from the Avesta Proof repo, never by hand. */
 const standards = openObj({
@@ -632,6 +649,7 @@ export const FILE_SCHEMAS: Readonly<Record<string, Schema>> = {
   craChecker,
   routeMap,
   keywords,
+  slots,
   standards,
   report,
   reportSummary,
@@ -820,7 +838,7 @@ export function compareKeyTrees(actual: unknown, expected: unknown, path = ''): 
     else problems.push(...compareKeyTrees(actual[key], expected[key], child));
   }
   for (const key of Object.keys(actual)) {
-    if (key in expected || key === 'nlReview') continue;
+    if (key in expected || key === 'nlReview' || key === 'arReview') continue;
     problems.push(`${path}${path ? '.' : ''}${key}: the English file has no such field`);
   }
   return problems;

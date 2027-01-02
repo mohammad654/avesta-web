@@ -1,0 +1,80 @@
+{
+  "id": "trust",
+  "arReview": "[AR_REVIEW]",
+  "seo": {
+    "title": "الثقة والأمان: كيف نعمل | Avesta Tech",
+    "description": "الثقة والأمان في Avesta Tech: كيف نتعامل مع كودك ومفاتيح التوقيع وبياناتك. فحص محلي وسياسة إفصاح منشورة.",
+    "path": "/ar/trust",
+    "breadcrumb": "الثقة",
+    "priority": 0.7
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "الثقة والأمان: على أداتنا أن تستحقهما أولًا",
+      "sub": "الثقة والأمان يبدآن بنا. إليك كيف نتعامل مع كودك ومفاتيحنا وبياناتك.",
+      "ctas": []
+    },
+    {
+      "kind": "featureRows",
+      "id": "sections",
+      "rows": [
+        {
+          "heading": "يبقى كودك لديك.",
+          "body": "يعمل Avesta Proof داخل خط التكامل لديك أو على أجهزتك، حتى المعزولة عن الشبكة. لا نحتاج إلى نسخة من الكود المصدري. لا تغادر بيئتك إلا النتائج الموقّعة، وفقط إذا أرسلتها.",
+          "icon": "server"
+        },
+        {
+          "heading": "أدلة يستطيع أي شخص التحقق منها.",
+          "body": "لكل تقرير بصمة SHA-256 وتوقيع Ed25519. وترتبط الفحوص في سلسلة تجزئة. يتم التحقق دون اتصال بالمفتاح العام، فلا يضطر مدققك إلى الوثوق بنا.",
+          "icon": "check"
+        },
+        {
+          "heading": "المفاتيح.",
+          "body": "تُكتب مفاتيح التوقيع الخاصة بصلاحيات للمالك فقط (0600). وفي بيئة الإنتاج نوصي بحفظها في KMS أو HSM، والدعم المدمج لذلك ضمن خارطة الطريق.",
+          "icon": "key"
+        },
+        {
+          "heading": "نفحص أنفسنا.",
+          "body": "يعمل Avesta Proof على كوده الخاص ضمن CI. وننشر قائمة SBOM الخاصة بنا وملف SECURITY.md. {?LINK_OWN_TRUST_STATEMENT|بيان الثقة الخاص بنا: [LINK_OWN_TRUST_STATEMENT].}",
+          "icon": "refresh"
+        },
+        {
+          "heading": "خارطة طريقنا نحو أدلة أقوى.",
+          "body": "إصدارات موقّعة · اختبار اختراق مستقل لـ Avesta Proof · دعم مفاتيح KMS/HSM.{?TRUST_ROADMAP_STATUS| حالة كل منها: [TRUST_ROADMAP_STATUS].} ونعرضها بوصفها خططًا حتى تكتمل.",
+          "icon": "flag"
+        },
+        {
+          "heading": "بياناتك.",
+          "body": "لا نعالج إلا ما يلزم لتقديم الخدمة. بيانات العملاء والملاحظات {?RETENTION_PERIOD|تُحفظ [RETENTION_PERIOD] و}تُحذف عند الطلب. ونوقّع اتفاقية معالجة بيانات عند الطلب. التفاصيل الكاملة في [سياسة الخصوصية](/ar/legal/privacy).",
+          "icon": "file"
+        },
+        {
+          "heading": "أبلغ عن ثغرة.",
+          "body": "وجدت مشكلة أمنية في Avesta Proof أو في هذا الموقع؟ راسل [SECURITY_EMAIL]. نرد{?RESPONSE_DAYS| خلال [RESPONSE_DAYS] أيام عمل} ونذكر أسماء الباحثين الراغبين. راجع [سياسة الإفصاح](/ar/legal/disclosure) و[\u2066/.well-known/security.txt\u2069](/.well-known/security.txt).",
+          "icon": "alert"
+        },
+        {
+          "heading": "ما لن ندّعيه.",
+          "body": "تقدّم Avesta أدلة جاهزة للتدقيق. لا نمنح شهادات للمنتجات ولا نقدم استشارات قانونية. تصدر الشهادات عن هيئات الاعتماد المخوّلة، والمسائل القانونية تعود إلى مستشارك القانوني.",
+          "icon": "shield"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "نزّل بيان الثقة",
+          "href": "[LINK_OWN_TRUST_STATEMENT]",
+          "requires": "LINK_OWN_TRUST_STATEMENT",
+          "variant": "primary"
+        },
+        {
+          "label": "اقرأ سياسة الإفصاح",
+          "href": "/ar/legal/disclosure",
+          "variant": "ghost"
+        }
+      ]
+    }
+  ]
+}

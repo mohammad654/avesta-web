@@ -1,0 +1,80 @@
+{
+  "arReview": "[AR_REVIEW]",
+  "standards": [
+    {
+      "key": "ISO27001",
+      "label": "ISO/IEC 27001:2022 الملحق A"
+    },
+    {
+      "key": "IEC62443",
+      "label": "IEC 62443-4-1"
+    },
+    {
+      "key": "CRA",
+      "label": "EU CRA (اللائحة (EU) 2024/2847)"
+    }
+  ],
+  "scanners": [
+    {
+      "key": "semgrep",
+      "label": "Semgrep"
+    },
+    {
+      "key": "bandit",
+      "label": "Bandit"
+    },
+    {
+      "key": "cppcheck",
+      "label": "cppcheck"
+    },
+    {
+      "key": "lizard",
+      "label": "Lizard"
+    },
+    {
+      "key": "trivy",
+      "label": "Trivy"
+    },
+    {
+      "key": "gitleaks",
+      "label": "Gitleaks"
+    },
+    {
+      "key": "coverage",
+      "label": "التغطية"
+    },
+    {
+      "key": "hygiene",
+      "label": "النظافة البرمجية"
+    }
+  ],
+  "labels": {
+    "tablist": "المعايير",
+    "search": "البحث في الضوابط",
+    "searchHint": "ابحث بمعرّف الضابط أو اسمه",
+    "type": "نوع الدليل",
+    "typeAll": "الكل",
+    "typeAutomated": "آلي",
+    "typeManual": "يدوي",
+    "scanner": "أداة الفحص",
+    "scannerAll": "كل أدوات الفحص",
+    "count": "عرض {shown} من {total} ضابطًا",
+    "evidenceAutomated": "آلي",
+    "evidenceManual": "إقرار يدوي",
+    "evidenceDerived": "مشتق",
+    "checks": "ما يفحصه Avesta Proof",
+    "provide": "ما تقدّمه أنت",
+    "provideManual": "إقرار، مثل تقرير اختبار اختراق، مع فترة صلاحية",
+    "provideAutomated": "لا شيء إضافي: أدوات الفحص أعلاه تنتج الدليل.",
+    "derivedFrom": "مشتق من معلومات منتجك",
+    "highlight": "تدعم {scanner} عددًا من الضوابط في المعايير الثلاثة: {count}.",
+    "highlightTab": "المُبرَزة: {count}",
+    "clearHighlight": "إزالة الإبراز",
+    "highlightButton": "أبرز كل ضابط تدعمه {scanner}",
+    "empty": "لا توجد ضوابط تطابق هذه المرشحات.",
+    "clear": "مسح المرشحات",
+    "note": "ربط استرشادي يبيّن أي دليل يدعم أي ضابط. ليس استشارة قانونية ولا يغني عن تدقيق من جهة مخوّلة.",
+    "open": "فتح {id}",
+    "otherEvidence": "يستخدم أيضًا"
+  }
+}

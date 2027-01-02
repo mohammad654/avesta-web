@@ -2,8 +2,8 @@
   "id": "pricing",
   "nlReview": "[NL_REVIEW] Dutch pricing page written during the go-live run. Mohammad: confirm the wording.",
   "seo": {
-    "title": "Tarieven per product, niet per uur | Avesta Tech",
-    "description": "Avesta Proof-pakketten van gratis Community tot Enterprise, geprijsd per product. Vaste prijzen voor readinessscans, audits en testautomatisering.",
+    "title": "Kosten testautomatisering en pakketten | Avesta Tech",
+    "description": "Kosten testautomatisering: vaste prijzen voor scans, audits en testsuites, en Avesta Proof per product. Bekijk wat bij je past.",
     "path": "/nl/pricing",
     "breadcrumb": "Tarieven",
     "priority": 0.8
@@ -13,15 +13,19 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "De prijs volgt je product, niet je team.",
-      "sub": "Je betaalt voor wat gereguleerd wordt: het product. Zet er ontwikkelaars bij zonder dat de rekening meegroeit.",
+      "heading": "Kosten testautomatisering, zonder verrassingen",
+      "sub": "Wat de kosten van testautomatisering zijn, lees je voordat je belt: vaste prijzen voor diensten, en Avesta Proof geprijsd per product. Meer ontwikkelaars maken je rekening niet hoger.",
       "ctas": []
     },
-    { "kind": "feature", "id": "pricing", "feature": "pricing" },
+    {
+      "kind": "feature",
+      "id": "pricing",
+      "feature": "pricing"
+    },
     {
       "kind": "faq",
       "id": "faq",
-      "heading": "Veelgestelde vragen",
+      "heading": "Vragen over kosten en pakketten",
       "faqIds": ["P1", "P2", "P3", "P4", "P5"]
     },
     {
@@ -29,9 +33,18 @@
       "id": "cta",
       "tone": "navy",
       "heading": "Weet je niet welk pakket past?",
-      "body": "Vertel ons in 20 minuten over je product. We zeggen je eerlijk of Community genoeg is.",
+      "body": "Vertel ons in een gratis gesprek van 30 minuten over je product. We zeggen je eerlijk of Community genoeg is.",
       "ctas": [
-        { "label": "Plan een gesprek", "href": "/nl/contact?topic=call", "variant": "primary" }
+        {
+          "label": "Plan een gratis gesprek van 30 minuten",
+          "href": "/nl/contact?topic=call",
+          "variant": "primary"
+        },
+        {
+          "label": "Vraag een offerte aan",
+          "href": "/nl/contact",
+          "variant": "ghost"
+        }
       ]
     }
   ]

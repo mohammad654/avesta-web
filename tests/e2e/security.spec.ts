@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
-import { DIST, htmlFiles, publishedFiles, publishedRoutes } from './routes';
+import { DIST, LANGS, htmlFiles, langOf, publishedFiles, publishedRoutes } from './routes';
 import { expectClean, watch } from './watch';
 
 /**
@@ -19,8 +19,6 @@ import { expectClean, watch } from './watch';
  * - the site sets no cookie at all, on any page, which is what lets it ship with no cookie banner;
  * - the build ships no source map, no `http://` resource and no unprotected new-tab link.
  */
-
-const ORIGIN = 'https://api.web3forms.com';
 
 /** The `_headers` file the host reads, parsed into the `/*` block's header map. */
 function globalHeaders(): Map<string, string> {
@@ -110,7 +108,7 @@ test.describe('response headers', () => {
     expect(policy).not.toContain('interest-cohort');
   });
 
-  test('security.txt answers RFC 9116: contact, an expiry inside a year, both languages', async ({
+  test('security.txt answers RFC 9116: contact, an expiry inside a year, all three languages', async ({
     request,
   }) => {
     const response = await request.get('/.well-known/security.txt');
@@ -118,7 +116,7 @@ test.describe('response headers', () => {
     expect(response.headers()['content-type']).toContain('text/plain');
     const body = await response.text();
     expect(body).toMatch(/^Contact: mailto:\S+@\S+\.\S+$/m);
-    expect(body).toMatch(/^Preferred-Languages: en, nl$/m);
+    expect(body).toMatch(/^Preferred-Languages: en, nl, ar$/m);
     const expires = new Date(/^Expires: (.+)$/m.exec(body)?.[1] ?? '');
     const year = 365 * 24 * 3600 * 1000;
     expect(expires.getTime()).toBeGreaterThan(Date.now());
@@ -172,19 +170,14 @@ test.describe('content security policy', () => {
     expect(csp).toContain('upgrade-insecure-requests');
   });
 
-  test('the only third party the policy allows is the form service', () => {
+  test('the policy allows no third party at all', () => {
     const parts = directives(globalHeaders().get('content-security-policy') ?? '');
-    // There is no analytics on this site (go-live phase `security`): no analytics host is named
-    // anywhere in the policy, and the privacy and cookie pages say so.
+    // No analytics, and the forms post to this origin: no remote host is named anywhere.
     for (const [name, value] of parts) {
-      for (const source of value.split(/\s+/).filter((s) => /^https?:/.test(s))) {
-        expect(source, `${name} names only the form service`).toBe(ORIGIN);
-      }
+      expect(value, `${name} names no remote host`).not.toMatch(/https?:/);
     }
-    expect(parts.get('connect-src'), 'strip this and every post is blocked silently').toContain(
-      ORIGIN,
-    );
-    expect(parts.get('form-action')).toContain(ORIGIN);
+    expect(parts.get('connect-src')).toBe("'self'");
+    expect(parts.get('form-action')).toBe("'self'");
     expect(parts.get('img-src')).toBe("'self' data:");
     expect(parts.get('font-src')).toBe("'self'");
   });
@@ -214,23 +207,27 @@ test.describe('content security policy', () => {
 });
 
 test.describe('the browser agrees', () => {
-  /** Every published route, both languages, in one pass: cookies and CSP are per-document facts. */
-  test('no page sets a cookie and no page reports a CSP violation', async ({ page, context }) => {
-    test.slow();
-    const violations: string[] = [];
-    page.on('console', (message) => {
-      if (/Content Security Policy|Refused to (load|execute|connect|apply)/i.test(message.text()))
-        violations.push(`${page.url()}: ${message.text()}`);
+  /** Every published route, one pass per language: cookies and CSP are per-document facts. */
+  for (const lang of LANGS) {
+    test(`no ${lang} page sets a cookie or reports a CSP violation`, async ({ page, context }) => {
+      test.slow();
+      const violations: string[] = [];
+      page.on('console', (message) => {
+        if (/Content Security Policy|Refused to (load|execute|connect|apply)/i.test(message.text()))
+          violations.push(`${page.url()}: ${message.text()}`);
+      });
+      const withCookies: string[] = [];
+      // The 404 page is not in the sitemap, so an unknown URL per language is added by hand.
+      const missing = `${lang === 'en' ? '' : `/${lang}`}/no-such-page`;
+      for (const route of [...publishedRoutes().filter((r) => langOf(r) === lang), missing]) {
+        await page.goto(route, { waitUntil: 'load' });
+        const cookies = await context.cookies();
+        if (cookies.length) withCookies.push(`${route}: ${cookies.map((c) => c.name).join(', ')}`);
+      }
+      expect(withCookies, 'this site needs no cookie banner because it sets no cookie').toEqual([]);
+      expect(violations, 'CSP violations in the console').toEqual([]);
     });
-    const withCookies: string[] = [];
-    for (const route of publishedRoutes()) {
-      await page.goto(route, { waitUntil: 'load' });
-      const cookies = await context.cookies();
-      if (cookies.length) withCookies.push(`${route}: ${cookies.map((c) => c.name).join(', ')}`);
-    }
-    expect(withCookies, 'this site needs no cookie banner because it sets no cookie').toEqual([]);
-    expect(violations, 'CSP violations in the console').toEqual([]);
-  });
+  }
 
   // A page of its own per route: navigating away mid-hydration cancels the chunk the previous
   // document was still fetching, which is the test moving on, not a fault of the page.

@@ -1,0 +1,223 @@
+{
+  "id": "about",
+  "arReview": "[AR_REVIEW]",
+  "seo": {
+    "title": "من نحن: شركة برمجيات من أوترخت | Avesta Tech",
+    "description": "أسّس Avesta Tech المهندس محمد علي شيخي: خبرة في اختبار وتطوير الأنظمة عالية التقنية، وخمس لغات، وذكاء اصطناعي بتقدير سليم.",
+    "path": "/ar/about",
+    "breadcrumb": "من نحن",
+    "priority": 0.7,
+    "schema": ["person"]
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "Avesta Tech: انضباط هندسي واهتمام إنساني",
+      "sub": "Avesta Tech شركة برمجيات في أوترخت: نختبر البرمجيات ونبنيها ونؤتمتها ونساعد الفرق على استخدام الذكاء الاصطناعي بشكل سليم. بدأنا عام 2026 على فكرة بسيطة: ينبغي أن يكون إثبات الهندسة الجيدة سهلًا.",
+      "ctas": []
+    },
+    {
+      "kind": "richText",
+      "id": "story",
+      "heading": "لماذا شركة برمجيات في أوترخت.",
+      "paragraphs": [
+        "معظم الفرق التي نلتقيها تفعل من الصواب أكثر بكثير مما تستطيع إظهاره. تختبر وتراجع وتصلح. لكن حين يطلب عميل أو مدقق الإثبات، تكون الأدلة مبعثرة بين الأدوات وصفحات الويكي والذاكرة. والقواعد الجديدة، مثل قانون المرونة السيبرانية الأوروبي، تجعل هذه الفجوة مكلفة. Avesta تسدّها: نحوّل العمل الذي تقوم به أصلًا إلى أدلة موقّعة ومحدّثة وسهلة التحقق."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "name",
+      "requires": "NAME_STORY",
+      "heading": "من أين جاء الاسم.",
+      "paragraphs": ["[NAME_STORY]"]
+    },
+    {
+      "kind": "featureGrid",
+      "id": "mark",
+      "layout": "strip",
+      "columns": 2,
+      "heading": "الشعار والنقش.",
+      "intro": "يستلهم شعار Avesta Tech نقش الفرنجي الكردي ({lang:ckb|فەرنجی})، وهو تصميم تراثي صنعه الحرفيون الأكراد يدويًا عبر الأجيال. اخترناه لأنه يعبّر عن طريقة عملنا.",
+      "items": [
+        {
+          "title": "طبقات منسوجة",
+          "body": "نقش الفرنجي متين لأن كل طبقة تمسك بالتي تليها. والبرمجيات الجيدة كذلك. نختبر ونبني ونؤتمت على طبقات - الكود، والتكامل، والأمان، والإصدار - فتدعم كل خطوة ما بعدها."
+        },
+        {
+          "title": "شمس ذهبية",
+          "body": "في المركز شمس ذهبية: نور ووضوح وثقة. وهي ترمز إلى ما نقدمه لعملائنا: رؤية واضحة لبرمجياتهم وأدلة جاهزة للتدقيق يمكنهم عرضها على أي شخص."
+        }
+      ],
+      "footnote": "تراث وهندسة منسوجان معًا. هذه هي Avesta Tech."
+    },
+    {
+      "kind": "steps",
+      "id": "scan-verify-sign",
+      "tone": "navy",
+      "heading": "افحص، تحقّق، وقّع.",
+      "steps": [
+        {
+          "title": "الفحص.",
+          "body": "تعمل أدوات الفحص داخل مستودعك وتكتب نتائج منظمة. لا يُرفع شيء."
+        },
+        {
+          "title": "التحقق.",
+          "body": "تُوسَم الملاحظات بضوابط ISO/IEC 27001 وIEC 62443-4-1 وCRA التي تمسّها، ويحصل كل ضابط على حكم."
+        },
+        {
+          "title": "التوقيع.",
+          "body": "يُعطى التقرير بصمة ويُوقَّع بـ Ed25519 ويُربط بالفحص السابق في السجل."
+        }
+      ],
+      "ctas": [
+        {
+          "label": "اطّلع على طريقة العمل",
+          "href": "/ar/how-it-works",
+          "variant": "ghost"
+        }
+      ]
+    },
+    {
+      "kind": "featureGrid",
+      "id": "values",
+      "heading": "قيمنا",
+      "columns": 2,
+      "items": [
+        {
+          "title": "الدليل قبل الوعود",
+          "body": "ما لا نستطيع إثباته لا ندّعيه.",
+          "icon": "check"
+        },
+        {
+          "title": "الصدق أولًا",
+          "body": "الجزئي جزئي، والمنتهي منتهٍ. نفضّل أن نخسر صفقة على أن نضلل مدققًا.",
+          "icon": "shield"
+        },
+        {
+          "title": "كودك تحت سيطرتك",
+          "body": "أدوات تعمل محليًا، وإذن كتابي قبل أن نفحص أي شيء.",
+          "icon": "lock"
+        },
+        {
+          "title": "الهندسة أولًا",
+          "body": "نحن نصلح. كل ملاحظة تأتي مع طريقة حلها.",
+          "icon": "wrench"
+        }
+      ]
+    },
+    {
+      "kind": "founder",
+      "id": "founder",
+      "heading": "تعرّف على المؤسس.",
+      "name": "محمد علي شيخي",
+      "role": "المؤسس والرئيس التنفيذي",
+      "paragraphs": [
+        {
+          "confirm": "CONFIRM_EMPLOYER_NAMES",
+          "yes": "محمد مهندس برمجيات وأتمتة اختبار. قبل تأسيس Avesta Tech عمل استشاريًا لدى [EMPLOYER_PRIMARY] من 2023 إلى 2026، وشمل ذلك عملًا لدى العميل [EMPLOYER_CLIENT] على برمجيات معايرة بلغة Python. وهناك بنى منصة لجودة كود C/C++‎ باستخدام Docker وCI/CD قلّصت زمن التحليل بنسبة [ANALYSIS_SPEEDUP] على قواعد كود تتجاوز مليون سطر.",
+          "no": "محمد مهندس برمجيات وأتمتة اختبار. قبل تأسيس Avesta Tech أمضى ثلاث سنوات استشاريًا في مشاريع عالية التقنية، منها برمجيات معايرة بلغة Python لدى صانع معدات أشباه الموصلات. وهناك بنى منصة لجودة كود C/C++‎ باستخدام Docker وCI/CD لقواعد كود تتجاوز مليون سطر."
+        },
+        "تخرّج مهندسًا زراعيًا. وكان بناء برمجيات التحكم لمشروع زراعة مائية هو ما وجّهه نحو الأتمتة، وهو يختبر ويؤتمت منذ ذلك الحين: pytest وRobot Framework وSelenium وGoogle Test وDocker وخطوط CI الحديثة. وهو حاصل على شهادة Professional Scrum Master (PSM I) ويعمل بالعربية والكردية والهولندية والإنجليزية والتركية."
+      ],
+      "quote": "أسست Avesta لأنني ظللت أرى فرقًا جيدة لا تستطيع إثبات مدى جودتها.",
+      "quoteFlag": "{?CONFIRM_QUOTE|[CONFIRM_QUOTE]}",
+      "photo": "[FOUNDER_PHOTO]",
+      "photoAlt": "محمد علي شيخي، مؤسس Avesta Tech",
+      "ctas": [
+        {
+          "label": "تحدّث مع محمد",
+          "href": "/ar/contact",
+          "variant": "primary"
+        }
+      ]
+    },
+    {
+      "kind": "featureGrid",
+      "id": "freelance",
+      "tone": "navy",
+      "heading": "وظّف مهندس ضمان جودة مستقلًا في هولندا.",
+      "intro": "يقبل محمد أيضًا العمل المستقل: أتمتة الاختبارات وهندسة Python، لسبرنت واحد أو لأشهر. حضوريًا في هولندا أو عن بُعد.",
+      "columns": 2,
+      "items": [
+        {
+          "title": "أتمتة الاختبارات",
+          "body": "pytest وRobot Framework وSelenium وPlaywright{?CONFIRM_PLAYWRIGHT| [CONFIRM_PLAYWRIGHT]} وJUnit وGoogle Test وPostman. من الصفر إلى حزمة اختبارات يثق بها فريقك.",
+          "icon": "check"
+        },
+        {
+          "title": "مطور Python مستقل",
+          "body": "أدوات، ومعالجة بيانات، ومنصات اختبار للبرمجيات عالية التقنية والقريبة من العتاد.",
+          "icon": "code"
+        },
+        {
+          "title": "مطور Angular مستقل",
+          "body": "تطبيقات ويب بـ Angular وTypeScript، وخلفها Java وSpring Boot.",
+          "icon": "code"
+        },
+        {
+          "title": "CI/CD والجودة",
+          "body": "خطوط تكامل باستخدام Docker وJenkins وGitHub Actions وGitLab CI مع بوابات جودة تكتشف المشكلات مبكرًا.",
+          "icon": "branch"
+        }
+      ],
+      "footnote": "{?AVAILABLE_FROM|متاح ابتداءً من [AVAILABLE_FROM] · }{?DAYS_PER_WEEK|[DAYS_PER_WEEK] أيام في الأسبوع · }{?HOURLY_RATE|الأجر [HOURLY_RATE] دون BTW · }{?CV_PDF|السيرة الذاتية: [CV_PDF]}",
+      "ctas": [
+        {
+          "label": "تحقّق من التوفر",
+          "href": "/ar/contact?topic=freelance",
+          "variant": "primary"
+        },
+        {
+          "label": "نزّل السيرة الذاتية",
+          "href": "[CV_PDF]",
+          "requires": "CV_PDF",
+          "variant": "ghost"
+        }
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "how-i-work",
+      "heading": "طريقة عمله.",
+      "paragraphs": [
+        "مخرجات واضحة يُتفق عليها مسبقًا. تحديثات كتابية قصيرة. يستخدم معداته وأدواته الخاصة، ويعمل مع أكثر من عميل، كما تفعل أي منشأة مستقلة. تتوفر عند الطلب اتفاقية نموذجية (modelovereenkomst){?CONFIRM_MODEL_AGREEMENT| [CONFIRM_MODEL_AGREEMENT]}."
+      ]
+    },
+    {
+      "kind": "facts",
+      "id": "facts",
+      "tone": "navy",
+      "heading": "بيانات الشركة",
+      "hideHeading": true,
+      "items": [
+        {
+          "label": "سنة التأسيس",
+          "value": "أكتوبر 2026"
+        },
+        {
+          "label": "المقر",
+          "value": "أوترخت، هولندا"
+        },
+        {
+          "label": "KvK",
+          "value": "[KVK_NUMBER]"
+        },
+        {
+          "label": "اللغات",
+          "value": "EN, NL, AR, KU, TR"
+        },
+        {
+          "label": "الشهادة المهنية",
+          "value": "PSM I"
+        },
+        {
+          "label": "ISTQB Foundation",
+          "value": "[ISTQB_STATUS]",
+          "requires": "ISTQB_STATUS"
+        }
+      ]
+    }
+  ]
+}

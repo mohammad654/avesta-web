@@ -9,6 +9,7 @@ import { SectionComponent } from '../../shared/sections/section.component';
 import { CtaComponent } from '../../shared/ui/cta.component';
 import { InlineTextComponent } from '../../shared/ui/inline-text.component';
 import { PriceTagComponent } from '../../shared/ui/price-tag.component';
+import { ServiceNoteComponent } from './service-note.component';
 
 /** One template for every /services/:slug page (brief 3.3). Empty blocks are not rendered. */
 @Component({
@@ -21,6 +22,7 @@ import { PriceTagComponent } from '../../shared/ui/price-tag.component';
     CtaComponent,
     InlineTextComponent,
     PriceTagComponent,
+    ServiceNoteComponent,
   ],
   templateUrl: './service-detail.component.html',
   styleUrl: './service-detail.component.scss',
@@ -38,14 +40,20 @@ export class ServiceDetailComponent {
     variant: 'primary',
   }));
 
-  protected readonly related = computed<Cta[]>(() => [
-    { label: this.labels().relatedProduct, href: this.localUrl('/product'), variant: 'link' },
-    {
-      label: this.labels().relatedChecker,
-      href: this.localUrl('/cra-readiness'),
-      variant: 'link',
-    },
-  ]);
+  /** The price box asks for a quote where the content says so; else it books like the rest. */
+  protected readonly quote = computed<Cta>(() => ({
+    ...this.book(),
+    label: this.service().quote ?? this.labels().book,
+  }));
+
+  /** The service's own related links, or the product and the free check. */
+  protected readonly related = computed<Cta[]>(() => {
+    const links: Cta[] = this.service().related ?? [
+      { label: this.labels().relatedProduct, href: '/product', variant: 'link' },
+      { label: this.labels().relatedChecker, href: '/cra-readiness', variant: 'link' },
+    ];
+    return links.map((link) => ({ ...link, href: this.localUrl(link.href) }));
+  });
 
   protected readonly faq = computed(() =>
     this.service().faqIds.length

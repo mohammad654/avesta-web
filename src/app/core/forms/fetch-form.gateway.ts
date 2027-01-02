@@ -9,33 +9,30 @@ import { FormGateway, FormKind } from './form-gateway';
 export const FORM_TIMEOUT_MS = 15_000;
 
 /**
- * POSTs JSON to the form service in site.json — Web3Forms, which turns a post into an e-mail, so
- * the site needs no backend of its own. `access_key` is public by design: it only says which
- * inbox to deliver to, and the service accepts it from the site's own origin alone.
+ * POSTs JSON to this site's own endpoint (`formEndpoint` in site.json, served by
+ * functions/api/contact.ts), which sends the e-mails. Nothing secret is in the front end.
  *
- * While that key is an unfilled placeholder the gateway is **not configured**: a form reads that
- * and offers the address instead, rather than taking a message nothing would carry.
+ * While the endpoint is an unfilled placeholder the gateway is **not configured**: a form reads
+ * that and offers the address instead, rather than taking a message nothing would carry.
  */
 @Injectable({ providedIn: 'root' })
 export class FetchFormGateway implements FormGateway {
   private readonly site = inject(CONTENT_PROVIDER).site();
   private readonly locale = inject(APP_LOCALE);
   private readonly win = inject(DOCUMENT).defaultView;
-  readonly configured =
-    !hasPlaceholder(this.site.formEndpoint) && !hasPlaceholder(this.site.formKey);
+  readonly configured = !hasPlaceholder(this.site.formEndpoint);
 
   async send(kind: FormKind, payload: Record<string, unknown>): Promise<void> {
     if (!this.configured || !this.win) {
-      throw new Error('Form endpoint is not configured ([WEB3FORMS_KEY] in site.json).');
+      throw new Error('Form endpoint is not configured (formEndpoint in site.json).');
     }
     const response = await this.win.fetch(this.site.formEndpoint, {
       method: 'POST',
-      // The form service is a third party: it never receives a cookie of this site.
+      // The endpoint needs no cookie, so none is sent.
       credentials: 'omit',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      // The key and the language are written here, so no form can forget either.
+      // The form kind and the language are written here, so no form can forget either.
       body: JSON.stringify({
-        access_key: this.site.formKey,
         form: kind,
         lang: this.locale,
         ...payload,

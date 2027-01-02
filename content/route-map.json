@@ -1,36 +1,140 @@
 {
-  "note": "The one mapping table between the English and the Dutch URL of the same page. The language switch, the hreflang links, the sitemap and the parity test all read this file, so a URL can never be translated in one place and not in another. Dutch keeps the English slugs today (only the /nl prefix is added): the English URLs are the ones the site already uses and renaming a live URL is a separate decision. `aliases` are URLs that are not pages of their own: the host 301s them, in every language, to the page they mean. Two were never published; `/freelance` and `/product/standards` were pages until their content moved onto `/about` and `/product/sample-report`, and the accessibility and AI-assistant services until they were folded into the quality audit and the test suite. To translate a slug later, change it here only - for example \"nl\": \"/nl/diensten\" - and add the service slugs under patterns[].slugs.",
+  "note": "The one mapping table between the English, Dutch and Arabic URL of the same page. The language switch, the hreflang links, the sitemap and the parity test all read this file, so a URL can never be translated in one place and not in another. Dutch and Arabic keep the English slugs today (only the /nl or /ar prefix is added): the English URLs are the ones the site already uses and renaming a live URL is a separate decision. `aliases` are URLs that are not pages of their own: the host 301s them, in every language, to the page they mean. Two were never published; `/freelance` and `/product/standards` were pages until their content moved onto `/about` and `/product/sample-report`, and the accessibility and AI-assistant services until they were folded into the quality audit and the test suite. To translate a slug later, change it here only - for example \"nl\": \"/nl/diensten\" - and add the service slugs under patterns[].slugs.<language>.",
   "pages": [
-    { "en": "/", "nl": "/nl/" },
-    { "en": "/product", "nl": "/nl/product" },
-    { "en": "/product/sample-report", "nl": "/nl/product/sample-report" },
-    { "en": "/services", "nl": "/nl/services" },
-    { "en": "/pricing", "nl": "/nl/pricing" },
-    { "en": "/how-it-works", "nl": "/nl/how-it-works" },
-    { "en": "/cra-readiness", "nl": "/nl/cra-readiness" },
-    { "en": "/trust", "nl": "/nl/trust" },
-    { "en": "/about", "nl": "/nl/about" },
-    { "en": "/contact", "nl": "/nl/contact" },
-    { "en": "/legal/privacy", "nl": "/nl/legal/privacy" },
-    { "en": "/legal/terms", "nl": "/nl/legal/terms" },
-    { "en": "/legal/cookies", "nl": "/nl/legal/cookies" },
-    { "en": "/legal/imprint", "nl": "/nl/legal/imprint" },
-    { "en": "/legal/disclosure", "nl": "/nl/legal/disclosure" },
-    { "en": "/legal/accessibility", "nl": "/nl/legal/accessibility" },
-    { "en": "/404", "nl": "/nl/404" }
+    {
+      "en": "/",
+      "nl": "/nl/",
+      "ar": "/ar/"
+    },
+    {
+      "en": "/product",
+      "nl": "/nl/product",
+      "ar": "/ar/product"
+    },
+    {
+      "en": "/product/sample-report",
+      "nl": "/nl/product/sample-report",
+      "ar": "/ar/product/sample-report"
+    },
+    {
+      "en": "/services",
+      "nl": "/nl/services",
+      "ar": "/ar/services"
+    },
+    {
+      "en": "/pricing",
+      "nl": "/nl/pricing",
+      "ar": "/ar/pricing"
+    },
+    {
+      "en": "/how-it-works",
+      "nl": "/nl/how-it-works",
+      "ar": "/ar/how-it-works"
+    },
+    {
+      "en": "/cra-readiness",
+      "nl": "/nl/cra-readiness",
+      "ar": "/ar/cra-readiness"
+    },
+    {
+      "en": "/trust",
+      "nl": "/nl/trust",
+      "ar": "/ar/trust"
+    },
+    {
+      "en": "/about",
+      "nl": "/nl/about",
+      "ar": "/ar/about"
+    },
+    {
+      "en": "/contact",
+      "nl": "/nl/contact",
+      "ar": "/ar/contact"
+    },
+    {
+      "en": "/global",
+      "nl": "/nl/global",
+      "ar": "/ar/global"
+    },
+    {
+      "en": "/legal/privacy",
+      "nl": "/nl/legal/privacy",
+      "ar": "/ar/legal/privacy"
+    },
+    {
+      "en": "/legal/terms",
+      "nl": "/nl/legal/terms",
+      "ar": "/ar/legal/terms"
+    },
+    {
+      "en": "/legal/cookies",
+      "nl": "/nl/legal/cookies",
+      "ar": "/ar/legal/cookies"
+    },
+    {
+      "en": "/legal/imprint",
+      "nl": "/nl/legal/imprint",
+      "ar": "/ar/legal/imprint"
+    },
+    {
+      "en": "/legal/disclosure",
+      "nl": "/nl/legal/disclosure",
+      "ar": "/ar/legal/disclosure"
+    },
+    {
+      "en": "/legal/accessibility",
+      "nl": "/nl/legal/accessibility",
+      "ar": "/ar/legal/accessibility"
+    },
+    {
+      "en": "/404",
+      "nl": "/nl/404",
+      "ar": "/ar/404"
+    }
   ],
   "aliases": [
-    { "from": "/websites", "to": "/services" },
-    { "from": "/freelance", "to": "/about" },
-    { "from": "/product/standards", "to": "/product/sample-report" },
-    { "from": "/ai", "to": "/services/test-suite-in-a-week" },
-    { "from": "/services/accessibility-audit", "to": "/services/quality-scan" },
-    { "from": "/services/ai-assistant-testing", "to": "/services/test-suite-in-a-week" }
+    {
+      "from": "/websites",
+      "to": "/services"
+    },
+    {
+      "from": "/freelance",
+      "to": "/about"
+    },
+    {
+      "from": "/product/standards",
+      "to": "/product/sample-report"
+    },
+    {
+      "from": "/ai",
+      "to": "/services/test-suite-in-a-week"
+    },
+    {
+      "from": "/services/accessibility-audit",
+      "to": "/services/quality-scan"
+    },
+    {
+      "from": "/services/ai-assistant-testing",
+      "to": "/services/test-suite-in-a-week"
+    }
   ],
   "patterns": [
     {
       "en": "/services/",
       "nl": "/nl/services/",
+      "ar": "/ar/services/",
+      "slugs": {}
+    },
+    {
+      "en": "/product/compare/",
+      "nl": "/nl/product/compare/",
+      "ar": "/ar/product/compare/",
+      "slugs": {}
+    },
+    {
+      "en": "/product/sample-report/",
+      "nl": "/nl/product/sample-report/",
+      "ar": "/ar/product/sample-report/",
       "slugs": {}
     }
   ]

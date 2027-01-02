@@ -1,0 +1,26 @@
+{
+  "id": "contact",
+  "arReview": "[AR_REVIEW]",
+  "seo": {
+    "title": "تواصل معنا واحجز مكالمة مجانية | Avesta Tech",
+    "description": "تواصل معنا وأخبرنا بما تحتاج إليه. نرد خلال يوم عمل واحد، ويمكنك حجز مكالمة مجانية لمدة 30 دقيقة.",
+    "path": "/ar/contact",
+    "breadcrumb": "التواصل",
+    "priority": 0.7
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "تواصل معنا بشأن مشروعك",
+      "sub": "تواصل معنا وأخبرنا بما تبنيه وبما تحتاج إليه. ستتلقى ردًا خلال يوم عمل واحد{?CONFIRM_RESPONSE_TIME| [CONFIRM_RESPONSE_TIME]}.",
+      "ctas": []
+    },
+    {
+      "kind": "feature",
+      "id": "form",
+      "feature": "contactForm"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "legal-disclosure",
+  "arReview": "[AR_REVIEW]",
+  "seo": {
+    "title": "الإبلاغ عن الثغرات | Avesta Tech",
+    "description": "الإبلاغ عن الثغرات في Avesta Proof أو هذا الموقع: كيف تبلّغ، وما نعد به في المقابل، وما لا يجوز للبحث حسن النية فعله.",
+    "path": "/ar/legal/disclosure",
+    "breadcrumb": "الإبلاغ عن الثغرات",
+    "priority": 0.2
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "سياسة الإبلاغ عن الثغرات",
+      "sub": "نمارس ما نبيعه. إذا وجدت مشكلة أمنية فأخبرنا من فضلك. هذه ترجمة عربية للاطلاع، والنص الملزم هو الإنجليزي أو الهولندي.",
+      "ctas": []
+    },
+    {
+      "kind": "richText",
+      "id": "review",
+      "requires": "LEGAL_REVIEW",
+      "paragraphs": ["[LEGAL_REVIEW]"]
+    },
+    {
+      "kind": "richText",
+      "id": "s1",
+      "heading": "النطاق",
+      "paragraphs": ["هذا الموقع وAvesta Proof."]
+    },
+    {
+      "kind": "richText",
+      "id": "s2",
+      "heading": "طريقة الإبلاغ",
+      "paragraphs": [
+        "راسل [SECURITY_EMAIL] مع وصف المشكلة وخطوات إعادة إنتاجها وأثرها المتوقع. بيانات التواصل موجودة أيضًا في [\u2066/.well-known/security.txt\u2069](/.well-known/security.txt)."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "s3",
+      "heading": "ما نعد به",
+      "paragraphs": [
+        "نؤكد استلام بلاغك{?RESPONSE_DAYS| خلال [RESPONSE_DAYS] أيام عمل} ونبقيك على اطلاع حتى إصلاحه.",
+        "لا نتخذ أي إجراء قانوني ضد البحث حسن النية الذي يلتزم بهذه السياسة.",
+        "نذكر أسماء الباحثين الذين يرغبون في ذلك."
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "s4",
+      "heading": "ما لا يجوز فعله",
+      "paragraphs": [
+        "لا تتلف بيانات لا تخصك ولا تغيّرها ولا تنزّلها.",
+        "لا تُجرِ اختبارات حجب الخدمة.",
+        "لا تستخدم الهندسة الاجتماعية أو التصيد أو الهجمات المادية."
+      ]
+    }
+  ]
+}

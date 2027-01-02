@@ -20,6 +20,9 @@ import { ContactNoteComponent } from './contact-note.component';
 import { ContactStatusComponent } from './contact-status.component';
 
 type Status = 'idle' | 'sending' | 'success' | 'error' | 'offline';
+/** The endpoint wants a dot in the domain; `Validators.email` alone does not. */
+const EMAIL_WITH_DOMAIN = /.+@.+\..+/;
+
 type FieldName = 'name' | 'email' | 'need' | 'message' | 'consent';
 
 /** Contact form (brief 3.9): typed reactive form, errors linked to the field they belong to. */
@@ -51,11 +54,12 @@ export class ContactFormComponent {
   protected readonly form = new FormGroup({
     name: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.maxLength(200)],
+      // No angle brackets: a name holds no markup. The message may, and is sent as plain text.
+      validators: [Validators.required, Validators.maxLength(200), Validators.pattern('[^<>]*')],
     }),
     email: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.email],
+      validators: [Validators.required, Validators.email, Validators.pattern(EMAIL_WITH_DOMAIN)],
     }),
     company: new FormControl('', { nonNullable: true }),
     need: new FormControl(this.initialNeed(), {
@@ -67,8 +71,7 @@ export class ContactFormComponent {
       validators: [Validators.required, Validators.maxLength(5000)],
     }),
     consent: new FormControl(false, { nonNullable: true, validators: [Validators.requiredTrue] }),
-    // Honeypot. `botcheck` is also the name the form service reads, so a submission that got
-    // past this check would still be dropped there.
+    // Honeypot. The endpoint checks it too, so a submission that got past this is still dropped.
     botcheck: new FormControl('', { nonNullable: true }),
   });
 
@@ -108,19 +111,13 @@ export class ContactFormComponent {
       return;
     }
     try {
-      await this.gateway.send('contact', { ...values, subject: this.subject(values.need) });
+      await this.gateway.send('contact', { ...values, elapsedMs: Date.now() - this.startedAt });
       this.status.set('success');
       this.focus('#contact-status');
     } catch {
       this.status.set('error');
       this.focus('#contact-status');
     }
-  }
-
-  /** What the e-mail the form service sends on is called in the inbox. */
-  private subject(need: string): string {
-    const label = this.copy.needs.find((n) => n.value === need)?.label ?? need;
-    return this.copy.subject.replace('{need}', label);
   }
 
   private initialNeed(): string {

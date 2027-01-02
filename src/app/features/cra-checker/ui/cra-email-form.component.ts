@@ -86,11 +86,12 @@ export class CraEmailFormComponent {
   private readonly gateway = inject(FORM_GATEWAY);
   protected readonly status = signal<Status>('idle');
   private readonly submitted = signal(false);
+  private readonly startedAt = Date.now();
 
   protected readonly form = new FormGroup({
     email: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.email],
+      validators: [Validators.required, Validators.email, Validators.pattern(/.+@.+\..+/)],
     }),
     consent: new FormControl(false, { nonNullable: true, validators: [Validators.requiredTrue] }),
   });
@@ -113,7 +114,7 @@ export class CraEmailFormComponent {
     try {
       await this.gateway.send('cra-result', {
         ...this.form.getRawValue(),
-        subject: this.copy().subject,
+        elapsedMs: Date.now() - this.startedAt,
         ...this.payload(),
       });
       this.status.set('success');

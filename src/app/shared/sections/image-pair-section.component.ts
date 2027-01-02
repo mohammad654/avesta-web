@@ -77,11 +77,12 @@ import { SectionComponent } from './section.component';
     li {
       counter-increment: step;
       position: relative;
-      padding: 0 0 var(--space-5) calc(36px + var(--space-4));
+      padding-block-end: var(--space-5);
+      padding-inline-start: calc(36px + var(--space-4));
       line-height: 1.45;
     }
     li:last-child {
-      padding-bottom: 0;
+      padding-block-end: 0;
     }
     li::before {
       content: counter(step);
