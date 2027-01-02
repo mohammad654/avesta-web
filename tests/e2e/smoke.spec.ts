@@ -25,7 +25,7 @@ for (const path of publishedRoutes()) {
 test('unknown URLs answer HTTP 404 with the friendly page', async ({ page }) => {
   const response = await page.goto('/this-does-not-exist');
   expect(response?.status()).toBe(404);
-  await expect(page.locator('h1')).toHaveText('This page took a fresh-air break.');
+  await expect(page.locator('h1')).toHaveText('This page does not exist.');
 });
 
 test('an unknown Dutch URL answers 404 with the Dutch page', async ({ page }) => {
