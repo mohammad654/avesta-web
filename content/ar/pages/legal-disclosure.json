@@ -34,7 +34,7 @@
       "id": "s2",
       "heading": "طريقة الإبلاغ",
       "paragraphs": [
-        "راسل [SECURITY_EMAIL] مع وصف المشكلة وخطوات إعادة إنتاجها وأثرها المتوقع. بيانات التواصل موجودة أيضًا في [/.well-known/security.txt](/.well-known/security.txt)."
+        "راسل [SECURITY_EMAIL] مع وصف المشكلة وخطوات إعادة إنتاجها وأثرها المتوقع. بيانات التواصل موجودة أيضًا في [\u2066/.well-known/security.txt\u2069](/.well-known/security.txt)."
       ]
     },
     {
