@@ -2,7 +2,7 @@
   "id": "global",
   "seo": {
     "title": "Software testing partner for Gulf companies | Avesta Tech",
-    "description": "A software testing partner for Gulf companies: Arabic and right-to-left testing, EU quality and remote work from the Netherlands.",
+    "description": "A software testing partner for Gulf companies: Arabic right-to-left websites and apps, chatbot testing, remote from the Netherlands. Book a call.",
     "path": "/global",
     "breadcrumb": "Global",
     "priority": 0.8
@@ -13,8 +13,80 @@
       "id": "hero",
       "tone": "navy",
       "heading": "Software testing partner for Gulf companies.",
-      "sub": "Testing for teams in the Gulf and the wider Arab world, from the Netherlands.",
-      "ctas": []
+      "sub": "Looking for a software testing partner for Gulf companies? You get EU engineering quality in Arabic and English, from the Netherlands.",
+      "ctas": [
+        {
+          "label": "Book a free 30-minute call",
+          "href": "/contact?topic=call",
+          "variant": "primary"
+        },
+        {
+          "label": "Get a quote",
+          "href": "/contact",
+          "variant": "ghost"
+        }
+      ]
+    },
+    {
+      "kind": "featureGrid",
+      "id": "arabic",
+      "heading": "Arabic RTL testing and websites",
+      "columns": 3,
+      "items": [
+        {
+          "title": "Right-to-left testing",
+          "body": "We test Arabic websites and apps for layout, direction and language problems.",
+          "icon": "check"
+        },
+        {
+          "title": "Chatbot testing in Arabic",
+          "body": "Realistic questions in your customers' language, answers scored for accuracy, safety and data leakage.",
+          "icon": "alert"
+        },
+        {
+          "title": "Arabic websites",
+          "body": "Right-to-left and bilingual websites, built with AI and tested like real software.",
+          "icon": "code"
+        }
+      ]
+    },
+    {
+      "kind": "featureGrid",
+      "id": "remote",
+      "tone": "quiet",
+      "heading": "Your remote software team in Europe",
+      "columns": 3,
+      "items": [
+        {
+          "title": "Remote by default",
+          "body": "We work from Utrecht on Central European Time, with written updates.",
+          "icon": "pin"
+        },
+        {
+          "title": "Your language",
+          "body": "Arabic, English, Dutch, Kurdish and Turkish.",
+          "icon": "badge"
+        },
+        {
+          "title": "You stay in control",
+          "body": "You own every account and all code we build.",
+          "icon": "key"
+        }
+      ]
+    },
+    {
+      "kind": "ctaBand",
+      "id": "cta",
+      "tone": "navy",
+      "heading": "EU engineering quality, in your language",
+      "body": "Tell us what you build in a free 30-minute call. We suggest the next step.",
+      "ctas": [
+        {
+          "label": "Book a free 30-minute call",
+          "href": "/contact?topic=call",
+          "variant": "primary"
+        }
+      ]
     }
   ]
 }

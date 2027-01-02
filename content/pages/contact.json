@@ -1,8 +1,8 @@
 {
   "id": "contact",
   "seo": {
-    "title": "Contact and book a call | Avesta Tech",
-    "description": "Tell us about your product and what you need to prove. Book a call or send a message; we reply within one working day.",
+    "title": "Contact Avesta Tech: book a free call | Avesta Tech",
+    "description": "Contact Avesta Tech: tell us what you need. We reply within one working day, and you can book a free 30-minute call.",
     "path": "/contact",
     "breadcrumb": "Contact",
     "priority": 0.7
@@ -12,10 +12,14 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "Let's talk about your product.",
-      "sub": "Tell us what you build and what you need to prove. You will hear back within one working day{?CONFIRM_RESPONSE_TIME| [CONFIRM_RESPONSE_TIME]}.",
+      "heading": "Contact Avesta Tech about your project",
+      "sub": "Contact Avesta Tech with what you build and what you need. You will hear back within one working day{?CONFIRM_RESPONSE_TIME| [CONFIRM_RESPONSE_TIME]}.",
       "ctas": []
     },
-    { "kind": "feature", "id": "form", "feature": "contactForm" }
+    {
+      "kind": "feature",
+      "id": "form",
+      "feature": "contactForm"
+    }
   ]
 }
