@@ -98,3 +98,53 @@ test('the shapes that point somewhere are mirrored', async ({ page }) => {
   await page.goto('/pricing');
   expect(await direction()).toBe('1');
 });
+
+/**
+ * Runs that the bidi algorithm breaks in right-to-left text: a price loses its symbol to the other
+ * side, `C++` and paths lose their leading or trailing signs. Each is measured on the screen: the
+ * first character has to paint left of the last one.
+ */
+function reorderedRuns(): string[] {
+  const inArabic = /€ ?\d[\d.,]*\d|\+\d[\d ]+\d|C\/C\+\+|C\+\+|(?<![\w.])\/[\w.-]+(?:\/[\w.-]+)+/g;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const faults: string[] = [];
+  const left = (node: Node, at: number): number | null => {
+    const range = document.createRange();
+    range.setStart(node, at);
+    range.setEnd(node, at + 1);
+    const rect = range.getClientRects()[0];
+    return rect && rect.width > 0 ? rect.left + rect.top * 1e4 : null;
+  };
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const text = node.textContent ?? '';
+    const parent = node.parentElement;
+    if (!parent || getComputedStyle(parent).direction !== 'rtl') continue;
+    // Latin only: the whole node is one left-to-right run. With Arabic: only the fragile shapes.
+    const runs = /\p{Script=Arabic}/u.test(text)
+      ? [...text.matchAll(inArabic)]
+      : /[A-Za-z0-9]/.test(text)
+        ? [...text.matchAll(/\S(?:.*\S)?/g)]
+        : [];
+    for (const run of runs) {
+      const first = left(node, run.index);
+      const last = left(node, run.index + run[0].length - 1);
+      if (first !== null && last !== null && first > last) faults.push(run[0]);
+    }
+  }
+  return [...new Set(faults)];
+}
+
+for (const path of publishedRoutes().filter((p) => langOf(p) === 'ar')) {
+  test(`Latin names, prices and paths read left to right ${path}`, async ({ page }) => {
+    await page.goto(path, { waitUntil: 'networkidle' });
+    // Deferred sections hydrate as they come into view.
+    for (let y = 0; y < (await page.evaluate(() => document.body.scrollHeight)); y += 500) {
+      await page.evaluate((top) => window.scrollTo(0, top), y);
+    }
+    await page.waitForLoadState('networkidle');
+    await page.evaluate(() =>
+      document.querySelectorAll('details').forEach((item) => (item.open = true)),
+    );
+    expect(await page.evaluate(reorderedRuns)).toEqual([]);
+  });
+}

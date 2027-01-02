@@ -31,10 +31,14 @@
               class="btn btn--ghost btn--small"
               [attr.aria-expanded]="open().has(f.id)"
               [attr.aria-controls]="'finding-' + f.id"
-              [attr.aria-label]="toggleLabel(f)"
               (click)="toggle(f.id)"
             >
               <app-icon name="chevron" class="toggle-icon" />
+              @let name = toggleName(f);
+              <span class="visually-hidden"
+                >{{ name[0] }}<span lang="en">{{ f.title }}</span
+                >{{ name[1] }}</span
+              >
             </button>
           </td>
         </tr>

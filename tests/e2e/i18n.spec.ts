@@ -42,7 +42,11 @@ function ownLanguageText(source: string): string {
     ' ',
   );
   // An unfilled [PLACEHOLDER] is a deliberate English token in both languages (brief 8.2).
-  return visibleText(withoutForeign)
+  const spoken = [...withoutForeign.matchAll(/ (?:alt|aria-label|placeholder)="([^"]*)"/g)].map(
+    (m) => m[1],
+  );
+
+  return `${visibleText(withoutForeign)} ${spoken.join(' ')}`
     .replace(/\[[A-Z0-9_]+\]/g, ' ')
     .toLowerCase();
 }
@@ -276,11 +280,14 @@ for (const path of publishedRoutes()) {
   });
 }
 // 4. No English left on Dutch pages, and no Dutch on English pages.
-test('no English copy on Dutch pages and no Dutch copy on English pages', () => {
+test('no English copy on Dutch or Arabic pages and no Dutch copy on English or Arabic', () => {
   const failures: string[] = [];
   for (const { lang, path } of allExpectedRoutes()) {
     const text = ownLanguageText(html(path));
-    const found = lang === 'nl' ? hits(text, ENGLISH_STOP_WORDS) : hits(text, DUTCH_STOP_WORDS);
+    const found = [
+      ...(lang === 'en' ? [] : hits(text, ENGLISH_STOP_WORDS)),
+      ...(lang === 'nl' ? [] : hits(text, DUTCH_STOP_WORDS)),
+    ];
     if (found.length) failures.push(`${path} (${lang}): ${found.join(', ')}`);
   }
   expect(failures, 'pages with words from the other language').toEqual([]);
@@ -415,8 +422,17 @@ test('the stylesheets use logical properties, so an RTL language only needs dir'
   };
   walk(SRC);
   const physical =
-    /\b(margin|padding|border)-(left|right)\s*:|(^|[^-\w])(left|right)\s*:|text-align:\s*(left|right)\b/;
-  const offenders = files.filter((file) => physical.test(readFileSync(file, 'utf8')));
+    /\b(margin|padding|border)-(left|right)\s*:|(^|[^-\w])(left|right)\s*:|(text-align|float|transform-origin):\s*(left|right)\b/;
+  /** A four-value shorthand whose left and right differ stays put when the page turns around. */
+  const lopsided = (source: string) =>
+    [...source.matchAll(/\b(?:margin|padding|inset|border-width):([^;{}]+);/g)].some((match) => {
+      const sides = match[1]!.trim().split(/\s+(?![^()]*\))/);
+      return sides.length === 4 && sides[1] !== sides[3];
+    });
+  const offenders = files.filter((file) => {
+    const source = readFileSync(file, 'utf8');
+    return physical.test(source) || lopsided(source);
+  });
   expect(
     offenders.map((f) => f.slice(SRC.length)),
     'files with physical CSS sides',

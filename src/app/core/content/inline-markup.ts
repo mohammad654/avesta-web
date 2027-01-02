@@ -40,9 +40,10 @@ export function parseInline(source: string): InlineToken[] {
 
 // A run of Latin words and digits, with the signs that belong to it: `+31 6 123`, `€1,500`,
 // `C/C++`, `info@example.com`. Without isolation the bidi algorithm moves a leading `+` or a
-// trailing `++` to the other end of the run.
+// trailing `++` to the other end of the run. Brackets join a run only as a pair: one half inside
+// the isolate and the other in the Arabic around it would turn one of them the wrong way.
 const LATIN =
-  /((?:\+|€ ?)?[A-Za-z0-9](?:(?:[A-Za-z0-9@._/+#&':,€()-]| (?=[A-Za-z0-9€(+&]))*[A-Za-z0-9+#%)])?)/;
+  /((?:\+|€ ?)?[A-Za-z0-9](?:(?:[A-Za-z0-9@._/+#&':,€-]| (?=[A-Za-z0-9€(+&])|\([^()\u0600-\u06FF]*\))*(?:[A-Za-z0-9+#%]|\([^()\u0600-\u06FF]*\)))?)/;
 
 /**
  * Puts the Latin runs of an Arabic string into `bdi` tokens. A string with no Arabic in it has

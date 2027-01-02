@@ -43,7 +43,7 @@ const RULES: LanguageRules[] = [
   {
     prefix: '/nl',
     home: '/nl',
-    banned: /\b(gecertificeerd|certificering van ons|gegarandeerd)\b|100% veilig/gi,
+    banned: /\b(gecertificeerd|certificering van ons|compliant|gegarandeerd)\b|100% veilig/gi,
     closing: 'Hoi allemaal, tijd voor een frisse neus!',
     dates: ['11 september 2026', '11 december 2027', '10 december 2024', 'EUR 15 miljoen'],
     footnote: 'Data en bedragen: laat ze door een jurist controleren.',

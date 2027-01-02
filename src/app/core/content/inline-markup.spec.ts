@@ -51,6 +51,11 @@ describe('isolateLatin (right-to-left pages)', () => {
     expect(latin('Handover and a walkthrough')).toEqual([]);
   });
 
+  it('leaves a bracket that opened outside the run outside the isolate', () => {
+    expect(latin('اللائحة (EU) 2024/2847)')).toEqual(['EU', '2024/2847']);
+    expect(latin('شهادة Scrum Master (PSM I) فقط')).toEqual(['Scrum Master (PSM I)']);
+  });
+
   it('keeps every character of the sentence', () => {
     const source = 'نستخدم pytest، و Robot Framework (CI/CD).';
     expect(
