@@ -63,7 +63,9 @@ export class TabsComponent {
   protected onKey(event: KeyboardEvent): void {
     const ids = this.tabs().map((t) => t.id);
     const index = ids.indexOf(this.selected());
-    const next = nextIndex(event.key, index, ids.length);
+    // The tab row follows the reading direction, so on a right-to-left page the arrows swap.
+    const rtl = this.host.nativeElement.closest('[dir]')?.getAttribute('dir') === 'rtl';
+    const next = nextIndex(event.key, index, ids.length, rtl);
     if (next === null) return;
     event.preventDefault();
     const id = ids[next]!;
@@ -74,8 +76,10 @@ export class TabsComponent {
   }
 }
 
-export function nextIndex(key: string, index: number, count: number): number | null {
-  switch (key) {
+const MIRRORED = { ArrowRight: 'ArrowLeft', ArrowLeft: 'ArrowRight' } as const;
+
+export function nextIndex(key: string, index: number, count: number, rtl = false): number | null {
+  switch (rtl && (key === 'ArrowRight' || key === 'ArrowLeft') ? MIRRORED[key] : key) {
     case 'ArrowRight':
     case 'ArrowDown':
       return (index + 1) % count;

@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
-import { langOf, publishedRoutes, readContent } from './routes';
+import { Lang, langOf, publishedRoutes, readContent } from './routes';
 
 /** The main menu's accessible name, in the language of the page (one source: the content). */
-function navLabel(lang: 'en' | 'nl'): string {
+function navLabel(lang: Lang): string {
   const file = lang === 'en' ? 'site.json' : `${lang}/chrome.json`;
   return readContent<{ nav: { label: string } }>(file).nav.label;
 }
@@ -33,4 +33,17 @@ test('an unknown Dutch URL answers 404 with the Dutch page', async ({ page }) =>
   expect(response?.status()).toBe(404);
   await expect(page.locator('html')).toHaveAttribute('lang', 'nl');
   await expect(page.locator('h1')).toHaveText('Deze pagina is even een frisse neus halen.');
+});
+
+test('an unknown Arabic URL answers 404 with the Arabic page, right to left', async ({ page }) => {
+  const response = await page.goto('/ar/no-such-page');
+  expect(response?.status()).toBe(404);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  const copy = readContent<{ sections: { kind: string; heading?: string }[] }>(
+    'ar/pages/not-found.json',
+  );
+  await expect(page.locator('h1')).toHaveText(
+    copy.sections.find((s) => s.kind === 'hero')!.heading!,
+  );
 });

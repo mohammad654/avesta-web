@@ -1,12 +1,23 @@
 /**
  * Brief 8.2 copy rules on the rendered HTML, in every language the site publishes:
  *  1. no "certified", "compliant", "guaranteed", "100% secure", "military-grade" and their
- *     Dutch equivalents (except FAQ G2 and the legal pages);
+ *     Dutch and Arabic equivalents (except FAQ G2 and the legal pages);
  *  2. the founder's closing line exactly once per language, on that language's Home only;
  *  3. pages with CRA dates or amounts carry the "verify with counsel" footnote.
  */
 import { readFileSync } from 'node:fs';
-import { htmlFiles, pathOf, visibleText } from './lib/site';
+import { join } from 'node:path';
+import { CONTENT, htmlFiles, pathOf, readJson, visibleText } from './lib/site';
+
+/** The Arabic closing line is read from its Home file, so a rewrite of the copy stays checked. */
+const arabicHome = readJson<{ sections: { kind: string; line?: string }[] }>(
+  join(CONTENT, 'ar/pages/home.json'),
+);
+const CLOSING_AR = arabicHome.sections.find((s) => s.kind === 'closingLine')?.line ?? '';
+if (!/\p{Script=Arabic}/u.test(CLOSING_AR)) {
+  throw new Error('content/ar/pages/home.json has no Arabic closing line');
+}
+const FOOTNOTE_AR = 'التواريخ والمبالغ: تحقّق منها مع مستشار قانوني.';
 
 interface LanguageRules {
   /** URL prefix of the language ("" for English at the root). */
@@ -37,6 +48,16 @@ const RULES: LanguageRules[] = [
     dates: ['11 september 2026', '11 december 2027', '10 december 2024', 'EUR 15 miljoen'],
     footnote: 'Data en bedragen: laat ze door een jurist controleren.',
     legalPrefix: '/nl/legal/',
+  },
+  {
+    prefix: '/ar',
+    home: '/ar',
+    // Whole words, with the article and the usual endings; `\b` does not work on Arabic.
+    banned: /(?<![\p{L}])(?:ال)?(?:معتمد|متوافق|مضمون)(?:ة|ون|ين|ات)?(?![\p{L}\p{M}])|آمن 100%/gu,
+    closing: CLOSING_AR,
+    dates: ['11 سبتمبر 2026', '11 ديسمبر 2027', '10 ديسمبر 2024', '15 مليون'],
+    footnote: FOOTNOTE_AR,
+    legalPrefix: '/ar/legal/',
   },
 ];
 

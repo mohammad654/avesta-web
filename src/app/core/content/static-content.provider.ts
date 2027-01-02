@@ -1,9 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import siteJson from '../../../../content/site.json';
-import nlChromeJson from '../../../../content/nl/chrome.json';
-import { APP_LOCALE, DEFAULT_LOCALE, Locale } from '../i18n/locale';
+import { APP_LOCALE, DEFAULT_LOCALE } from '../i18n/locale';
 import { ContentKey } from './content-keys';
-import { loaderFor } from './content-loaders';
+import { chromeLoaderFor, loaderFor } from './content-loaders';
 import {
   CraCheckerContent,
   CraQuestion,
@@ -33,15 +32,6 @@ const FEATURE_KEY: Record<keyof FeatureCopy, ContentKey> = {
   contactForm: 'copy:contactForm',
 };
 
-/**
- * Chrome (menu, footer, microcopy) per language. `settings` and `placeholders` are the founder's
- * own data and are shared, so a figure is filled in once for the whole site.
- */
-const CHROME: Record<Locale, SiteContent> = {
-  en: siteJson as SiteContent,
-  nl: { ...(siteJson as SiteContent), ...nlChromeJson } as SiteContent,
-};
-
 /** JSON imported at build time; synchronous after `ensure`, prerender-friendly (brief 7.4). */
 @Injectable({ providedIn: 'root' })
 export class StaticContentProvider implements ContentProvider, ContentLoader {
@@ -51,9 +41,22 @@ export class StaticContentProvider implements ContentProvider, ContentLoader {
     ...(siteJson as SiteContent).placeholders,
     ...slotValues(),
   });
-  private readonly siteContent = resolvePlaceholders(CHROME[this.locale], this.values);
+  private siteContent = resolvePlaceholders(siteJson as SiteContent, this.values);
   private readonly store = new Map<ContentKey, unknown>();
   private readonly pending = new Map<ContentKey, Promise<void>>();
+
+  /**
+   * Swaps in this language's chrome (menu, footer, microcopy), which is not in the first download;
+   * the app initializer runs it before the first render. `settings` and `placeholders` stay the
+   * founder's own shared data, so a figure is filled in once for the whole site.
+   */
+  async loadChrome(): Promise<void> {
+    const load = chromeLoaderFor(this.locale);
+    if (!load) return;
+    const own = (await load()).default as Partial<SiteContent>;
+    const merged = { ...(siteJson as SiteContent), ...own };
+    this.siteContent = resolvePlaceholders(merged, this.values);
+  }
 
   ensure(keys: readonly ContentKey[]): Promise<void> {
     return Promise.all(keys.map((key) => this.load(key))).then(() => undefined);

@@ -1,5 +1,7 @@
 import {
   ApplicationConfig,
+  inject,
+  provideAppInitializer,
   provideBrowserGlobalErrorListeners,
   provideZonelessChangeDetection,
 } from '@angular/core';
@@ -38,6 +40,8 @@ export const appConfig: ApplicationConfig = {
       }),
       withPreloading(HoverPreloadingStrategy),
     ),
+    // The translated menu and footer must be there before the app renders or hydrates.
+    provideAppInitializer(() => inject(StaticContentProvider).loadChrome()),
     provideClientHydration(withEventReplay(), withIncrementalHydration()),
     // Swap to a CMS later by changing these two lines (brief 7.4).
     { provide: CONTENT_PROVIDER, useExisting: StaticContentProvider },

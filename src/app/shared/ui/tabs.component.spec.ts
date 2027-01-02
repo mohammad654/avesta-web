@@ -18,6 +18,12 @@ class HostComponent {
 }
 
 describe('TabsComponent (WAI-ARIA tabs)', () => {
+  it('swaps the left and right arrows on a right-to-left page', () => {
+    expect(nextIndex('ArrowLeft', 0, 3, true)).toBe(1);
+    expect(nextIndex('ArrowRight', 0, 3, true)).toBe(2);
+    expect(nextIndex('ArrowDown', 0, 3, true)).toBe(1);
+  });
+
   it('computes arrow, Home and End movement with wrap-around', () => {
     expect(nextIndex('ArrowRight', 2, 3)).toBe(0);
     expect(nextIndex('ArrowLeft', 0, 3)).toBe(2);

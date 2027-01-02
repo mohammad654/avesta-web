@@ -2,6 +2,11 @@
  * Performance budgets (prompt 12A.4) on the built output. Sizes are gzip, which is what reaches
  * the browser, except images and fonts, which are already compressed. Fails the build when any
  * budget is exceeded. Page weight per route is checked by Lighthouse CI (lighthouserc.json).
+ *
+ * Fonts are budgeted per page, and a page only ever downloads the faces of its language:
+ * English and Dutch pages the Latin files; Arabic pages the Arabic files plus Cinzel and Plex
+ * Sans for Latin names and digits (src/styles/rtl.scss). tests/e2e/arabic.spec.ts measures the
+ * real downloads against the same number.
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { extname, join, relative } from 'node:path';
@@ -46,6 +51,9 @@ const sum = (list: string[], measure: (f: string) => number) =>
 
 const cssFiles = files.filter((f) => f.endsWith('.css'));
 const fontFiles = files.filter((f) => f.endsWith('.woff2'));
+const arabic = fontFiles.filter((f) => /sans-arabic/.test(f));
+const latin = fontFiles.filter((f) => !arabic.includes(f));
+const onArabic = [...arabic, ...latin.filter((f) => /cinzel|ibm-plex-sans-latin/.test(f))];
 const lazyLabel = `largest lazy chunk (gzip, ${name(largestLazy?.f)})`;
 
 const rows: [name: string, bytes: number, limit: number][] = [
@@ -53,7 +61,8 @@ const rows: [name: string, bytes: number, limit: number][] = [
   [lazyLabel, largestLazy?.bytes ?? 0, BUDGETS.lazyChunk],
   ['total CSS (gzip)', sum(cssFiles, gz), BUDGETS.totalCss],
   [`largest image (${name(largestImage?.f)})`, largestImage?.bytes ?? 0, BUDGETS.image],
-  ['fonts total', sum(fontFiles, size), BUDGETS.fonts],
+  ['fonts per English or Dutch page', sum(latin, size), BUDGETS.fonts],
+  ['fonts per Arabic page', sum(onArabic, size), BUDGETS.fonts],
 ];
 
 function name(file: string | undefined): string {

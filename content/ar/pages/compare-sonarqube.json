@@ -1,0 +1,25 @@
+{
+  "id": "compare-sonarqube",
+  "arReview": "[AR_REVIEW] stub",
+  "seo": {
+    "title": "Avesta Proof and SonarQube compared | Avesta Tech",
+    "description": "A dated, factual comparison of Avesta Proof and SonarQube for Cyber Resilience Act evidence, built on public pages.",
+    "path": "/ar/product/compare/sonarqube",
+    "breadcrumb": "Avesta Proof vs SonarQube",
+    "priority": 0.6,
+    "parent": {
+      "name": "Avesta Proof",
+      "path": "/ar/product"
+    }
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "Avesta Proof and SonarQube.",
+      "sub": "A factual comparison of Avesta Proof and SonarQube.",
+      "ctas": []
+    }
+  ]
+}

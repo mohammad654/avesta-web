@@ -1,4 +1,4 @@
-import { parseInline, toPlainText } from './inline-markup';
+import { isolateLatin, parseInline, toPlainText } from './inline-markup';
 
 describe('inline markup', () => {
   it('parses code, links, lang spans and placeholders in order', () => {
@@ -26,5 +26,37 @@ describe('inline markup', () => {
     });
     expect(toPlainText('See `a` and [b](/c).')).toBe('See a and b.');
     expect(parseInline('plain')).toEqual([{ type: 'text', text: 'plain' }]);
+  });
+});
+
+describe('isolateLatin (right-to-left pages)', () => {
+  const latin = (source: string) =>
+    isolateLatin(parseInline(source))
+      .filter((t) => t.type === 'bdi')
+      .map((t) => t.text);
+
+  it('isolates names, phone numbers, prices and addresses', () => {
+    expect(latin('اتصل +31 6 1234 5678 أو اكتب إلى info@example.com')).toEqual([
+      '+31 6 1234 5678',
+      'info@example.com',
+    ]);
+    expect(latin('خبرة في C/C++ و Avesta Proof بسعر €1,500.')).toEqual([
+      'C/C++',
+      'Avesta Proof',
+      '€1,500',
+    ]);
+  });
+
+  it('leaves a string with no Arabic in it alone', () => {
+    expect(latin('Handover and a walkthrough')).toEqual([]);
+  });
+
+  it('keeps every character of the sentence', () => {
+    const source = 'نستخدم pytest، و Robot Framework (CI/CD).';
+    expect(
+      isolateLatin(parseInline(source))
+        .map((t) => t.text)
+        .join(''),
+    ).toBe(source);
   });
 });

@@ -50,6 +50,7 @@ describe('SeoService (brief 5.2, 5.3)', () => {
       ['en', 'https://[DOMAIN]/pricing'],
       ['x-default', 'https://[DOMAIN]/pricing'],
       ['nl', 'https://[DOMAIN]/nl/pricing'],
+      ['ar', 'https://[DOMAIN]/ar/pricing'],
     ]);
     expect(h.querySelector('meta[property="og:title"]')!.getAttribute('content')).toBe(
       'Pricing per product, not per developer',
@@ -65,7 +66,7 @@ describe('SeoService (brief 5.2, 5.3)', () => {
       [...h.querySelectorAll('meta[property="og:locale:alternate"]')].map((m) =>
         m.getAttribute('content'),
       ),
-    ).toEqual(['nl_NL']);
+    ).toEqual(['nl_NL', 'ar_AR']);
     expect(h.querySelector('meta[name=robots]')!.getAttribute('content')).toContain(
       'index, follow',
     );
@@ -103,7 +104,7 @@ describe('SeoService (brief 5.2, 5.3)', () => {
     seo.applyPage({ ...page, seo: { ...page.seo, noindex: true, path: '/404' } });
     const h = TestBed.inject(DOCUMENT).head;
     expect(h.querySelectorAll('script[data-seo]')).toHaveLength(0);
-    expect(h.querySelectorAll('meta[property="og:locale:alternate"]')).toHaveLength(1);
+    expect(h.querySelectorAll('meta[property="og:locale:alternate"]')).toHaveLength(2);
     expect(h.querySelector('meta[name=robots]')!.getAttribute('content')).toBe('noindex, follow');
   });
 });

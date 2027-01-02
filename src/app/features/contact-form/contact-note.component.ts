@@ -21,7 +21,9 @@ export interface ContactNote {
     <p class="contact__note" [class.contact__no-js]="noJs()">
       {{ note().text }}
       @if (email) {
-        <a [href]="'mailto:' + email">{{ email }}</a>
+        <a [href]="'mailto:' + email"
+          ><bdi>{{ email }}</bdi></a
+        >
       }
       @if (whatsapp) {
         <a [href]="whatsapp" rel="noopener noreferrer">{{ note().linkLabel }}</a>

@@ -60,11 +60,22 @@ export function domain(): string {
   return resolveValues(readJson<SiteJson>(join(CONTENT, 'site.json')).settings.domain);
 }
 
-/** `content/route-map.json`: the one table that pairs an English URL with its twin. */
+/** Every language this build publishes, in the order the switch shows them. */
+export const LANGS = [
+  { code: 'en', prefix: '' },
+  { code: 'nl', prefix: '/nl' },
+  { code: 'ar', prefix: '/ar' },
+] as const;
+export type Lang = (typeof LANGS)[number]['code'];
+
+/** One URL per language. */
+type Urls = Record<Lang, string>;
+
+/** `content/route-map.json`: the one table that pairs an English URL with its twins. */
 interface RouteMapJson {
-  pages: { en: string; nl: string }[];
+  pages: Urls[];
   aliases: { from: string; to: string }[];
-  patterns: { en: string; nl: string; slugs: Record<string, string> }[];
+  patterns: (Urls & { slugs: Partial<Record<Lang, Record<string, string>>> })[];
 }
 
 function routeMap(): RouteMapJson {
@@ -81,12 +92,6 @@ export function aliases(): { from: string; to: string }[] {
   );
 }
 
-/** Every language this build publishes, in the order the switch shows them. */
-export const LANGS = [
-  { code: 'en', prefix: '' },
-  { code: 'nl', prefix: '/nl' },
-] as const;
-
 function tidy(path: string): string {
   return path.replace(/\/+$/, '') || '/';
 }
@@ -95,19 +100,18 @@ function tidy(path: string): string {
  * The same page in another language, straight from `content/route-map.json`, so the sitemap's
  * hreflang links and the app's `<link rel="alternate">` can never disagree.
  */
-export function pathIn(path: string, lang: 'en' | 'nl'): string {
+export function pathIn(path: string, lang: Lang): string {
   const map = routeMap();
   const bare = tidy(path);
-  const row = map.pages.find((p) => tidy(p.en) === bare || tidy(p.nl) === bare);
+  const row = map.pages.find((p) => LANGS.some(({ code }) => tidy(p[code]) === bare));
   if (row) return row[lang];
   for (const pattern of map.patterns) {
-    for (const side of ['en', 'nl'] as const) {
+    for (const { code: side } of LANGS) {
       const base = tidy(pattern[side]);
       if (!bare.startsWith(`${base}/`)) continue;
       const slug = bare.slice(base.length + 1);
-      const en = side === 'en' ? slug : (reverseSlug(pattern.slugs, slug) ?? slug);
-      const out = lang === 'en' ? en : (pattern.slugs[en] ?? en);
-      return `${tidy(pattern[lang])}/${out}`;
+      const en = reverseSlug(pattern.slugs[side] ?? {}, slug) ?? slug;
+      return `${tidy(pattern[lang])}/${pattern.slugs[lang]?.[en] ?? en}`;
     }
   }
   const prefix = LANGS.find((l) => l.code === lang)?.prefix ?? '';
@@ -115,12 +119,14 @@ export function pathIn(path: string, lang: 'en' | 'nl'): string {
 }
 
 function reverseSlug(slugs: Record<string, string>, slug: string): string | undefined {
-  return Object.entries(slugs).find(([, nl]) => nl === slug)?.[0];
+  return Object.entries(slugs).find(([, own]) => own === slug)?.[0];
 }
 
 /** `content/slots.json`: optional pages that stay unpublished until switched on. */
 function slotEnabled(id: string): boolean {
-  const slots = readJson<{ pages: Record<string, { enabled: boolean }> }>(join(CONTENT, 'slots.json'));
+  const slots = readJson<{ pages: Record<string, { enabled: boolean }> }>(
+    join(CONTENT, 'slots.json'),
+  );
   return slots.pages[id]?.enabled !== false;
 }
 
@@ -222,17 +228,22 @@ export function pathOf(file: string): string {
 
 /** Visible text of a rendered page: scripts, styles and tags removed, entities decoded. */
 export function visibleText(html: string): string {
-  return html
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&#x27;/g, "'")
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/\s+/g, ' ');
+  return (
+    html
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      // <bdi> wraps Latin runs on Arabic pages, inside a word's own spacing: drop, do not space.
+      .replace(/<!--[\s\S]*?-->/g, '')
+      .replace(/<\/?bdi[^>]*>/g, '')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&nbsp;/g, ' ')
+      .replace(/&amp;/g, '&')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;|&#x27;/g, "'")
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/\s+/g, ' ')
+  );
 }
 
 export function jsonLdBlocks(html: string): string[] {

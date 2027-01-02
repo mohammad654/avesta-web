@@ -11,6 +11,7 @@ const strict = process.env['STRICT_PLACEHOLDERS'] === 'true';
 const steps: [string, string[]][] = [
   // Before build-404.ts: the 404 copies must carry the repaired fallback too.
   ['fix-noscript.ts', []],
+  ['arabic-head.ts', []],
   ['build-404.ts', []],
   ['build-sitemap.ts', []],
   ['build-security-txt.ts', []],

@@ -7,9 +7,7 @@
     "path": "/nl/product",
     "breadcrumb": "Avesta Proof",
     "priority": 0.9,
-    "schema": [
-      "softwareApplication"
-    ]
+    "schema": ["softwareApplication"]
   },
   "sections": [
     {
@@ -37,10 +35,7 @@
       "id": "comparison",
       "heading": "Wat een gewone scanner je geeft, en wat Avesta Proof je geeft.",
       "caption": "Een gewone scanner naast Avesta Proof",
-      "columns": [
-        "Gewone scanner",
-        "Avesta Proof"
-      ],
+      "columns": ["Gewone scanner", "Avesta Proof"],
       "rows": [
         {
           "label": "Uitkomst",
@@ -131,39 +126,15 @@
       "heading": "Wat er draait",
       "caption": "De scanners die Avesta Proof draait en wat elk van ze vindt",
       "hideCaption": true,
-      "columns": [
-        "Scanner",
-        "Vindt"
-      ],
+      "columns": ["Scanner", "Vindt"],
       "rows": [
-        [
-          "Semgrep",
-          "Kwetsbaarheden in code in veel talen, met offline regels meegeleverd"
-        ],
-        [
-          "Bandit",
-          "Securityproblemen in Python"
-        ],
-        [
-          "cppcheck",
-          "Geheugen- en logicafouten in C en C++"
-        ],
-        [
-          "Lizard",
-          "Complexiteit, functielengte, aantal parameters"
-        ],
-        [
-          "Trivy",
-          "CVE's in dependencies, verkeerd ingestelde containers en infrastructuur"
-        ],
-        [
-          "Gitleaks",
-          "Secrets die in de code staan"
-        ],
-        [
-          "Coverage",
-          "Zijn er tests, en hoeveel dekken ze"
-        ],
+        ["Semgrep", "Kwetsbaarheden in code in veel talen, met offline regels meegeleverd"],
+        ["Bandit", "Securityproblemen in Python"],
+        ["cppcheck", "Geheugen- en logicafouten in C en C++"],
+        ["Lizard", "Complexiteit, functielengte, aantal parameters"],
+        ["Trivy", "CVE's in dependencies, verkeerd ingestelde containers en infrastructuur"],
+        ["Gitleaks", "Secrets die in de code staan"],
+        ["Coverage", "Zijn er tests, en hoeveel dekken ze"],
         [
           "Hygiëne",
           "SECURITY.md, SBOM, CI, lockbestanden, updates van dependencies, licentie, CODEOWNERS, .env-bestanden"
@@ -229,12 +200,7 @@
       "kind": "faq",
       "id": "faq",
       "heading": "Veelgestelde vragen",
-      "faqIds": [
-        "G2",
-        "G3",
-        "G7",
-        "G8"
-      ]
+      "faqIds": ["G2", "G3", "G7", "G8"]
     },
     {
       "kind": "ctaBand",

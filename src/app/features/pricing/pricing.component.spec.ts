@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import pricingJson from '../../../../content/pricing.json';
+import servicesJson from '../../../../content/services.json';
 import { PricingData } from '../../core/content/content.models';
 import { FakeContentProvider } from '../../testing/fake-content.provider';
 import { testProviders, text } from '../../testing/test-providers';
@@ -16,7 +17,11 @@ describe('PricingComponent (brief 4.5)', () => {
   }
 
   it('shows four plans with "Contact us" while prices are placeholders, and keeps every CTA', async () => {
-    const { el } = await setup();
+    const base = pricingJson as unknown as PricingData;
+    const { el } = await setup({
+      ...base,
+      plans: base.plans.map((p) => ({ ...p, monthly: null, yearly: null, display: undefined })),
+    });
     const cards = el.querySelectorAll('app-plan-card');
     expect(cards).toHaveLength(4);
     cards.forEach((card) => {
@@ -70,18 +75,25 @@ describe('PricingComponent (brief 4.5)', () => {
     };
     const { fixture, el } = await setup(priced);
     const input = el.querySelector<HTMLInputElement>('#calc-products')!;
-    input.value = '4';
+    const count = base.businessThreshold + 1;
+    input.value = String(count);
     input.dispatchEvent(new Event('input'));
     await fixture.whenStable();
-    expect(text(el.querySelector('output'))).toBe('Team plan × 4: €3,000 / month');
-    expect(text(el.querySelector('app-product-calculator'))).toContain('Above 3 products');
+    expect(text(el.querySelector('output'))).toBe(
+      `Team plan × ${count}: €${(750 * count).toLocaleString('en-GB')} / month`,
+    );
+    expect(text(el.querySelector('app-product-calculator'))).toContain(
+      `Business is cheaper from ${base.businessThreshold} products.`,
+    );
   });
 
   it('shows the services price list in the Services tab', async () => {
     const { fixture, el } = await setup();
     el.querySelector<HTMLButtonElement>('#pricing-tab-services')!.click();
     await fixture.whenStable();
-    expect(el.querySelectorAll('app-services-table tbody tr')).toHaveLength(7);
+    expect(el.querySelectorAll('app-services-table tbody tr')).toHaveLength(
+      servicesJson.services.length,
+    );
     expect(text(el)).toContain('All prices exclude 21% BTW.');
   });
 });

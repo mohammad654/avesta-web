@@ -1,0 +1,251 @@
+{
+  "arReview": "[AR_REVIEW] stub",
+  "schema": {
+    "organizationDescription": "Software quality, security and test automation company in Utrecht. Makers of Avesta Proof.",
+    "founderJobTitle": "Founder and CEO",
+    "founderLocation": "Utrecht, Netherlands"
+  },
+  "utilityBar": {
+    "label": "Contact",
+    "emailLabel": "Email:",
+    "location": "Utrecht, the Netherlands"
+  },
+  "whatsapp": {
+    "label": "Chat on WhatsApp",
+    "newTabHint": "(opens in a new tab)",
+    "message": "Hey Avesta Tech, I found you on [DOMAIN]. I'd like to talk about testing and code analysis for our product. Could we set up a short call?",
+    "prechat": {
+      "title": "Before you message",
+      "intro": "Tick what fits and it writes the first message for you. Nothing is sent until you open WhatsApp yourself.",
+      "reasonsLabel": "Why are you writing?",
+      "reasons": [
+        "A website or app I want tested",
+        "Code analysis or a quality scan",
+        "CRA readiness evidence",
+        "Test automation for our pipeline",
+        "Freelance engineering",
+        "Something else"
+      ],
+      "whenLabel": "When suits you?",
+      "whenOptions": ["Today", "This week", "Next week", "No rush"],
+      "preferLabel": "Do you prefer a call or a message?",
+      "preferOptions": ["A call", "A WhatsApp message", "Either is fine"],
+      "submit": "Open WhatsApp",
+      "close": "Close",
+      "greeting": "Hey Avesta Tech, I found you on [DOMAIN].",
+      "reasonsLine": "I am writing about: {list}.",
+      "whenLine": "Best for me: {when}.",
+      "preferLine": "I prefer: {prefer}.",
+      "closingLine": "Could we arrange a short meeting?"
+    }
+  },
+  "nav": {
+    "label": "Main",
+    "menu": "Menu",
+    "close": "Close menu",
+    "submenu": "{label} pages",
+    "items": [
+      {
+        "label": "Product",
+        "href": "/ar/product",
+        "children": [
+          {
+            "label": "Avesta Proof",
+            "href": "/ar/product"
+          },
+          {
+            "label": "Sample report",
+            "href": "/ar/product/sample-report"
+          },
+          {
+            "label": "How it works",
+            "href": "/ar/how-it-works"
+          }
+        ]
+      },
+      {
+        "label": "Services",
+        "href": "/ar/services",
+        "children": [
+          {
+            "label": "CRA Readiness Scan",
+            "href": "/ar/services/cra-readiness-scan"
+          },
+          {
+            "label": "Quality & Accessibility Audit",
+            "href": "/ar/services/quality-scan"
+          },
+          {
+            "label": "Test suite in a week",
+            "href": "/ar/services/test-suite-in-a-week"
+          },
+          {
+            "label": "Keep-it-green",
+            "href": "/ar/services/keep-it-green"
+          }
+        ]
+      },
+      {
+        "label": "Pricing",
+        "href": "/ar/pricing"
+      },
+      {
+        "label": "Trust",
+        "href": "/ar/trust"
+      },
+      {
+        "label": "About",
+        "href": "/ar/about"
+      }
+    ],
+    "ctas": [
+      {
+        "label": "CRA check",
+        "href": "/ar/cra-readiness",
+        "variant": "ghost"
+      },
+      {
+        "label": "Book a call",
+        "href": "/ar/contact",
+        "variant": "primary"
+      }
+    ]
+  },
+  "footer": {
+    "brandLine": "Proof, not promises. Software quality, security and test automation from Utrecht.",
+    "ctas": [
+      {
+        "label": "Book a call",
+        "href": "/ar/contact",
+        "variant": "primary"
+      }
+    ],
+    "columns": [
+      {
+        "heading": "Product & services",
+        "links": [
+          {
+            "label": "Avesta Proof",
+            "href": "/ar/product"
+          },
+          {
+            "label": "Sample report",
+            "href": "/ar/product/sample-report"
+          },
+          {
+            "label": "CRA readiness checker",
+            "href": "/ar/cra-readiness"
+          },
+          {
+            "label": "Services",
+            "href": "/ar/services"
+          },
+          {
+            "label": "Pricing",
+            "href": "/ar/pricing"
+          }
+        ]
+      },
+      {
+        "heading": "Company",
+        "links": [
+          {
+            "label": "About",
+            "href": "/ar/about"
+          },
+          {
+            "label": "Trust",
+            "href": "/ar/trust"
+          },
+          {
+            "label": "Contact",
+            "href": "/ar/contact"
+          },
+          {
+            "label": "Vulnerability disclosure",
+            "href": "/ar/legal/disclosure"
+          }
+        ]
+      }
+    ],
+    "bottom": "© 2026 Avesta Tech · KvK [KVK_NUMBER]{?BTW_NUMBER| · BTW [BTW_NUMBER]} · Utrecht, the Netherlands",
+    "legal": [
+      {
+        "label": "Privacy",
+        "href": "/ar/legal/privacy"
+      },
+      {
+        "label": "Terms",
+        "href": "/ar/legal/terms"
+      },
+      {
+        "label": "Cookies",
+        "href": "/ar/legal/cookies"
+      },
+      {
+        "label": "Imprint",
+        "href": "/ar/legal/imprint"
+      },
+      {
+        "label": "Accessibility",
+        "href": "/ar/legal/accessibility"
+      }
+    ],
+    "social": [
+      {
+        "label": "LinkedIn",
+        "href": "[LINKEDIN_URL]",
+        "requires": "LINKEDIN_URL"
+      },
+      {
+        "label": "GitHub",
+        "href": "[GITHUB_URL]",
+        "requires": "GITHUB_URL"
+      }
+    ],
+    "languageLabel": "Language",
+    "disclaimer": "Avesta Proof produces audit-ready evidence. Certification is issued only by accredited bodies.",
+    "backToTop": "Back to top",
+    "logoAlt": "Avesta Tech"
+  },
+  "microcopy": {
+    "skipLink": "Skip to content",
+    "craFootnote": "التواريخ والمبالغ: تحقّق منها مع مستشار قانوني.",
+    "evidenceDisclaimer": "Avesta Proof produces audit-ready evidence. Certification is issued only by accredited bodies.",
+    "demoBadge": "Demo data",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyLabel": "Copy command",
+    "comingSoon": "Coming {?ROADMAP_DATE|[ROADMAP_DATE]}{!ROADMAP_DATE|soon}",
+    "loading": "Loading…",
+    "homeLogoAlt": "Avesta Tech home",
+    "breadcrumbHome": "Home",
+    "exampleTag": "Example",
+    "excludingVat": "excl. BTW",
+    "contactUs": "Contact us",
+    "perHour": "/ hour",
+    "perMonth": "/ month",
+    "fixed": "fixed",
+    "reportScore": "Score",
+    "reportGrade": "Grade",
+    "reportFindings": "{count} findings",
+    "faqFootnoteAria": "Footnote",
+    "tableTopic": "Topic",
+    "reportStandards": {
+      "ISO27001": "ISO/IEC 27001",
+      "IEC62443": "IEC 62443-4-1",
+      "CRA": "EU CRA"
+    },
+    "reportStatuses": {
+      "pass": "Pass",
+      "partial": "Partial",
+      "warn": "Warn",
+      "fail": "Fail",
+      "not-assessed": "Not assessed"
+    },
+    "reportVerdicts": "Verdict per control",
+    "reportSignature": "Ed25519 signature",
+    "reportRow": "{standard}: {counts}",
+    "breadcrumbLabel": "Breadcrumb"
+  }
+}

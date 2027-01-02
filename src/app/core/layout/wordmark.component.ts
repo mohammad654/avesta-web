@@ -6,7 +6,8 @@ import { LogoMarkComponent } from '../../shared/ui/logo-mark.component';
   selector: 'app-wordmark',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [LogoMarkComponent],
-  host: { 'aria-hidden': 'true', class: 'wordmark' },
+  // The brand stays Latin and reads left to right on every page.
+  host: { 'aria-hidden': 'true', class: 'wordmark', lang: 'en', dir: 'ltr' },
   styles: `
     :host {
       display: inline-flex;

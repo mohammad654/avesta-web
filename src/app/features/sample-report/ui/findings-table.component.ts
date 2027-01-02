@@ -34,6 +34,11 @@ export class FindingsTableComponent {
     fill(this.copy().labels.tableCaption, { sort: this.sortLabel() }),
   );
 
+  /** `src/app.py:12`, or the file alone when the finding has no line. */
+  protected location(f: ReportFinding): string | null {
+    return f.line ? `${f.file}:${f.line}` : f.file;
+  }
+
   protected sev(s: Severity): string {
     return this.copy().labels[SEV_LABEL[s]];
   }

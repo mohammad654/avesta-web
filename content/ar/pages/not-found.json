@@ -1,0 +1,31 @@
+{
+  "id": "not-found",
+  "arReview": "[AR_REVIEW] stub",
+  "seo": {
+    "title": "Page not found (404) | Avesta Tech",
+    "description": "The link may be old or mistyped. Start again from the home page, the services or the contact page, and you will get where you were going.",
+    "path": "/ar/404",
+    "noindex": true
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "This page took a fresh-air break.",
+      "sub": "The link may be old or mistyped. Let's get you back on track.",
+      "ctas": [
+        {
+          "label": "Go to the home page",
+          "href": "/ar/",
+          "variant": "primary"
+        },
+        {
+          "label": "Contact us",
+          "href": "/ar/contact",
+          "variant": "ghost"
+        }
+      ]
+    }
+  ]
+}

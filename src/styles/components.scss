@@ -305,14 +305,14 @@ textarea.input {
       height: 10px;
       border-inline-end: 2px solid currentColor;
       border-bottom: 2px solid currentColor;
-      transform: rotate(45deg);
+      transform: rotate(calc(45deg * var(--dir)));
       transition: transform var(--duration) var(--ease);
       margin-inline-end: var(--space-2);
     }
   }
 
   &[open] > summary::after {
-    transform: rotate(-135deg);
+    transform: rotate(calc(-135deg * var(--dir)));
   }
 }
 

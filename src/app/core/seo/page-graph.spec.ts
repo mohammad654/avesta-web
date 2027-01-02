@@ -58,7 +58,7 @@ const BUSINESS_FACTS = {
     telephone: '+31 6 00000000',
     email: 'hi@avesta.example',
     areaServed: ['Netherlands', 'European Union', 'Gulf states', 'Worldwide'],
-    availableLanguage: ['English', 'Dutch'],
+    availableLanguage: ['en', 'nl', 'ar'],
   },
   identifier: { '@type': 'PropertyValue', propertyID: 'KvK', value: '12345678' },
   vatID: 'NL001',
@@ -79,7 +79,7 @@ const BUSINESS: ProfessionalService = {
   '@type': 'ProfessionalService',
   ...BUSINESS_FACTS,
   areaServed: ['Netherlands', 'European Union', 'Gulf states', 'Worldwide'],
-  knowsLanguage: ['en', 'nl'],
+  knowsLanguage: ['en', 'nl', 'ar'],
 };
 
 const WEBSITE_EN: WebSite = {

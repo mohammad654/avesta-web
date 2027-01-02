@@ -1,0 +1,48 @@
+{
+  "id": "legal-imprint",
+  "arReview": "[AR_REVIEW] stub",
+  "seo": {
+    "title": "Imprint and company details | Avesta Tech",
+    "description": "Company details for Avesta Tech, Utrecht: legal form, Chamber of Commerce (KvK) number, VAT (BTW) number, address and contact information.",
+    "path": "/ar/legal/imprint",
+    "breadcrumb": "Imprint",
+    "priority": 0.2
+  },
+  "sections": [
+    {
+      "kind": "hero",
+      "id": "hero",
+      "tone": "navy",
+      "heading": "Imprint and company details",
+      "sub": "Who we are, officially.",
+      "ctas": []
+    },
+    {
+      "kind": "richText",
+      "id": "review",
+      "requires": "LEGAL_REVIEW",
+      "paragraphs": ["[LEGAL_REVIEW]"]
+    },
+    {
+      "kind": "richText",
+      "id": "s1",
+      "heading": "Company details",
+      "paragraphs": [
+        {
+          "confirm": "CONFIRM_LEGAL_FORM",
+          "yes": "Avesta Tech, eenmanszaak",
+          "no": "Avesta Tech"
+        },
+        "KvK: [KVK_NUMBER]",
+        "{?BTW_NUMBER|BTW: [BTW_NUMBER]}",
+        {
+          "confirm": "BUSINESS_ADDRESS",
+          "yes": "Address: [BUSINESS_ADDRESS], Utrecht, the Netherlands",
+          "no": "Address: available on request. Utrecht, the Netherlands"
+        },
+        "Email: [EMAIL]",
+        "Phone: [PHONE]"
+      ]
+    }
+  ]
+}

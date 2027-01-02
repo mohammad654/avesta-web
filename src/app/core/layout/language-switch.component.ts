@@ -56,8 +56,13 @@ import { twinUrl } from '../i18n/route-map';
   styles: `
     .lang-switch {
       display: flex;
-      gap: var(--space-3);
       align-items: center;
+    }
+    /* English · Nederlands · العربية */
+    .lang-switch li + li::before {
+      content: '·';
+      margin-inline: var(--space-2);
+      color: var(--color-muted-on-dark);
     }
     /* The switch only ever sits on the dark chrome (utility bar, header, footer), so it takes
        that chrome's text colour. The global gold link colour is too dark on navy. */
@@ -77,13 +82,9 @@ import { twinUrl } from '../i18n/route-map';
     a.lang-switch__item:hover {
       color: var(--color-gold);
     }
-    /* Compact (utility bar): EN / NL, separated by a slash. */
-    .lang-switch--compact {
-      gap: 0;
-    }
+    /* Compact (utility bar): EN / NL / AR, separated by a slash. */
     .lang-switch--compact li + li::before {
       content: '/';
-      margin-inline: var(--space-2);
       color: var(--color-line-on-dark);
     }
     .lang-switch__item.is-current {
@@ -95,7 +96,7 @@ import { twinUrl } from '../i18n/route-map';
 export class LanguageSwitchComponent {
   /** Accessible name of the list (`footer.languageLabel`). */
   readonly label = input.required<string>();
-  /** Show the short code (EN / NL) with the full language name for screen readers. */
+  /** Show the short code (EN / NL / AR) with the full language name for screen readers. */
   readonly compact = input(false);
   private readonly locale = inject(APP_LOCALE);
   private readonly router = inject(Router);

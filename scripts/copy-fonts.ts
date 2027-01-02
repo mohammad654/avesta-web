@@ -6,6 +6,9 @@
  * block, and one static file per weight meant seven downloads (126 kB, against a 100 kB budget).
  * So each family is taken from its variable release, the weight axis is cut down to the weights
  * the design uses, and the glyphs are subset to exactly what `unicode-range` allows: 84 kB.
+ *
+ * IBM Plex Sans Arabic (400, 500, 700) is subset to the Arabic range only and loaded only by the
+ * Arabic pages (src/styles/rtl.scss), so no English or Dutch visitor downloads it.
  */
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -21,7 +24,32 @@ interface Font {
   source: string;
   file: string;
   axes?: Axes;
+  /** Characters to keep; the Latin set when absent. */
+  text?: string;
 }
+
+const span = (from: number, to: number) =>
+  Array.from({ length: to - from + 1 }, (_, i) => String.fromCodePoint(from + i)).join('');
+
+/**
+ * Arabic punctuation, letters and vowel marks, digits, the Persian and Kurdish letters a name
+ * may carry, and the joiners. Kept in step with the `unicode-range` in src/styles/rtl.scss.
+ */
+const ARABIC = [
+  span(0x060c, 0x060c),
+  span(0x061b, 0x061f),
+  span(0x0621, 0x0655),
+  span(0x0660, 0x0671),
+  'پچژڕڤکگڵۆیێە',
+  span(0x200c, 0x200f),
+].join('');
+
+const ARABIC_FONTS: Font[] = [400, 500, 700].map((weight) => ({
+  pkg: '@fontsource/ibm-plex-sans-arabic',
+  source: `ibm-plex-sans-arabic-arabic-${weight}-normal.woff2`,
+  file: `ibm-plex-sans-arabic-arabic-${weight}-normal.woff2`,
+  text: ARABIC,
+}));
 
 /** Weight ranges follow src/styles/fonts.scss; Space Grotesk is used at 500 only. */
 const FONTS: Font[] = [
@@ -48,6 +76,7 @@ const FONTS: Font[] = [
     source: 'ibm-plex-mono-latin-400-normal.woff2',
     file: 'ibm-plex-mono-latin-400-normal.woff2',
   },
+  ...ARABIC_FONTS,
 ];
 
 /** Kept in step with the `unicode-range` in src/styles/fonts.scss. */
@@ -79,10 +108,14 @@ const wanted = RANGES.flatMap(([from, to]) =>
 
 mkdirSync(out, { recursive: true });
 let total = 0;
-for (const { pkg, source, file, axes } of FONTS) {
+for (const { pkg, source, file, axes, text } of FONTS) {
   const dir = join(root, 'node_modules', pkg);
   const bytes = readFileSync(join(dir, 'files', source));
-  const subset = await subsetFont(bytes, wanted, { targetFormat: 'woff2', variationAxes: axes });
+  const subset = await subsetFont(bytes, text ?? wanted, {
+    targetFormat: 'woff2',
+    variationAxes: axes,
+    noHinting: text !== undefined,
+  });
   writeFileSync(join(out, file), subset);
   total += subset.length;
   const kb = (n: number) => `${(n / 1024).toFixed(1)} kB`;
@@ -92,4 +125,4 @@ for (const { pkg, source, file, axes } of FONTS) {
   const licence = ['LICENSE', 'LICENSE.md', 'OFL.txt'].map((f) => join(dir, f)).find(existsSync);
   if (licence) copyFileSync(licence, join(out, `${family}-LICENSE.txt`));
 }
-console.log(`fonts written to ${out}; ${(total / 1024).toFixed(1)} kB in total (budget 100 kB)`);
+console.log(`fonts written to ${out}; ${(total / 1024).toFixed(1)} kB (budget: 100 kB per page)`);

@@ -71,7 +71,9 @@ import { LanguageSwitchComponent } from './language-switch.component';
           <app-icon name="mail" />
           <span class="visually-hidden">{{ bar.emailLabel }}</span>
           @if (email.kind === 'external') {
-            <a [href]="email.href">{{ site.email }}</a>
+            <a [href]="email.href"
+              ><bdi>{{ site.email }}</bdi></a
+            >
           } @else {
             <app-ph [token]="site.email" />
           }

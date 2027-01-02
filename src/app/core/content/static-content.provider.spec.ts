@@ -99,7 +99,7 @@ describe('StaticContentProvider (brief 7.4, 8.1 step 3)', () => {
       'Written permission to scan',
     ]);
     expect(content.service('accessibility-audit'), 'a retired slug').toBeUndefined();
-    expect(content.serviceLabels().book).toBe('Book a call');
+    expect(content.serviceLabels().book).toBe('Book a free 30-minute call');
   });
 
   it('serves pricing, CRA questions, standards, report and copy', () => {
@@ -158,6 +158,9 @@ describe('StaticContentProvider (brief 7.4, 8.1 step 3)', () => {
       providers: [{ provide: APP_LOCALE, useValue: 'nl' as const }],
     });
     const dutch = TestBed.runInInjectionContext(() => new StaticContentProvider());
+    // English until the app initializer has loaded the Dutch file: it is not in the first download.
+    expect(dutch.chrome().nav.items[0]!.href).toBe('/product');
+    await dutch.loadChrome();
     expect(dutch.chrome().nav.items[0]!.href).toBe('/nl/product');
     expect(dutch.chrome().microcopy.skipLink).toBe('Naar de inhoud');
     // settings and placeholders are shared: a figure is filled in once for the whole site.
@@ -165,5 +168,18 @@ describe('StaticContentProvider (brief 7.4, 8.1 step 3)', () => {
     await dutch.ensure(['page:home', 'services']);
     expect(dutch.page('home')!.seo.path).toBe('/nl/');
     expect(dutch.services().map((s) => s.slug)).toEqual(content.services().map((s) => s.slug));
+  });
+
+  it('serves the Arabic chrome and the Arabic page content on an Arabic URL', async () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [{ provide: APP_LOCALE, useValue: 'ar' as const }],
+    });
+    const arabic = TestBed.runInInjectionContext(() => new StaticContentProvider());
+    await arabic.loadChrome();
+    expect(arabic.chrome().nav.items[0]!.href).toBe('/ar/product');
+    await arabic.ensure(['page:home', 'services']);
+    expect(arabic.page('home')!.seo.path).toBe('/ar/');
+    expect(arabic.services().map((s) => s.slug)).toEqual(content.services().map((s) => s.slug));
   });
 });
