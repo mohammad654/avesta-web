@@ -2,7 +2,7 @@
   "id": "home",
   "seo": {
     "title": "Software testing company in the Netherlands | Avesta Tech",
-    "description": "Software testing company in Utrecht: we test your software, automate it in your pipeline and give you audit-ready evidence. Free CRA check.",
+    "description": "Software testing company in the Netherlands: we test, build and automate software. Test automation, websites and AI. Book a free 30-minute call.",
     "path": "/",
     "priority": 1
   },
@@ -11,9 +11,9 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "eyebrow": "Software quality · Security · CRA readiness",
-      "heading": "Proof, not promises: your software testing company",
-      "sub": "We are a software testing company for teams that ship software or connected products. You get tested releases, a fix for every finding and audit-ready evidence for ISO/IEC 27001, IEC 62443-4-1 and the EU Cyber Resilience Act.",
+      "eyebrow": "We test. We build. We automate.",
+      "heading": "Software testing company that tests, builds and automates",
+      "sub": "Software you can trust, built faster with AI and checked by people who care. We are a software testing company in the Netherlands for teams that ship software or connected products.",
       "ctas": [
         {
           "label": "Book a free 30-minute call",
@@ -34,7 +34,7 @@
       "id": "who-we-help",
       "tone": "quiet",
       "heading": "Who we help",
-      "columns": 3,
+      "columns": 2,
       "items": [
         {
           "title": "Owners and CEOs",
@@ -57,6 +57,16 @@
           }
         },
         {
+          "title": "High-tech and embedded makers",
+          "body": "Engineering-grade checks for large C/C++ and Python codebases.",
+          "icon": "code",
+          "cta": {
+            "label": "C++ code quality audit",
+            "href": "/services/quality-scan",
+            "variant": "link"
+          }
+        },
+        {
           "title": "Product owners facing the CRA",
           "body": "Find your gaps first, then get audit-ready evidence for the Cyber Resilience Act.",
           "icon": "shield",
@@ -67,12 +77,32 @@
           }
         },
         {
-          "title": "Recruiters and hiring managers",
-          "body": "A freelance test automation engineer in the Netherlands, with skills, languages and KvK on one page.",
-          "icon": "badge",
+          "title": "Founders who built an app with AI",
+          "body": "It works. We check whether it is safe and maintainable before you launch.",
+          "icon": "alert",
           "cta": {
-            "label": "Hire a freelance engineer",
-            "href": "/about#freelance",
+            "label": "Get a launch check",
+            "href": "/contact",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "Teams launching an AI chatbot",
+          "body": "Your assistant tested for wrong, unsafe or leaking answers, also in Arabic and Dutch.",
+          "icon": "check",
+          "cta": {
+            "label": "Test your AI assistant",
+            "href": "/services/test-suite-in-a-week",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "Managers curious about AI",
+          "body": "Which AI tools fit your company, and how to use them safely.",
+          "icon": "flag",
+          "cta": {
+            "label": "Book an AI session",
+            "href": "/contact",
             "variant": "link"
           }
         },
@@ -87,12 +117,81 @@
           }
         },
         {
+          "title": "Recruiters and hiring managers",
+          "body": "A freelance test automation engineer in the Netherlands, with skills, languages and KvK on one page.",
+          "icon": "badge",
+          "cta": {
+            "label": "Hire a freelance engineer",
+            "href": "/about#freelance",
+            "variant": "link"
+          }
+        },
+        {
           "title": "Companies in the Gulf",
           "body": "Arabic and right-to-left testing, contracts in English and remote work by default.",
           "icon": "pin",
           "cta": {
             "label": "For Gulf companies",
             "href": "/global",
+            "variant": "link"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "featureGrid",
+      "id": "pillars",
+      "heading": "Test automation, AI website development and AI consulting",
+      "intro": "Five ways our software testing company helps you. Start with one.",
+      "columns": 3,
+      "items": [
+        {
+          "title": "Test",
+          "body": "Test automation, QA consulting and AI chatbot testing, so releases stop being scary.",
+          "icon": "check",
+          "cta": {
+            "label": "Test automation",
+            "href": "/services/test-suite-in-a-week",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "Build",
+          "body": "AI-built websites and web apps, custom software and embedded software, tested like software should be.",
+          "icon": "code",
+          "cta": {
+            "label": "Get a quote",
+            "href": "/contact",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "Automate",
+          "body": "CI/CD pipelines, quality gates and business process automation that take repeat work off your team.",
+          "icon": "branch",
+          "cta": {
+            "label": "Development and automation",
+            "href": "/services#development",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "AI",
+          "body": "AI consulting and training for teams and developers, and a rescue check for AI-built code.",
+          "icon": "flag",
+          "cta": {
+            "label": "Book an AI session",
+            "href": "/contact",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "Prove",
+          "body": "A code quality audit, or Avesta Proof: signed, audit-ready evidence from your own code.",
+          "icon": "shield",
+          "cta": {
+            "label": "Explore Avesta Proof",
+            "href": "/product",
             "variant": "link"
           }
         }
@@ -181,7 +280,14 @@
         }
       ],
       "footnote": "* Dates and amounts: verify with counsel.",
-      "layout": "strip"
+      "layout": "strip",
+      "ctas": [
+        {
+          "label": "Try the free CRA readiness check",
+          "href": "/cra-readiness",
+          "variant": "ghost"
+        }
+      ]
     },
     {
       "kind": "imagePair",
