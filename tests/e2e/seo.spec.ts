@@ -134,6 +134,11 @@ for (const route of routes) {
         route,
       );
       seenKeywords.set(key, route);
+      // The description names it too. Legal pages get one plain sentence and chase no keyword.
+      if (!english.startsWith('/legal/')) {
+        for (const word of normalise(keyword!).split(' ')) {
+          expect(normalise(description), `description lacks "${word}"`).toContain(word);
+        }
       }
     }
 
