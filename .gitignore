@@ -59,3 +59,6 @@ AVESTA-KNOWLEDGE-SEO.md
 # Arabic and SEO job (local only)
 ARABIC-SEO.md
 /.claude/worktrees/
+
+# Wrangler's local state
+/.wrangler/

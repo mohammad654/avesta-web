@@ -34,9 +34,8 @@ type **Secret**, for **Production** and **Preview**. Never put it in a file in t
 
 ## 4. Rate limit store
 
-1. Storage & Databases → **KV** → create a namespace, for example `avesta-contact-rate`.
-2. `avesta-web` → Settings → **Bindings** → add KV namespace, variable name `RATE_LIMIT`, for
-   Production and Preview.
+Done: the namespace `avesta-contact-rate` exists and `wrangler.toml` binds it as `RATE_LIMIT`. That
+file now owns the bindings, so change them there, not in the dashboard. Secrets stay in the dashboard.
 
 Why KV and not Turnstile: no third-party script, no cookie or widget, no CSP change. It allows
 5 posts per IP in 10 minutes and 3 e-mails to one recipient per hour, and stores only hashes.
