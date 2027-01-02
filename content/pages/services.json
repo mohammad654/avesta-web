@@ -2,7 +2,7 @@
   "id": "services",
   "seo": {
     "title": "Software testing and development services | Avesta Tech",
-    "description": "Software testing and development services at a fixed price: CRA readiness scans, code quality audits, test automation and monthly upkeep.",
+    "description": "Software testing and development services: test automation, code audits, CRA scans, CI/CD, websites and AI consulting. Book a free 30-minute call.",
     "path": "/services",
     "breadcrumb": "Services",
     "priority": 0.9
@@ -30,8 +30,70 @@
     {
       "kind": "services",
       "id": "services",
-      "heading": "Choose your software testing service",
+      "heading": "Test automation services, code audits and CRA scans",
       "layout": "cards"
+    },
+    {
+      "kind": "featureGrid",
+      "id": "development",
+      "tone": "quiet",
+      "heading": "Software development in the Netherlands and beyond testing",
+      "intro": "These have no fixed price list. Tell us what you need and you get a written scope and a quote.",
+      "columns": 3,
+      "items": [
+        {
+          "title": "AI website development",
+          "body": "A business website built with AI and tested like real software: SEO, contact form, analytics and hosting.",
+          "icon": "code"
+        },
+        {
+          "title": "Custom software development",
+          "body": "Web apps and tools in Angular, Spring Boot and Python, with tests from day one and weekly progress.",
+          "icon": "wrench"
+        },
+        {
+          "title": "CI/CD and quality gates",
+          "body": "Pipelines in GitHub Actions, GitLab CI or Jenkins that build, test and check every change.",
+          "icon": "branch"
+        },
+        {
+          "title": "Business process automation",
+          "body": "Scripts, integrations and AI automations for the repeat work nobody should do by hand.",
+          "icon": "refresh"
+        },
+        {
+          "title": "QA consulting and test strategy",
+          "body": "What to test, how and when: a workshop or an assessment that ends in a practical plan.",
+          "icon": "list"
+        },
+        {
+          "title": "AI consulting and training",
+          "body": "Which AI tools fit your company, and hands-on training for teams and developers to use them safely.",
+          "icon": "flag"
+        },
+        {
+          "title": "AI Code Rescue",
+          "body": "Built your app with AI tools? A check of security, tests and maintainability before launch, with a fix list.",
+          "icon": "alert"
+        },
+        {
+          "title": "Embedded and high-tech software",
+          "body": "C/C++ and Python engineering for complex machines, including testing before hardware exists.",
+          "icon": "server"
+        },
+        {
+          "title": "Websites and tech support for freelancers",
+          "body": "A website, automations and a tech partner on call for freelancers and small businesses.",
+          "icon": "badge"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Get a quote",
+          "href": "/contact",
+          "variant": "primary"
+        }
+      ]
     },
     {
       "kind": "featureGrid",

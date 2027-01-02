@@ -193,8 +193,12 @@
       },
       "topics": [
         {
-          "heading": "Code review and audit in 5 working days",
+          "heading": "Code review and audit service in 5 working days",
           "body": "We read your code and the findings, then rank the fixes by impact. You get a written report and a 45-minute debrief with your team."
+        },
+        {
+          "heading": "C++ testing for high-tech and embedded software",
+          "body": "We look at memory errors, complexity and test coverage in C/C++ and Python codebases, including software that has to be tested before the hardware exists."
         }
       ],
       "proof": {
@@ -230,7 +234,7 @@
       "serviceType": "Test automation",
       "name": "Test suite in a week",
       "card": "Release with less manual testing: a Playwright or pytest suite for your web app, API or AI assistant, running in your pipeline, with a handover for your team.",
-      "promise": "Work with a test automation consultant who builds you a working Playwright or pytest suite for your web app, API or AI assistant, running in GitHub Actions or GitLab, with a handover.",
+      "promise": "Work with a test automation consultant in the Netherlands who builds you a working Playwright or pytest suite for your web app, API or AI assistant, running in GitHub Actions or GitLab, with a handover.",
       "whoFor": [
         "Start-ups that just raised and have no tests",
         "Teams moving from manual testing",
@@ -277,7 +281,7 @@
       "faqIds": ["S2", "S1", "P3"],
       "seo": {
         "title": "Test automation consultant: suite in a week | Avesta Tech",
-        "description": "Test automation consultant for your team: a Playwright or pytest suite for your app, API or AI assistant, running in your CI pipeline, with handover.",
+        "description": "Test automation consultant in the Netherlands: a Playwright or pytest suite for your app, API or AI assistant, running in CI, with handover.",
         "path": "/services/test-suite-in-a-week",
         "breadcrumb": "Test suite in a week",
         "parent": {
@@ -294,11 +298,15 @@
       },
       "topics": [
         {
+          "heading": "Test automation services with pytest and Robot Framework",
+          "body": "Our founder tested with pytest, Robot Framework and Selenium. We pick the tool that fits your codebase, and your team keeps it."
+        },
+        {
           "heading": "CI/CD pipeline setup for your tests",
           "body": "We set up the pipeline that runs your tests on every pull request, in GitHub Actions or GitLab, with the tools you already use."
         },
         {
-          "heading": "AI chatbot testing, also in Arabic",
+          "heading": "AI chatbot and LLM testing, also in Arabic",
           "body": "We build a test set of realistic questions in your customers' languages, Arabic included, and score the answers for accuracy, safety and data leakage."
         }
       ],
