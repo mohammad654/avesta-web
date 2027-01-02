@@ -22,6 +22,11 @@ import { SectionComponent } from './section.component';
       display: flex;
       flex-direction: column;
     }
+    /* A centred section centres its heading; a card still reads from the start edge. */
+    .card,
+    .strip__item {
+      text-align: start;
+    }
     .card h3 {
       display: flex;
       flex-wrap: wrap;

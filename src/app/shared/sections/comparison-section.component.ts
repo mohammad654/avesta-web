@@ -16,31 +16,60 @@ import { SectionComponent } from './section.component';
     th[scope='row'] {
       white-space: nowrap;
     }
+    /* Below $bp-md a row stacks: its label on top, the two sides next to each other. The roles
+       in the template keep it a table for a screen reader once the display changes. */
+    @media (max-width: 767px) {
+      .table-wrap table {
+        display: block;
+        min-width: 0;
+        font-size: var(--fs-small);
+      }
+      thead,
+      tbody {
+        display: block;
+      }
+      tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      th,
+      td {
+        padding-inline: var(--space-3);
+        hyphens: auto;
+        overflow-wrap: break-word;
+      }
+      th[scope='row'] {
+        grid-column: 1 / -1;
+        white-space: normal;
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+    }
   `,
   template: `
     @let s = section();
     <app-section [sectionId]="s.id" [tone]="s.tone">
       <app-section-heading [sectionId]="s.id" [heading]="s.heading" />
       <div class="table-wrap">
-        <table>
+        <table role="table">
           <caption class="visually-hidden">
             {{
               s.caption
             }}
           </caption>
           <thead>
-            <tr>
+            <tr role="row">
               <td class="visually-hidden">{{ topic }}</td>
-              <th scope="col">{{ s.columns[0] }}</th>
-              <th scope="col">{{ s.columns[1] }}</th>
+              <th scope="col" role="columnheader">{{ s.columns[0] }}</th>
+              <th scope="col" role="columnheader">{{ s.columns[1] }}</th>
             </tr>
           </thead>
           <tbody>
             @for (row of s.rows; track row.label) {
-              <tr>
-                <th scope="row">{{ row.label }}</th>
-                <td><app-text [text]="row.a" /></td>
-                <td><app-text [text]="row.b" /></td>
+              <tr role="row">
+                <th scope="row" role="rowheader">{{ row.label }}</th>
+                <td role="cell"><app-text [text]="row.a" /></td>
+                <td role="cell"><app-text [text]="row.b" /></td>
               </tr>
             }
           </tbody>

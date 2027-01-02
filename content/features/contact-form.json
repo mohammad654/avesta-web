@@ -70,6 +70,7 @@
   },
   "errors": {
     "name": "Please enter your name.",
+    "nameMarkup": "Please enter your name without the characters < and >.",
     "email": "Please enter a valid email address.",
     "need": "Please choose what you need.",
     "message": "Please tell us a little about your project.",

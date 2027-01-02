@@ -51,7 +51,8 @@ export class ContactFormComponent {
   protected readonly form = new FormGroup({
     name: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.maxLength(200)],
+      // No angle brackets: a name holds no markup. The message may, and is sent as plain text.
+      validators: [Validators.required, Validators.maxLength(200), Validators.pattern('[^<>]*')],
     }),
     email: new FormControl('', {
       nonNullable: true,
