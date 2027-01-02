@@ -4,7 +4,7 @@
     {
       "id": "G1",
       "question": "Wat doet Avesta Tech?",
-      "answer": "We helpen makers van software en verbonden producten aantonen dat hun code veilig en getest is. Ons product, Avesta Proof, maakt van scans ondertekend, auditklaar bewijs voor ISO/IEC 27001, IEC 62443-4-1 en de EU Cyber Resilience Act. Daarnaast leveren we diensten met een vaste prijs voor kwaliteit, testautomatisering en toegankelijkheid."
+      "answer": "We zijn een softwarebedrijf in Utrecht: we testen, bouwen en automatiseren software en helpen teams AI goed te gebruiken. We helpen makers van software en verbonden producten aantonen dat hun code veilig en getest is. Ons product, Avesta Proof, maakt van scans ondertekend, auditklaar bewijs voor ISO/IEC 27001, IEC 62443-4-1 en de EU Cyber Resilience Act. Daarnaast leveren we CRA-readinessscans, codekwaliteit audits en testautomatisering voor een vaste prijs."
     },
     {
       "id": "G2",
@@ -40,6 +40,16 @@
       "id": "G8",
       "question": "Wat gebeurt er als een tool niet geïnstalleerd is?",
       "answer": "De maatregelen die die tool onderbouwt krijgen deels, nooit voldoet. Een scanner die niet van toepassing is, zoals cppcheck op een project met alleen Python, krijgt niet-van-toepassing en telt niet tegen je."
+    },
+    {
+      "id": "S1",
+      "question": "Van wie zijn de code en de accounts?",
+      "answer": "Van jou. Alle accounts en alle code die we bouwen zijn van jou, en de rapporten mag je vrij gebruiken."
+    },
+    {
+      "id": "S2",
+      "question": "Werken jullie met onze tools?",
+      "answer": "Ja. We werken met je bestaande tools: je repository, je teststack en je CI, zoals GitHub Actions, GitLab CI of Jenkins."
     },
     {
       "id": "P1",

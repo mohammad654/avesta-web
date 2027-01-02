@@ -9,11 +9,11 @@
     "price": "Prijs",
     "delivery": "Levertijd",
     "faq": "Veelgestelde vragen",
-    "book": "Plan een gesprek",
+    "book": "Plan een gratis gesprek van 30 minuten",
     "details": "Lees meer over {name}",
     "related": "Zie ook",
     "relatedProduct": "Ontdek Avesta Proof",
-    "relatedChecker": "Doe de gratis CRA-readinesscheck",
+    "relatedChecker": "Doe de gratis CRA-check",
     "tableCaption": "Diensten en prijzen",
     "colService": "Dienst",
     "colDescription": "Wat je krijgt",
@@ -21,7 +21,7 @@
     "colAction": "Plannen",
     "pricingNote": "Alle prijzen zijn exclusief 21% btw. Scope en prijs leggen we schriftelijk vast voordat we beginnen.",
     "ctaBandHeading": "Klaar om te beginnen met {name}?",
-    "ctaBandBody": "Een gesprek van 20 minuten om je product te leren kennen, daarna een schriftelijke scope met een vaste prijs en een datum.",
+    "ctaBandBody": "In een gratis gesprek van 30 minuten leren we je product kennen. Daarna krijg je een schriftelijke scope met een vaste prijs en een datum.",
     "ctaBandSecondary": "Bekijk alle diensten"
   },
   "needs": ["Toegang", "Een contactpersoon", "Schriftelijke toestemming om te scannen"],
@@ -30,8 +30,8 @@
       "slug": "cra-readiness-scan",
       "serviceType": "CRA-readinessbeoordeling",
       "name": "CRA-readinessscan",
-      "card": "Eén Avesta Proof-run op je product, een concept technisch dossier voor de CRA, een SBOM en een uur doornemen met een engineer. Je weet daarna welke gaten je hebt en in welke volgorde je ze dicht.",
-      "promise": "Eén Avesta Proof-run op je product, een concept technisch dossier voor de CRA, een SBOM en een uur doornemen met een engineer.",
+      "card": "Weet welke hiaten je hebt voor de Cyber Resilience Act en in welke volgorde je ze dicht: een ondertekend rapport, een concept technisch dossier, een SBOM en een uur doornemen. 5 werkdagen.",
+      "promise": "De CRA-readinessscan laat zien waar je product staat tegenover de Cyber Resilience Act: één Avesta Proof-run, een concept technisch dossier, een SBOM en een uur doornemen met een engineer.",
       "whoFor": [
         "Makers van software of verbonden hardware die in de EU wordt verkocht",
         "Teams zonder specialist voor regelgeving",
@@ -66,14 +66,15 @@
       "microcopy": "Je code blijft in je eigen omgeving. Wij zien resultaten, geen broncode, tenzij je die zelf deelt.",
       "delivery": "5 werkdagen",
       "price": {
-        "amount": null,
+        "amount": 1950,
         "unit": "fixed",
-        "placeholder": "[PRICE_CRA_SCAN]"
+        "note": "Normaal € 2.450",
+        "launchLabel": "Introductieaanbod"
       },
       "faqIds": ["C1", "C3", "C4", "G3", "P4"],
       "seo": {
         "title": "CRA-readinessscan voor softwaremakers | Avesta Tech",
-        "description": "Eén scan, een concept technisch dossier voor de CRA, een SBOM en een uur doornemen. Weet welke gaten de Cyber Resilience Act laat zien.",
+        "description": "CRA-readinessscan: een concept technisch dossier, een SBOM en een uur doornemen. Weet je hiaten voor de Cyber Resilience Act.",
         "path": "/nl/services/cra-readiness-scan",
         "breadcrumb": "CRA-readinessscan",
         "parent": {
@@ -82,14 +83,51 @@
         },
         "priority": 0.8,
         "schema": ["service"]
-      }
+      },
+      "heading": "CRA-readinessscan: je hiaten, op volgorde",
+      "problem": {
+        "heading": "Twijfel je of je klaar bent voor de CRA?",
+        "body": "De meldplicht onder de Cyber Resilience Act geldt sinds 11 september 2026 en de meeste andere verplichtingen gelden vanaf 11 december 2027. Een lijst met scanresultaten laat niet zien waar je staat.",
+        "note": "Data en bedragen: laat ze door een jurist controleren."
+      },
+      "proof": {
+        "heading": "Bewijs dat je auditor kan controleren",
+        "body": "Het rapport is ondertekend en iedereen kan het offline controleren met één commando en onze publieke sleutel. Open het [voorbeeldrapport](/nl/product/sample-report) om het formaat te zien."
+      },
+      "related": [
+        {
+          "label": "Doe de gratis CRA-check",
+          "href": "/nl/cra-readiness",
+          "variant": "link"
+        },
+        {
+          "label": "Kwaliteits- en toegankelijkheidsaudit",
+          "href": "/nl/services/quality-scan",
+          "variant": "link"
+        },
+        {
+          "label": "Testsuite in een week",
+          "href": "/nl/services/test-suite-in-a-week",
+          "variant": "link"
+        },
+        {
+          "label": "Ervaring van de oprichter: hightech testen",
+          "href": "/nl/about#founder",
+          "variant": "link"
+        },
+        {
+          "label": "Neem contact op",
+          "href": "/nl/contact",
+          "variant": "link"
+        }
+      ]
     },
     {
       "slug": "quality-scan",
       "serviceType": "Beoordeling van softwarekwaliteit en toegankelijkheid",
       "name": "Kwaliteits- en toegankelijkheidsaudit",
-      "card": "Een audit van je code en tests voor een vaste prijs: statische controles, dekking, wisselvallige tests, securityproblemen en je CI-inrichting. Een rapport in je eigen huisstijl en een lijst met oplossingen op volgorde, in 5 werkdagen. Met daarbij, als je dat nodig hebt, een scan op WCAG 2.1 AA.",
-      "promise": "Een audit van je code en tests voor een vaste prijs: statische controles, dekking, wisselvallige tests, securityproblemen en je CI-inrichting, met een scan op WCAG 2.1 AA als extra scope.",
+      "card": "Ontdek wat je releases riskant maakt: een audit van je code, tests en CI voor een vaste prijs, met een lijst met oplossingen op volgorde en als je wilt een controle op WCAG 2.1 AA. 5 werkdagen.",
+      "promise": "Een codekwaliteit audit voor C++ voor een vaste prijs, ook voor Python en andere talen: statische controles, dekking, wisselvallige tests, security en CI, met WCAG 2.1 AA als optionele scope.",
       "whoFor": [
         "Scale-ups met 5 tot 50 ontwikkelaars en geen testteam",
         "Teams die elke release met ingehouden adem uitbrengen",
@@ -103,9 +141,9 @@
         "Overzicht van complexiteit, duplicatie en testdekking",
         "Doorlichting van wisselvallige tests en je CI",
         "Securitybevindingen met de oplossing erbij",
-        "Een lijst met oplossingen op volgorde van prioriteit",
-        "Toegankelijkheidsscope: een geautomatiseerde scan van elke pagina",
+        "Toegankelijkheidsscope: een geautomatiseerde WCAG 2.1 AA-scan van elke pagina",
         "Toegankelijkheidsscope: een handmatige controle van je belangrijkste stromen met toetsenbord en schermlezer",
+        "Een lijst met oplossingen op volgorde, gegroepeerd naar impact",
         "Een samenvatting in gewone taal voor het management",
         "Een nabespreking van 45 minuten"
       ],
@@ -116,11 +154,11 @@
         },
         {
           "day": "Stap 2",
-          "text": "Scannen: statische controles, complexiteit, duplicatie, dekking, security en je CI-inrichting — en elke pagina met Playwright en axe-core als toegankelijkheid in scope zit."
+          "text": "Scannen: statische controles, complexiteit, duplicatie, dekking, security en je CI-inrichting. Met de toegankelijkheidsscope ook elke pagina met Playwright en axe-core."
         },
         {
           "day": "Stap 3",
-          "text": "Doornemen: we lezen de bevindingen, kijken naar de wisselvallige tests, lopen je belangrijkste stromen na met toetsenbord en schermlezer en zetten de lijst op volgorde."
+          "text": "Doornemen: we lezen de bevindingen, kijken naar de wisselvallige tests en zetten de lijst met oplossingen op volgorde. Met de toegankelijkheidsscope lopen we ook je belangrijkste stromen na met toetsenbord en schermlezer."
         },
         {
           "day": "Stap 4",
@@ -132,13 +170,13 @@
       "price": {
         "amount": null,
         "unit": "fixed",
-        "placeholder": "[PRICE_A11Y]",
-        "note": "toegankelijkheidsscope, per site tot 10 belangrijke pagina’s{?PRICE_QUALITY_SCAN| · code en tests vanaf [PRICE_QUALITY_SCAN]}"
+        "display": "vanaf € 1.450",
+        "note": "toegankelijkheidsscope, per site tot 10 belangrijke pagina’s · code en tests vanaf € 2.950{?PRICE_AUDIT_BOTH| · beide scopes [PRICE_AUDIT_BOTH]}"
       },
-      "faqIds": ["G3", "G4", "G5", "G6", "P3", "P4"],
+      "faqIds": ["G4", "G3", "S1", "P3"],
       "seo": {
-        "title": "Audit codekwaliteit en WCAG 2.1 AA | Avesta Tech",
-        "description": "Een audit van vijf dagen op je code, tests en CI, met WCAG 2.1 AA als extra scope: securityproblemen, wisselvallige tests en een lijst op volgorde.",
+        "title": "Codekwaliteit audit en scan voor C/C++ | Avesta Tech",
+        "description": "Codekwaliteit audit in 5 werkdagen: code review, statische controles, dekking, security en CI, met een lijst oplossingen op volgorde.",
         "path": "/nl/services/quality-scan",
         "breadcrumb": "Kwaliteits- en toegankelijkheidsaudit",
         "parent": {
@@ -148,14 +186,56 @@
         "priority": 0.8,
         "schema": ["service"]
       },
-      "deliverablesNote": "We rapporteren technische bevindingen tegen WCAG 2.1 AA. We geven geen juridisch advies."
+      "deliverablesNote": "We rapporteren technische bevindingen tegen WCAG 2.1 AA. We geven geen juridisch advies.",
+      "heading": "Codekwaliteit audit voor C++ met een lijst oplossingen",
+      "problem": {
+        "heading": "Releases voelen riskant, en niemand weet waarom",
+        "body": "Tests falen willekeurig, bevindingen stapelen zich op en iemand vraagt of de code goed genoeg is. In C++ kunnen geheugenfouten en complexiteit verborgen blijven tot een release stukgaat."
+      },
+      "topics": [
+        {
+          "heading": "Code review en audit in 5 werkdagen",
+          "body": "We lezen je code en de bevindingen en zetten de oplossingen op volgorde van impact. Je krijgt een schriftelijk rapport en een nabespreking van 45 minuten met je team."
+        },
+        {
+          "heading": "C++ testen voor hightech en embedded software",
+          "body": "We kijken naar geheugenfouten, complexiteit en testdekking in codebases in C/C++ en Python, ook bij embedded software testen voordat de hardware er is."
+        }
+      ],
+      "proof": {
+        "heading": "Ervaring van de oprichter",
+        "body": "Vóór Avesta Tech bouwde onze oprichter een platform voor codekwaliteit in C/C++ met Docker en CI/CD voor codebases van meer dan een miljoen regels. We werken met je bestaande tools en pipeline.{?CLIENT_RESULT_1| [CLIENT_RESULT_1]}"
+      },
+      "quote": "Vraag een offerte aan",
+      "related": [
+        {
+          "label": "Testsuite in een week",
+          "href": "/nl/services/test-suite-in-a-week",
+          "variant": "link"
+        },
+        {
+          "label": "Keep-it-green",
+          "href": "/nl/services/keep-it-green",
+          "variant": "link"
+        },
+        {
+          "label": "Ervaring van de oprichter: platform voor codekwaliteit",
+          "href": "/nl/about#founder",
+          "variant": "link"
+        },
+        {
+          "label": "Neem contact op",
+          "href": "/nl/contact",
+          "variant": "link"
+        }
+      ]
     },
     {
       "slug": "test-suite-in-a-week",
       "serviceType": "Testautomatisering",
       "name": "Testsuite in een week",
-      "card": "Een werkende suite in Playwright of pytest voor je webapp, je API of je AI-assistent, draaiend in je eigen GitHub Actions- of GitLab-pipeline, met een overdrachtssessie voor je team.",
-      "promise": "Een werkende suite in Playwright of pytest voor je webapp, je API of je AI-assistent, draaiend in je eigen GitHub Actions- of GitLab-pipeline, met een overdrachtssessie voor je team.",
+      "card": "Breng uit met minder handmatig testen: een testsuite in Playwright of pytest voor je webapp, API of AI-assistent, draaiend in je pipeline, met een overdracht aan je team.",
+      "promise": "Werk met een testautomatisering freelancer in Nederland die een werkende suite in Playwright of pytest bouwt voor je webapp, API of AI-assistent, draaiend in GitHub Actions of GitLab, met een overdracht.",
       "whoFor": [
         "Start-ups die net hebben opgehaald en nog geen tests hebben",
         "Teams die van handmatig testen af willen",
@@ -189,20 +269,20 @@
         },
         {
           "day": "Stap 4",
-          "text": "Overdracht: een README waar je team mee verder kan, en een sessie om die door te lopen, met een rapport over de risico’s die we vonden."
+          "text": "Overdracht: een README waar je team mee verder kan, een rapport over de risico’s die we vonden en een sessie om het door te lopen."
         }
       ],
       "needs": [],
       "price": {
         "amount": null,
         "unit": "fixed",
-        "placeholder": "[PRICE_AI_TESTING]",
-        "note": "{?PRICE_AI_TESTING|AI-assistent vanaf [PRICE_AI_TESTING] · }{?PRICE_TEST_SUITE|webapp of API vanaf [PRICE_TEST_SUITE]}"
+        "display": "vanaf € 2.450",
+        "note": "suite voor een AI-assistent vanaf € 2.450 · suite voor webapp of API vanaf € 4.500"
       },
-      "faqIds": ["G6", "P3", "P4"],
+      "faqIds": ["S2", "S1", "P3"],
       "seo": {
-        "title": "Testsuite in een week: Playwright of pytest | Avesta Tech",
-        "description": "Een werkende Playwright- of pytest-testsuite voor je app, API of AI-assistent, draaiend in je CI-pipeline, met overdracht aan je team. Vaste prijs.",
+        "title": "Testautomatisering freelancer voor je team | Avesta Tech",
+        "description": "Testautomatisering freelancer in Nederland: een Playwright- of pytest-suite voor je app, API of AI-assistent in CI, met overdracht.",
         "path": "/nl/services/test-suite-in-a-week",
         "breadcrumb": "Testsuite in een week",
         "parent": {
@@ -211,14 +291,60 @@
         },
         "priority": 0.8,
         "schema": ["service"]
-      }
+      },
+      "heading": "Testautomatisering freelancer: je suite in een week",
+      "problem": {
+        "heading": "Geen tests, of tests die niemand vertrouwt?",
+        "body": "Handmatig testen vertraagt elke release en laat dezelfde bugs weer binnen. Zonder tests in je pipeline is elke wijziging een risico."
+      },
+      "topics": [
+        {
+          "heading": "Testautomatisering laten doen met pytest en Robot Framework",
+          "body": "Onze oprichter testte met pytest, Robot Framework en Selenium. We kiezen de tool die bij je codebase past, en je team houdt hem."
+        },
+        {
+          "heading": "CI/CD-pipeline laten inrichten voor je tests",
+          "body": "We richten de pipeline in die je tests op elke pull request draait, in GitHub Actions of GitLab, met de tools die je al gebruikt."
+        },
+        {
+          "heading": "AI-chatbot testen en LLM-testen, ook in het Arabisch",
+          "body": "We bouwen een testset met realistische vragen in de talen van je klanten, ook in het Arabisch, en beoordelen de antwoorden op juistheid, veiligheid en het lekken van gegevens."
+        }
+      ],
+      "proof": {
+        "heading": "Ervaring van de oprichter",
+        "body": "Vóór Avesta Tech automatiseerde onze oprichter end-to-endtests met Selenium en Robot Framework, met testgedreven ontwikkeling. We werken met je bestaande tools, en alle accounts en code die we bouwen zijn van jou.{?CLIENT_RESULT_2| [CLIENT_RESULT_2]}"
+      },
+      "quote": "Vraag een offerte aan",
+      "related": [
+        {
+          "label": "Keep-it-green",
+          "href": "/nl/services/keep-it-green",
+          "variant": "link"
+        },
+        {
+          "label": "Kwaliteits- en toegankelijkheidsaudit",
+          "href": "/nl/services/quality-scan",
+          "variant": "link"
+        },
+        {
+          "label": "Ervaring van de oprichter: end-to-endtesten",
+          "href": "/nl/about#founder",
+          "variant": "link"
+        },
+        {
+          "label": "Neem contact op",
+          "href": "/nl/contact",
+          "variant": "link"
+        }
+      ]
     },
     {
       "slug": "keep-it-green",
       "serviceType": "Onderhoud van softwarekwaliteit",
       "name": "Keep-it-green",
-      "card": "Maandelijks onderhoud aan je testsuite: we verhelpen wisselvallige tests, passen tests aan als je app verandert en sturen elke maand een kort kwaliteitsrapport.",
-      "promise": "Maandelijks onderhoud aan je testsuite: we verhelpen wisselvallige tests, passen tests aan als je app verandert en sturen elke maand een kort kwaliteitsrapport.",
+      "card": "Houd je tests betrouwbaar: wisselvallige tests verholpen, tests aangepast als je app verandert en elke maand een kort kwaliteitsrapport.",
+      "promise": "Onderhoud van je testsuite, elke maand: we verhelpen wisselvallige tests, passen tests aan als je app verandert en sturen een kort kwaliteitsrapport.",
       "whoFor": [
         "Teams met een testsuite en niemand die tijd heeft om die bij te houden",
         "Teams van wie de pipeline zo vaak rood staat dat niemand er nog naar kijkt",
@@ -250,12 +376,13 @@
       "price": {
         "amount": null,
         "unit": "month",
-        "placeholder": "[PRICE_RETAINER]"
+        "display": "vanaf € 650",
+        "note": "maandelijks opzegbaar"
       },
-      "faqIds": ["G6", "P3", "P4", "P5"],
+      "faqIds": ["P5", "S1", "S2"],
       "seo": {
         "title": "Onderhoud van je testsuite, elke maand | Avesta Tech",
-        "description": "We houden je testsuite elke maand groen: wisselvallige tests verholpen, tests aangepast als je app verandert, en een maandelijks kwaliteitsrapport.",
+        "description": "Onderhoud van je testsuite: wisselvallige tests verholpen, tests aangepast als je app verandert en een rapport. Maandelijks opzegbaar.",
         "path": "/nl/services/keep-it-green",
         "breadcrumb": "Keep-it-green",
         "parent": {
@@ -264,7 +391,39 @@
         },
         "priority": 0.8,
         "schema": ["service"]
-      }
+      },
+      "heading": "Onderhoud van je testsuite houdt je CI groen",
+      "problem": {
+        "heading": "Voelt niemand zich eigenaar van je testsuite?",
+        "body": "Tests breken als je app verandert. Als niemand ze repareert, vertrouwt je team de resultaten niet meer en negeert het een rode pipeline."
+      },
+      "proof": {
+        "heading": "Ervaring van de oprichter",
+        "body": "Vóór Avesta Tech bouwde onze oprichter kwaliteitscontroles in pipelines van Jenkins, GitHub Actions en GitLab. We werken met je bestaande tools en jij keurt elke wijziging goed."
+      },
+      "quote": "Vraag een offerte aan",
+      "related": [
+        {
+          "label": "Testsuite in een week",
+          "href": "/nl/services/test-suite-in-a-week",
+          "variant": "link"
+        },
+        {
+          "label": "Kwaliteits- en toegankelijkheidsaudit",
+          "href": "/nl/services/quality-scan",
+          "variant": "link"
+        },
+        {
+          "label": "Ervaring van de oprichter: kwaliteitscontroles in CI/CD",
+          "href": "/nl/about#founder",
+          "variant": "link"
+        },
+        {
+          "label": "Neem contact op",
+          "href": "/nl/contact",
+          "variant": "link"
+        }
+      ]
     }
   ]
 }

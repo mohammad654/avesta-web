@@ -3,7 +3,7 @@
   "nlReview": "[NL_REVIEW] Dutch trust page written during the go-live run. Mohammad: confirm the wording.",
   "seo": {
     "title": "Vertrouwen en security: zo werken we | Avesta Tech",
-    "description": "Hoe Avesta omgaat met je code, met onze ondertekensleutels en met je gegevens: scannen op je eigen machine, controleerbare handtekeningen, open meldbeleid.",
+    "description": "Vertrouwen en security bij Avesta Tech: zo gaan we om met je code, onze sleutels en je gegevens. Lokaal scannen en open meldbeleid.",
     "path": "/nl/trust",
     "breadcrumb": "Vertrouwen",
     "priority": 0.7
@@ -13,8 +13,8 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "Een tool voor regelgeving moet zelf te vertrouwen zijn.",
-      "sub": "We vragen je ons bewijs te vertrouwen, dus laten we het onze zien. Zo gaan we om met je code, met onze sleutels en met je gegevens.",
+      "heading": "Vertrouwen en security: onze eigen tool moet het verdienen",
+      "sub": "Vertrouwen en security beginnen bij onszelf. Zo gaan we om met je code, met onze sleutels en met je gegevens.",
       "ctas": []
     },
     {
@@ -69,7 +69,11 @@
           "requires": "LINK_OWN_TRUST_STATEMENT",
           "variant": "primary"
         },
-        { "label": "Lees het meldbeleid", "href": "/nl/legal/disclosure", "variant": "ghost" }
+        {
+          "label": "Lees het meldbeleid",
+          "href": "/nl/legal/disclosure",
+          "variant": "ghost"
+        }
       ]
     }
   ]

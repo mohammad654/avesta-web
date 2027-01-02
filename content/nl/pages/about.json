@@ -1,9 +1,9 @@
 {
   "id": "about",
-  "nlReview": "[NL_REVIEW] Dutch about page written during the go-live run. Mohammad: confirm the wording, the founder paragraphs and the quote. The freelance sections were moved here unchanged from the retired /nl/freelance page: check that they still read well in this place, and that the meta description still covers them.",
+  "nlReview": "[NL_REVIEW]",
   "seo": {
-    "title": "Softwarekwaliteit en security in Utrecht | Avesta Tech",
-    "description": "Avesta Tech helpt engineers aantonen wat ze al goed doen. Maak kennis met het bedrijf en met oprichter Mohammad Ali Shikhi, testengineer in Utrecht.",
+    "title": "Over Avesta Tech: softwarebedrijf Utrecht | Avesta Tech",
+    "description": "Avesta Tech is opgericht door engineer Mohammad Ali Shikhi: ervaring met hightech testen en software, vijf talen en AI met beleid.",
     "path": "/nl/about",
     "breadcrumb": "Over Avesta",
     "priority": 0.7,
@@ -14,14 +14,14 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "We helpen engineers aantonen wat ze al goed doen.",
-      "sub": "Avesta Tech is een bedrijf voor softwarekwaliteit, security en testautomatisering in Utrecht. We zijn in 2026 begonnen met een eenvoudig idee: goed engineeringwerk hoort makkelijk aan te tonen te zijn.",
+      "heading": "Avesta Tech: technische discipline, menselijke zorg",
+      "sub": "Avesta Tech is een softwarebedrijf in Utrecht: we testen, bouwen en automatiseren software en helpen teams AI goed te gebruiken. We zijn in 2026 begonnen met een eenvoudig idee: goed engineeringwerk hoort makkelijk aan te tonen te zijn.",
       "ctas": []
     },
     {
       "kind": "richText",
       "id": "story",
-      "heading": "Waarom Avesta bestaat.",
+      "heading": "Waarom een softwarebedrijf in Utrecht.",
       "paragraphs": [
         "De meeste teams die we tegenkomen doen veel meer goed dan ze kunnen laten zien. Ze testen, ze reviewen, ze patchen. Maar vraagt een klant of een auditor om bewijs, dan ligt dat verspreid over tools, wiki's en herinneringen. Nieuwe regels zoals de EU Cyber Resilience Act maken dat gat duur. Avesta dicht het: we maken van het werk dat je al doet bewijs dat ondertekend is, actueel is en makkelijk na te trekken."
       ]
@@ -29,15 +29,28 @@
     {
       "kind": "richText",
       "id": "name",
-      "heading": {
-        "confirm": "NAME_STORY",
-        "yes": "Waar de naam vandaan komt.",
-        "no": "Het merkteken en het patroon."
-      },
-      "paragraphs": [
-        "{?NAME_STORY|[NAME_STORY]}",
-        "Het logo verwijst naar het Koerdische Farenji-patroon ({lang:ckb|فەرنجی}), geweven lagen en een gouden zon."
-      ]
+      "requires": "NAME_STORY",
+      "heading": "Waar de naam vandaan komt.",
+      "paragraphs": ["{?NAME_STORY|[NAME_STORY]}"]
+    },
+    {
+      "kind": "featureGrid",
+      "id": "mark",
+      "layout": "strip",
+      "columns": 2,
+      "heading": "Het merkteken en het patroon.",
+      "intro": "Het logo van Avesta Tech is gebaseerd op het Koerdische Farenji-patroon ({lang:ckb|فەرنجی}), een traditioneel ontwerp dat Koerdische ambachtslieden al generaties lang met de hand maken. We kozen het omdat het laat zien hoe we werken.",
+      "items": [
+        {
+          "title": "Geweven lagen",
+          "body": "Een Farenji-patroon is sterk omdat elke laag de volgende vasthoudt. Goede software werkt net zo. We testen, bouwen en automatiseren in lagen (code, integratie, security en release), zodat elke stap de volgende draagt."
+        },
+        {
+          "title": "Een gouden zon",
+          "body": "In het midden staat een gouden zon: licht, helderheid en vertrouwen. Ze staat voor wat we klanten geven: helder zicht op hun software en auditklaar bewijs dat ze aan iedereen kunnen laten zien."
+        }
+      ],
+      "footnote": "Erfgoed en engineering, met elkaar verweven. Dat is Avesta Tech."
     },
     {
       "kind": "steps",
@@ -124,9 +137,9 @@
       "kind": "featureGrid",
       "id": "freelance",
       "tone": "navy",
-      "heading": "Huur hem in als freelancer.",
-      "intro": "Huur de oprichter van Avesta Tech in voor testautomatisering en Python-engineering, voor één sprint of voor een paar maanden. Op locatie in Nederland of op afstand.",
-      "columns": 3,
+      "heading": "Huur een freelance testautomatiseerder (zzp) in.",
+      "intro": "Mohammad werkt ook als freelancer: testautomatisering en Python-engineering, voor één sprint of voor maanden. Op locatie in Nederland of op afstand.",
+      "columns": 2,
       "items": [
         {
           "title": "Testautomatisering",
@@ -134,8 +147,13 @@
           "icon": "check"
         },
         {
-          "title": "Python-engineering",
+          "title": "Python-developer, freelance",
           "body": "Tooling, dataverwerking en testbanken voor hightech software en software dicht tegen de hardware aan.",
+          "icon": "code"
+        },
+        {
+          "title": "Angular-developer, freelance",
+          "body": "Webapps in Angular en TypeScript, met Java en Spring Boot erachter.",
           "icon": "code"
         },
         {

@@ -2,19 +2,43 @@
   "id": "cra-readiness",
   "nlReview": "[NL_REVIEW] Dutch CRA checker page written during the go-live run. Mohammad: confirm the wording.",
   "seo": {
-    "title": "Gratis CRA-readinesscheck (8 vragen) | Avesta Tech",
-    "description": "Hoe klaar is jouw product voor de EU Cyber Resilience Act? Beantwoord acht vragen en krijg een eerlijk beeld van je readiness, met de vervolgstappen erbij.",
+    "title": "Gratis Cyber Resilience Act mkb-check | Avesta Tech",
+    "description": "Cyber Resilience Act voor het mkb: beantwoord 8 vragen in 3 minuten, zonder account. Zie je hiaten en je 3 volgende stappen.",
     "path": "/nl/cra-readiness",
     "breadcrumb": "CRA-readinesscheck",
     "priority": 0.9
   },
   "sections": [
-    { "kind": "feature", "id": "checker", "feature": "craChecker", "tone": "navy" },
+    {
+      "kind": "feature",
+      "id": "checker",
+      "feature": "craChecker",
+      "tone": "navy"
+    },
     {
       "kind": "faq",
       "id": "faq",
-      "heading": "Veelgestelde vragen",
+      "heading": "Cyber Resilience Act voor het mkb: veelgestelde vragen",
       "faqIds": ["C1", "C2", "C3", "C4"]
+    },
+    {
+      "kind": "ctaBand",
+      "id": "cta",
+      "tone": "navy",
+      "heading": "Hulp nodig bij je resultaat?",
+      "body": "In een gratis gesprek van 30 minuten lopen we je resultaat door en spreken we de volgende stap af.",
+      "ctas": [
+        {
+          "label": "Plan een gratis gesprek van 30 minuten",
+          "href": "/nl/contact?topic=cra-scan",
+          "variant": "primary"
+        },
+        {
+          "label": "CRA-readinessscan",
+          "href": "/nl/services/cra-readiness-scan",
+          "variant": "ghost"
+        }
+      ]
     }
   ]
 }

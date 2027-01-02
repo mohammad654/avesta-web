@@ -1,7 +1,7 @@
 {
   "nlReview": "[NL_REVIEW] Dutch CRA checker written during the go-live run. Mohammad: confirm the questions, the hints, the result texts, the two messages about mailing a result and the subject line of that e-mail.",
-  "heading": "Hoe klaar is jouw product voor de Cyber Resilience Act?",
-  "sub": "Acht vragen. Drie minuten. Een eerlijk beeld van waar je staat en wat je daarna doet.",
+  "heading": "Gratis Cyber Resilience Act check voor het mkb",
+  "sub": "Met deze gratis Cyber Resilience Act check voor het mkb beantwoord je 8 vragen in ongeveer 3 minuten. Je krijgt een eerlijk beeld van waar je staat en je 3 volgende stappen.",
   "start": "Start de check",
   "micro": "Je antwoorden blijven in je eigen browser. Dit is een zelftest, geen juridisch advies.",
   "progress": "Vraag {current} van {total}",
@@ -15,9 +15,19 @@
       "text": "Verkoop je software, of een product met software erin, aan klanten in de EU?",
       "hint": "De CRA geldt voor producten met digitale elementen die op de EU-markt worden aangeboden.",
       "options": [
-        { "label": "Ja", "points": 0 },
-        { "label": "Nog niet, maar dat is het plan", "points": 0 },
-        { "label": "Nee", "points": 0, "exit": true }
+        {
+          "label": "Ja",
+          "points": 0
+        },
+        {
+          "label": "Nog niet, maar dat is het plan",
+          "points": 0
+        },
+        {
+          "label": "Nee",
+          "points": 0,
+          "exit": true
+        }
       ],
       "action": ""
     },
@@ -26,9 +36,18 @@
       "text": "Heb je een actuele lijst van de componenten van derden in je product (een SBOM)?",
       "hint": "Fabrikanten moeten componenten in kaart brengen en vastleggen, onder meer in een software bill of materials.",
       "options": [
-        { "label": "Ja, bij elke build automatisch gemaakt", "points": 3 },
-        { "label": "Ja, maar met de hand gemaakt of verouderd", "points": 1 },
-        { "label": "Nee", "points": 0 }
+        {
+          "label": "Ja, bij elke build automatisch gemaakt",
+          "points": 3
+        },
+        {
+          "label": "Ja, maar met de hand gemaakt of verouderd",
+          "points": 1
+        },
+        {
+          "label": "Nee",
+          "points": 0
+        }
       ],
       "action": "Maak bij elke build automatisch een SBOM."
     },
@@ -37,9 +56,18 @@
       "text": "Hoe vind je bekende kwetsbaarheden in je dependencies?",
       "hint": "Producten horen uit te komen zonder bekende, misbruikbare kwetsbaarheden.",
       "options": [
-        { "label": "Automatische scan bij elke wijziging en volgens schema", "points": 3 },
-        { "label": "Af en toe handmatig kijken", "points": 1 },
-        { "label": "Nog niet", "points": 0 }
+        {
+          "label": "Automatische scan bij elke wijziging en volgens schema",
+          "points": 3
+        },
+        {
+          "label": "Af en toe handmatig kijken",
+          "points": 1
+        },
+        {
+          "label": "Nog niet",
+          "points": 0
+        }
       ],
       "action": "Scan je dependencies bij elke wijziging en elke week, en pak misbruikte CVE's eerst aan."
     },
@@ -48,9 +76,18 @@
       "text": "Kan iemand buiten je bedrijf makkelijk een kwetsbaarheid bij je melden?",
       "hint": "Een beleid voor gecoördineerd melden en een contactadres worden verwacht.",
       "options": [
-        { "label": "Ja, een gepubliceerd beleid en een contactadres", "points": 3 },
-        { "label": "Alleen een algemeen contactadres", "points": 1 },
-        { "label": "Nee", "points": 0 }
+        {
+          "label": "Ja, een gepubliceerd beleid en een contactadres",
+          "points": 3
+        },
+        {
+          "label": "Alleen een algemeen contactadres",
+          "points": 1
+        },
+        {
+          "label": "Nee",
+          "points": 0
+        }
       ],
       "action": "Publiceer een meldbeleid voor kwetsbaarheden en een security.txt-bestand."
     },
@@ -60,9 +97,18 @@
       "hint": "De meldplicht onder de CRA geldt sinds 11 september 2026.*",
       "hintFootnote": "* Data en bedragen: laat ze door een jurist controleren.",
       "options": [
-        { "label": "Ja, we hebben een beproefd proces", "points": 3 },
-        { "label": "We zouden er wel uitkomen", "points": 1 },
-        { "label": "We wisten niet dat dit moest", "points": 0 }
+        {
+          "label": "Ja, we hebben een beproefd proces",
+          "points": 3
+        },
+        {
+          "label": "We zouden er wel uitkomen",
+          "points": 1
+        },
+        {
+          "label": "We wisten niet dat dit moest",
+          "points": 0
+        }
       ],
       "action": "Schrijf een meldproces voor 24 uur op en oefen het."
     },
@@ -71,9 +117,18 @@
       "text": "Heb je besloten en gepubliceerd hoe lang je securityupdates levert?",
       "hint": "Fabrikanten moeten een ondersteuningsperiode vaststellen en in die tijd securityupdates leveren.",
       "options": [
-        { "label": "Ja, een vastgelegde ondersteuningsperiode", "points": 3 },
-        { "label": "We hebben een idee, maar het staat nergens", "points": 1 },
-        { "label": "Nee", "points": 0 }
+        {
+          "label": "Ja, een vastgelegde ondersteuningsperiode",
+          "points": 3
+        },
+        {
+          "label": "We hebben een idee, maar het staat nergens",
+          "points": 1
+        },
+        {
+          "label": "Nee",
+          "points": 0
+        }
       ],
       "action": "Bepaal je ondersteuningsperiode en publiceer die."
     },
@@ -82,9 +137,18 @@
       "text": "Heb je een vastgelegde risicobeoordeling of een dreigingsmodel voor het product?",
       "hint": "Security moet op een risicobeoordeling rusten, en die beoordeling moet actueel blijven.",
       "options": [
-        { "label": "Ja, in de afgelopen 12 maanden nagelopen", "points": 3 },
-        { "label": "Ja, maar ouder dan 12 maanden", "points": 1 },
-        { "label": "Nee", "points": 0 }
+        {
+          "label": "Ja, in de afgelopen 12 maanden nagelopen",
+          "points": 3
+        },
+        {
+          "label": "Ja, maar ouder dan 12 maanden",
+          "points": 1
+        },
+        {
+          "label": "Nee",
+          "points": 0
+        }
       ],
       "action": "Schrijf je dreigingsmodel of werk het bij, en zet er een herzieningsdatum op."
     },
@@ -93,9 +157,18 @@
       "text": "Hoort testen op security bij je gewone releaseproces?",
       "hint": "Regelmatig testen en beoordelen van security hoort bij het omgaan met kwetsbaarheden.",
       "options": [
-        { "label": "Ja, geautomatiseerde tests en scans houden elke release tegen", "points": 3 },
-        { "label": "Af en toe testen, niet bij elke release", "points": 1 },
-        { "label": "Nee", "points": 0 }
+        {
+          "label": "Ja, geautomatiseerde tests en scans houden elke release tegen",
+          "points": 3
+        },
+        {
+          "label": "Af en toe testen, niet bij elke release",
+          "points": 1
+        },
+        {
+          "label": "Nee",
+          "points": 0
+        }
       ],
       "action": "Zet securityscans als poort in je releasepipeline."
     }
@@ -120,15 +193,15 @@
   "exit": {
     "body": "De CRA geldt misschien niet voor jou. Laat dat door een jurist bevestigen.",
     "cta": {
-      "label": "Bekijk de Kwaliteitsscan",
+      "label": "Bekijk de Kwaliteits- en toegankelijkheidsaudit",
       "href": "/nl/services/quality-scan",
       "variant": "primary"
     }
   },
   "ctas": {
     "book": {
-      "label": "Plan een CRA-readinessscan",
-      "href": "/nl/services/cra-readiness-scan",
+      "label": "Plan een gratis gesprek van 30 minuten",
+      "href": "/nl/contact?topic=cra-scan",
       "variant": "primary"
     },
     "email": "Mail mij dit resultaat",
