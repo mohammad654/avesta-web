@@ -246,6 +246,19 @@ for (const route of routes) {
     }
   });
 
+  // The language switch is the only way out of a language: every other link stays in it.
+  test(`links ${route}`, () => {
+    const html = readFileSync(distFileFor(route), 'utf8');
+    const strays = [...html.matchAll(/<a\b[^>]*>/g)]
+      .map((m) => m[0])
+      .filter((a) => !/\s(hreflang|lang)=/.test(a))
+      .map((a) => /\shref="(\/[^"#?]*)/.exec(a)?.[1])
+      // A file (a download) has no language.
+      .filter((href): href is string => !!href && !/\.[a-z0-9]+$/i.test(href))
+      .filter((href) => langOf(href) !== lang);
+    expect(strays, `${lang} page links into another language`).toEqual([]);
+  });
+
   test(`images ${route}`, () => {
     const html = readFileSync(distFileFor(route), 'utf8');
     for (const tag of html.matchAll(/<img\b[^>]*>/g)) {
