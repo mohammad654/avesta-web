@@ -30,7 +30,7 @@
       "kind": "feature",
       "id": "explorer",
       "tone": "quiet",
-      "heading": "The controls behind the CRA evidence",
+      "heading": "The controls behind the signed security report",
       "intro": "See which automated scans and manual attestations support each control in ISO/IEC 27001, IEC 62443-4-1 and the EU Cyber Resilience Act.",
       "feature": "standards"
     },
