@@ -110,7 +110,7 @@ test.describe('response headers', () => {
     expect(policy).not.toContain('interest-cohort');
   });
 
-  test('security.txt answers RFC 9116: contact, an expiry inside a year, both languages', async ({
+  test('security.txt answers RFC 9116: contact, an expiry inside a year, all three languages', async ({
     request,
   }) => {
     const response = await request.get('/.well-known/security.txt');
@@ -118,7 +118,7 @@ test.describe('response headers', () => {
     expect(response.headers()['content-type']).toContain('text/plain');
     const body = await response.text();
     expect(body).toMatch(/^Contact: mailto:\S+@\S+\.\S+$/m);
-    expect(body).toMatch(/^Preferred-Languages: en, nl$/m);
+    expect(body).toMatch(/^Preferred-Languages: en, nl, ar$/m);
     const expires = new Date(/^Expires: (.+)$/m.exec(body)?.[1] ?? '');
     const year = 365 * 24 * 3600 * 1000;
     expect(expires.getTime()).toBeGreaterThan(Date.now());
@@ -224,7 +224,9 @@ test.describe('the browser agrees', () => {
           violations.push(`${page.url()}: ${message.text()}`);
       });
       const withCookies: string[] = [];
-      for (const route of publishedRoutes().filter((r) => langOf(r) === lang)) {
+      // The 404 page is not in the sitemap, so an unknown URL per language is added by hand.
+      const missing = `${lang === 'en' ? '' : `/${lang}`}/no-such-page`;
+      for (const route of [...publishedRoutes().filter((r) => langOf(r) === lang), missing]) {
         await page.goto(route, { waitUntil: 'load' });
         const cookies = await context.cookies();
         if (cookies.length) withCookies.push(`${route}: ${cookies.map((c) => c.name).join(', ')}`);
