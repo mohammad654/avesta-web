@@ -95,6 +95,7 @@ async function checkNotFound(): Promise<void> {
   for (const [path, lang] of [
     ['/no-such-page-go-live-check', 'en'],
     ['/nl/no-such-page-go-live-check', 'nl'],
+    ['/ar/no-such-page-go-live-check', 'ar'],
   ]) {
     const response = await fetch(`${base}${path}`, { redirect: 'manual' });
     if (response.status !== 404) fail(`${path} answered ${response.status}, not a real 404`);
