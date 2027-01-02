@@ -131,7 +131,11 @@ describe('ContactFormComponent (brief 3.9)', () => {
     set('contact-name', evil);
     set('contact-message', evil);
     await submit();
-    expect(send).toHaveBeenCalledWith('contact', expect.objectContaining({ name: evil }));
+    expect(send, 'a name holds no markup').not.toHaveBeenCalled();
+    expect(el.querySelector('#contact-name-error')).not.toBeNull();
+    set('contact-name', 'Ada Lovelace');
+    await submit();
+    expect(send).toHaveBeenCalledWith('contact', expect.objectContaining({ message: evil }));
     expect(el.querySelector('img')).toBeNull();
     expect(el.querySelector('script')).toBeNull();
     expect(el.innerHTML).not.toContain('onerror');

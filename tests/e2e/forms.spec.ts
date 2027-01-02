@@ -209,8 +209,9 @@ for (const lang of LANGS) {
 
     /**
      * Emoji, Arabic and Kurdish have to pass validation untouched — Arabic is prepared for a later
-     * launch and Kurdish is the founder's own language. HTML and a script tag must survive as the
-     * characters they are: accepted as typed, posted verbatim, and never parsed into markup.
+     * launch and Kurdish is the founder's own language. HTML and a script tag in the message must
+     * survive as the characters they are: accepted as typed, posted verbatim, and never parsed
+     * into markup. A name never holds markup, so there the same text is refused beside the field.
      */
     test.describe('difficult input', () => {
       const cases: [string, string][] = [
@@ -224,17 +225,18 @@ for (const lang of LANGS) {
           const watcher = watch(page);
           const posted = await mockService(page);
           await openForm(page, lang);
-          await fill(page, { name: value, message: value });
+          const name = what === 'HTML and script' ? 'Ada Lovelace' : value;
+          await fill(page, { name, message: value });
           // Accepted as typed: no field error, and the characters are still the characters.
           await expect(page.locator('#contact-name-error')).toHaveCount(0);
           await expect(page.locator('#contact-message-error')).toHaveCount(0);
-          await expect(page.locator('#contact-name')).toHaveValue(value);
+          await expect(page.locator('#contact-name')).toHaveValue(name);
           await expect(page.locator('#contact-message')).toHaveValue(value);
           await pastFillTime(page);
           await submit(page);
           await expect(page.locator('#contact-status')).toBeVisible();
           expect(posted.bodies[0], 'posted exactly as typed').toMatchObject({
-            name: value,
+            name,
             message: value,
           });
           // Never markup: no element the text asked for, and no handler anywhere on the page.
@@ -243,6 +245,24 @@ for (const lang of LANGS) {
           expectClean(watcher, at('/contact'));
         });
       }
+    });
+
+    test('refuses script text in the name, beside the field, and sends nothing', async ({
+      page,
+    }) => {
+      const copy = copyFor(lang);
+      const posted = await mockService(page);
+      await openForm(page, lang);
+      await fill(page, { name: '<script>alert(1)</script>' });
+      await pastFillTime(page);
+      await submit(page);
+      await expect(page.locator('#contact-name-error')).toHaveText(copy.errors['nameMarkup']!);
+      await expect(page.locator('#contact-name')).toHaveAttribute(
+        'aria-describedby',
+        'contact-name-error',
+      );
+      await expect(page.locator('#contact-name')).toBeFocused();
+      expect(posted.bodies).toHaveLength(0);
     });
 
     test('the consent box links to the privacy page of this language and gates Send', async ({

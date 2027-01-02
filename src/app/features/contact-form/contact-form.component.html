@@ -20,7 +20,9 @@
           [attr.aria-describedby]="hasError('name') ? 'contact-name-error' : null"
         />
         @if (hasError('name')) {
-          <p class="field-error" id="contact-name-error">{{ copy.errors.name }}</p>
+          <p class="field-error" id="contact-name-error">
+            {{ form.controls.name.errors?.['pattern'] ? copy.errors.nameMarkup : copy.errors.name }}
+          </p>
         }
       </div>
       <div class="field">
