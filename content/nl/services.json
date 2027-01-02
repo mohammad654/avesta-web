@@ -74,7 +74,7 @@
       "faqIds": ["C1", "C3", "C4", "G3", "P4"],
       "seo": {
         "title": "CRA-readinessscan voor softwaremakers | Avesta Tech",
-        "description": "CRA-readinessscan: een concept technisch dossier, een SBOM en een uur doornemen. Weet je hiaten voor de Cyber Resilience Act.",
+        "description": "CRA-readinessscan: een concept technisch dossier, een SBOM en een uur doornemen. Ken je hiaten voor de Cyber Resilience Act.",
         "path": "/nl/services/cra-readiness-scan",
         "breadcrumb": "CRA-readinessscan",
         "parent": {
