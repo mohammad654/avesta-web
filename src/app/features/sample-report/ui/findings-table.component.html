@@ -27,12 +27,7 @@
             }
           </td>
           <th scope="row" class="finding__title" lang="en">{{ f.title }}</th>
-          <td class="mono">
-            {{ f.file }}
-            @if (f.line) {
-              :{{ f.line }}
-            }
-          </td>
+          <td class="mono">{{ location(f) }}</td>
           <td>{{ f.scanner }}</td>
           <td>
             <button
@@ -58,10 +53,7 @@
                 <div>
                   <dt>{{ l.location }}</dt>
                   <dd class="mono">
-                    {{ f.file }}
-                    @if (f.line) {
-                      :{{ f.line }}
-                    }
+                    {{ location(f) }}
                   </dd>
                 </div>
                 <div>
