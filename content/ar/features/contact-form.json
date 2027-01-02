@@ -1,49 +1,49 @@
 {
-  "arReview": "[AR_REVIEW] stub",
+  "arReview": "[AR_REVIEW]",
   "fields": {
-    "name": "Name",
-    "email": "Work email",
-    "company": "Company",
-    "need": "What do you need?",
-    "needPlaceholder": "Choose one",
-    "message": "Message",
-    "messagePlaceholder": "A few lines about your product and timeline",
-    "consent": "I agree that Avesta Tech may use these details to reply to me. See the [privacy policy](/ar/legal/privacy).",
-    "honeypot": "Leave this field empty",
-    "required": "required"
+    "name": "الاسم",
+    "email": "بريد العمل",
+    "company": "الشركة",
+    "need": "ما الذي تحتاج إليه؟",
+    "needPlaceholder": "اختر واحدًا",
+    "message": "الرسالة",
+    "messagePlaceholder": "بضعة أسطر عن منتجك والجدول الزمني",
+    "consent": "أوافق على أن تستخدم Avesta Tech هذه البيانات للرد عليّ. راجع [سياسة الخصوصية](/ar/legal/privacy).",
+    "honeypot": "اترك هذا الحقل فارغًا",
+    "required": "إلزامي"
   },
   "needs": [
     {
       "value": "cra-scan",
-      "label": "CRA Readiness Scan"
+      "label": "تقييم جاهزية CRA"
     },
     {
       "value": "demo",
-      "label": "Avesta Proof demo"
+      "label": "عرض توضيحي لـ Avesta Proof"
     },
     {
       "value": "quality-scan",
-      "label": "Quality Scan"
+      "label": "فحص الجودة"
     },
     {
       "value": "test-automation",
-      "label": "Test automation"
+      "label": "أتمتة الاختبارات"
     },
     {
       "value": "accessibility",
-      "label": "Accessibility audit"
+      "label": "تدقيق إمكانية الوصول"
     },
     {
       "value": "ai-testing",
-      "label": "AI assistant testing"
+      "label": "اختبار مساعد الذكاء الاصطناعي"
     },
     {
       "value": "freelance",
-      "label": "Freelance engineer"
+      "label": "مهندس مستقل"
     },
     {
       "value": "other",
-      "label": "Something else"
+      "label": "أمر آخر"
     }
   ],
   "topicAliases": {
@@ -56,48 +56,48 @@
     "ai-assistant-testing": "ai-testing",
     "freelance-engineering": "freelance"
   },
-  "subject": "Avesta Tech website: {need}",
-  "submit": "Send message",
-  "sending": "Sending…",
-  "success": "Thank you. Your message is with us and we will reply within one working day.",
-  "error": "That did not go through, and your message is still here. Try Send once more, or [email us instead](mailto:[EMAIL]).",
+  "subject": "موقع Avesta Tech: {need}",
+  "submit": "إرسال الرسالة",
+  "sending": "جارٍ الإرسال…",
+  "success": "شكرًا لك. وصلتنا رسالتك وسنرد خلال يوم عمل واحد.",
+  "error": "تعذّر الإرسال، وما زالت رسالتك هنا. جرّب الإرسال مرة أخرى، أو [راسلنا بالبريد](mailto:[EMAIL]).",
   "noScript": {
-    "text": "This form needs JavaScript to send. Reach us directly instead:",
-    "linkLabel": "Message us on WhatsApp"
+    "text": "يحتاج هذا النموذج إلى JavaScript للإرسال. تواصل معنا مباشرة:",
+    "linkLabel": "راسلنا عبر واتساب"
   },
   "offline": {
-    "text": "This form cannot send messages yet, so please do not type one here. Reach us directly instead:",
-    "linkLabel": "Message us on WhatsApp"
+    "text": "لا يستطيع هذا النموذج إرسال الرسائل بعد، فلا تكتب رسالتك هنا. تواصل معنا مباشرة:",
+    "linkLabel": "راسلنا عبر واتساب"
   },
   "errors": {
-    "name": "Please enter your name.",
-    "email": "Please enter a valid email address.",
-    "need": "Please choose what you need.",
-    "message": "Please tell us a little about your project.",
-    "consent": "Please accept the privacy note so we can reply."
+    "name": "يرجى إدخال اسمك.",
+    "email": "يرجى إدخال بريد إلكتروني صحيح.",
+    "need": "يرجى اختيار ما تحتاج إليه.",
+    "message": "يرجى إخبارنا بقليل عن مشروعك.",
+    "consent": "يرجى الموافقة على إشعار الخصوصية كي نتمكن من الرد."
   },
   "side": {
-    "heading": "{?BOOKING_URL|Prefer to pick a time?}{!BOOKING_URL|Prefer to reach us directly?}",
+    "heading": "{?BOOKING_URL|تفضّل اختيار موعد؟}{!BOOKING_URL|تفضّل التواصل معنا مباشرة؟}",
     "book": {
-      "label": "Book a call",
+      "label": "احجز مكالمة",
       "href": "[BOOKING_URL]",
       "requires": "BOOKING_URL",
       "variant": "primary"
     },
     "details": [
       {
-        "label": "Email",
+        "label": "البريد الإلكتروني",
         "value": "[EMAIL]",
         "href": "mailto:[EMAIL]"
       },
       {
-        "label": "Phone",
+        "label": "الهاتف",
         "value": "[PHONE]",
         "href": "tel:[PHONE]"
       },
       {
-        "label": "Address",
-        "value": "Utrecht, the Netherlands"
+        "label": "العنوان",
+        "value": "أوترخت، هولندا"
       }
     ]
   }

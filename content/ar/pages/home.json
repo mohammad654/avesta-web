@@ -1,9 +1,9 @@
 {
   "id": "home",
-  "arReview": "[AR_REVIEW] stub",
+  "arReview": "[AR_REVIEW]",
   "seo": {
-    "title": "Audit-ready evidence for secure software | Avesta Tech",
-    "description": "Turn code scans into signed, audit-ready evidence for ISO 27001, IEC 62443 and the EU Cyber Resilience Act. Software quality and testing from Utrecht.",
+    "title": "شركة اختبار برمجيات في هولندا | Avesta Tech",
+    "description": "شركة اختبار برمجيات في هولندا: نختبر البرمجيات ونبنيها ونؤتمتها. أتمتة اختبار ومواقع وذكاء اصطناعي. احجز مكالمة مجانية.",
     "path": "/ar/",
     "priority": 1
   },
@@ -12,92 +12,303 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "eyebrow": "Software quality · Security · CRA readiness",
-      "heading": "Proof, not promises.",
-      "sub": "Avesta Tech turns your code scans and tests into audit-ready evidence for ISO/IEC 27001, IEC 62443-4-1 and the EU Cyber Resilience Act. Signed, checkable, and with a fix for every finding.",
+      "eyebrow": "نختبر. نبني. نؤتمت.",
+      "heading": "شركة اختبار برمجيات تختبر وتبني وتؤتمت",
+      "sub": "برمجيات تثق بها، تُبنى أسرع بالذكاء الاصطناعي ويفحصها أشخاص يهتمون. نحن شركة اختبار برمجيات في هولندا للفرق التي تطرح برمجيات أو منتجات متصلة.",
       "ctas": [
         {
-          "label": "Run the free CRA check",
-          "href": "/ar/cra-readiness",
+          "label": "احجز مكالمة مجانية لمدة 30 دقيقة",
+          "href": "/ar/contact",
           "variant": "primary"
         },
         {
-          "label": "See a sample report",
-          "href": "/ar/product/sample-report",
+          "label": "جرّب فحص الجاهزية المجاني لقانون CRA",
+          "href": "/ar/cra-readiness",
           "variant": "ghost"
         }
       ],
-      "micro": "8 questions · 3 minutes · no sign-up needed. Your code never leaves your machines.",
+      "micro": "فحص مجاني: 8 أسئلة · 3 دقائق · دون تسجيل. لا يغادر كودك أجهزتك أبدًا.",
       "visual": "reportCard"
+    },
+    {
+      "kind": "featureGrid",
+      "id": "who-we-help",
+      "tone": "quiet",
+      "heading": "من نساعد",
+      "columns": 2,
+      "items": [
+        {
+          "title": "أصحاب الشركات ومدراؤها التنفيذيون",
+          "body": "اختبار وتدقيق للكود بسعر واضح، ينفذه المهندس الذي تتحدث معه.",
+          "icon": "wrench",
+          "cta": {
+            "label": "اطّلع على خدماتنا",
+            "href": "/ar/services",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "المدراء التقنيون وقادة الهندسة",
+          "body": "اختبارات ضمن CI/CD تعمل مع أدواتك الحالية، موثّقة ومسلَّمة إليك.",
+          "icon": "branch",
+          "cta": {
+            "label": "أضف الاختبارات إلى خط التكامل",
+            "href": "/ar/services/test-suite-in-a-week",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "صانعو الأنظمة عالية التقنية والمدمجة",
+          "body": "فحوص بمستوى هندسي لقواعد كود C/C++‎ وPython الكبيرة.",
+          "icon": "code",
+          "cta": {
+            "label": "تدقيق جودة كود C++‎",
+            "href": "/ar/services/quality-scan",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "أصحاب المنتجات الخاضعة لقانون CRA",
+          "body": "اعرف ثغراتك أولًا، ثم احصل على أدلة جاهزة للتدقيق لقانون المرونة السيبرانية.",
+          "icon": "shield",
+          "cta": {
+            "label": "جرّب فحص الجاهزية المجاني لقانون CRA",
+            "href": "/ar/cra-readiness",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "مؤسسون بنوا تطبيقًا بالذكاء الاصطناعي",
+          "body": "التطبيق يعمل، ونحن نتحقق من أنه آمن وقابل للصيانة قبل إطلاقه.",
+          "icon": "alert",
+          "cta": {
+            "label": "احصل على فحص الإطلاق",
+            "href": "/ar/contact",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "فرق تطلق روبوت محادثة ذكيًا",
+          "body": "نختبر مساعدك بحثًا عن الإجابات الخاطئة أو غير الآمنة أو المسرِّبة، بالعربية والهولندية أيضًا.",
+          "icon": "check",
+          "cta": {
+            "label": "اختبر مساعدك الذكي",
+            "href": "/ar/services/test-suite-in-a-week",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "مدراء مهتمون بالذكاء الاصطناعي",
+          "body": "أي أدوات الذكاء الاصطناعي تناسب شركتك، وكيف تستخدمها بأمان.",
+          "icon": "flag",
+          "cta": {
+            "label": "احجز جلسة ذكاء اصطناعي",
+            "href": "/ar/contact",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "الشركات الناشئة والمستقلون",
+          "body": "لا اختبارات بعد؟ احصل على حزمة Playwright أو pytest لتطبيقك أو الـ API، مع التسليم.",
+          "icon": "code",
+          "cta": {
+            "label": "حزمة اختبارات في أسبوع",
+            "href": "/ar/services/test-suite-in-a-week",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "مسؤولو التوظيف ومدراء التوظيف",
+          "body": "مهندس أتمتة اختبار مستقل في هولندا، بمهاراته ولغاته ورقم KvK في صفحة واحدة.",
+          "icon": "badge",
+          "cta": {
+            "label": "وظّف مهندسًا مستقلًا",
+            "href": "/ar/about#freelance",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "الشركات في الخليج",
+          "body": "اختبار عربي ومن اليمين إلى اليسار، وعقود بالإنجليزية، وعمل عن بُعد أساسًا.",
+          "icon": "pin",
+          "cta": {
+            "label": "للشركات الخليجية",
+            "href": "/ar/global",
+            "variant": "link"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "featureGrid",
+      "id": "pillars",
+      "heading": "أتمتة الاختبارات وتصميم المواقع بالذكاء الاصطناعي واستشاراته",
+      "intro": "خمس طرق تساعدك بها شركتنا لاختبار البرمجيات. ابدأ بواحدة.",
+      "columns": 3,
+      "items": [
+        {
+          "title": "الاختبار",
+          "body": "أتمتة الاختبارات واستشارات ضمان الجودة واختبار روبوتات المحادثة، كي لا تعود الإصدارات مخيفة.",
+          "icon": "check",
+          "cta": {
+            "label": "أتمتة الاختبارات",
+            "href": "/ar/services/test-suite-in-a-week",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "البناء",
+          "body": "مواقع وتطبيقات ويب تُبنى بالذكاء الاصطناعي، وبرمجيات حسب الطلب وبرمجيات مدمجة، تُختبر كما ينبغي.",
+          "icon": "code",
+          "cta": {
+            "label": "اطلب عرض سعر",
+            "href": "/ar/contact",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "الأتمتة",
+          "body": "خطوط CI/CD وبوابات جودة وأتمتة العمليات التي ترفع العمل المتكرر عن فريقك.",
+          "icon": "branch",
+          "cta": {
+            "label": "التطوير والأتمتة",
+            "href": "/ar/services#development",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "الذكاء الاصطناعي",
+          "body": "استشارات الذكاء الاصطناعي وتدريب الموظفين على الذكاء الاصطناعي للفرق والمطورين، وفحص إنقاذ للكود المبني به.",
+          "icon": "flag",
+          "cta": {
+            "label": "احجز جلسة ذكاء اصطناعي",
+            "href": "/ar/contact",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "الإثبات",
+          "body": "تدقيق لجودة الكود، أو Avesta Proof: أدلة موقّعة وجاهزة للتدقيق من كودك.",
+          "icon": "shield",
+          "cta": {
+            "label": "استكشف Avesta Proof",
+            "href": "/ar/product",
+            "variant": "link"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "featureGrid",
+      "id": "proof",
+      "tone": "navy",
+      "layout": "strip",
+      "heading": "أدلة يمكنك التحقق منها",
+      "columns": 4,
+      "items": [
+        {
+          "title": "خمس لغات عمل",
+          "body": "الإنجليزية والهولندية والعربية والكردية والتركية."
+        },
+        {
+          "title": "شركة هولندية",
+          "body": "مسجلة في أوترخت لدى غرفة التجارة (KvK [KVK_NUMBER])."
+        },
+        {
+          "title": "خبرة المؤسس",
+          "body": "برمجيات معايرة بلغة Python لصانع معدات أشباه الموصلات، ومنصة لجودة كود C/C++‎ لأكثر من مليون سطر.",
+          "cta": {
+            "label": "تعرّف على المؤسس",
+            "href": "/ar/about#founder",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "صيغ مفتوحة",
+          "body": "ملفات JSON موقّعة وSARIF وقائمة SBOM بصيغة CycloneDX. يستطيع مدققك التحقق من التوقيع دون اتصال.",
+          "cta": {
+            "label": "اطّلع على التقرير النموذجي",
+            "href": "/ar/product/sample-report",
+            "variant": "link"
+          }
+        }
+      ]
     },
     {
       "kind": "stats",
       "id": "at-a-glance",
-      "heading": "Avesta Proof in numbers",
+      "heading": "Avesta Proof بالأرقام",
       "hideHeading": true,
       "items": [
         {
           "value": 3,
-          "label": "standards in one scan"
+          "label": "معايير في فحص واحد"
         },
         {
           "value": 8,
-          "label": "scanners in every run"
+          "label": "أدوات فحص في كل تشغيل"
         },
         {
           "value": 7,
-          "label": "outputs from one run"
+          "label": "مخرجات من تشغيل واحد"
         },
         {
           "value": 1,
-          "label": "command for your auditor to verify it offline"
+          "label": "أمر واحد يتحقق به مدققك دون اتصال"
         }
       ]
     },
     {
       "kind": "featureGrid",
       "id": "problem",
-      "heading": "Regulation is here. Your scanner still only gives you a list.",
+      "heading": "لماذا لا يكفي تقرير أداة الفحص",
       "columns": 3,
       "items": [
         {
-          "title": "The CRA is live",
-          "body": "Reporting duties under the EU Cyber Resilience Act started on 11 September 2026. The rest applies from 11 December 2027.*",
+          "title": "قانون CRA سارٍ",
+          "body": "بدأت واجبات الإبلاغ بموجب قانون المرونة السيبرانية الأوروبي في 11 سبتمبر 2026، ويُطبَّق الباقي من 11 ديسمبر 2027.*",
           "icon": "clock"
         },
         {
-          "title": "Lists are not proof",
-          "body": "Developer scanners list bugs. They do not answer the auditor's question: \"Can you prove it?\"",
+          "title": "القوائم ليست دليلًا",
+          "body": "أدوات الفحص للمطورين تسرد الأخطاء، ولا تجيب عن سؤال المدقق: «هل تستطيع إثبات ذلك؟»",
           "icon": "list"
         },
         {
-          "title": "Reports go stale",
-          "body": "A consultant's answer costs a lot and is out of date a month later. Your product keeps changing.",
+          "title": "التقارير تتقادم",
+          "body": "تقرير الاستشاري مكلف ويصبح قديمًا بعد شهر، بينما يستمر منتجك في التغير.",
           "icon": "refresh"
         }
       ],
       "footnote": "* التواريخ والمبالغ: تحقّق منها مع مستشار قانوني.",
-      "layout": "strip"
+      "layout": "strip",
+      "ctas": [
+        {
+          "label": "جرّب فحص الجاهزية المجاني لقانون CRA",
+          "href": "/ar/cra-readiness",
+          "variant": "ghost"
+        }
+      ]
     },
     {
       "kind": "imagePair",
       "id": "two-doors",
-      "heading": "One company. Two ways to work with us.",
+      "heading": "شركة واحدة. طريقتان للعمل معنا.",
       "items": [
         {
           "media": {
             "kind": "image",
             "webp": "/assets/img/avesta-proof-sample-report-summary.webp",
             "avif": "/assets/img/avesta-proof-sample-report-summary.avif",
-            "alt": "Avesta Proof report summary showing score 68, grade C, and 10 findings on a demo project",
+            "alt": "ملخص تقرير Avesta Proof يعرض النتيجة 68 والدرجة C وعشر ملاحظات على مشروع تجريبي",
             "width": 1000,
             "height": 1000
           },
           "eyebrow": "Avesta Proof",
-          "title": "The evidence engine for software regulation.",
-          "body": "Scan a repository, get a verdict per control in three standards, a signed report, an SBOM and a CRA technical-file draft. Every week, in your own CI.",
+          "title": "محرك الأدلة لتشريعات البرمجيات.",
+          "body": "افحص مستودعك. واحصل على حكم لكل ضابط في ثلاثة معايير، وتقرير موقّع، وقائمة SBOM، ومسودة ملف فني لقانون CRA، كل أسبوع، داخل خط التكامل لديك.",
           "cta": {
-            "label": "Explore Avesta Proof",
+            "label": "استكشف Avesta Proof",
             "href": "/ar/product",
             "variant": "primary"
           }
@@ -105,31 +316,28 @@
         {
           "media": {
             "kind": "timeline",
-            "label": "Working with us",
+            "label": "من أول فحص إلى المتابعة الشهرية",
             "steps": [
               {
-                "text": "A 20-minute call to understand your product."
+                "text": "تقييم جاهزية CRA: اعرف ثغراتك."
               },
               {
-                "text": "A written scope with a fixed price and a date."
+                "text": "تدقيق الجودة وإمكانية الوصول: احصل على قائمة إصلاحات مرتبة."
               },
               {
-                "text": "The work, with a short update at the halfway point."
+                "text": "حزمة اختبارات في أسبوع: اختبارات ضمن خط التكامل."
               },
               {
-                "text": "Handover and a walkthrough."
-              },
-              {
-                "text": "Optional: we keep your evidence current every month.",
+                "text": "اختياري: تعتني خدمة Keep-it-green باختباراتك كل شهر.",
                 "optional": true
               }
             ]
           },
-          "eyebrow": "Engineering services",
-          "title": "Quality work, done properly and at a fixed price.",
-          "body": "Readiness scans, test automation, accessibility audits and AI assistant testing, delivered by engineers who have built software for high-tech machines.",
+          "eyebrow": "الخدمات الهندسية",
+          "title": "عمل عالي الجودة بسعر ثابت.",
+          "body": "تقييمات الجاهزية وتدقيق جودة الكود وأتمتة الاختبارات واختبار المساعدين الأذكياء، ينفذها المهندس الذي تتحدث معه.",
           "cta": {
-            "label": "See our services",
+            "label": "اطّلع على خدماتنا",
             "href": "/ar/services",
             "variant": "ghost"
           }
@@ -138,70 +346,67 @@
     },
     {
       "kind": "steps",
-      "id": "mini-pipeline",
+      "id": "how-it-works",
       "tone": "navy",
-      "heading": "From commit to evidence in four steps.",
+      "heading": "كيف نعمل: ثلاث خطوات واضحة",
+      "intro": "من المكالمة الأولى إلى التسليم تعرف دائمًا الخطوة التالية. المتابعة الشهرية اختيارية.",
       "steps": [
         {
-          "title": "Scan.",
-          "body": "Eight scanners check code, dependencies, secrets, complexity, tests and repository hygiene."
+          "title": "مكالمة مجانية",
+          "body": "30 دقيقة حول منتجك وأهدافك وأدواتك."
         },
         {
-          "title": "Prioritise.",
-          "body": "Findings that attackers are using right now (CISA KEV) come first, then likelihood (EPSS), then severity."
+          "title": "خطة وعرض سعر ثابت",
+          "body": "نطاق مكتوب بسعر ثابت وتاريخ محدد{?CONFIRM_QUOTE_DAYS|، خلال يومَي عمل}. ونعمل بأدواتك الحالية."
         },
         {
-          "title": "Map.",
-          "body": "Each finding is tied to the controls it affects in ISO/IEC 27001, IEC 62443-4-1 and the CRA."
-        },
-        {
-          "title": "Prove.",
-          "body": "The report is signed and linked into a tamper-evident history your auditor can check offline."
+          "title": "التنفيذ والتسليم",
+          "body": "ننفذ العمل ونطلعك على المستجدات في منتصف الطريق. ثم نشرح لك ما أُنجز، وأنت تملك كل حساب وكل كود نبنيه."
         }
       ],
       "ctas": [
         {
-          "label": "See how it works",
-          "href": "/ar/how-it-works",
-          "variant": "ghost"
+          "label": "احجز مكالمة مجانية لمدة 30 دقيقة",
+          "href": "/ar/contact?topic=call",
+          "variant": "primary"
         }
       ]
     },
     {
       "kind": "featureGrid",
       "id": "features",
-      "heading": "Everything an auditor asks for. Nothing they have to take on trust.",
+      "heading": "ما يحصل عليه مدققك، جاهزًا للتحقق",
       "columns": 3,
       "items": [
         {
-          "title": "Verdict per control",
-          "body": "Pass, partial, warn or fail for every mapped control, with the exact fix per finding.",
+          "title": "حكم لكل ضابط",
+          "body": "ناجح أو جزئي أو تحذير أو راسب لكل ضابط مرتبط، مع الإصلاح الدقيق لكل ملاحظة.",
           "icon": "check"
         },
         {
-          "title": "Exploit-aware priority",
-          "body": "\"These 2 of your 140 findings are being used in attacks right now.\" Start there.",
-          "tag": "Example",
+          "title": "أولوية تراعي الاستغلال",
+          "body": "«اثنتان من ملاحظاتك الـ140 تُستغلان في هجمات الآن.» ابدأ بهما.",
+          "tag": "مثال",
           "icon": "alert"
         },
         {
-          "title": "Signed and chained",
-          "body": "Ed25519 signatures and a hash-chained ledger. Edit an old report and the check fails.",
+          "title": "موقّعة ومتسلسلة",
+          "body": "توقيعات Ed25519 وسجل متسلسل بالتجزئة. عدّل تقريرًا قديمًا فيفشل التحقق.",
           "icon": "lock"
         },
         {
-          "title": "Evidence that expires",
-          "body": "Pen tests, threat models and accepted risks carry an end date, so nothing quietly goes stale.",
+          "title": "أدلة لها تاريخ انتهاء",
+          "body": "لاختبارات الاختراق ونماذج التهديدات والمخاطر المقبولة تاريخ انتهاء، فلا يتقادم شيء بصمت.",
           "icon": "clock"
         },
         {
-          "title": "CRA technical file",
-          "body": "A draft structured on Annex VII, built from real scan data, plus a CycloneDX SBOM.",
+          "title": "الملف الفني لقانون CRA",
+          "body": "مسودة مبنية على الملحق السابع من بيانات فحص فعلية، مع قائمة مكونات البرمجيات SBOM بصيغة CycloneDX.",
           "icon": "file"
         },
         {
-          "title": "Trust page and badge",
-          "body": "A one-page trust statement to answer customer security questionnaires faster.",
+          "title": "صفحة ثقة وشارة",
+          "body": "بيان ثقة من صفحة واحدة للرد أسرع على استبيانات العملاء الأمنية.",
           "icon": "badge"
         }
       ]
@@ -211,86 +416,72 @@
       "id": "honesty",
       "tone": "navy",
       "centered": true,
-      "heading": "We would rather show \"partial\" than pretend.",
+      "heading": "نفضّل أن نعرض «جزئي» على أن ندّعي.",
       "paragraphs": [
-        "If a scanner did not run, the controls it covers are marked partial, never a silent pass. If a manual check has expired, it turns red. An auditor can see which parts of the report a tool stands behind and which ones wait on a person."
+        "إذا لم تعمل إحدى أدوات الفحص، تُعلَّم الضوابط التي تغطيها بأنها جزئية، ولا تُعدّ ناجحة بصمت أبدًا. وإذا انتهت صلاحية فحص يدوي صار أحمر. يرى المدقق أي أجزاء التقرير تقف خلفها أداة وأيها ينتظر شخصًا."
       ]
     },
     {
       "kind": "richText",
       "id": "standards-strip",
       "centered": true,
-      "heading": "Three standards. One scan.",
+      "heading": "ثلاثة معايير. فحص واحد.",
       "paragraphs": [
-        "ISO/IEC 27001:2022 Annex A · IEC 62443-4-1 · EU Cyber Resilience Act (Regulation (EU) 2024/2847)"
+        "ISO/IEC 27001:2022 الملحق A · IEC 62443-4-1 · قانون المرونة السيبرانية الأوروبي (Regulation (EU) 2024/2847)"
       ],
       "ctas": [
         {
-          "label": "Open the standards explorer",
+          "label": "افتح مستكشف المعايير",
           "href": "/ar/product/sample-report",
           "variant": "ghost"
         }
       ],
-      "note": "Mappings are indicative and reviewed against the current standard text. Avesta produces audit-ready evidence; certification comes from accredited bodies."
-    },
-    {
-      "kind": "list",
-      "id": "who-for",
-      "heading": "Built for teams that ship regulated software.",
-      "items": [
-        {
-          "title": "Connected-product makers.",
-          "body": "Industrial IoT, building automation, energy, medical devices and automotive suppliers facing the CRA and IEC 62443."
-        },
-        {
-          "title": "B2B software companies.",
-          "body": "Answer enterprise ISO 27001 evidence requests without a two-week scramble."
-        },
-        {
-          "title": "Consultancies and audit partners.",
-          "body": "One repeatable evidence tool for every client."
-        }
-      ]
+      "note": "الربط استرشادي ويُراجع وفق النص الحالي للمعايير. تقدّم Avesta أدلة جاهزة للتدقيق، أما الشهادات فمصدرها هيئات الاعتماد المخوّلة."
     },
     {
       "kind": "faq",
       "id": "faq",
-      "heading": "Frequently asked questions",
+      "heading": "أسئلة شائعة",
       "faqIds": ["G1", "G2", "G3", "G4", "G5", "G6"]
     },
     {
       "kind": "testimonials",
       "id": "testimonials",
-      "heading": "What clients say",
+      "heading": "ماذا يقول عملاؤنا",
       "items": []
     },
     {
       "kind": "ctaBand",
       "id": "cta",
       "tone": "navy",
-      "heading": "Start with a CRA Readiness Scan.",
-      "body": "One scan, one technical-file draft, one hour with an engineer to walk you through the gaps. Fixed price, delivered in days.",
+      "heading": "ابدأ بمكالمة مجانية لمدة 30 دقيقة",
+      "body": "حدّثنا عن منتجك فنقترح الخطوة التالية، مثل تقييم جاهزية CRA: فحص واحد، ومسودة ملف فني، ومراجعة لمدة ساعة مع مهندس.",
       "ctas": [
         {
-          "label": "Book a readiness scan",
-          "href": "/ar/contact?topic=cra-scan",
+          "label": "احجز مكالمة مجانية لمدة 30 دقيقة",
+          "href": "/ar/contact?topic=call",
           "variant": "primary"
         },
         {
-          "label": "Try the free checker first",
+          "label": "جرّب فحص الجاهزية المجاني لقانون CRA",
           "href": "/ar/cra-readiness",
           "variant": "ghost"
+        },
+        {
+          "label": "تقييم جاهزية CRA",
+          "href": "/ar/services/cra-readiness-scan",
+          "variant": "link"
         }
       ],
       "priceOf": "cra-readiness-scan",
-      "priceTemplate": "Price: {price} excl. BTW."
+      "priceTemplate": "تقييم جاهزية CRA: {price} دون BTW، ويُسلَّم خلال 5 أيام عمل."
     },
     {
       "kind": "closingLine",
       "id": "closing",
       "tone": "quiet",
       "line": "أهلاً بالجميع، حان وقت استنشاق بعض الهواء النقي!",
-      "support": "Ship it, prove it, then step outside. Your evidence keeps working while you do."
+      "support": "أطلِق، وأثبِت، ثم اخرج قليلًا. أدلتك تواصل العمل أثناء ذلك."
     }
   ]
 }

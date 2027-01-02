@@ -1,272 +1,429 @@
 {
-  "arReview": "[AR_REVIEW] stub",
+  "arReview": "[AR_REVIEW]",
   "labels": {
-    "whoFor": "Who it is for",
-    "deliverables": "What you get",
-    "deliverablesMonthly": "What you get each month",
-    "steps": "How it runs",
-    "needs": "What we need from you",
-    "price": "Price",
-    "delivery": "Delivery",
-    "faq": "Frequently asked questions",
-    "book": "Book a call",
-    "details": "Read more about {name}",
-    "related": "Related",
-    "relatedProduct": "Explore Avesta Proof",
-    "relatedChecker": "Try the free CRA readiness checker",
-    "tableCaption": "Services and prices",
-    "colService": "Service",
-    "colDescription": "What you get",
-    "colPrice": "Price",
-    "colAction": "Book",
-    "pricingNote": "All prices exclude 21% BTW. Fixed scope and price agreed in writing before we start.",
-    "ctaBandHeading": "Ready to start with {name}?",
-    "ctaBandBody": "A 20-minute call to understand your product, then a written scope with a fixed price and a date.",
-    "ctaBandSecondary": "See all services"
+    "whoFor": "لمن هذه الخدمة",
+    "deliverables": "ما تحصل عليه",
+    "deliverablesMonthly": "ما تحصل عليه كل شهر",
+    "steps": "كيف تسير",
+    "needs": "ما نحتاجه منك",
+    "price": "السعر",
+    "delivery": "مدة التسليم",
+    "faq": "أسئلة شائعة",
+    "book": "احجز مكالمة مجانية لمدة 30 دقيقة",
+    "details": "اقرأ المزيد عن {name}",
+    "related": "ذو صلة",
+    "relatedProduct": "استكشف Avesta Proof",
+    "relatedChecker": "جرّب فحص الجاهزية المجاني لقانون CRA",
+    "tableCaption": "الخدمات والأسعار",
+    "colService": "الخدمة",
+    "colDescription": "ما تحصل عليه",
+    "colPrice": "السعر",
+    "colAction": "الحجز",
+    "pricingNote": "جميع الأسعار لا تشمل ضريبة BTW بنسبة 21%. يُتفق كتابةً على النطاق والسعر الثابتين قبل أن نبدأ.",
+    "ctaBandHeading": "هل أنت مستعد للبدء مع {name}؟",
+    "ctaBandBody": "في مكالمة مجانية مدتها 30 دقيقة نتعرف على منتجك، ثم تصلك وثيقة نطاق مكتوبة بسعر ثابت وتاريخ محدد.",
+    "ctaBandSecondary": "كل الخدمات"
   },
-  "needs": ["Access", "A contact person", "Written permission to scan"],
+  "needs": ["صلاحيات الوصول", "شخص للتواصل", "إذن كتابي بالفحص"],
   "services": [
     {
       "slug": "cra-readiness-scan",
-      "serviceType": "CRA readiness assessment",
-      "name": "CRA Readiness Scan",
-      "card": "One Avesta Proof run on your product, a CRA technical-file draft, an SBOM, and a one-hour review with an engineer. You leave knowing your gaps and the order to close them.",
-      "promise": "One Avesta Proof run on your product, a CRA technical-file draft, an SBOM, and a one-hour review with an engineer.",
+      "serviceType": "تقييم الجاهزية لقانون CRA",
+      "name": "تقييم جاهزية CRA",
+      "card": "اعرف ثغراتك تجاه قانون المرونة السيبرانية وترتيب سدّها: تقرير موقّع، ومسودة ملف فني، وقائمة SBOM، ومراجعة لمدة ساعة. 5 أيام عمل.",
+      "promise": "تقييم جاهزية CRA يبيّن موقع منتجك من قانون المرونة السيبرانية: تشغيل واحد لـ Avesta Proof، ومسودة ملف فني، وقائمة SBOM، ومراجعة لمدة ساعة مع مهندس.",
       "whoFor": [
-        "Makers of software or connected hardware sold in the EU",
-        "Teams with no compliance specialist",
-        "Companies whose customers have started asking about the CRA"
+        "صانعو البرمجيات أو الأجهزة المتصلة المبيعة في الاتحاد الأوروبي",
+        "الفرق التي ليس لديها مختص امتثال",
+        "الشركات التي بدأ عملاؤها يسألون عن قانون CRA"
       ],
       "deliverables": [
-        "A signed Avesta Proof report with verdicts for CRA, ISO/IEC 27001 and IEC 62443-4-1 controls",
-        "A CRA technical-file draft structured on Annex VII",
-        "A CycloneDX SBOM",
-        "A 90-day fix plan in priority order",
-        "A one-hour walkthrough with an engineer"
+        "تقرير Avesta Proof موقّع يتضمن أحكامًا على ضوابط CRA وISO/IEC 27001 وIEC 62443-4-1",
+        "مسودة ملف فني لقانون CRA مبنية على الملحق السابع",
+        "قائمة SBOM بصيغة CycloneDX",
+        "خطة إصلاح لمدة 90 يومًا مرتبة حسب الأولوية",
+        "جلسة شرح لمدة ساعة مع مهندس"
       ],
       "steps": [
         {
-          "day": "Day 1",
-          "text": "Kick-off call and scope."
+          "day": "اليوم 1",
+          "text": "مكالمة انطلاق وتحديد النطاق."
         },
         {
-          "day": "Days 2 to 3",
-          "text": "Scan in your environment (we guide your team, or run it on a machine you provide)."
+          "day": "اليومان 2 و3",
+          "text": "الفحص داخل بيئتك (نوجّه فريقك، أو نشغّله على جهاز توفّره أنت)."
         },
         {
-          "day": "Day 4",
-          "text": "We review findings and draft the plan."
+          "day": "اليوم 4",
+          "text": "نراجع الملاحظات ونُعدّ مسودة الخطة."
         },
         {
-          "day": "Day 5",
-          "text": "Walkthrough and handover."
+          "day": "اليوم 5",
+          "text": "جلسة الشرح والتسليم."
         }
       ],
       "needs": [],
-      "microcopy": "Your code stays in your environment. We see results, not source, unless you choose to share it.",
-      "delivery": "5 working days",
+      "microcopy": "يبقى الكود في بيئتك. نرى النتائج لا المصدر، إلا إذا اخترت مشاركته.",
+      "delivery": "5 أيام عمل",
       "price": {
         "amount": 1950,
         "unit": "fixed",
-        "note": "Regular €2,450",
-        "launchLabel": "Launch offer"
+        "note": "السعر المعتاد €2,450",
+        "launchLabel": "عرض الإطلاق"
       },
       "faqIds": ["C1", "C3", "C4", "G3", "P4"],
       "seo": {
-        "title": "CRA Readiness Scan for software makers | Avesta Tech",
-        "description": "One scan, a CRA technical-file draft, an SBOM and a one-hour review. Know your Cyber Resilience Act gaps and the order to close them. Fixed price.",
+        "title": "تقييم جاهزية CRA لمنتجاتك البرمجية | Avesta Tech",
+        "description": "تقييم جاهزية CRA: مسودة ملف فني وقائمة SBOM ومراجعة لمدة ساعة. اعرف ثغراتك تجاه قانون المرونة السيبرانية وترتيب سدّها.",
         "path": "/ar/services/cra-readiness-scan",
-        "breadcrumb": "CRA Readiness Scan",
+        "breadcrumb": "تقييم جاهزية CRA",
         "parent": {
-          "name": "Services",
+          "name": "الخدمات",
           "path": "/ar/services"
         },
         "priority": 0.8,
         "schema": ["service"]
-      }
+      },
+      "heading": "تقييم جاهزية CRA: ثغراتك مرتّبةً",
+      "problem": {
+        "heading": "لست متأكدًا من جاهزيتك لقانون CRA؟",
+        "body": "بدأت واجبات الإبلاغ بموجب قانون المرونة السيبرانية في 11 سبتمبر 2026، وتُطبَّق معظم الواجبات الأخرى من 11 ديسمبر 2027. قائمة ملاحظات الفحص لا تبيّن موقعك.",
+        "note": "التواريخ والمبالغ: تحقّق منها مع مستشار قانوني."
+      },
+      "proof": {
+        "heading": "أدلة يستطيع مدققك التحقق منها",
+        "body": "التقرير موقّع، ويمكن لأي شخص التحقق منه دون اتصال بأمر واحد ومفتاحنا العام. افتح [التقرير النموذجي](/ar/product/sample-report) لترى الشكل."
+      },
+      "related": [
+        {
+          "label": "جرّب فحص الجاهزية المجاني لقانون CRA",
+          "href": "/ar/cra-readiness",
+          "variant": "link"
+        },
+        {
+          "label": "تدقيق الجودة وإمكانية الوصول",
+          "href": "/ar/services/quality-scan",
+          "variant": "link"
+        },
+        {
+          "label": "حزمة اختبارات في أسبوع",
+          "href": "/ar/services/test-suite-in-a-week",
+          "variant": "link"
+        },
+        {
+          "label": "خبرة المؤسس: اختبار الأنظمة عالية التقنية",
+          "href": "/ar/about#founder",
+          "variant": "link"
+        },
+        {
+          "label": "تواصل معنا",
+          "href": "/ar/contact",
+          "variant": "link"
+        }
+      ]
     },
     {
       "slug": "quality-scan",
-      "serviceType": "Software quality and accessibility assessment",
-      "name": "Quality & Accessibility Audit",
-      "card": "A fixed-price audit of your code and tests — static checks, coverage, flaky tests, security and CI — and, when you need it, of your accessibility against WCAG 2.1 AA. A branded report and a prioritised fix list in 5 working days.",
-      "promise": "A fixed-price audit of your code and tests: static checks, coverage, flaky tests, security issues and CI setup, with an optional WCAG 2.1 AA accessibility scope.",
+      "serviceType": "تقييم جودة البرمجيات وإمكانية الوصول",
+      "name": "تدقيق الجودة وإمكانية الوصول",
+      "card": "اكتشف ما يجعل إصداراتك محفوفة بالمخاطر: تدقيق بسعر ثابت للكود والاختبارات وخط التكامل مع قائمة إصلاحات مرتبة، وفحص WCAG 2.1 AA عند الحاجة. 5 أيام عمل.",
+      "promise": "تدقيق جودة الكود بسعر ثابت للغة C++‎، ولـ Python ولغات أخرى أيضًا: فحوص ساكنة، وتغطية، واختبارات متقلبة، وأمان، وخط تكامل، مع نطاق WCAG 2.1 AA اختياري.",
       "whoFor": [
-        "Scale-ups with 5 to 50 developers and no QA team",
-        "Teams whose releases feel risky",
-        "CTOs preparing for due diligence",
-        "Makers of public-facing websites and apps covered by the European Accessibility Act",
-        "Teams who have never tested their product with a keyboard or a screen reader",
-        "Suppliers asked for a WCAG 2.1 AA statement in a tender"
+        "شركات في طور التوسع تضم من 5 إلى 50 مطورًا دون فريق ضمان جودة",
+        "فرق تشعر أن إصداراتها محفوفة بالمخاطر",
+        "المدراء التقنيون المقبلون على الفحص النافي للجهالة",
+        "أصحاب المواقع والتطبيقات العامة المشمولة بقانون إمكانية الوصول الأوروبي",
+        "فرق لم تختبر منتجها قط بلوحة المفاتيح أو قارئ الشاشة",
+        "موردون يُطلب منهم بيان WCAG 2.1 AA في مناقصة"
       ],
       "deliverables": [
-        "A branded PDF and HTML report",
-        "Complexity, duplication and coverage overview",
-        "Flaky-test and CI review",
-        "Security findings with fixes",
-        "Accessibility scope: an automated WCAG 2.1 AA scan of every page",
-        "Accessibility scope: a manual keyboard and screen-reader check of your key flows",
-        "A prioritised fix list, grouped by impact",
-        "A plain-language summary for management",
-        "A 45-minute debrief"
+        "تقرير بهوية العلامة بصيغتَي PDF وHTML",
+        "نظرة عامة على التعقيد والتكرار والتغطية",
+        "مراجعة الاختبارات المتقلبة وخط التكامل",
+        "ملاحظات أمنية مع طرق إصلاحها",
+        "نطاق إمكانية الوصول: فحص آلي وفق WCAG 2.1 AA لكل صفحة",
+        "نطاق إمكانية الوصول: فحص يدوي للمسارات الرئيسية بلوحة المفاتيح وقارئ الشاشة",
+        "قائمة إصلاحات مرتبة حسب الأولوية ومصنفة حسب الأثر",
+        "ملخص للإدارة بلغة بسيطة",
+        "جلسة استعراض لمدة 45 دقيقة"
       ],
       "steps": [
         {
-          "day": "Step 1",
-          "text": "Kick-off call and scope: which repositories, tests, pipelines, pages and flows we look at."
+          "day": "الخطوة 1",
+          "text": "مكالمة انطلاق وتحديد النطاق: أي المستودعات والاختبارات وخطوط التكامل والصفحات والمسارات سنفحص."
         },
         {
-          "day": "Step 2",
-          "text": "Scan: static checks, complexity, duplication, coverage, security and your CI setup — and every page with Playwright and axe-core when accessibility is in scope."
+          "day": "الخطوة 2",
+          "text": "الفحص: فحوص ساكنة، وتعقيد، وتكرار، وتغطية، وأمان، وإعداد خط التكامل. ومع نطاق إمكانية الوصول، نفحص أيضًا كل صفحة بـ Playwright وaxe-core."
         },
         {
-          "day": "Step 3",
-          "text": "Review: we read the findings, check the flaky tests, walk your key flows by keyboard and screen reader, and put the fix list in priority order."
+          "day": "الخطوة 3",
+          "text": "المراجعة: نقرأ الملاحظات، ونفحص الاختبارات المتقلبة، ونرتب قائمة الإصلاحات حسب الأولوية. ومع نطاق إمكانية الوصول، نفحص أيضًا المسارات الرئيسية بلوحة المفاتيح وقارئ الشاشة."
         },
         {
-          "day": "Step 4",
-          "text": "Debrief: a 45-minute call through the report with your team."
+          "day": "الخطوة 4",
+          "text": "الاستعراض: مكالمة لمدة 45 دقيقة نمرّ فيها على التقرير مع فريقك."
         }
       ],
       "needs": [],
-      "delivery": "5 working days",
+      "delivery": "5 أيام عمل",
       "price": {
         "amount": null,
         "unit": "fixed",
-        "display": "from €1,450",
-        "note": "accessibility scope, per site up to 10 key pages · code and tests from €2,950{?PRICE_AUDIT_BOTH| · both scopes [PRICE_AUDIT_BOTH]}"
+        "display": "ابتداءً من €1,450",
+        "note": "نطاق إمكانية الوصول، للموقع الواحد حتى 10 صفحات رئيسية · الكود والاختبارات ابتداءً من €2,950{?PRICE_AUDIT_BOTH| · النطاقان معًا [PRICE_AUDIT_BOTH]}"
       },
-      "faqIds": ["G3", "G4", "G5", "G6", "P3", "P4"],
+      "faqIds": ["G4", "G3", "S1", "P3"],
       "seo": {
-        "title": "Code quality audit and WCAG 2.1 AA | Avesta Tech",
-        "description": "A five-day audit of your code, tests and CI, with an optional WCAG 2.1 AA scope: security issues, flaky tests and a prioritised fix list.",
+        "title": "تدقيق جودة الكود ومراجعته، C++‎ وPython | Avesta Tech",
+        "description": "تدقيق جودة الكود خلال 5 أيام عمل: مراجعة، وفحوص ساكنة، وتغطية، وأمان، وخط تكامل، مع قائمة إصلاحات مرتبة. وWCAG 2.1 AA اختياري.",
         "path": "/ar/services/quality-scan",
-        "breadcrumb": "Quality & Accessibility Audit",
+        "breadcrumb": "تدقيق الجودة وإمكانية الوصول",
         "parent": {
-          "name": "Services",
+          "name": "الخدمات",
           "path": "/ar/services"
         },
         "priority": 0.8,
         "schema": ["service"]
       },
-      "deliverablesNote": "We report technical findings against WCAG 2.1 AA. We do not give legal advice."
+      "deliverablesNote": "نبلّغ عن الملاحظات التقنية وفق WCAG 2.1 AA، ولا نقدّم استشارات قانونية.",
+      "heading": "تدقيق جودة الكود مع قائمة إصلاحات",
+      "problem": {
+        "heading": "الإصدارات محفوفة بالمخاطر ولا أحد يعرف السبب",
+        "body": "تفشل الاختبارات عشوائيًا، وتتراكم الملاحظات، ويسأل أحدهم هل الكود جيد بما يكفي. في C++‎ قد تختبئ أخطاء الذاكرة والتعقيد حتى ينكسر أحد الإصدارات."
+      },
+      "topics": [
+        {
+          "heading": "خدمة مراجعة الكود وتدقيقه خلال 5 أيام عمل",
+          "body": "نقرأ كودك والملاحظات، ثم نرتب الإصلاحات حسب أثرها. تحصل على تقرير مكتوب وجلسة استعراض لمدة 45 دقيقة مع فريقك."
+        },
+        {
+          "heading": "اختبار C++‎ للبرمجيات المدمجة وعالية التقنية",
+          "body": "ننظر في أخطاء الذاكرة والتعقيد وتغطية الاختبارات في قواعد كود C/C++‎ وPython، بما فيها البرمجيات التي يجب اختبارها قبل توفر العتاد."
+        }
+      ],
+      "proof": {
+        "heading": "خبرة المؤسس",
+        "body": "قبل Avesta Tech، بنى مؤسسنا منصة لجودة كود C/C++‎ باستخدام Docker وCI/CD لقواعد كود تتجاوز مليون سطر. نعمل بأدواتك وخط التكامل الحالي لديك.{?CLIENT_RESULT_1| [CLIENT_RESULT_1]}"
+      },
+      "quote": "اطلب عرض سعر",
+      "related": [
+        {
+          "label": "حزمة اختبارات في أسبوع",
+          "href": "/ar/services/test-suite-in-a-week",
+          "variant": "link"
+        },
+        {
+          "label": "صيانة الاختبارات (Keep-it-green)",
+          "href": "/ar/services/keep-it-green",
+          "variant": "link"
+        },
+        {
+          "label": "خبرة المؤسس: منصة جودة الكود",
+          "href": "/ar/about#founder",
+          "variant": "link"
+        },
+        {
+          "label": "تواصل معنا",
+          "href": "/ar/contact",
+          "variant": "link"
+        }
+      ]
     },
     {
       "slug": "test-suite-in-a-week",
-      "serviceType": "Test automation",
-      "name": "Test suite in a week",
-      "card": "A working Playwright or pytest suite for your web app, your API or your AI assistant, running in your GitHub Actions or GitLab pipeline, with a handover session for your team.",
-      "promise": "A working Playwright or pytest suite for your web app, your API or your AI assistant, running in your GitHub Actions or GitLab pipeline, with a handover session for your team.",
+      "serviceType": "أتمتة الاختبارات",
+      "name": "حزمة اختبارات في أسبوع",
+      "card": "أطلق إصداراتك باختبار يدوي أقل: حزمة اختبارات Playwright أو pytest لتطبيق الويب أو الـ API أو مساعد الذكاء الاصطناعي، تعمل ضمن خط التكامل، مع تسليم لفريقك.",
+      "promise": "أتمتة اختبار البرمجيات مع مستشار في هولندا يبني لك حزمة اختبارات Playwright أو pytest تعمل فعليًا لتطبيق الويب أو الـ API أو مساعد الذكاء الاصطناعي، داخل GitHub Actions أو GitLab، مع التسليم.",
       "whoFor": [
-        "Start-ups that just raised and have no tests",
-        "Teams moving from manual testing",
-        "Teams migrating to Playwright",
-        "Teams launching a chatbot or an AI assistant for customers",
-        "Companies whose assistant answers in more than one language",
-        "Teams who need to show their assistant does not leak customer data"
+        "شركات ناشئة حصلت للتو على تمويل وليس لديها اختبارات",
+        "فرق تنتقل من الاختبار اليدوي",
+        "فرق تنتقل إلى Playwright",
+        "فرق تطلق روبوت محادثة أو مساعد ذكاء اصطناعي للعملاء",
+        "شركات يجيب مساعدها بأكثر من لغة",
+        "فرق تحتاج إلى إثبات أن مساعدها لا يسرّب بيانات العملاء"
       ],
       "deliverables": [
-        "Tests for your key user flows",
-        "Page objects and test data",
-        "AI assistant: a test set of realistic questions in your customers' languages",
-        "AI assistant: answers scored for accuracy, safety and data leakage",
-        "Native-speaker review of Dutch, Arabic and Turkish cases{?CONFIRM_LANGUAGE_REVIEWERS| [CONFIRM_LANGUAGE_REVIEWERS]}",
-        "CI configuration that runs on every pull request",
-        "A README your team can follow",
-        "A handover session"
+        "اختبارات لمسارات المستخدم الرئيسية",
+        "كائنات الصفحات وبيانات الاختبار",
+        "مساعد الذكاء الاصطناعي: مجموعة أسئلة واقعية بلغات عملائك",
+        "مساعد الذكاء الاصطناعي: تقييم الإجابات من حيث الدقة والسلامة وتسرب البيانات",
+        "مراجعة حالات الهولندية والعربية والتركية من متحدثين أصليين{?CONFIRM_LANGUAGE_REVIEWERS| [CONFIRM_LANGUAGE_REVIEWERS]}",
+        "إعداد خط تكامل يعمل مع كل طلب دمج",
+        "ملف README يستطيع فريقك اتباعه",
+        "جلسة تسليم"
       ],
       "steps": [
         {
-          "day": "Step 1",
-          "text": "Kick-off call and scope: we pick the user flows that matter most — for an assistant, its languages and what it must never say."
+          "day": "الخطوة 1",
+          "text": "مكالمة انطلاق وتحديد النطاق: نختار أهم مسارات المستخدم. وفي حالة المساعد، نحدد أيضًا لغاته وما يجب ألا يقوله أبدًا."
         },
         {
-          "day": "Step 2",
-          "text": "Setup: Playwright or pytest in your repository with page objects and test data, or a test set of realistic questions in your customers' languages."
+          "day": "الخطوة 2",
+          "text": "الإعداد: Playwright أو pytest في مستودعك مع كائنات الصفحات وبيانات الاختبار، أو مجموعة أسئلة واقعية بلغات عملائك."
         },
         {
-          "day": "Step 3",
-          "text": "Tests: your key flows automated and running on every pull request; assistant answers scored for accuracy, safety and data leakage."
+          "day": "الخطوة 3",
+          "text": "الاختبارات: أتمتة المسارات الرئيسية وتشغيلها مع كل طلب دمج، وتقييم إجابات المساعد من حيث الدقة والسلامة وتسرب البيانات."
         },
         {
-          "day": "Step 4",
-          "text": "Handover: a README your team can follow, a report on the risks we found, and a session to walk through it."
+          "day": "الخطوة 4",
+          "text": "التسليم: ملف README يستطيع فريقك اتباعه، وتقرير بالمخاطر التي وجدناها، وجلسة لشرحه."
         }
       ],
       "needs": [],
       "price": {
         "amount": null,
         "unit": "fixed",
-        "display": "from €2,450",
-        "note": "AI assistant suite from €2,450 · web or API suite from €4,500"
+        "display": "ابتداءً من €2,450",
+        "note": "حزمة اختبار مساعد الذكاء الاصطناعي ابتداءً من €2,450 · حزمة الويب أو API ابتداءً من €4,500"
       },
-      "faqIds": ["G6", "P3", "P4"],
+      "faqIds": ["S2", "S1", "P3"],
       "seo": {
-        "title": "Test suite in a week: Playwright or pytest | Avesta Tech",
-        "description": "Get a working Playwright or pytest suite for your app, API or AI assistant, running in your CI pipeline, with a handover for your team. Fixed price.",
+        "title": "أتمتة اختبار البرمجيات: حزمة في أسبوع | Avesta Tech",
+        "description": "أتمتة اختبار البرمجيات مع مستشار في هولندا: حزمة Playwright أو pytest لتطبيقك أو الـ API أو مساعدك الذكي، ضمن خط التكامل مع التسليم.",
         "path": "/ar/services/test-suite-in-a-week",
-        "breadcrumb": "Test suite in a week",
+        "breadcrumb": "حزمة اختبارات في أسبوع",
         "parent": {
-          "name": "Services",
+          "name": "الخدمات",
           "path": "/ar/services"
         },
         "priority": 0.8,
         "schema": ["service"]
-      }
+      },
+      "heading": "أتمتة اختبار البرمجيات: حزمتك في أسبوع",
+      "problem": {
+        "heading": "لا اختبارات، أو اختبارات لا يثق بها أحد؟",
+        "body": "الاختبار اليدوي يبطئ كل إصدار ويسمح بعودة الأخطاء نفسها. ومن دون اختبارات في خط التكامل يصبح كل تغيير مخاطرة."
+      },
+      "topics": [
+        {
+          "heading": "خدمات أتمتة الاختبارات باستخدام pytest وRobot Framework",
+          "body": "اختبر مؤسسنا بـ pytest وRobot Framework وSelenium. نختار الأداة المناسبة لقاعدة كودك ويحتفظ بها فريقك."
+        },
+        {
+          "heading": "إعداد خط CI/CD لاختباراتك",
+          "body": "نُعدّ خط التكامل الذي يشغّل اختباراتك مع كل طلب دمج، في GitHub Actions أو GitLab، بالأدوات التي تستخدمها أصلًا."
+        },
+        {
+          "heading": "اختبار روبوتات المحادثة والنماذج اللغوية، بالعربية أيضًا",
+          "body": "نبني مجموعة أسئلة واقعية بلغات عملائك، ومنها العربية، ونقيّم الإجابات من حيث الدقة والسلامة وتسرب البيانات."
+        }
+      ],
+      "proof": {
+        "heading": "خبرة المؤسس",
+        "body": "قبل Avesta Tech، أتمت مؤسسنا اختبارات شاملة من البداية إلى النهاية بـ Selenium وRobot Framework وفق منهج التطوير المبني على الاختبار. نعمل بأدواتك الحالية، وأنت تملك كل حساب وكل كود نبنيه.{?CLIENT_RESULT_2| [CLIENT_RESULT_2]}"
+      },
+      "quote": "اطلب عرض سعر",
+      "related": [
+        {
+          "label": "صيانة الاختبارات (Keep-it-green)",
+          "href": "/ar/services/keep-it-green",
+          "variant": "link"
+        },
+        {
+          "label": "تدقيق الجودة وإمكانية الوصول",
+          "href": "/ar/services/quality-scan",
+          "variant": "link"
+        },
+        {
+          "label": "خبرة المؤسس: الاختبار الشامل",
+          "href": "/ar/about#founder",
+          "variant": "link"
+        },
+        {
+          "label": "تواصل معنا",
+          "href": "/ar/contact",
+          "variant": "link"
+        }
+      ]
     },
     {
       "slug": "keep-it-green",
-      "serviceType": "Software quality maintenance",
-      "name": "Keep-it-green",
-      "card": "Monthly care for your test suite: we fix flaky tests, update tests when the app changes, and send a short quality report every month.",
-      "promise": "Monthly care for your test suite: we fix flaky tests, update tests when the app changes, and send a short quality report every month.",
+      "serviceType": "صيانة جودة البرمجيات",
+      "name": "صيانة الاختبارات (Keep-it-green)",
+      "card": "حافظ على اختبارات تستحق الثقة: إصلاح الاختبارات المتقلبة، وتحديثها مع تغير تطبيقك، وتقرير جودة قصير كل شهر.",
+      "promise": "صيانة الاختبارات الآلية شهريًا: نصلح الاختبارات المتقلبة، ونحدّثها عند تغير تطبيقك، ونرسل تقرير جودة قصيرًا.",
       "whoFor": [
-        "Teams with a test suite and nobody who has time to maintain it",
-        "Teams whose pipeline is red often enough that people have stopped looking",
-        "Clients who had a suite built and want it to keep earning its keep"
+        "فرق لديها حزمة اختبارات ولا أحد لديه وقت لصيانتها",
+        "فرق يظهر خط التكامل لديها باللون الأحمر كثيرًا حتى توقف الناس عن النظر إليه",
+        "عملاء بُنيت لهم حزمة اختبارات ويريدون أن تظل مفيدة"
       ],
       "deliverables": [
-        "Flaky tests fixed",
-        "Tests updated when your app changes",
-        "Pull requests you approve",
-        "One short call",
-        "A monthly quality report"
+        "إصلاح الاختبارات المتقلبة",
+        "تحديث الاختبارات عند تغير تطبيقك",
+        "طلبات دمج توافق عليها أنت",
+        "مكالمة قصيرة واحدة",
+        "تقرير جودة شهري"
       ],
-      "deliverablesNote": "Cancel with one month's notice{?CONFIRM_NOTICE_PERIOD| [CONFIRM_NOTICE_PERIOD]}.",
+      "deliverablesNote": "الإلغاء بإشعار مدته شهر{?CONFIRM_NOTICE_PERIOD| [CONFIRM_NOTICE_PERIOD]}.",
       "steps": [
         {
-          "day": "Weekly",
-          "text": "We run your suite, look at what failed and fix the flaky tests."
+          "day": "أسبوعيًا",
+          "text": "نشغّل حزمتك وننظر فيما فشل ونصلح الاختبارات المتقلبة."
         },
         {
-          "day": "On every change",
-          "text": "Tests updated when your app changes, as pull requests you approve."
+          "day": "مع كل تغيير",
+          "text": "تُحدَّث الاختبارات عند تغير تطبيقك، عبر طلبات دمج توافق عليها أنت."
         },
         {
-          "day": "Monthly",
-          "text": "A short quality report and one call."
+          "day": "شهريًا",
+          "text": "تقرير جودة قصير ومكالمة واحدة."
         }
       ],
       "needs": [],
       "price": {
         "amount": null,
         "unit": "month",
-        "display": "from €650",
-        "note": "cancel monthly"
+        "display": "ابتداءً من €650",
+        "note": "إلغاء شهري"
       },
-      "faqIds": ["G6", "P3", "P4", "P5"],
+      "faqIds": ["P5", "S1", "S2"],
       "seo": {
-        "title": "Test suite maintenance retainer | Avesta Tech",
-        "description": "We keep your test suite green every month: flaky tests fixed, tests updated as your app changes, and a monthly quality report.",
+        "title": "صيانة الاختبارات الآلية شهرًا بشهر | Avesta Tech",
+        "description": "صيانة الاختبارات الآلية كل شهر: إصلاح المتقلبة، وتحديثها مع تغير تطبيقك، وتقرير جودة قصير. يمكنك الإلغاء شهريًا.",
         "path": "/ar/services/keep-it-green",
-        "breadcrumb": "Keep-it-green",
+        "breadcrumb": "صيانة الاختبارات (Keep-it-green)",
         "parent": {
-          "name": "Services",
+          "name": "الخدمات",
           "path": "/ar/services"
         },
         "priority": 0.8,
         "schema": ["service"]
-      }
+      },
+      "heading": "صيانة الاختبارات الآلية لتبقى خطوط CI خضراء",
+      "problem": {
+        "heading": "لا أحد يتولى صيانة اختباراتك الآلية؟",
+        "body": "تنكسر الاختبارات عند تغير تطبيقك. وإن لم يصلحها أحد، يفقد فريقك الثقة في النتائج ويتجاهل خط تكامل أحمر."
+      },
+      "proof": {
+        "heading": "خبرة المؤسس",
+        "body": "قبل Avesta Tech، أضاف مؤسسنا فحوص الجودة إلى خطوط Jenkins وGitHub Actions وGitLab. نعمل بأدواتك الحالية، وأنت توافق على كل تغيير."
+      },
+      "quote": "اطلب عرض سعر",
+      "related": [
+        {
+          "label": "حزمة اختبارات في أسبوع",
+          "href": "/ar/services/test-suite-in-a-week",
+          "variant": "link"
+        },
+        {
+          "label": "تدقيق الجودة وإمكانية الوصول",
+          "href": "/ar/services/quality-scan",
+          "variant": "link"
+        },
+        {
+          "label": "خبرة المؤسس: فحوص الجودة في CI/CD",
+          "href": "/ar/about#founder",
+          "variant": "link"
+        },
+        {
+          "label": "تواصل معنا",
+          "href": "/ar/contact",
+          "variant": "link"
+        }
+      ]
     }
   ]
 }

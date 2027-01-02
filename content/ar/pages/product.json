@@ -1,9 +1,9 @@
 {
   "id": "product",
-  "arReview": "[AR_REVIEW] stub",
+  "arReview": "[AR_REVIEW]",
   "seo": {
-    "title": "Avesta Proof: CRA and ISO 27001 evidence | Avesta Tech",
-    "description": "Avesta Proof maps your scan results to three standards, prioritises exploited CVEs and signs every report. Local-first. Your code never leaves you.",
+    "title": "قانون المرونة السيبرانية الأوروبي: أدلة | Avesta Tech",
+    "description": "قانون المرونة السيبرانية الأوروبي: يفحص Avesta Proof كودك ويعطي حكمًا لكل ضابط وتقريرًا موقّعًا، وكودك يبقى لديك.",
     "path": "/ar/product",
     "breadcrumb": "Avesta Proof",
     "priority": 0.9,
@@ -15,67 +15,68 @@
       "id": "hero",
       "tone": "navy",
       "eyebrow": "Avesta Proof",
-      "heading": "Turn code scans into audit evidence.",
-      "sub": "Avesta Proof scans a repository, maps what it finds to ISO/IEC 27001, IEC 62443-4-1 and the EU Cyber Resilience Act, and produces a signed, tamper-evident report with a fix for every finding. Your code never leaves your machine.",
+      "heading": "أدلة لا وعود: قانون المرونة السيبرانية الأوروبي",
+      "sub": "Avesta Proof برنامج لقانون المرونة السيبرانية الأوروبي يعمل على أجهزتك. يفحص مستودعًا، ويربط الملاحظات بـ ISO/IEC 27001 وIEC 62443-4-1 وقانون CRA، ويوقّع تقريرًا فيه إصلاح لكل ملاحظة. ويبقى كودك لديك.",
       "ctas": [
         {
-          "label": "Book a demo",
+          "label": "احجز مكالمة مجانية لمدة 30 دقيقة",
           "href": "/ar/contact?topic=demo",
           "variant": "primary"
         },
         {
-          "label": "Open the sample report",
+          "label": "افتح التقرير النموذجي",
           "href": "/ar/product/sample-report",
           "variant": "ghost"
         }
-      ]
+      ],
+      "micro": "Avesta Proof قيد التطوير. الميزات الموسومة بأنها «مخطط لها» غير متوفرة بعد."
     },
     {
       "kind": "comparison",
       "id": "comparison",
-      "heading": "What a typical scanner gives you, and what Avesta Proof gives you.",
-      "caption": "A typical scanner compared with Avesta Proof",
-      "columns": ["Typical scanner", "Avesta Proof"],
+      "heading": "برنامج أدلة CRA مقارنةً بأداة فحص تقليدية",
+      "caption": "مقارنة بين أداة فحص تقليدية وAvesta Proof",
+      "columns": ["أداة فحص تقليدية", "Avesta Proof"],
       "rows": [
         {
-          "label": "Output",
-          "a": "A list of findings",
-          "b": "Findings and a per-control verdict for three standards"
+          "label": "المخرجات",
+          "a": "قائمة ملاحظات",
+          "b": "ملاحظات وحكم لكل ضابط في ثلاثة معايير"
         },
         {
-          "label": "Priority",
-          "a": "Severity only",
-          "b": "Actively exploited first (CISA KEV), then likelihood (EPSS), then severity"
+          "label": "الأولوية",
+          "a": "حسب الخطورة فقط",
+          "b": "المستغَلة فعليًا أولًا (CISA KEV)، ثم احتمال الاستغلال (EPSS)، ثم الخطورة"
         },
         {
-          "label": "Trust",
-          "a": "A PDF anyone could edit",
-          "b": "Ed25519-signed report and hash-chained scan history, verifiable offline"
+          "label": "الثقة",
+          "a": "ملف PDF يستطيع أي شخص تعديله",
+          "b": "تقرير موقّع بـ Ed25519 وسجل فحوص متسلسل بالتجزئة، يمكن التحقق منه دون اتصال"
         },
         {
-          "label": "Manual evidence",
-          "a": "Out of scope",
-          "b": "Attestations such as pen tests and threat models that expire"
+          "label": "الأدلة اليدوية",
+          "a": "خارج النطاق",
+          "b": "إقرارات، مثل اختبارات الاختراق ونماذج التهديدات، لها تاريخ انتهاء"
         },
         {
-          "label": "Exceptions",
-          "a": "Hidden suppressions",
-          "b": "Accepted risks with reason, approver and expiry, shown in the report"
+          "label": "الاستثناءات",
+          "a": "استبعادات مخفية",
+          "b": "مخاطر مقبولة بسببها ومن وافق عليها وتاريخ انتهائها، ظاهرة في التقرير"
         },
         {
           "label": "CRA",
-          "a": "A blog post",
-          "b": "Technical-file draft (Annex VII), SBOM, key-date clock, support-period check"
+          "a": "تدوينة",
+          "b": "مسودة ملف فني (الملحق السابع)، وSBOM، وعدّاد للمواعيد المهمة، وفحص فترة الدعم"
         },
         {
-          "label": "Sales",
+          "label": "المبيعات",
           "a": "n/a",
-          "b": "One-page trust statement and badge for customers"
+          "b": "بيان ثقة من صفحة واحدة وشارة للعملاء"
         },
         {
-          "label": "Honesty",
-          "a": "Green when a tool is missing",
-          "b": "A skipped tool makes its controls partial, never a silent pass"
+          "label": "الصدق",
+          "a": "يبقى أخضر حين تغيب أداة",
+          "b": "غياب أداة يجعل ضوابطها جزئية، ولا تُعدّ ناجحة بصمت أبدًا"
         }
       ]
     },
@@ -84,38 +85,43 @@
       "id": "features",
       "rows": [
         {
-          "heading": "A weekly verdict per standard.",
-          "body": "Pass, partial, warn, fail or not-assessed for every mapped control. Each finding names the file, the line and the fix. Run it on every pull request and on a weekly schedule, because new CVEs appear even when your code does not change.",
+          "heading": "حكم أسبوعي لكل معيار.",
+          "body": "ناجح أو جزئي أو تحذير أو راسب أو غير مُقيَّم لكل ضابط مرتبط. تذكر كل ملاحظة الملف والسطر والإصلاح. شغّله مع كل طلب دمج ووفق جدول أسبوعي، لأن ثغرات CVE جديدة تظهر حتى وإن لم يتغير كودك. كل تشغيل يعطي نتيجة من 100 ودرجة من A إلى F، ويبيّن الجديد وما أُصلح منذ آخر فحص.",
           "icon": "check"
         },
         {
-          "heading": "Know what attackers are using today.",
-          "body": "Avesta Proof checks every dependency vulnerability against the CISA Known Exploited Vulnerabilities catalogue and the FIRST EPSS score. You see the handful that matter now, not a wall of red.",
+          "heading": "اعرف ما يستخدمه المهاجمون اليوم.",
+          "body": "يقارن Avesta Proof كل ثغرة في التبعيات بفهرس CISA للثغرات المستغَلة المعروفة وبمقياس FIRST EPSS. فترى القليل المهم الآن، لا جدارًا من اللون الأحمر.",
           "icon": "alert"
         },
         {
-          "heading": "Evidence an auditor can verify without trusting you.",
-          "body": "Every report has a SHA-256 fingerprint and an Ed25519 signature. Each scan links to the previous one in a ledger. Delete or edit an old scan and the chain breaks. Your auditor checks it with one command, offline.",
+          "heading": "أدلة أمنية جاهزة للتدقيق تتحقق منها دون اتصال.",
+          "body": "لكل تقرير بصمة SHA-256 وتوقيع Ed25519. ويرتبط كل فحص بسابقه في سجل. احذف فحصًا قديمًا أو عدّله فتنكسر السلسلة. يتحقق مدققك منه بأمر واحد دون اتصال.",
           "icon": "lock"
         },
         {
-          "heading": "Manual evidence that keeps itself honest.",
-          "body": "Record your pen test, threat model or design review as an attestation with a validity period. When it expires, the control turns red. Accepted risks need a reason, an approver and an end date, and they come back when that date passes.",
+          "heading": "أدلة يدوية تبقى صادقة بنفسها.",
+          "body": "سجّل اختبار الاختراق أو نموذج التهديدات أو مراجعة التصميم إقرارًا بمدة صلاحية. وعند انتهائها يصبح الضابط أحمر. تحتاج المخاطر المقبولة إلى سبب وموافِق وتاريخ انتهاء، وتعود عند انقضاء التاريخ.",
           "icon": "clock"
         },
         {
-          "heading": "Your CRA technical file, drafted from real data.",
-          "body": "Avesta Proof drafts the technical documentation structured on Annex VII of the Regulation, generates a CycloneDX 1.5 SBOM, counts down to the key CRA dates and checks your declared support period. Your team completes and reviews the draft; we never pretend a draft is the finished file.",
+          "heading": "الوثائق الفنية لقانون CRA، مسودة من بيانات حقيقية.",
+          "body": "يُعدّ Avesta Proof مسودة الوثائق الفنية وفق الملحق السابع من اللائحة، ويعدّ تنازليًا للمواعيد المهمة في CRA، ويفحص فترة الدعم المعلنة. يستكمل فريقك المسودة ويراجعها، ولا ندّعي أبدًا أن المسودة هي الملف النهائي.",
           "icon": "file"
         },
         {
-          "heading": "Answer security questionnaires in minutes.",
-          "body": "Share a one-page trust statement and a badge with customers. It shows your current verdict and links to evidence you choose to publish.",
+          "heading": "قائمة مكونات البرمجيات SBOM من ملفات القفل.",
+          "body": "يولّد Avesta Proof قائمة SBOM بصيغة CycloneDX 1.5 من ملفات قفل Python وnpm وCargo، فتبقى قائمة المكونات محدّثة مع كل فحص.",
+          "icon": "list"
+        },
+        {
+          "heading": "رد أسرع على استبيانات الأمان.",
+          "body": "شارك عملاءك بيان ثقة من صفحة واحدة وشارة. يبيّن حكمك الحالي ويربط بالأدلة التي تختار نشرها.",
           "icon": "badge"
         },
         {
-          "heading": "Local-first by design.",
-          "body": "The scan runs in your CI or on an air-gapped machine. Source code stays with you. Only signed results move.",
+          "heading": "محلي بالأساس.",
+          "body": "يجري الفحص داخل خط التكامل لديك أو على جهاز معزول عن الشبكة. يبقى الكود المصدري لديك، ولا تنتقل إلا النتائج الموقّعة.",
           "icon": "server"
         }
       ]
@@ -123,49 +129,50 @@
     {
       "kind": "table",
       "id": "what-runs",
-      "heading": "What runs",
-      "caption": "Scanners Avesta Proof runs and what each one finds",
+      "heading": "الأدوات التي تعمل",
+      "caption": "أدوات الفحص التي يشغّلها Avesta Proof وما تجده كل منها",
       "hideCaption": true,
-      "columns": ["Scanner", "Finds"],
+      "columns": ["أداة الفحص", "ما تجده"],
       "rows": [
-        ["Semgrep", "Code vulnerabilities in many languages, with bundled offline rules"],
-        ["Bandit", "Python security issues"],
-        ["cppcheck", "C and C++ memory and logic errors"],
-        ["Lizard", "Complexity, function length, parameter count"],
-        ["Trivy", "Dependency CVEs, container and infrastructure misconfiguration"],
-        ["Gitleaks", "Hard-coded secrets"],
-        ["Coverage", "Test presence and coverage"],
+        ["Semgrep", "ثغرات في الكود بلغات كثيرة، مع قواعد مضمّنة تعمل دون اتصال"],
+        ["Bandit", "مشكلات أمنية في Python"],
+        ["cppcheck", "أخطاء الذاكرة والمنطق في C وC++‎"],
+        ["Lizard", "التعقيد وطول الدوال وعدد المعاملات"],
+        ["Trivy", "ثغرات CVE في التبعيات، وأخطاء إعداد الحاويات والبنية التحتية"],
+        ["Gitleaks", "أسرار مضمّنة في الكود"],
+        ["التغطية", "وجود الاختبارات وتغطيتها"],
         [
-          "Hygiene",
-          "SECURITY.md, SBOM, CI, lock files, dependency updates, licence, CODEOWNERS, .env files"
+          "النظافة البرمجية",
+          "SECURITY.md وSBOM وCI وملفات القفل وتحديثات التبعيات والترخيص وCODEOWNERS وملفات ‎.env"
         ]
       ],
-      "note": "A scanner that does not apply (for example, no C files) is marked not-applicable and does not count against you."
+      "note": "أداة الفحص التي لا تنطبق (مثلًا عند عدم وجود ملفات C) تُعلَّم بأنها لا تنطبق ولا تُحتسب ضدك."
     },
     {
       "kind": "richText",
       "id": "outputs",
       "tone": "navy",
-      "heading": "Seven outputs from one run.",
+      "heading": "سبعة مخرجات من تشغيل واحد.",
       "paragraphs": [
-        "HTML report · signed JSON · SARIF for GitHub and GitLab code scanning · CycloneDX SBOM · trust statement · badge · CRA technical-file draft. PDF on request."
+        "تقرير HTML · ملف JSON موقّع · SARIF لفحص الكود في GitHub وGitLab · قائمة SBOM بصيغة CycloneDX · بيان ثقة · شارة · مسودة الملف الفني لقانون CRA. وملف PDF عند الطلب."
       ]
     },
     {
       "kind": "feature",
       "id": "standards-explorer",
       "feature": "standards",
-      "heading": "Explore the controls we map."
+      "heading": "استكشف الضوابط التي نربط بها."
     },
     {
       "kind": "disclosure",
       "id": "limits",
-      "heading": "What Avesta Proof does not do.",
+      "heading": "ما لا يفعله Avesta Proof.",
       "items": [
-        "Control mappings are indicative. A compliance expert should review them against the current standard text.",
-        "Automated tools miss design flaws and business-logic bugs. Pair them with threat modelling and pen tests; our services can help.",
-        "SBOM support today: Python, npm and Cargo lock files. Maven, Gradle, Go, yarn, pnpm and NuGet are on the roadmap.",
-        "There is no hosted dashboard yet. The signed JSON and the ledger are your data."
+        "ربط الضوابط استرشادي، وينبغي أن يراجعه خبير امتثال وفق النص الحالي للمعايير.",
+        "الأدوات الآلية تفوّت عيوب التصميم وأخطاء منطق العمل. أرفقها بنمذجة التهديدات واختبارات الاختراق.",
+        "دعم SBOM اليوم: ملفات قفل Python وnpm وCargo. أما Maven وGradle وGo وyarn وpnpm وNuGet فهي ضمن خارطة الطريق.",
+        "لا توجد لوحة متابعة مستضافة بعد. ملف JSON الموقّع والسجل هما بياناتك.",
+        "ليس شهادة. يمنحك أدلة جاهزة للتدقيق، أما الشهادات وقرارات المطابقة فتصدر في مكان آخر."
       ]
     },
     {
@@ -173,23 +180,23 @@
       "id": "compare",
       "requires": "SLOT_ANY_COMPARE",
       "centered": true,
-      "heading": "Compare Avesta Proof",
+      "heading": "قارن Avesta Proof",
       "paragraphs": [],
       "ctas": [
         {
-          "label": "Avesta Proof vs SonarQube",
+          "label": "Avesta Proof مقابل SonarQube",
           "href": "/ar/product/compare/sonarqube",
           "variant": "link",
           "requires": "SLOT_COMPARE_SONARQUBE"
         },
         {
-          "label": "Avesta Proof vs Aikido",
+          "label": "Avesta Proof مقابل Aikido",
           "href": "/ar/product/compare/aikido",
           "variant": "link",
           "requires": "SLOT_COMPARE_AIKIDO"
         },
         {
-          "label": "Avesta Proof vs ONEKEY",
+          "label": "Avesta Proof مقابل ONEKEY",
           "href": "/ar/product/compare/onekey",
           "variant": "link",
           "requires": "SLOT_COMPARE_ONEKEY"
@@ -199,25 +206,30 @@
     {
       "kind": "faq",
       "id": "faq",
-      "heading": "Frequently asked questions",
+      "heading": "أسئلة شائعة",
       "faqIds": ["G2", "G3", "G7", "G8"]
     },
     {
       "kind": "ctaBand",
       "id": "cta",
       "tone": "navy",
-      "heading": "See it on your own code.",
-      "body": "Book a 30-minute demo, or start with a fixed-price CRA Readiness Scan.",
+      "heading": "شاهده على كودك.",
+      "body": "في مكالمة مجانية لمدة 30 دقيقة نعرض Avesta Proof ونجيب عن أسئلتك. أو ابدأ بتقييم جاهزية CRA بسعر ثابت.",
       "ctas": [
         {
-          "label": "Book a demo",
+          "label": "احجز مكالمة مجانية لمدة 30 دقيقة",
           "href": "/ar/contact?topic=demo",
           "variant": "primary"
         },
         {
-          "label": "CRA Readiness Scan",
+          "label": "تقييم جاهزية CRA",
           "href": "/ar/services/cra-readiness-scan",
           "variant": "ghost"
+        },
+        {
+          "label": "جرّب فحص الجاهزية المجاني لقانون CRA",
+          "href": "/ar/cra-readiness",
+          "variant": "link"
         }
       ]
     }

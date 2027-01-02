@@ -1,11 +1,11 @@
 {
   "id": "how-it-works",
-  "arReview": "[AR_REVIEW] stub",
+  "arReview": "[AR_REVIEW]",
   "seo": {
-    "title": "How Avesta Proof works, step by step | Avesta Tech",
-    "description": "From commit to signed evidence in eight steps: scan, enrich with CISA KEV and EPSS, map to controls, score, sign, chain and publish.",
+    "title": "كيف يعمل Avesta Proof خطوة بخطوة | Avesta Tech",
+    "description": "كيف يعمل Avesta Proof في ثماني خطوات: الفحص، ثم CISA KEV وEPSS، ثم الربط بالضوابط والتقييم والتوقيع والربط ونشر الأدلة.",
     "path": "/ar/how-it-works",
-    "breadcrumb": "How it works",
+    "breadcrumb": "طريقة العمل",
     "priority": 0.8
   },
   "sections": [
@@ -13,8 +13,8 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "From commit to evidence, every week.",
-      "sub": "Avesta Proof runs where your code already lives. Here is what happens between \"git push\" and a report your auditor can verify.",
+      "heading": "كيف يعمل Avesta Proof: من الإيداع إلى الدليل",
+      "sub": "إليك كيف يعمل Avesta Proof: يعمل حيث يوجد كودك أصلًا، ويحوّل عملية git push إلى تقرير يستطيع مدققك التحقق منه.",
       "ctas": []
     },
     {
@@ -22,47 +22,47 @@
       "id": "pipeline",
       "feature": "pipeline",
       "tone": "navy",
-      "heading": "From commit to signed evidence in eight steps."
+      "heading": "كيف يعمل Avesta Proof في ثماني خطوات"
     },
     {
       "kind": "table",
       "id": "status-legend",
-      "heading": "Control status legend",
-      "caption": "What each control status means",
+      "heading": "دليل حالات الضوابط",
+      "caption": "معنى كل حالة من حالات الضوابط",
       "hideCaption": true,
-      "columns": ["Status", "Meaning"],
+      "columns": ["الحالة", "المعنى"],
       "rows": [
-        ["Pass", "Every tool that gives evidence ran and found nothing."],
-        ["Partial", "Nothing found, but some of those tools did not run."],
-        ["Warn", "Only low-severity findings."],
-        ["Fail", "A medium or worse finding, or manual evidence has expired."],
-        ["Not assessed", "No evidence yet."]
+        ["ناجح", "كل أداة تقدم دليلًا عملت ولم تجد شيئًا."],
+        ["جزئي", "لم يُعثر على شيء، لكن بعض تلك الأدوات لم تعمل."],
+        ["تحذير", "ملاحظات منخفضة الخطورة فقط."],
+        ["راسب", "ملاحظة متوسطة أو أسوأ، أو دليل يدوي منتهي الصلاحية."],
+        ["غير مُقيَّم", "لا أدلة بعد."]
       ]
     },
     {
       "kind": "steps",
       "id": "engagement",
-      "heading": "Working with us.",
+      "heading": "طريقة عملنا في المشاريع البرمجية",
       "steps": [
         {
           "title": "",
-          "body": "A 20-minute call to understand your product."
+          "body": "مكالمة مجانية لمدة 30 دقيقة لفهم منتجك."
         },
         {
           "title": "",
-          "body": "A written scope with a fixed price and a date."
+          "body": "نطاق مكتوب بسعر ثابت وتاريخ محدد{?CONFIRM_QUOTE_DAYS|، خلال يومَي عمل}."
         },
         {
           "title": "",
-          "body": "The work, with a short update at the halfway point."
+          "body": "تنفيذ العمل مع تحديث قصير في منتصف الطريق."
         },
         {
           "title": "",
-          "body": "Handover and a walkthrough."
+          "body": "التسليم وجلسة شرح. أنت تملك كل حساب وكل كود نبنيه."
         },
         {
           "title": "",
-          "body": "Optional: we keep your evidence current every month."
+          "body": "اختياري: نُبقي أدلتك محدّثة كل شهر."
         }
       ]
     },
@@ -70,22 +70,22 @@
       "kind": "code",
       "id": "ci",
       "tone": "navy",
-      "heading": "Add it to your pipeline.",
+      "heading": "أضفه إلى خط التكامل.",
       "language": "yaml",
       "snippet": "githubAction",
       "ctas": [
         {
-          "label": "See a sample report",
-          "href": "/ar/product/sample-report",
+          "label": "احجز مكالمة مجانية لمدة 30 دقيقة",
+          "href": "/ar/contact?topic=demo",
           "variant": "primary"
         },
         {
-          "label": "Book a demo",
-          "href": "/ar/contact?topic=demo",
+          "label": "افتح التقرير النموذجي",
+          "href": "/ar/product/sample-report",
           "variant": "ghost"
         },
         {
-          "label": "See the CRA Readiness Scan",
+          "label": "تقييم جاهزية CRA",
           "href": "/ar/services/cra-readiness-scan",
           "variant": "link"
         }

@@ -1,24 +1,25 @@
 {
   "id": "sample-report-latest",
-  "arReview": "[AR_REVIEW] stub",
+  "arReview": "[AR_REVIEW]",
   "seo": {
-    "title": "Latest Avesta Proof sample report | Avesta Tech",
-    "description": "Open or download the newest sample report from Avesta Proof, with a verdict per control, every finding and the signature your auditor can check.",
+    "title": "أحدث تقرير نموذجي من Avesta Proof | Avesta Tech",
+    "description": "افتح أو نزّل أحدث تقرير نموذجي من Avesta Proof، مع حكم لكل ضابط وكل ملاحظة والتوقيع الذي يستطيع مدققك التحقق منه.",
     "path": "/ar/product/sample-report/latest",
-    "breadcrumb": "Latest report",
+    "breadcrumb": "أحدث تقرير",
     "priority": 0.6,
     "parent": {
-      "name": "Sample report",
+      "name": "تقرير نموذجي",
       "path": "/ar/product/sample-report"
-    }
+    },
+    "schema": ["aboutSoftware"]
   },
   "sections": [
     {
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "The latest Avesta Proof sample report.",
-      "sub": "The newest report Avesta Proof produces, in full. Open it in your browser or download the PDF.",
+      "heading": "أحدث تقرير نموذجي من Avesta Proof.",
+      "sub": "أحدث تقرير ينتجه Avesta Proof كاملًا. افتحه في متصفحك أو نزّل ملف PDF.",
       "ctas": []
     },
     {
@@ -28,24 +29,24 @@
       "paragraphs": [],
       "ctas": [
         {
-          "label": "Open the report",
+          "label": "افتح التقرير",
           "href": "[SAMPLE_REPORT_URL]",
           "variant": "primary",
           "requires": "SAMPLE_REPORT_URL"
         },
         {
-          "label": "Download the PDF",
+          "label": "نزّل ملف PDF",
           "href": "[SAMPLE_REPORT_PDF]",
           "variant": "ghost",
           "requires": "SAMPLE_REPORT_PDF"
         },
         {
-          "label": "Book a free 30-minute call",
+          "label": "احجز مكالمة مجانية لمدة 30 دقيقة",
           "href": "/ar/contact?topic=demo",
           "variant": "link"
         }
       ],
-      "note": "{?SAMPLE_REPORT_DATE|Updated on [SAMPLE_REPORT_DATE].}"
+      "note": "{?SAMPLE_REPORT_DATE|حُدّث في [SAMPLE_REPORT_DATE].}"
     }
   ]
 }

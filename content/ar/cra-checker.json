@@ -1,30 +1,30 @@
 {
-  "arReview": "[AR_REVIEW] stub",
-  "heading": "How ready is your product for the Cyber Resilience Act?",
-  "sub": "Eight questions. Three minutes. An honest picture of where you stand and what to do next.",
-  "start": "Start the check",
-  "micro": "Your answers stay in your browser. This is a self-check, not legal advice.",
-  "progress": "Question {current} of {total}",
-  "back": "Back",
-  "next": "Next",
-  "seeResult": "See my result",
-  "hintLabel": "Why we ask",
+  "arReview": "[AR_REVIEW]",
+  "heading": "فحص الجاهزية لقانون المرونة السيبرانية لمنتجك",
+  "sub": "فحص الجاهزية لقانون المرونة السيبرانية المجاني: 8 أسئلة ونحو 3 دقائق. تحصل على صورة صادقة عن موقعك وعلى خطواتك الثلاث التالية.",
+  "start": "ابدأ الفحص",
+  "micro": "تبقى إجاباتك في متصفحك. هذا فحص ذاتي وليس استشارة قانونية.",
+  "progress": "السؤال {current} من {total}",
+  "back": "رجوع",
+  "next": "التالي",
+  "seeResult": "اعرض النتيجة",
+  "hintLabel": "لماذا نسأل",
   "questions": [
     {
       "id": 1,
-      "text": "Do you sell software, or a product with software in it, to customers in the EU?",
-      "hint": "The CRA covers products with digital elements made available on the EU market.",
+      "text": "هل تبيع برمجيات، أو منتجًا يحتوي برمجيات، لعملاء في الاتحاد الأوروبي؟",
+      "hint": "يشمل قانون CRA المنتجات ذات العناصر الرقمية المتاحة في سوق الاتحاد الأوروبي.",
       "options": [
         {
-          "label": "Yes",
+          "label": "نعم",
           "points": 0
         },
         {
-          "label": "Not yet, but we plan to",
+          "label": "ليس بعد، لكننا نخطط لذلك",
           "points": 0
         },
         {
-          "label": "No",
+          "label": "لا",
           "points": 0,
           "exit": true
         }
@@ -33,192 +33,192 @@
     },
     {
       "id": 2,
-      "text": "Do you have an up-to-date list of the third-party components in your product (an SBOM)?",
-      "hint": "Manufacturers must identify and document components, including in a software bill of materials.",
+      "text": "هل لديك قائمة محدّثة بمكونات الطرف الثالث في منتجك (SBOM)؟",
+      "hint": "على المصنّعين تحديد المكونات وتوثيقها، ومنها في قائمة مكوّنات البرمجيات.",
       "options": [
         {
-          "label": "Yes, generated automatically on every build",
+          "label": "نعم، تُولَّد آليًا مع كل بناء",
           "points": 3
         },
         {
-          "label": "Yes, but made by hand or out of date",
+          "label": "نعم، لكنها معدّة يدويًا أو قديمة",
           "points": 1
         },
         {
-          "label": "No",
+          "label": "لا",
           "points": 0
         }
       ],
-      "action": "Generate an SBOM automatically on every build."
+      "action": "ولّد قائمة SBOM آليًا مع كل بناء."
     },
     {
       "id": 3,
-      "text": "How do you find known vulnerabilities in your dependencies?",
-      "hint": "Products should ship without known exploitable vulnerabilities.",
+      "text": "كيف تكتشف الثغرات المعروفة في تبعياتك؟",
+      "hint": "ينبغي أن تُطرح المنتجات دون ثغرات معروفة قابلة للاستغلال.",
       "options": [
         {
-          "label": "Automated scan on every change and on a schedule",
+          "label": "فحص آلي مع كل تغيير ووفق جدول زمني",
           "points": 3
         },
         {
-          "label": "Occasional manual checks",
+          "label": "فحوص يدوية متقطعة",
           "points": 1
         },
         {
-          "label": "We don't, yet",
+          "label": "لا نفعل ذلك بعد",
           "points": 0
         }
       ],
-      "action": "Scan dependencies on every change and every week, and fix exploited CVEs first."
+      "action": "افحص التبعيات مع كل تغيير وأسبوعيًا، وأصلح الثغرات المستغَلة أولًا."
     },
     {
       "id": 4,
-      "text": "Can someone outside your company report a vulnerability to you easily?",
-      "hint": "A coordinated disclosure policy and a contact address are expected.",
+      "text": "هل يستطيع شخص من خارج شركتك الإبلاغ عن ثغرة بسهولة؟",
+      "hint": "يُتوقع وجود سياسة إفصاح منسّق وعنوان للتواصل.",
       "options": [
         {
-          "label": "Yes, a published policy and contact address",
+          "label": "نعم، سياسة منشورة وعنوان للتواصل",
           "points": 3
         },
         {
-          "label": "Only a general contact address",
+          "label": "عنوان تواصل عام فقط",
           "points": 1
         },
         {
-          "label": "No",
+          "label": "لا",
           "points": 0
         }
       ],
-      "action": "Publish a vulnerability disclosure policy and a security.txt file."
+      "action": "انشر سياسة للإفصاح عن الثغرات وملف security.txt."
     },
     {
       "id": 5,
-      "text": "Could you report an actively exploited vulnerability to the authorities within 24 hours?",
-      "hint": "Reporting duties under the CRA have applied since 11 September 2026.*",
+      "text": "هل تستطيع إبلاغ السلطات عن ثغرة مستغَلة فعليًا خلال 24 ساعة؟",
+      "hint": "تسري واجبات الإبلاغ بموجب قانون CRA منذ 11 سبتمبر 2026.*",
       "hintFootnote": "* التواريخ والمبالغ: تحقّق منها مع مستشار قانوني.",
       "options": [
         {
-          "label": "Yes, we have a tested process",
+          "label": "نعم، لدينا إجراء مجرَّب",
           "points": 3
         },
         {
-          "label": "We would figure it out",
+          "label": "سنتدبّر الأمر وقتها",
           "points": 1
         },
         {
-          "label": "We did not know this was required",
+          "label": "لم نكن نعلم أن ذلك مطلوب",
           "points": 0
         }
       ],
-      "action": "Write and rehearse a 24-hour reporting process."
+      "action": "اكتب إجراء إبلاغ خلال 24 ساعة وتدرّب عليه."
     },
     {
       "id": 6,
-      "text": "Have you decided and published how long you will provide security updates?",
-      "hint": "Manufacturers must set a support period and provide security updates during it.",
+      "text": "هل قررت ونشرت المدة التي ستقدم فيها تحديثات أمنية؟",
+      "hint": "على المصنّعين تحديد فترة دعم وتقديم تحديثات أمنية خلالها.",
       "options": [
         {
-          "label": "Yes, a defined support period",
+          "label": "نعم، فترة دعم محددة",
           "points": 3
         },
         {
-          "label": "We have an idea, not published",
+          "label": "لدينا تصور لم يُنشر",
           "points": 1
         },
         {
-          "label": "No",
+          "label": "لا",
           "points": 0
         }
       ],
-      "action": "Decide your support period and publish it."
+      "action": "حدّد فترة الدعم وانشرها."
     },
     {
       "id": 7,
-      "text": "Do you have a documented risk assessment or threat model for the product?",
-      "hint": "Security must be based on a risk assessment, and that assessment must stay current.",
+      "text": "هل لديك تقييم مخاطر أو نموذج تهديدات موثّق للمنتج؟",
+      "hint": "يجب أن يقوم الأمان على تقييم للمخاطر، وأن يبقى هذا التقييم محدّثًا.",
       "options": [
         {
-          "label": "Yes, reviewed in the last 12 months",
+          "label": "نعم، روجع خلال الاثني عشر شهرًا الماضية",
           "points": 3
         },
         {
-          "label": "Yes, but older than 12 months",
+          "label": "نعم، لكنه أقدم من 12 شهرًا",
           "points": 1
         },
         {
-          "label": "No",
+          "label": "لا",
           "points": 0
         }
       ],
-      "action": "Write or refresh your threat model, and set a review date."
+      "action": "اكتب نموذج التهديدات أو حدّثه، وحدّد موعدًا لمراجعته."
     },
     {
       "id": 8,
-      "text": "Is security testing part of your normal release process?",
-      "hint": "Regular tests and reviews of security are part of vulnerability handling.",
+      "text": "هل اختبار الأمان جزء من إجراءات الإصدار المعتادة لديك؟",
+      "hint": "الاختبارات والمراجعات الأمنية المنتظمة جزء من معالجة الثغرات.",
       "options": [
         {
-          "label": "Yes, automated tests and scans gate every release",
+          "label": "نعم، اختبارات وفحوص آلية تتحكم في كل إصدار",
           "points": 3
         },
         {
-          "label": "Some testing, not every release",
+          "label": "بعض الاختبارات، وليس في كل إصدار",
           "points": 1
         },
         {
-          "label": "No",
+          "label": "لا",
           "points": 0
         }
       ],
-      "action": "Add security scans as a gate in your release pipeline."
+      "action": "أضف الفحوص الأمنية بوابةً في خط الإصدار."
     }
   ],
   "bands": {
     "strong": {
-      "headline": "You have a strong foundation.",
-      "body": "Most of the practices the CRA expects are already in place. The next step is turning them into evidence an auditor can check: signed reports, a technical file and a current SBOM."
+      "headline": "لديك أساس متين.",
+      "body": "معظم الممارسات التي يتوقعها قانون CRA قائمة لديك. الخطوة التالية تحويلها إلى أدلة يستطيع المدقق التحقق منها: تقارير موقّعة، وملف فني، وقائمة SBOM محدّثة."
     },
     "progress": {
-      "headline": "You are on your way, with clear gaps to close.",
-      "body": "Several important practices exist, but not all of them are automated or documented. A readiness scan will show exactly which controls are missing evidence, and in what order to fix them."
+      "headline": "أنت على الطريق، وهناك ثغرات واضحة تحتاج إلى سدّ.",
+      "body": "توجد ممارسات مهمة عدة، لكن ليست كلها مؤتمتة أو موثّقة. سيبيّن تقييم الجاهزية بالضبط الضوابط التي تنقصها الأدلة وترتيب معالجتها."
     },
     "early": {
-      "headline": "You are at the start, and that's a fine place to start.",
-      "body": "Many teams are here. The good news: the first steps, such as an SBOM, automated dependency scanning and a disclosure policy, are quick wins. Start there."
+      "headline": "أنت في البداية، وهي نقطة انطلاق جيدة.",
+      "body": "كثير من الفرق هنا. والخبر الجيد: الخطوات الأولى، مثل قائمة SBOM وفحص التبعيات الآلي وسياسة الإفصاح، مكاسب سريعة. ابدأ منها."
     }
   },
-  "critical": "Two things need attention first: knowing your vulnerable dependencies and being able to report an exploited vulnerability fast. These carry the most risk today.",
-  "actionsHeading": "Your three priority actions",
-  "scoreLabel": "Readiness score: {percent}%",
+  "critical": "أمران يحتاجان إلى الاهتمام أولًا: معرفة تبعياتك المعرضة للثغرات، والقدرة على الإبلاغ السريع عن ثغرة مستغَلة. فهما يحملان أكبر المخاطر اليوم.",
+  "actionsHeading": "إجراءاتك الثلاثة ذات الأولوية",
+  "scoreLabel": "درجة الجاهزية: {percent}%",
   "exit": {
-    "body": "The CRA may not apply to you. Check with counsel.",
+    "body": "قد لا ينطبق قانون CRA عليك. تحقّق مع مستشار قانوني.",
     "cta": {
-      "label": "See the Quality Scan",
+      "label": "اطّلع على تدقيق الجودة وإمكانية الوصول",
       "href": "/ar/services/quality-scan",
       "variant": "primary"
     }
   },
   "ctas": {
     "book": {
-      "label": "Book a CRA Readiness Scan",
-      "href": "/ar/services/cra-readiness-scan",
+      "label": "احجز مكالمة مجانية لمدة 30 دقيقة",
+      "href": "/ar/contact?topic=cra-scan",
       "variant": "primary"
     },
-    "email": "Email me this result",
-    "restart": "Start again"
+    "email": "أرسل إليّ هذه النتيجة بالبريد",
+    "restart": "ابدأ من جديد"
   },
-  "disclaimer": "This self-check is a starting point, not legal advice or an assessment of conformity.",
+  "disclaimer": "هذا الفحص الذاتي نقطة بداية، وليس استشارة قانونية ولا تقييمًا للمطابقة.",
   "email": {
-    "legend": "Email me this result",
-    "emailLabel": "Work email",
-    "consent": "I agree that Avesta Tech may use these details to reply to me. See the [privacy policy](/ar/legal/privacy).",
-    "subject": "Avesta Tech website: CRA self-check result",
-    "submit": "Send my result",
-    "sending": "Sending…",
-    "success": "Thank you. Your result is on its way.",
-    "error": "That did not go through, and your result is still on this page. Try again, or [email us](mailto:[EMAIL]).",
-    "offline": "We cannot email results yet. Your result is on this page — [write to us](mailto:[EMAIL]) and we will send it over.",
-    "emailError": "Please enter a valid email address.",
-    "consentError": "Please accept the privacy note so we can reply."
+    "legend": "أرسل إليّ هذه النتيجة بالبريد",
+    "emailLabel": "بريد العمل",
+    "consent": "أوافق على أن تستخدم Avesta Tech هذه البيانات للرد عليّ. راجع [سياسة الخصوصية](/ar/legal/privacy).",
+    "subject": "موقع Avesta Tech: نتيجة الفحص الذاتي لقانون CRA",
+    "submit": "أرسل النتيجة",
+    "sending": "جارٍ الإرسال…",
+    "success": "شكرًا لك. نتيجتك في الطريق إليك.",
+    "error": "تعذّر الإرسال، وما زالت نتيجتك في هذه الصفحة. أعد المحاولة، أو [راسلنا بالبريد](mailto:[EMAIL]).",
+    "offline": "لا يمكننا إرسال النتائج بالبريد بعد. نتيجتك في هذه الصفحة — [اكتب إلينا](mailto:[EMAIL]) وسنرسلها إليك.",
+    "emailError": "يرجى إدخال بريد إلكتروني صحيح.",
+    "consentError": "يرجى الموافقة على إشعار الخصوصية كي نتمكن من الرد."
   }
 }

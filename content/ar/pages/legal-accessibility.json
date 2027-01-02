@@ -1,11 +1,11 @@
 {
   "id": "legal-accessibility",
-  "arReview": "[AR_REVIEW] stub",
+  "arReview": "[AR_REVIEW]",
   "seo": {
-    "title": "Accessibility statement | Avesta Tech",
-    "description": "Avesta Tech aims for WCAG 2.2 AA on this website. Read how we test accessibility, the known limits and how to report a barrier you find.",
+    "title": "بيان إمكانية الوصول | Avesta Tech",
+    "description": "بيان إمكانية الوصول لموقع Avesta Tech: نستهدف WCAG 2.2 AA. اقرأ كيف نختبر وما الحدود المعروفة وكيف تبلّغ عن عائق.",
     "path": "/ar/legal/accessibility",
-    "breadcrumb": "Accessibility statement",
+    "breadcrumb": "بيان إمكانية الوصول",
     "priority": 0.2
   },
   "sections": [
@@ -13,8 +13,8 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "Accessibility statement",
-      "sub": "We want everyone to be able to use this website.",
+      "heading": "بيان إمكانية الوصول",
+      "sub": "نريد أن يتمكن الجميع من استخدام هذا الموقع. هذه ترجمة عربية للاطلاع، والنص الملزم هو الإنجليزي أو الهولندي.",
       "ctas": []
     },
     {
@@ -26,60 +26,60 @@
     {
       "kind": "richText",
       "id": "s1",
-      "heading": "Our target",
+      "heading": "هدفنا",
       "paragraphs": [
-        "This website aims to meet WCAG 2.2 level AA, and at least WCAG 2.1 level AA. The European standard EN 301 549 points at the same success criteria, so meeting WCAG 2.2 AA is how we read that standard too.",
-        "This is our own assessment. No independent body has audited this site.",
-        "The site carries no audio and no video, so it needs no captions, no transcripts and no audio description."
+        "يهدف هذا الموقع إلى استيفاء WCAG 2.2 بمستوى AA، وعلى الأقل WCAG 2.1 بمستوى AA. يشير المعيار الأوروبي EN 301 549 إلى معايير النجاح نفسها، ولذلك فاستيفاء WCAG 2.2 AA هو قراءتنا لذلك المعيار أيضًا.",
+        "هذا تقييمنا الذاتي، ولم تدقق أي جهة مستقلة هذا الموقع.",
+        "لا يحتوي الموقع على صوت أو فيديو، لذا لا يحتاج إلى ترجمات أو نصوص مفرغة أو وصف صوتي."
       ]
     },
     {
       "kind": "richText",
       "id": "s2",
-      "heading": "How we test",
+      "heading": "كيف نختبر",
       "paragraphs": [
-        "Automated checks with axe-core run on every page of the site, in English and in Dutch, as part of the build. A page that fails one of them does not ship.",
-        "On top of that we drive the site with the keyboard only — the skip link, the menus, the readiness checker, the price toggle, the questions and answers, both forms and the language switch — and we read the names, roles and states of every control from the browser's own accessibility tree. We measure the contrast of every piece of visible text, including text over the background pattern. We open the site at 200% and 400% zoom, reflow it to 320 pixels wide, apply the WCAG text-spacing override, and check that it stands still when you ask your system for less motion.",
-        "A check with real screen readers (NVDA with Firefox, VoiceOver with Safari) on the home page, the readiness checker, the sample report and the contact page is on our release checklist."
+        "تجري فحوص آلية باستخدام axe-core على كل صفحة من صفحات الموقع، بالإنجليزية والهولندية، ضمن عملية البناء. الصفحة التي تفشل في أحدها لا تُنشر.",
+        "إضافةً إلى ذلك، نستخدم الموقع بلوحة المفاتيح فقط — رابط التخطي، والقوائم، وأداة فحص الجاهزية، ومبدّل الأسعار، والأسئلة والأجوبة، والنموذجين، ومبدّل اللغة — ونقرأ أسماء كل عنصر تحكم وأدواره وحالاته من شجرة إمكانية الوصول في المتصفح. ونقيس تباين كل نص ظاهر، بما فيه النص فوق نقش الخلفية. ونفتح الموقع بتكبير 200% و400%، ونعيد انسيابه إلى عرض 320 بكسل، ونطبّق تعديلات تباعد النص وفق WCAG، ونتأكد من ثباته حين تطلب من نظامك تقليل الحركة.",
+        "يتضمن قائمة فحوص الإصدار لدينا فحصًا بقارئات شاشة حقيقية (NVDA مع Firefox، وVoiceOver مع Safari) للصفحة الرئيسية وأداة فحص الجاهزية والتقرير النموذجي وصفحة التواصل."
       ]
     },
     {
       "kind": "list",
       "id": "s3",
-      "heading": "What we know is not perfect",
+      "heading": "ما نعرف أنه غير مكتمل",
       "items": [
         {
-          "title": "One colour scheme.",
-          "body": "The site has a single light scheme and no dark theme. It says so to your browser, so a dark system setting leaves the page as you see it here rather than repainting parts of it."
+          "title": "نظام ألوان واحد.",
+          "body": "للموقع مظهر فاتح واحد دون مظهر داكن. وهو يعلن ذلك لمتصفحك، فلا يغيّر الإعداد الداكن في نظامك شيئًا من الصفحة."
         },
         {
-          "title": "Long Dutch words.",
-          "body": "On the Dutch pages a very long compound word is only split across lines when your browser carries a Dutch hyphenation dictionary. Without one, a narrow column can read tight."
+          "title": "الكلمات الهولندية الطويلة.",
+          "body": "في الصفحات الهولندية لا تنقسم الكلمة المركبة الطويلة جدًا على سطرين إلا إذا كان متصفحك يحمل قاموس فصل المقاطع الهولندي. ومن دونه قد يبدو العمود الضيق متزاحمًا."
         },
         {
-          "title": "Screen readers on the main pages.",
-          "body": "Our screen-reader checks cover the main flows, not every one of the 52 pages. Names, roles and states are checked on all of them, but by machine."
+          "title": "قارئات الشاشة في الصفحات الرئيسية.",
+          "body": "تغطي فحوصنا بقارئات الشاشة المسارات الرئيسية، وليس كل الصفحات الـ52. تُفحص الأسماء والأدوار والحالات في جميعها، لكن آليًا."
         },
         {
-          "title": "The contact form runs on a third party.",
-          "body": "Sending a message goes through a form service. If it is unreachable, the page says so and offers [EMAIL] and WhatsApp instead, with what you typed still on screen."
+          "title": "نموذج التواصل يعمل لدى طرف ثالث.",
+          "body": "يمر إرسال الرسالة عبر خدمة نماذج. إذا تعذّر الوصول إليها، تخبرك الصفحة بذلك وتعرض [EMAIL] وواتساب بدلًا منها، ويبقى ما كتبته ظاهرًا على الشاشة."
         }
       ]
     },
     {
       "kind": "richText",
       "id": "s4",
-      "heading": "Report a barrier",
+      "heading": "أبلغ عن عائق",
       "paragraphs": [
-        "Found something that does not work for you? Email [EMAIL]. Tell us the page and what went wrong, and we will help you get what you came for and fix the page itself. If you would rather not use e-mail, the phone number on the [contact page](/ar/contact) reaches the same person."
+        "وجدت شيئًا لا يعمل معك؟ راسلنا على [EMAIL]. أخبرنا بالصفحة وما الذي حدث، وسنساعدك على الحصول على ما جئت من أجله ونصلح الصفحة نفسها. وإن كنت لا تفضل البريد، فرقم الهاتف في [صفحة التواصل](/ar/contact) يصلك بالشخص نفسه."
       ]
     },
     {
       "kind": "richText",
       "id": "s5",
       "requires": "A11Y_STATEMENT_DATE",
-      "heading": "Date",
-      "paragraphs": ["This statement was last reviewed on [A11Y_STATEMENT_DATE]."]
+      "heading": "التاريخ",
+      "paragraphs": ["آخر مراجعة لهذا البيان في [A11Y_STATEMENT_DATE]."]
     }
   ]
 }

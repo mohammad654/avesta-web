@@ -1,25 +1,95 @@
 {
   "id": "compare-onekey",
-  "arReview": "[AR_REVIEW] stub",
+  "arReview": "[AR_REVIEW]",
   "seo": {
-    "title": "Avesta Proof and ONEKEY compared | Avesta Tech",
-    "description": "A dated, factual comparison of Avesta Proof and ONEKEY for Cyber Resilience Act evidence, built on public pages.",
+    "title": "بديل ONEKEY للكود المصدري | Avesta Tech",
+    "description": "بديل ONEKEY للكود المصدري: يقرأ ONEKEY البرامج الثابتة، ويقرأ Avesta Proof مستودعك وطريقة تطويرك. جرى التحقق في 1 يناير 2027.",
     "path": "/ar/product/compare/onekey",
-    "breadcrumb": "Avesta Proof vs ONEKEY",
+    "breadcrumb": "Avesta Proof مقابل ONEKEY",
     "priority": 0.6,
     "parent": {
       "name": "Avesta Proof",
       "path": "/ar/product"
-    }
+    },
+    "schema": ["aboutSoftware"]
   },
   "sections": [
     {
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "Avesta Proof and ONEKEY.",
-      "sub": "A factual comparison of Avesta Proof and ONEKEY.",
-      "ctas": []
+      "eyebrow": "مقارنة",
+      "heading": "بديل ONEKEY للكود المصدري لديك",
+      "sub": "تبحث عن بديل ONEKEY يقرأ الكود المصدري؟ يحلل ONEKEY البرامج الثابتة المُصرَّفة، أما Avesta Proof فيقرأ مصدرك وطريقة بنائه. استخدم أحدهما أو كليهما.",
+      "ctas": [
+        {
+          "label": "احجز مكالمة مجانية لمدة 30 دقيقة",
+          "href": "/ar/contact?topic=demo",
+          "variant": "primary"
+        },
+        {
+          "label": "جرّب فحص الجاهزية المجاني لقانون CRA",
+          "href": "/ar/cra-readiness",
+          "variant": "ghost"
+        }
+      ]
+    },
+    {
+      "kind": "richText",
+      "id": "does-well",
+      "heading": "ما يجيده ONEKEY",
+      "paragraphs": [
+        "ONEKEY، من ألمانيا، يحلل البرامج الثابتة المُصرَّفة: يسرد المكونات، ويكتشف الثغرات المعروفة والأسرار المضمّنة والتشفير الضعيف، ويمرّ على كل متطلب في 15 دليلًا إرشاديًا، منها CRA وIEC 62443-4-2 وEN 18031-1. وهو يرى النسخة التي تشحنها فعليًا."
+      ],
+      "note": "جرى التحقق في 1 يناير 2027: [معالج الامتثال من ONEKEY](https://onekey.com/compliance-wizard)."
+    },
+    {
+      "kind": "table",
+      "id": "side-by-side",
+      "tone": "quiet",
+      "heading": "جنبًا إلى جنب",
+      "caption": "مقارنة بين ONEKEY وAvesta Proof في أدلة قانون المرونة السيبرانية",
+      "hideCaption": true,
+      "columns": ["ما تحتاج إليه", "ONEKEY", "Avesta Proof"],
+      "rows": [
+        ["ما يقرؤه", "البرامج الثابتة المُصرَّفة", "الكود المصدري والمستودع"],
+        ["يشير إلى الملف والسطر", "لا", "نعم"],
+        ["أحكام CRA", "لكل متطلب", "لكل ضابط مرتبط"],
+        ["IEC 62443", "الجزء 4-2، المنتج", "الجزء 4-1، عملية التطوير"],
+        ["أدلة ISO/IEC 27001", "لم نجده", "نعم"],
+        ["مسودة الملف الفني لقانون CRA (الملحق السابع)", "لم نجده", "نعم، كمسودة"],
+        ["تقرير موقّع يكشف أي تلاعب", "لم نجده", "نعم، ويمكن التحقق منه دون اتصال"],
+        ["تتبّع الإصدارات", "كل إصدار من البرنامج الثابت", "ربط الأدلة بالإصدار مخطط له"],
+        ["يحلل الملفات الثنائية للبرامج الثابتة", "نعم", "لا"],
+        ["السعر", "عند الطلب", "لكل منتج، في صفحة الأسعار"]
+      ],
+      "note": "«لم نجده» تعني أننا لم نجده في صفحات ONEKEY العامة في 1 يناير 2027، لا أنه لا يمكن أن يوجد. تتغير الميزات والأسعار. لا توجد شراكة بين Avesta Tech وONEKEY."
+    },
+    {
+      "kind": "richText",
+      "id": "when",
+      "heading": "المصدر مع الملف الثنائي",
+      "paragraphs": [
+        "يفحص ONEKEY صورة البرنامج الثابت التي تشحنها، ويفحص Avesta Proof المصدر وعملية التطوير خلفها. وقد يحتاج صانع الأجهزة إلى كليهما."
+      ]
+    },
+    {
+      "kind": "ctaBand",
+      "id": "cta",
+      "heading": "شاهد الأدلة على كودك.",
+      "body": "احجز مكالمة مجانية لمدة 30 دقيقة، أو جرّب أولًا فحص الجاهزية المجاني لقانون CRA.",
+      "ctas": [
+        {
+          "label": "احجز مكالمة مجانية لمدة 30 دقيقة",
+          "href": "/ar/contact?topic=demo",
+          "variant": "primary"
+        },
+        {
+          "label": "جرّب فحص الجاهزية المجاني لقانون CRA",
+          "href": "/ar/cra-readiness",
+          "variant": "ghost"
+        }
+      ]
     }
   ]
 }

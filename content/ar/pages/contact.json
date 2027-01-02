@@ -1,11 +1,11 @@
 {
   "id": "contact",
-  "arReview": "[AR_REVIEW] stub",
+  "arReview": "[AR_REVIEW]",
   "seo": {
-    "title": "Contact and book a call | Avesta Tech",
-    "description": "Tell us about your product and what you need to prove. Book a call or send a message; we reply within one working day.",
+    "title": "تواصل معنا واحجز مكالمة مجانية | Avesta Tech",
+    "description": "تواصل معنا وأخبرنا بما تحتاج إليه. نرد خلال يوم عمل واحد، ويمكنك حجز مكالمة مجانية لمدة 30 دقيقة.",
     "path": "/ar/contact",
-    "breadcrumb": "Contact",
+    "breadcrumb": "التواصل",
     "priority": 0.7
   },
   "sections": [
@@ -13,8 +13,8 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "Let's talk about your product.",
-      "sub": "Tell us what you build and what you need to prove. You will hear back within one working day{?CONFIRM_RESPONSE_TIME| [CONFIRM_RESPONSE_TIME]}.",
+      "heading": "تواصل معنا بشأن مشروعك",
+      "sub": "تواصل معنا وأخبرنا بما تبنيه وبما تحتاج إليه. ستتلقى ردًا خلال يوم عمل واحد{?CONFIRM_RESPONSE_TIME| [CONFIRM_RESPONSE_TIME]}.",
       "ctas": []
     },
     {
