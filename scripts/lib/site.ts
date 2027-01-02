@@ -120,7 +120,9 @@ function reverseSlug(slugs: Record<string, string>, slug: string): string | unde
 
 /** `content/slots.json`: optional pages that stay unpublished until switched on. */
 function slotEnabled(id: string): boolean {
-  const slots = readJson<{ pages: Record<string, { enabled: boolean }> }>(join(CONTENT, 'slots.json'));
+  const slots = readJson<{ pages: Record<string, { enabled: boolean }> }>(
+    join(CONTENT, 'slots.json'),
+  );
   return slots.pages[id]?.enabled !== false;
 }
 

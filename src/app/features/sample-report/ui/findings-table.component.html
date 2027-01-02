@@ -1,11 +1,7 @@
 @let l = copy().labels;
 <div class="table-wrap">
   <table>
-    <caption class="visually-hidden">
-      {{
-        caption()
-      }}
-    </caption>
+    <caption class="visually-hidden" [textContent]="caption()"></caption>
     <thead>
       <tr>
         <th scope="col">{{ l.colSeverity }}</th>
