@@ -1,7 +1,7 @@
 {
   "nlReview": "[NL_REVIEW] Dutch chrome written during the go-live run. Mohammad: read every line and confirm the wording before launch. The JSON-LD strings under \"schema\" are new.",
   "schema": {
-    "organizationDescription": "Bedrijf uit Utrecht voor softwarekwaliteit, beveiliging en testautomatisering. Maker van Avesta Proof.",
+    "organizationDescription": "Softwarebedrijf uit Utrecht dat software test, bouwt en automatiseert. Maker van Avesta Proof.",
     "founderJobTitle": "Oprichter en CEO",
     "founderLocation": "Utrecht, Nederland"
   },
@@ -13,7 +13,31 @@
   "whatsapp": {
     "label": "Chat via WhatsApp",
     "newTabHint": "(opent in een nieuw tabblad)",
-    "message": "Hoi Avesta Tech, ik heb een vraag."
+    "message": "Hoi Avesta Tech, ik heb jullie gevonden op [DOMAIN]. Ik wil graag praten over testen en code-analyse voor ons product. Kunnen we een kort gesprek plannen?",
+    "prechat": {
+      "title": "Voor je een bericht stuurt",
+      "intro": "Vink aan wat past, dan schrijven we je eerste bericht. Er wordt niets verstuurd tot je zelf WhatsApp opent.",
+      "reasonsLabel": "Waarover neem je contact op?",
+      "reasons": [
+        "Een website of app die getest moet worden",
+        "Code-analyse of een kwaliteitsscan",
+        "Bewijs voor CRA-readiness",
+        "Testautomatisering voor onze pipeline",
+        "Freelance engineering",
+        "Iets anders"
+      ],
+      "whenLabel": "Wanneer komt het je uit?",
+      "whenOptions": ["Vandaag", "Deze week", "Volgende week", "Geen haast"],
+      "preferLabel": "Liever bellen of een bericht?",
+      "preferOptions": ["Bellen", "Een WhatsApp-bericht", "Maakt niet uit"],
+      "submit": "Open WhatsApp",
+      "close": "Sluiten",
+      "greeting": "Hoi Avesta Tech, ik heb jullie gevonden op [DOMAIN].",
+      "reasonsLine": "Ik neem contact op over: {list}.",
+      "whenLine": "Beste moment voor mij: {when}.",
+      "preferLine": "Mijn voorkeur: {prefer}.",
+      "closingLine": "Kunnen we een korte afspraak plannen?"
+    }
   },
   "nav": {
     "label": "Hoofdmenu",
@@ -88,7 +112,7 @@
     ]
   },
   "footer": {
-    "brandLine": "Bewijs, geen beloftes. Softwarekwaliteit, security en testautomatisering uit Utrecht.",
+    "brandLine": "Wij testen. Wij bouwen. Wij automatiseren. Een softwarebedrijf in Utrecht.",
     "ctas": [
       {
         "label": "Plan een gesprek",

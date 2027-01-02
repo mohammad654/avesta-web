@@ -2,8 +2,8 @@
   "id": "home",
   "nlReview": "[NL_REVIEW] Dutch home page written during the go-live run. Mohammad: confirm the wording, especially the closing line and the hero.",
   "seo": {
-    "title": "Auditklaar bewijs voor veilige software | Avesta Tech",
-    "description": "Maak van je codescans ondertekend, auditklaar bewijs voor ISO 27001, IEC 62443 en de Cyber Resilience Act. Softwarekwaliteit en testen uit Utrecht.",
+    "title": "Softwaretesten bedrijf in Utrecht | Avesta Tech",
+    "description": "Softwaretesten bedrijf in Utrecht: wij testen, bouwen en automatiseren software, ook met AI. Plan een gratis gesprek van 30 minuten.",
     "path": "/nl/",
     "priority": 1
   },
@@ -12,23 +12,227 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "eyebrow": "Softwarekwaliteit · Security · CRA-readiness",
-      "heading": "Bewijs, geen beloftes.",
-      "sub": "Avesta Tech maakt van je codescans en tests auditklaar bewijs voor ISO/IEC 27001, IEC 62443-4-1 en de EU Cyber Resilience Act. Ondertekend, controleerbaar, en met een oplossing bij elke bevinding.",
+      "eyebrow": "Wij testen. Wij bouwen. Wij automatiseren.",
+      "heading": "Softwaretesten bedrijf dat ook bouwt en automatiseert",
+      "sub": "Software waarop je kunt vertrouwen, sneller gebouwd met AI en gecontroleerd door mensen die erom geven. We zijn een softwaretesten bedrijf uit Nederland voor teams die software of verbonden producten uitbrengen.",
       "ctas": [
         {
-          "label": "Doe de gratis CRA-check",
-          "href": "/nl/cra-readiness",
+          "label": "Plan een gratis gesprek van 30 minuten",
+          "href": "/nl/contact",
           "variant": "primary"
         },
         {
-          "label": "Bekijk een voorbeeldrapport",
-          "href": "/nl/product/sample-report",
+          "label": "Doe de gratis CRA-check",
+          "href": "/nl/cra-readiness",
           "variant": "ghost"
         }
       ],
-      "micro": "8 vragen · 3 minuten · geen account nodig. Je code blijft op je eigen machines.",
+      "micro": "Gratis check: 8 vragen · 3 minuten · geen account nodig. Je code blijft op je eigen machines.",
       "visual": "reportCard"
+    },
+    {
+      "kind": "featureGrid",
+      "id": "who-we-help",
+      "tone": "quiet",
+      "heading": "Wie we helpen",
+      "columns": 2,
+      "items": [
+        {
+          "title": "Eigenaren en directeuren",
+          "body": "Testen en code-audits voor een heldere prijs, uitgevoerd door de engineer met wie je praat.",
+          "icon": "wrench",
+          "cta": {
+            "label": "Bekijk onze diensten",
+            "href": "/nl/services",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "CTO's en engineering leads",
+          "body": "Tests in je CI/CD die met je bestaande tools werken, gedocumenteerd en netjes overgedragen.",
+          "icon": "branch",
+          "cta": {
+            "label": "Zet tests in je pipeline",
+            "href": "/nl/services/test-suite-in-a-week",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "Makers van hightech en embedded systemen",
+          "body": "Grondige controles op engineeringniveau voor grote codebases in C/C++ en Python.",
+          "icon": "code",
+          "cta": {
+            "label": "Codekwaliteit audit voor C++",
+            "href": "/nl/services/quality-scan",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "Productverantwoordelijken die met de CRA te maken krijgen",
+          "body": "Breng eerst je hiaten in kaart en verzamel daarna auditklaar bewijs voor de Cyber Resilience Act.",
+          "icon": "shield",
+          "cta": {
+            "label": "Doe de gratis CRA-check",
+            "href": "/nl/cra-readiness",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "Founders die een app met AI bouwden",
+          "body": "Hij werkt. Wij controleren of hij veilig en onderhoudbaar is voordat je live gaat.",
+          "icon": "alert",
+          "cta": {
+            "label": "Vraag een lanceercheck aan",
+            "href": "/nl/contact",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "Teams die een AI-chatbot lanceren",
+          "body": "Je assistent getest op foute, onveilige of lekkende antwoorden, ook in het Arabisch en Nederlands.",
+          "icon": "check",
+          "cta": {
+            "label": "Laat je AI-assistent testen",
+            "href": "/nl/services/test-suite-in-a-week",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "Managers die nieuwsgierig zijn naar AI",
+          "body": "Welke AI-tools bij je bedrijf passen, en hoe je ze veilig gebruikt.",
+          "icon": "flag",
+          "cta": {
+            "label": "Plan een AI-sessie",
+            "href": "/nl/contact",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "Start-ups en zzp'ers",
+          "body": "Nog geen tests? Krijg een testsuite in Playwright of pytest voor je app of API, met overdracht.",
+          "icon": "code",
+          "cta": {
+            "label": "Testsuite in een week",
+            "href": "/nl/services/test-suite-in-a-week",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "Recruiters en hiring managers",
+          "body": "Een freelance testautomatiseerder in Nederland, met vaardigheden, talen en KvK op één pagina.",
+          "icon": "badge",
+          "cta": {
+            "label": "Huur een freelance engineer in",
+            "href": "/nl/about#freelance",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "Bedrijven in de Golfregio",
+          "body": "Testen in het Arabisch en van rechts naar links, contracten in het Engels en standaard op afstand.",
+          "icon": "pin",
+          "cta": {
+            "label": "Voor bedrijven in de Golfregio",
+            "href": "/nl/global",
+            "variant": "link"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "featureGrid",
+      "id": "pillars",
+      "heading": "Testautomatisering, websites met AI en AI-advies",
+      "intro": "Vijf manieren waarop ons softwaretesten bedrijf je helpt. Begin met één.",
+      "columns": 3,
+      "items": [
+        {
+          "title": "Testen",
+          "body": "Testautomatisering, QA-advies en het testen van AI-chatbots, zodat een release niet meer spannend is.",
+          "icon": "check",
+          "cta": {
+            "label": "Testautomatisering",
+            "href": "/nl/services/test-suite-in-a-week",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "Bouwen",
+          "body": "Websites en webapps gebouwd met AI, maatwerksoftware en embedded software, getest zoals software getest hoort te worden.",
+          "icon": "code",
+          "cta": {
+            "label": "Vraag een offerte aan",
+            "href": "/nl/contact",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "Automatiseren",
+          "body": "CI/CD-pipelines, kwaliteitspoorten en het automatiseren van bedrijfsprocessen, die je team herhaalwerk uit handen nemen.",
+          "icon": "branch",
+          "cta": {
+            "label": "Ontwikkeling en automatisering",
+            "href": "/nl/services#development",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "AI",
+          "body": "AI-advies en AI-training voor teams en ontwikkelaars, plus een reddingscheck voor code die met AI is gebouwd.",
+          "icon": "flag",
+          "cta": {
+            "label": "Plan een AI-sessie",
+            "href": "/nl/contact",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "Aantonen",
+          "body": "Een codekwaliteit audit, of Avesta Proof: ondertekend, auditklaar bewijs uit je eigen code.",
+          "icon": "shield",
+          "cta": {
+            "label": "Ontdek Avesta Proof",
+            "href": "/nl/product",
+            "variant": "link"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "featureGrid",
+      "id": "proof",
+      "tone": "navy",
+      "layout": "strip",
+      "heading": "Bewijs dat je kunt natrekken",
+      "columns": 4,
+      "items": [
+        {
+          "title": "Vijf werktalen",
+          "body": "Engels, Nederlands, Arabisch, Koerdisch en Turks."
+        },
+        {
+          "title": "Een Nederlands bedrijf",
+          "body": "Ingeschreven in Utrecht bij de Kamer van Koophandel (KvK [KVK_NUMBER])."
+        },
+        {
+          "title": "Ervaring van de oprichter",
+          "body": "Kalibratiesoftware in Python voor een fabrikant van halfgeleiderapparatuur, en een platform voor codekwaliteit in C/C++ voor meer dan een miljoen regels.",
+          "cta": {
+            "label": "Maak kennis met de oprichter",
+            "href": "/nl/about#founder",
+            "variant": "link"
+          }
+        },
+        {
+          "title": "Open formaten",
+          "body": "Ondertekende JSON, SARIF en een CycloneDX-SBOM. Je auditor kan de handtekening offline controleren.",
+          "cta": {
+            "label": "Bekijk het voorbeeldrapport",
+            "href": "/nl/product/sample-report",
+            "variant": "link"
+          }
+        }
+      ]
     },
     {
       "kind": "stats",
@@ -57,7 +261,7 @@
     {
       "kind": "featureGrid",
       "id": "problem",
-      "heading": "De regels zijn er al. Je scanner geeft je nog altijd alleen een lijst.",
+      "heading": "Waarom een scanrapport niet genoeg is",
       "columns": 3,
       "items": [
         {
@@ -72,12 +276,19 @@
         },
         {
           "title": "Rapporten verouderen",
-          "body": "Het antwoord van een adviseur kost veel en is een maand later achterhaald. Je product verandert gewoon door.",
+          "body": "Het rapport van een adviseur kost veel en is een maand later achterhaald, terwijl je product blijft veranderen.",
           "icon": "refresh"
         }
       ],
       "footnote": "* Data en bedragen: laat ze door een jurist controleren.",
-      "layout": "strip"
+      "layout": "strip",
+      "ctas": [
+        {
+          "label": "Doe de gratis CRA-check",
+          "href": "/nl/cra-readiness",
+          "variant": "ghost"
+        }
+      ]
     },
     {
       "kind": "imagePair",
@@ -105,29 +316,26 @@
         {
           "media": {
             "kind": "timeline",
-            "label": "Zo werken we samen",
+            "label": "Van eerste scan tot maandelijks onderhoud",
             "steps": [
               {
-                "text": "Een gesprek van 20 minuten om je product te leren kennen."
+                "text": "CRA-readinessscan: vind je hiaten."
               },
               {
-                "text": "Een schriftelijke scope met een vaste prijs en een datum."
+                "text": "Kwaliteits- en toegankelijkheidsaudit: krijg een lijst met oplossingen op volgorde."
               },
               {
-                "text": "Het werk, met halverwege een korte update."
+                "text": "Testsuite in een week: tests in je pipeline."
               },
               {
-                "text": "Oplevering en samen een doorloop."
-              },
-              {
-                "text": "Optioneel: we houden je bewijs elke maand actueel.",
+                "text": "Optioneel: Keep-it-green onderhoudt je tests elke maand.",
                 "optional": true
               }
             ]
           },
           "eyebrow": "Engineering-diensten",
-          "title": "Degelijk werk, netjes afgeleverd, voor een vaste prijs.",
-          "body": "Readinessscans, testautomatisering, toegankelijkheidsaudits en het testen van AI-assistenten, geleverd door engineers die software voor hightech machines hebben gebouwd.",
+          "title": "Degelijk werk voor een vaste prijs.",
+          "body": "Readinessscans, codekwaliteit audits, testautomatisering en het testen van AI-assistenten, uitgevoerd door de engineer met wie je praat.",
           "cta": {
             "label": "Bekijk onze diensten",
             "href": "/nl/services",
@@ -138,39 +346,36 @@
     },
     {
       "kind": "steps",
-      "id": "mini-pipeline",
+      "id": "how-it-works",
       "tone": "navy",
-      "heading": "Van commit naar bewijs in vier stappen.",
+      "heading": "Zo werkt het: drie duidelijke stappen",
+      "intro": "Van het eerste gesprek tot de oplevering weet je altijd wat de volgende stap is. Maandelijks onderhoud is optioneel.",
       "steps": [
         {
-          "title": "Scannen.",
-          "body": "Acht scanners kijken naar code, dependencies, secrets, complexiteit, tests en de hygiëne van je repository."
+          "title": "Een gratis gesprek",
+          "body": "30 minuten over je product, je doelen en je tools."
         },
         {
-          "title": "Prioriteren.",
-          "body": "Bevindingen die aanvallers nu actief misbruiken (CISA KEV) gaan voorop, daarna de kans (EPSS), daarna de ernst."
+          "title": "Plan en vaste offerte",
+          "body": "Een schriftelijke scope met een vaste prijs en een datum{?CONFIRM_QUOTE_DAYS|, binnen twee werkdagen}. We werken met je bestaande tools."
         },
         {
-          "title": "Koppelen.",
-          "body": "Elke bevinding hangt aan de maatregelen die ze raakt in ISO/IEC 27001, IEC 62443-4-1 en de CRA."
-        },
-        {
-          "title": "Aantonen.",
-          "body": "Het rapport wordt ondertekend en vastgelegd in een geschiedenis waarin knoeien meteen opvalt, en die je auditor offline kan natrekken."
+          "title": "Oplevering en overdracht",
+          "body": "Wij doen het werk en praten je halverwege bij. Je krijgt een doorloop, en alle accounts en alle code die we bouwen zijn van jou."
         }
       ],
       "ctas": [
         {
-          "label": "Bekijk hoe het werkt",
-          "href": "/nl/how-it-works",
-          "variant": "ghost"
+          "label": "Plan een gratis gesprek van 30 minuten",
+          "href": "/nl/contact?topic=call",
+          "variant": "primary"
         }
       ]
     },
     {
       "kind": "featureGrid",
       "id": "features",
-      "heading": "Alles waar een auditor om vraagt. Niets wat hij maar moet geloven.",
+      "heading": "Wat je auditor krijgt, klaar om te controleren",
       "columns": 3,
       "items": [
         {
@@ -234,25 +439,6 @@
       "note": "De koppelingen zijn indicatief en worden tegen de huidige normtekst nagelopen. Avesta levert auditklaar bewijs; certificering komt van geaccrediteerde instanties."
     },
     {
-      "kind": "list",
-      "id": "who-for",
-      "heading": "Gemaakt voor teams die gereguleerde software uitbrengen.",
-      "items": [
-        {
-          "title": "Makers van verbonden producten.",
-          "body": "Industriële IoT, gebouwautomatisering, energie, medische apparatuur en toeleveranciers in de automotive die met de CRA en IEC 62443 te maken krijgen."
-        },
-        {
-          "title": "B2B-softwarebedrijven.",
-          "body": "Beantwoord bewijsverzoeken rond ISO 27001 van grote klanten zonder twee weken paniek."
-        },
-        {
-          "title": "Adviesbureaus en auditpartners.",
-          "body": "Eén herhaalbaar bewijsinstrument voor al je klanten."
-        }
-      ]
-    },
-    {
       "kind": "faq",
       "id": "faq",
       "heading": "Veelgestelde vragen",
@@ -268,22 +454,27 @@
       "kind": "ctaBand",
       "id": "cta",
       "tone": "navy",
-      "heading": "Begin met een CRA-readinessscan.",
-      "body": "Eén scan, één concept technisch dossier, één uur met een engineer die je langs de gaten loopt. Vaste prijs, binnen een paar dagen klaar.",
+      "heading": "Begin met een gratis gesprek van 30 minuten",
+      "body": "Vertel ons over je product, dan stellen we de volgende stap voor, bijvoorbeeld een CRA-readinessscan: één scan, een concept technisch dossier en een uur doornemen met een engineer.",
       "ctas": [
         {
-          "label": "Plan een readinessscan",
-          "href": "/nl/contact?topic=cra-scan",
+          "label": "Plan een gratis gesprek van 30 minuten",
+          "href": "/nl/contact?topic=call",
           "variant": "primary"
         },
         {
-          "label": "Probeer eerst de gratis check",
+          "label": "Doe de gratis CRA-check",
           "href": "/nl/cra-readiness",
           "variant": "ghost"
+        },
+        {
+          "label": "CRA-readinessscan",
+          "href": "/nl/services/cra-readiness-scan",
+          "variant": "link"
         }
       ],
       "priceOf": "cra-readiness-scan",
-      "priceTemplate": "Prijs: {price} excl. btw."
+      "priceTemplate": "CRA-readinessscan: {price} excl. btw, opgeleverd in 5 werkdagen."
     },
     {
       "kind": "closingLine",

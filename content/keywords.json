@@ -38,7 +38,7 @@
     },
     "/services": {
       "en": "software testing and development services",
-      "nl": "software laten testen en ontwikkelen",
+      "nl": "software laten testen",
       "ar": "خدمات اختبار البرمجيات وتطويرها"
     },
     "/services/cra-readiness-scan": {
@@ -48,7 +48,7 @@
     },
     "/services/quality-scan": {
       "en": "C++ code quality audit",
-      "nl": "codekwaliteit audit C++",
+      "nl": "codekwaliteit audit",
       "ar": "تدقيق جودة الكود"
     },
     "/services/test-suite-in-a-week": {
@@ -63,7 +63,7 @@
     },
     "/pricing": {
       "en": "software testing pricing",
-      "nl": "tarieven per product",
+      "nl": "kosten testautomatisering",
       "ar": "الأسعار لكل منتج"
     },
     "/how-it-works": {
@@ -73,7 +73,7 @@
     },
     "/cra-readiness": {
       "en": "Cyber Resilience Act readiness check",
-      "nl": "Cyber Resilience Act MKB",
+      "nl": "Cyber Resilience Act mkb",
       "ar": "فحص الجاهزية لقانون المرونة السيبرانية"
     },
     "/trust": {
@@ -88,12 +88,12 @@
     },
     "/global": {
       "en": "software testing partner for Gulf companies",
-      "nl": "internationale klanten",
+      "nl": "internationale softwarepartner",
       "ar": "شريك اختبار برمجيات للشركات الخليجية"
     },
     "/contact": {
       "en": "contact Avesta Tech",
-      "nl": "contact opnemen",
+      "nl": "contact Avesta Tech",
       "ar": "تواصل معنا"
     },
     "/legal/privacy": {

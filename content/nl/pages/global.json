@@ -1,8 +1,9 @@
 {
   "id": "global",
+  "nlReview": "[NL_REVIEW] Dutch written during the Arabic and SEO job. Mohammad: read every line.",
   "seo": {
-    "title": "Softwaretesten voor internationale klanten | Avesta Tech",
-    "description": "Softwaretesten voor internationale klanten: Arabisch en rechts-naar-links testen, Europese kwaliteit en werken op afstand.",
+    "title": "Internationale softwarepartner | Avesta Tech",
+    "description": "Internationale softwarepartner voor de Golfregio: Arabische websites en apps, chatbots testen, op afstand vanuit Nederland.",
     "path": "/nl/global",
     "breadcrumb": "Internationaal",
     "priority": 0.8
@@ -12,10 +13,81 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "Softwaretesten voor internationale klanten.",
-      "sub": "Testen voor teams in de Golfregio en de Arabische wereld, vanuit Nederland.",
-      "ctas": []
+      "heading": "Internationale softwarepartner voor de Golfregio.",
+      "sub": "Zoek je een internationale softwarepartner voor de Golfregio? Je krijgt Europese engineeringkwaliteit in het Arabisch en Engels, vanuit Nederland.",
+      "ctas": [
+        {
+          "label": "Plan een gratis gesprek van 30 minuten",
+          "href": "/nl/contact?topic=call",
+          "variant": "primary"
+        },
+        {
+          "label": "Vraag een offerte aan",
+          "href": "/nl/contact",
+          "variant": "ghost"
+        }
+      ]
+    },
+    {
+      "kind": "featureGrid",
+      "id": "arabic",
+      "heading": "Arabisch en van rechts naar links: testen en websites",
+      "columns": 3,
+      "items": [
+        {
+          "title": "Testen van rechts naar links",
+          "body": "We testen Arabische websites en apps op problemen met opmaak, leesrichting en taal.",
+          "icon": "check"
+        },
+        {
+          "title": "Chatbots testen in het Arabisch",
+          "body": "Realistische vragen in de taal van je klanten, met antwoorden beoordeeld op juistheid, veiligheid en het lekken van gegevens.",
+          "icon": "alert"
+        },
+        {
+          "title": "Arabische websites",
+          "body": "Websites van rechts naar links en tweetalige websites, gebouwd met AI en getest als echte software.",
+          "icon": "code"
+        }
+      ]
+    },
+    {
+      "kind": "featureGrid",
+      "id": "remote",
+      "tone": "quiet",
+      "heading": "Je softwareteam op afstand in Europa",
+      "columns": 3,
+      "items": [
+        {
+          "title": "Standaard op afstand",
+          "body": "We werken vanuit Utrecht in Midden-Europese tijd, met schriftelijke updates.",
+          "icon": "pin"
+        },
+        {
+          "title": "Jouw taal",
+          "body": "Arabisch, Engels, Nederlands, Koerdisch en Turks.",
+          "icon": "badge"
+        },
+        {
+          "title": "Jij houdt de regie",
+          "body": "Alle accounts en alle code die we bouwen zijn van jou.",
+          "icon": "key"
+        }
+      ]
+    },
+    {
+      "kind": "ctaBand",
+      "id": "cta",
+      "tone": "navy",
+      "heading": "Europese kwaliteit, in jouw taal",
+      "body": "Vertel ons in een gratis gesprek van 30 minuten wat je bouwt. Wij stellen de volgende stap voor.",
+      "ctas": [
+        {
+          "label": "Plan een gratis gesprek van 30 minuten",
+          "href": "/nl/contact?topic=call",
+          "variant": "primary"
+        }
+      ]
     }
-  ],
-  "nlReview": "[NL_REVIEW] Dutch written during the Arabic and SEO job. Mohammad: read every line."
+  ]
 }
