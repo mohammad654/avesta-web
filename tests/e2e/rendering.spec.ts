@@ -111,7 +111,7 @@ test('every prerendered page is a whole document, not a client-side shell', () =
   expect(thin, 'pages prerendered without a main landmark or a footer').toEqual([]);
 });
 
-for (const route of [...routes, '/404', pathIn('/404', 'nl')]) {
+for (const route of [...routes, ...LANGS.map((lang) => pathIn('/404', lang))]) {
   test(`the <title> in dist matches the content file: ${route}`, () => {
     const expected = seoByPath.get(route.replace(/\/+$/, '') || '/');
     expect(expected, `no content file declares seo.path "${route}"`).toBeTruthy();
@@ -149,7 +149,9 @@ test.describe('with JavaScript off', () => {
           'href',
           new RegExp(`^${ORIGIN}`),
         );
-        expect(await page.locator('link[rel="alternate"][hreflang]').count()).toBe(3);
+        expect(await page.locator('link[rel="alternate"][hreflang]').count()).toBe(
+          LANGS.length + 1,
+        );
         expect(await page.locator('script[type="application/ld+json"]').count()).toBe(
           noindex ? 0 : 1,
         );
@@ -276,7 +278,8 @@ test('the language and the direction are in the HTML, not applied by script', ()
     .map((file) => ({ path: pathOf(file), html: readFileSync(file, 'utf8') }))
     .filter(({ path, html }) => {
       const lang = langOf(path === '/404.html' ? '/404' : path);
-      return !html.startsWith(`<!DOCTYPE html><html lang="${lang}" dir="ltr">`);
+      const dir = lang === 'ar' ? 'rtl' : 'ltr';
+      return !html.startsWith(`<!DOCTYPE html><html lang="${lang}" dir="${dir}">`);
     })
     .map(({ path }) => path);
   expect(wrong, 'pages whose <html> does not open with its own lang and dir').toEqual([]);

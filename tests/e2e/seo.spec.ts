@@ -5,6 +5,7 @@ import {
   DIST,
   Lang,
   LANGS,
+  arabicIsWritten,
   distFileFor,
   htmlFiles,
   langOf,
@@ -15,15 +16,15 @@ import {
 } from './routes';
 
 /**
- * Phase `seo`. One parameterized check over every indexable row of go-live/COVERAGE.md, in both
- * languages, reading the prerendered HTML in `dist/` — what a crawler reads before any JavaScript
+ * Phase `seo`. One parameterized check over every indexable row of go-live/COVERAGE.md, in every
+ * language, reading the prerendered HTML in `dist/` — what a crawler reads before any JavaScript
  * runs. The route list comes from the built sitemap, so the test covers exactly what is published.
  */
 
 const ORIGIN = 'https://avestatech.nl';
 const BRAND = ' | Avesta Tech';
 /** og:locale per language. `en_GB`: the site writes British English (go-live STATE.md). */
-const OG_LOCALE: Record<Lang, string> = { en: 'en_GB', nl: 'nl_NL' };
+const OG_LOCALE: Record<Lang, string> = { en: 'en_GB', nl: 'nl_NL', ar: 'ar_AR' };
 const TITLE_MIN = 30;
 const TITLE_MAX = 60;
 const DESCRIPTION_MIN = 70;
@@ -111,27 +112,29 @@ for (const route of routes) {
       description.length,
       `description ${description.length} chars: "${description}"`,
     ).toBeLessThanOrEqual(DESCRIPTION_MAX);
-    expect(seenTitles.get(title) ?? route, `title also used by ${seenTitles.get(title)}`).toBe(
-      route,
-    );
-    expect(
-      seenDescriptions.get(description) ?? route,
-      `description also used by ${seenDescriptions.get(description)}`,
-    ).toBe(route);
-    seenTitles.set(title, route);
-    seenDescriptions.set(description, route);
+    // While the Arabic copy is the English draft it can only be unique among Arabic pages.
+    const scope = lang === 'ar' && !arabicIsWritten() ? 'ar:' : '';
+    const sameTitle = seenTitles.get(scope + title);
+    expect(sameTitle ?? route, `title also used by ${sameTitle}`).toBe(route);
+    const sameDescription = seenDescriptions.get(scope + description);
+    expect(sameDescription ?? route, `description also used by ${sameDescription}`).toBe(route);
+    seenTitles.set(scope + title, route);
+    seenDescriptions.set(scope + description, route);
 
-    // The page's one keyword, near the start of the title, and chased by no other page.
-    const keyword = keywords[english]?.[lang];
-    expect(keyword, `no keyword for ${english} (${lang}) in content/keywords.json`).toBeTruthy();
-    const at = title.toLowerCase().indexOf(keyword!.toLowerCase());
-    expect(at, `keyword "${keyword}" is not in the title "${title}"`).toBeGreaterThanOrEqual(0);
-    expect(at, `keyword "${keyword}" starts at ${at} in "${title}"`).toBeLessThan(KEYWORD_WITHIN);
-    const key = `${lang}:${keyword!.toLowerCase()}`;
-    expect(seenKeywords.get(key) ?? route, `keyword also used by ${seenKeywords.get(key)}`).toBe(
-      route,
-    );
-    seenKeywords.set(key, route);
+    // Arabic keywords come with the Arabic copy.
+    if (lang !== 'ar' || arabicIsWritten()) {
+      // The page's one keyword, near the start of the title, and chased by no other page.
+      const keyword = keywords[english]?.[lang];
+      expect(keyword, `no keyword for ${english} (${lang}) in content/keywords.json`).toBeTruthy();
+      const at = title.toLowerCase().indexOf(keyword!.toLowerCase());
+      expect(at, `keyword "${keyword}" is not in the title "${title}"`).toBeGreaterThanOrEqual(0);
+      expect(at, `keyword "${keyword}" starts at ${at} in "${title}"`).toBeLessThan(KEYWORD_WITHIN);
+      const key = `${lang}:${keyword!.toLowerCase()}`;
+      expect(seenKeywords.get(key) ?? route, `keyword also used by ${seenKeywords.get(key)}`).toBe(
+        route,
+      );
+      seenKeywords.set(key, route);
+    }
 
     // No placeholder may reach a head tag.
     expect(`${title} ${description}`).not.toMatch(/\[[A-Z0-9_]+\]/);
@@ -147,7 +150,7 @@ for (const route of routes) {
 
     // hreflang: one per language plus x-default, all absolute, the page itself included.
     const alternates = links(source, 'alternate');
-    expect(alternates.map((a) => a.hreflang).sort()).toEqual(['en', 'nl', 'x-default']);
+    expect(alternates.map((a) => a.hreflang).sort()).toEqual(['ar', 'en', 'nl', 'x-default']);
     for (const lang of LANGS) {
       const entry = alternates.find((a) => a.hreflang === lang)!;
       expect(entry.href, `hreflang="${lang}" must be absolute and canonical`).toBe(
@@ -165,9 +168,11 @@ for (const route of routes) {
     expect(meta(source, 'property', 'og:type')).toBe('website');
     expect(meta(source, 'property', 'og:site_name')).toBe('Avesta Tech');
     expect(meta(source, 'property', 'og:locale')).toBe(OG_LOCALE[lang]);
-    expect(meta(source, 'property', 'og:locale:alternate')).toBe(
-      OG_LOCALE[lang === 'en' ? 'nl' : 'en'],
-    );
+    expect(
+      [...source.matchAll(/<meta property="og:locale:alternate" content="([^"]*)"/g)].map(
+        (m) => m[1],
+      ),
+    ).toEqual(LANGS.filter((other) => other !== lang).map((other) => OG_LOCALE[other]));
     expect(meta(source, 'property', 'og:image:alt')?.length).toBeGreaterThan(10);
     expect(meta(source, 'name', 'twitter:card')).toBe('summary_large_image');
     const image = meta(source, 'property', 'og:image') ?? '';
@@ -224,6 +229,7 @@ for (const route of routes) {
     expect(h1.length, `h1 says too little: "${h1}"`).toBeGreaterThan(8);
     const keyword = keywords[english]?.[lang] ?? '';
     const heading = normalise(h1);
+    if (lang === 'ar' && !arabicIsWritten()) return;
     for (const word of normalise(keyword).split(' ')) {
       expect(heading, `h1 "${h1}" lacks "${word}" of the keyword "${keyword}"`).toContain(word);
     }
@@ -251,7 +257,7 @@ test('every published URL is lowercase, hyphenated and free of query strings', (
   }
 });
 
-test('the sitemap lists every indexable URL in both languages and nothing else', () => {
+test('the sitemap lists every indexable URL in every language and nothing else', () => {
   const xml = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
   const locs = [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]!);
   const pages = htmlFiles()
@@ -294,7 +300,14 @@ test('noindex is only on the 404 pages, and they are out of the sitemap', () => 
     .filter((f) => readFileSync(f, 'utf8').includes('content="noindex'))
     .map(pathOf)
     .sort();
-  expect(noindex).toEqual(['/404', '/404.html', '/nl/404', '/nl/404.html']);
+  expect(noindex).toEqual([
+    '/404',
+    '/404.html',
+    '/ar/404',
+    '/ar/404.html',
+    '/nl/404',
+    '/nl/404.html',
+  ]);
   const xml = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
   expect(xml).not.toContain('/404');
 });
@@ -310,9 +323,9 @@ for (const lang of LANGS) {
   });
 }
 
-test('the /websites and /ai aliases are 301 host rules in both languages', async ({ request }) => {
+test('the /websites and /ai aliases are 301 host rules in every language', async ({ request }) => {
   const rules = readFileSync(join(DIST, '_redirects'), 'utf8');
-  for (const alias of ['/websites', '/ai', '/nl/websites', '/nl/ai']) {
+  for (const alias of ['/websites', '/ai', '/nl/websites', '/nl/ai', '/ar/websites', '/ar/ai']) {
     const rule = rules.split('\n').find((line) => line.startsWith(`${alias} `));
     expect(rule, `no _redirects rule for ${alias}`).toBeTruthy();
     const [, target, code] = rule!.split(/\s+/);
@@ -340,7 +353,7 @@ test('the /websites and /ai aliases are 301 host rules in both languages', async
 test('every canonical URL is answered by the host, not redirected', async ({ request }) => {
   const rules = readFileSync(join(DIST, '_redirects'), 'utf8');
   for (const path of publishedRoutes()) {
-    if (path.endsWith('/')) continue; // the two language homes are already the slash form
+    if (path.endsWith('/')) continue; // the language homes are already the slash form
     const rule = rules.split('\n').find((line) => line.startsWith(`${path} `));
     expect(rule, `no _redirects rule answers the canonical URL ${path}`).toBeTruthy();
     expect(rule!.split(/\s+/)[2], `${path} must be served, not redirected`).toBe('200');
@@ -358,7 +371,7 @@ test('name, place and contact details read the same everywhere', () => {
     placeholders: Record<string, string>;
   }>('site.json');
   const phone = site.placeholders['PHONE']!;
-  for (const path of ['/legal/imprint', '/contact', '/nl/legal/imprint', '/nl/contact']) {
+  for (const path of LANGS.flatMap((l) => [pathIn('/legal/imprint', l), pathIn('/contact', l)])) {
     const html = readFileSync(distFileFor(path), 'utf8');
     expect(html, `${path} must name the company the same way`).toContain('Avesta Tech');
     expect(html, `${path} must say Utrecht`).toContain('Utrecht');
