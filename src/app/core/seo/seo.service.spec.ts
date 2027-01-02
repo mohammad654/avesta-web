@@ -25,14 +25,14 @@ const page: Page = {
 };
 
 describe('SeoService (brief 5.2, 5.3)', () => {
-  function head() {
+  async function head() {
     TestBed.configureTestingModule({ providers: testProviders() });
-    TestBed.inject(SeoService).applyPage(page);
+    await TestBed.inject(SeoService).applyPage(page);
     return TestBed.inject(DOCUMENT).head;
   }
 
-  it('writes title, description, canonical, hreflang, Open Graph and robots', () => {
-    const h = head();
+  it('writes title, description, canonical, hreflang, Open Graph and robots', async () => {
+    const h = await head();
     expect(TestBed.inject(DOCUMENT).title).toBe(page.seo.title);
     expect(h.querySelector('meta[name=description]')!.getAttribute('content')).toBe(
       'Plans priced per product.',
@@ -72,8 +72,8 @@ describe('SeoService (brief 5.2, 5.3)', () => {
     );
   });
 
-  it('adds one @graph holding the business, the site, the page and its trail', () => {
-    const blocks = [...head().querySelectorAll('script[type="application/ld+json"]')].map(
+  it('adds one @graph holding the business, the site, the page and its trail', async () => {
+    const blocks = [...(await head()).querySelectorAll('script[type="application/ld+json"]')].map(
       (s) => s.textContent ?? '',
     );
     expect(blocks, 'one JSON-LD block per page').toHaveLength(1);
@@ -97,11 +97,11 @@ describe('SeoService (brief 5.2, 5.3)', () => {
     ]);
   });
 
-  it('replaces previous JSON-LD and marks noindex pages', () => {
+  it('replaces previous JSON-LD and marks noindex pages', async () => {
     TestBed.configureTestingModule({ providers: testProviders() });
     const seo = TestBed.inject(SeoService);
-    seo.applyPage(page);
-    seo.applyPage({ ...page, seo: { ...page.seo, noindex: true, path: '/404' } });
+    await seo.applyPage(page);
+    await seo.applyPage({ ...page, seo: { ...page.seo, noindex: true, path: '/404' } });
     const h = TestBed.inject(DOCUMENT).head;
     expect(h.querySelectorAll('script[data-seo]')).toHaveLength(0);
     expect(h.querySelectorAll('meta[property="og:locale:alternate"]')).toHaveLength(2);

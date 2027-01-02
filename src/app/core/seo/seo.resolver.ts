@@ -30,7 +30,7 @@ export const pageResolver: ResolveFn<Page | RedirectCommand> = async (route) => 
   // Say which page, instead of handing `undefined` on and failing somewhere else.
   if (!page) throw new Error(`No content for page "${id}". Check content-loaders.ts and content/.`);
   await loader.ensure(contentKeysForPage(page));
-  seo.applyPage(page);
+  await seo.applyPage(page);
   return page;
 };
 
@@ -43,6 +43,6 @@ export const serviceResolver: ResolveFn<Service | RedirectCommand> = async (rout
   await loader.ensure(['services', 'faq']);
   const item = content.service(route.paramMap.get('slug') ?? '');
   if (!item) return redirect;
-  seo.applyService(item);
+  await seo.applyService(item);
   return item;
 };
