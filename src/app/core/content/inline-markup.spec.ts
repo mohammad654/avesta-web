@@ -1,4 +1,4 @@
-import { isolateLatin, parseInline, toPlainText } from './inline-markup';
+import { foldLead, isolateLatin, parseInline, toPlainText } from './inline-markup';
 
 describe('inline markup', () => {
   it('parses code, links, lang spans and placeholders in order', () => {
@@ -63,5 +63,20 @@ describe('isolateLatin (right-to-left pages)', () => {
         .map((t) => t.text)
         .join(''),
     ).toBe(source);
+  });
+});
+
+describe('foldLead', () => {
+  it('carries the words before a Latin run on the run itself, so each pair is one view', () => {
+    expect(foldLead(isolateLatin(parseInline('خبرة في Java و Python.')))).toEqual([
+      { type: 'bdi', text: 'Java', lead: 'خبرة في ' },
+      { type: 'bdi', text: 'Python', lead: ' و ' },
+      { type: 'text', text: '.' },
+    ]);
+  });
+
+  it('leaves text that no Latin run follows as it was', () => {
+    const tokens = parseInline('نص `x` ثم [رابط](/about)');
+    expect(foldLead(tokens)).toEqual(tokens);
   });
 });
