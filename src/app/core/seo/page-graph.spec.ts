@@ -184,7 +184,7 @@ describe('the page graph (phase schema)', () => {
       jobTitle: 'Founder',
       worksFor: { '@id': `${BASE}/#organization` },
       homeLocation: { '@type': 'Place', name: 'Utrecht, Netherlands' },
-      image: `${BASE}/assets/img/founder.webp`,
+      image: `${BASE}/assets/img/founder-portrait.webp`,
       knowsLanguage: ['ar', 'ku', 'nl', 'en', 'tr'],
       knowsAbout: ['Test automation', 'Python', 'pytest', 'Robot Framework', 'Selenium', 'CI/CD'],
       hasCredential: {
