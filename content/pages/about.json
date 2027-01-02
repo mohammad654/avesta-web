@@ -1,8 +1,8 @@
 {
   "id": "about",
   "seo": {
-    "title": "Software quality and security in Utrecht | Avesta Tech",
-    "description": "Avesta Tech helps engineers prove what they already do well. Meet founder Mohammad Ali Shikhi, test automation engineer and freelancer in Utrecht.",
+    "title": "About Avesta Tech: software company Utrecht | Avesta Tech",
+    "description": "Avesta Tech is founded by engineer Mohammad Ali Shikhi: high-tech testing and software experience, five languages, AI with judgement.",
     "path": "/about",
     "breadcrumb": "About",
     "priority": 0.7,
@@ -13,14 +13,14 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "We help engineers prove what they already do well.",
-      "sub": "Avesta Tech is a software quality, security and test automation company in Utrecht. We were founded in 2026 on a simple idea: good engineering should be easy to prove.",
+      "heading": "Avesta Tech: engineering discipline, human care",
+      "sub": "Avesta Tech is a software company in Utrecht: we test, build and automate software and help teams use AI well. We started in 2026 on a simple idea: good engineering should be easy to prove.",
       "ctas": []
     },
     {
       "kind": "richText",
       "id": "story",
-      "heading": "Why Avesta exists.",
+      "heading": "Why a software company in Utrecht.",
       "paragraphs": [
         "Most teams we meet do far more right than they can show. They test, they review, they patch. But when a customer or an auditor asks for proof, the evidence is scattered across tools, wikis and memories. New rules such as the EU Cyber Resilience Act make that gap expensive. Avesta closes it: we turn the work you already do into evidence that is signed, current and easy to check."
       ]
@@ -136,9 +136,9 @@
       "kind": "featureGrid",
       "id": "freelance",
       "tone": "navy",
-      "heading": "Hire him as a freelancer.",
+      "heading": "Hire a freelance QA engineer in the Netherlands.",
       "intro": "Mohammad also takes freelance work: test automation and Python engineering, for a sprint or for months. On site in the Netherlands or remote.",
-      "columns": 3,
+      "columns": 2,
       "items": [
         {
           "title": "Test automation",
@@ -146,8 +146,13 @@
           "icon": "check"
         },
         {
-          "title": "Python engineering",
+          "title": "Python developer, freelance",
           "body": "Tooling, data handling and test benches for high-tech and hardware-adjacent software.",
+          "icon": "code"
+        },
+        {
+          "title": "Angular developer, freelance",
+          "body": "Web apps in Angular and TypeScript, with Java and Spring Boot behind them.",
           "icon": "code"
         },
         {

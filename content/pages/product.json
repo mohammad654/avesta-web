@@ -14,7 +14,7 @@
       "id": "hero",
       "tone": "navy",
       "eyebrow": "Avesta Proof",
-      "heading": "CRA compliance software with audit-ready evidence",
+      "heading": "Proof, not promises: CRA compliance software",
       "sub": "Avesta Proof is CRA compliance software for your own machines. It scans a repository, maps the findings to ISO/IEC 27001, IEC 62443-4-1 and the EU Cyber Resilience Act, and signs a report with a fix for every finding. Your code stays with you.",
       "ctas": [
         {
@@ -27,7 +27,8 @@
           "href": "/product/sample-report",
           "variant": "ghost"
         }
-      ]
+      ],
+      "micro": "Avesta Proof is in development. Features marked planned are not there yet."
     },
     {
       "kind": "comparison",
@@ -84,7 +85,7 @@
       "rows": [
         {
           "heading": "A weekly verdict per standard.",
-          "body": "Pass, partial, warn, fail or not-assessed for every mapped control. Each finding names the file, the line and the fix. Run it on every pull request and on a weekly schedule, because new CVEs appear even when your code does not change.",
+          "body": "Pass, partial, warn, fail or not-assessed for every mapped control. Each finding names the file, the line and the fix. Run it on every pull request and on a weekly schedule, because new CVEs appear even when your code does not change. Each run gives a score out of 100 with a grade from A to F, and shows what is new and what got fixed since the last scan.",
           "icon": "check"
         },
         {
@@ -93,7 +94,7 @@
           "icon": "alert"
         },
         {
-          "heading": "Evidence an auditor can verify without trusting you.",
+          "heading": "Audit-ready security evidence you can verify offline.",
           "body": "Every report has a SHA-256 fingerprint and an Ed25519 signature. Each scan links to the previous one in a ledger. Delete or edit an old scan and the chain breaks. Your auditor checks it with one command, offline.",
           "icon": "lock"
         },
@@ -103,9 +104,14 @@
           "icon": "clock"
         },
         {
-          "heading": "Your CRA technical file, drafted from real data.",
-          "body": "Avesta Proof drafts the technical documentation structured on Annex VII of the Regulation, generates a CycloneDX 1.5 SBOM, counts down to the key CRA dates and checks your declared support period. Your team completes and reviews the draft; we never pretend a draft is the finished file.",
+          "heading": "CRA technical documentation, drafted from real data.",
+          "body": "Avesta Proof drafts the technical documentation structured on Annex VII of the Regulation, counts down to the key CRA dates and checks your declared support period. Your team completes and reviews the draft; we never pretend a draft is the finished file.",
           "icon": "file"
+        },
+        {
+          "heading": "An SBOM for CRA, from your lock files.",
+          "body": "Avesta Proof generates a CycloneDX 1.5 SBOM from your Python, npm and Cargo lock files, so your component list stays current with every scan.",
+          "icon": "list"
         },
         {
           "heading": "Answer security questionnaires faster.",
@@ -164,7 +170,8 @@
         "Control mappings are indicative. A compliance expert should review them against the current standard text.",
         "Automated tools miss design flaws and business-logic bugs. Pair them with threat modelling and pen tests.",
         "SBOM support today: Python, npm and Cargo lock files. Maven, Gradle, Go, yarn, pnpm and NuGet are on the roadmap.",
-        "There is no hosted dashboard yet. The signed JSON and the ledger are your data."
+        "There is no hosted dashboard yet. The signed JSON and the ledger are your data.",
+        "It is not a certificate. It gives you audit-ready evidence; certification and conformity decisions are made elsewhere."
       ]
     },
     {
