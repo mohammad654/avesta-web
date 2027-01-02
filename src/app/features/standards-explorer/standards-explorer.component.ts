@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  ElementRef,
   computed,
   effect,
   inject,
@@ -11,7 +12,7 @@ import { AnnouncerService } from '../../core/a11y/announcer.service';
 import { CONTENT_PROVIDER } from '../../core/content/content-provider.token';
 import { fill } from '../../core/content/format';
 import { injectQueryState } from '../../core/routing/query-state';
-import { TabItem, TabsComponent } from '../../shared/ui/tabs.component';
+import { TabItem, TabsComponent, nextIndex } from '../../shared/ui/tabs.component';
 import {
   ExplorerState,
   TypeFilter,
@@ -90,6 +91,7 @@ export class StandardsExplorerComponent {
     { id: 'manual', label: this.labels.typeManual },
   ];
 
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private debounce: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
@@ -109,6 +111,17 @@ export class StandardsExplorerComponent {
       if (ready()) this.announcer.announce(message);
     });
     inject(DestroyRef).onDestroy(() => clearTimeout(this.debounce));
+  }
+
+  /** A radio group is one tab stop: the arrows reach the other options, mirrored in Arabic. */
+  protected onTypeKey(event: KeyboardEvent): void {
+    const index = this.typeOptions.findIndex((o) => o.id === this.type());
+    const rtl = this.host.nativeElement.closest('[dir]')?.getAttribute('dir') === 'rtl';
+    const next = nextIndex(event.key, index, this.typeOptions.length, rtl);
+    if (next === null) return;
+    event.preventDefault();
+    this.type.set(this.typeOptions[next]!.id);
+    this.host.nativeElement.querySelectorAll<HTMLElement>('[role=radio]')[next]?.focus();
   }
 
   protected onSearch(value: string): void {
