@@ -74,7 +74,7 @@ describe('route resolvers', () => {
 
   it('resolves a service and writes its Service JSON-LD', async () => {
     const result = await run(() => serviceResolver(route({}, { slug: 'quality-scan' }), state));
-    expect(result).toMatchObject({ name: 'Quality Scan' });
+    expect(result).toMatchObject({ name: 'Quality & Accessibility Audit' });
     expect(ensure).toHaveBeenCalledWith(['services', 'faq']);
     const blocks = [...document.head.querySelectorAll('script[data-seo]')].map(
       (s) => s.textContent,

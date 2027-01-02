@@ -99,7 +99,7 @@ describe('StaticContentProvider (brief 7.4, 8.1 step 3)', () => {
       'Written permission to scan',
     ]);
     expect(content.service('accessibility-audit'), 'a retired slug').toBeUndefined();
-    expect(content.serviceLabels().book).toBe('Book a call');
+    expect(content.serviceLabels().book).toBe('Book a free 30-minute call');
   });
 
   it('serves pricing, CRA questions, standards, report and copy', () => {
