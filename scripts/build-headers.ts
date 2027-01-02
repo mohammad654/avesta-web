@@ -18,16 +18,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import {
-  CONTENT,
-  DIST,
-  SiteJson,
-  aliases,
-  htmlFiles,
-  readJson,
-  resolveValues,
-  routes,
-} from './lib/site';
+import { DIST, aliases, htmlFiles, routes } from './lib/site';
 
 const hashes = new Set<string>();
 for (const file of htmlFiles()) {
@@ -43,25 +34,15 @@ for (const file of htmlFiles()) {
   }
 }
 
-const site = readJson<SiteJson>(join(CONTENT, 'site.json'));
-const endpoint = resolveValues(site.settings.formEndpoint);
-const key = resolveValues(site.settings.formKey);
-/**
- * The site can only post once it has both the endpoint and the access key, so until then the
- * policy grants the form service nothing: a permission with no use is a permission to drop.
- * Phase 13 (security) must keep this origin here — without it every post is blocked silently.
- */
-const formOrigin =
-  /^https:\/\//.test(endpoint) && !/\[[A-Z0-9_]+\]/.test(key) ? new URL(endpoint).origin : '';
-
 const csp = [
   "default-src 'self'",
   `script-src 'self' ${[...hashes].sort().join(' ')}`.trim(),
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self'",
-  `connect-src 'self'${formOrigin ? ' ' + formOrigin : ''}`,
-  `form-action 'self'${formOrigin ? ' ' + formOrigin : ''}`,
+  // The forms post to /api/contact on this origin; no third party is named.
+  "connect-src 'self'",
+  "form-action 'self'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "object-src 'none'",

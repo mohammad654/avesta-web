@@ -8,8 +8,7 @@
     "phone": "[PHONE]",
     "securityEmail": "[SECURITY_EMAIL]",
     "bookingUrl": "[BOOKING_URL]",
-    "formEndpoint": "https://api.web3forms.com/submit",
-    "formKey": "[WEB3FORMS_KEY]",
+    "formEndpoint": "/api/contact",
     "social": {
       "linkedin": "[LINKEDIN_URL]",
       "github": "[GITHUB_URL]",
@@ -44,7 +43,6 @@
     "FOUNDER_LINKEDIN_URL": "",
     "GITHUB_URL": "",
     "BOOKING_URL": "",
-    "WEB3FORMS_KEY": "5c8a6199-15f2-4697-9c4b-9e9495eb9dcb",
     "PRICE_COMMUNITY": "",
     "PRICE_TEAM": "",
     "PRICE_BUSINESS": "",

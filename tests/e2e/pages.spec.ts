@@ -188,15 +188,13 @@ test.describe('@iphone main flows', () => {
   });
 
   test('the contact form sends, with the service mocked', async ({ page }) => {
-    // WebKit sends a CORS preflight that `page.route` answers together with the POST.
     const posts: string[] = [];
-    await page.route('https://api.web3forms.com/**', async (route) => {
+    await page.route('**/api/contact', async (route) => {
       if (route.request().method() === 'POST') posts.push(route.request().postData() ?? '');
       await route.fulfill({
         status: 200,
-        headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' },
         contentType: 'application/json',
-        body: '{"success":true}',
+        body: '{"ok":true}',
       });
     });
     const watcher = watch(page);

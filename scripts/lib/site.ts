@@ -18,7 +18,6 @@ export interface SiteJson {
     domain: string;
     securityEmail: string;
     formEndpoint: string;
-    formKey: string;
     languages?: string[];
   };
   placeholders: Record<string, string>;

@@ -20,8 +20,6 @@ import { expectClean, watch } from './watch';
  * - the build ships no source map, no `http://` resource and no unprotected new-tab link.
  */
 
-const ORIGIN = 'https://api.web3forms.com';
-
 /** The `_headers` file the host reads, parsed into the `/*` block's header map. */
 function globalHeaders(): Map<string, string> {
   const text = readFileSync(join(DIST, '_headers'), 'utf8');
@@ -172,19 +170,14 @@ test.describe('content security policy', () => {
     expect(csp).toContain('upgrade-insecure-requests');
   });
 
-  test('the only third party the policy allows is the form service', () => {
+  test('the policy allows no third party at all', () => {
     const parts = directives(globalHeaders().get('content-security-policy') ?? '');
-    // There is no analytics on this site (go-live phase `security`): no analytics host is named
-    // anywhere in the policy, and the privacy and cookie pages say so.
+    // No analytics, and the forms post to this origin: no remote host is named anywhere.
     for (const [name, value] of parts) {
-      for (const source of value.split(/\s+/).filter((s) => /^https?:/.test(s))) {
-        expect(source, `${name} names only the form service`).toBe(ORIGIN);
-      }
+      expect(value, `${name} names no remote host`).not.toMatch(/https?:/);
     }
-    expect(parts.get('connect-src'), 'strip this and every post is blocked silently').toContain(
-      ORIGIN,
-    );
-    expect(parts.get('form-action')).toContain(ORIGIN);
+    expect(parts.get('connect-src')).toBe("'self'");
+    expect(parts.get('form-action')).toBe("'self'");
     expect(parts.get('img-src')).toBe("'self' data:");
     expect(parts.get('font-src')).toBe("'self'");
   });

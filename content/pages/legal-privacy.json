@@ -64,7 +64,7 @@
       "id": "s5",
       "heading": "Processors",
       "paragraphs": [
-        "Two parties are involved in running this website. The contact forms post to Web3Forms (api.web3forms.com), which forwards your message to us by email. The pages are served by [HOSTING_PROVIDER], which processes what any web server sees about a request, such as your IP address. We use no analytics tool, no advertising network and no tag manager.",
+        "Three parties are involved in running this website. The contact forms are handled on this website itself and delivered by email through Resend (resend.com), which also sends you a confirmation. To stop abuse, a one-way hash of your IP address and email address is kept for up to one hour. The pages are served by [HOSTING_PROVIDER], which processes what any web server sees about a request, such as your IP address. We use no analytics tool, no advertising network and no tag manager.",
         "{?PROCESSORS_LIST|We use these processors, each under a data processing agreement: [PROCESSORS_LIST].}"
       ]
     },
