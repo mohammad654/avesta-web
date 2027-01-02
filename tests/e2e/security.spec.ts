@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
-import { DIST, htmlFiles, publishedFiles, publishedRoutes } from './routes';
+import { DIST, LANGS, htmlFiles, langOf, publishedFiles, publishedRoutes } from './routes';
 import { expectClean, watch } from './watch';
 
 /**
@@ -214,23 +214,25 @@ test.describe('content security policy', () => {
 });
 
 test.describe('the browser agrees', () => {
-  /** Every published route, both languages, in one pass: cookies and CSP are per-document facts. */
-  test('no page sets a cookie and no page reports a CSP violation', async ({ page, context }) => {
-    test.slow();
-    const violations: string[] = [];
-    page.on('console', (message) => {
-      if (/Content Security Policy|Refused to (load|execute|connect|apply)/i.test(message.text()))
-        violations.push(`${page.url()}: ${message.text()}`);
+  /** Every published route, one pass per language: cookies and CSP are per-document facts. */
+  for (const lang of LANGS) {
+    test(`no ${lang} page sets a cookie or reports a CSP violation`, async ({ page, context }) => {
+      test.slow();
+      const violations: string[] = [];
+      page.on('console', (message) => {
+        if (/Content Security Policy|Refused to (load|execute|connect|apply)/i.test(message.text()))
+          violations.push(`${page.url()}: ${message.text()}`);
+      });
+      const withCookies: string[] = [];
+      for (const route of publishedRoutes().filter((r) => langOf(r) === lang)) {
+        await page.goto(route, { waitUntil: 'load' });
+        const cookies = await context.cookies();
+        if (cookies.length) withCookies.push(`${route}: ${cookies.map((c) => c.name).join(', ')}`);
+      }
+      expect(withCookies, 'this site needs no cookie banner because it sets no cookie').toEqual([]);
+      expect(violations, 'CSP violations in the console').toEqual([]);
     });
-    const withCookies: string[] = [];
-    for (const route of publishedRoutes()) {
-      await page.goto(route, { waitUntil: 'load' });
-      const cookies = await context.cookies();
-      if (cookies.length) withCookies.push(`${route}: ${cookies.map((c) => c.name).join(', ')}`);
-    }
-    expect(withCookies, 'this site needs no cookie banner because it sets no cookie').toEqual([]);
-    expect(violations, 'CSP violations in the console').toEqual([]);
-  });
+  }
 
   // A page of its own per route: navigating away mid-hydration cancels the chunk the previous
   // document was still fetching, which is the test moving on, not a fault of the page.

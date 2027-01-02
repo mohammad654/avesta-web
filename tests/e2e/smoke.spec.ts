@@ -7,6 +7,13 @@ function navLabel(lang: Lang): string {
   return readContent<{ nav: { label: string } }>(file).nav.label;
 }
 
+function notFoundHeading(lang: 'nl' | 'ar'): string {
+  const page = readContent<{ sections: { kind: string; heading?: string }[] }>(
+    `${lang}/pages/not-found.json`,
+  );
+  return page.sections.find((s) => s.kind === 'hero')!.heading!;
+}
+
 for (const path of publishedRoutes()) {
   test(`smoke ${path}`, async ({ page }) => {
     const errors: string[] = [];
@@ -32,7 +39,7 @@ test('an unknown Dutch URL answers 404 with the Dutch page', async ({ page }) =>
   const response = await page.goto('/nl/deze-bestaat-niet');
   expect(response?.status()).toBe(404);
   await expect(page.locator('html')).toHaveAttribute('lang', 'nl');
-  await expect(page.locator('h1')).toHaveText('Deze pagina is even een frisse neus halen.');
+  await expect(page.locator('h1')).toHaveText(notFoundHeading('nl'));
 });
 
 test('an unknown Arabic URL answers 404 with the Arabic page, right to left', async ({ page }) => {
@@ -40,10 +47,5 @@ test('an unknown Arabic URL answers 404 with the Arabic page, right to left', as
   expect(response?.status()).toBe(404);
   await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-  const copy = readContent<{ sections: { kind: string; heading?: string }[] }>(
-    'ar/pages/not-found.json',
-  );
-  await expect(page.locator('h1')).toHaveText(
-    copy.sections.find((s) => s.kind === 'hero')!.heading!,
-  );
+  await expect(page.locator('h1')).toHaveText(notFoundHeading('ar'));
 });

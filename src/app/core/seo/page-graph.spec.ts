@@ -13,7 +13,7 @@ import type {
 import { Page } from '../content/content.models';
 import { sanitizeJsonLd } from './json-ld.sanitize';
 import { GraphContext, graphForPage, graphForService } from './page-graph';
-import { COPY, FILLED, SERVICE } from './json-ld.builders.spec';
+import { COPY, FILLED, SERVICE } from '../../testing/seo-fixtures';
 
 /**
  * Phase schema's proof that the graph obeys Schema.org and not just our own idea of it: every

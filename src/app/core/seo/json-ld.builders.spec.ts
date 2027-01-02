@@ -1,7 +1,6 @@
 import siteJson from '../../../../content/site.json';
-import { Service, SiteContent, SiteSettings } from '../content/content.models';
+import { COPY, FILLED, SERVICE } from '../../testing/seo-fixtures';
 import {
-  SchemaCopy,
   breadcrumbList,
   organization,
   person,
@@ -12,45 +11,6 @@ import {
 } from './json-ld.builders';
 import { absoluteUrl, organizationId, webPageId } from './json-ld.ids';
 import { sanitizeJsonLd } from './json-ld.sanitize';
-
-const placeholderSite = (siteJson as SiteContent).settings;
-export const FILLED: SiteSettings = {
-  ...placeholderSite,
-  domain: 'avesta.example',
-  kvk: '12345678',
-  btw: 'NL001',
-  address: 'Street 1',
-  email: 'hi@avesta.example',
-  phone: '+31 6 00000000',
-  social: {
-    linkedin: 'https://linkedin.example/a',
-    github: 'https://github.example/a',
-    founderLinkedin: 'https://linkedin.example/m',
-  },
-  currentVersion: '0.5.0',
-  founderPhoto: '/assets/img/founder.webp',
-};
-
-export const COPY: SchemaCopy = {
-  organizationDescription: 'Quality and security from Utrecht.',
-  founderJobTitle: 'Founder',
-  founderLocation: 'Utrecht, Netherlands',
-};
-
-export const SERVICE: Service = {
-  slug: 's',
-  name: 'Quality Scan',
-  serviceType: 'Software quality assessment',
-  card: 'A `fixed` audit.',
-  promise: '',
-  whoFor: [],
-  deliverables: [],
-  steps: [],
-  needs: [],
-  faqIds: [],
-  price: { amount: 1500, unit: 'fixed' },
-  seo: { title: 't', description: 'd', path: '/services/s' },
-};
 
 describe('JSON-LD builders (brief 5.3)', () => {
   it('builds absolute URLs without trailing slash except a language home', () => {
@@ -87,13 +47,13 @@ describe('JSON-LD builders (brief 5.3)', () => {
   });
 
   it('omits every property that is still a placeholder', () => {
-    const json = JSON.stringify(sanitizeJsonLd(organization(placeholderSite, COPY, true)));
+    const json = JSON.stringify(sanitizeJsonLd(organization(siteJson.settings, COPY, true)));
     expect(json).not.toMatch(/\[[A-Z0-9_]+\]/);
     expect(json).toContain('"name":"Avesta Tech"');
     // The phone and the KvK number are filled, the address and the VAT id are not.
     expect(json).not.toContain('streetAddress');
     expect(json).not.toContain('vatID');
-    expect(JSON.stringify(sanitizeJsonLd(person(placeholderSite, COPY)))).not.toMatch(
+    expect(JSON.stringify(sanitizeJsonLd(person(siteJson.settings, COPY)))).not.toMatch(
       /\[[A-Z0-9_]+\]/,
     );
     expect(sanitizeJsonLd({ '@type': 'X', a: '[B]' })).toBeUndefined();

@@ -292,6 +292,21 @@ test('each extra type sits on the page that shows it, and nowhere else', () => {
   ).toBe(true);
 });
 
+/** How a reader of each language sees a number: Arabic pages keep Latin digits. */
+const NUMBER_LOCALE: Record<Lang, string> = { en: 'en-GB', nl: 'nl-NL', ar: 'ar-u-nu-latn' };
+
+/**
+ * Whether the page prints this amount as its own number. schema.org wants `1950`; the page shows
+ * it grouped the way its language writes it. The amount must stand alone, so a `950` inside
+ * `1,950` does not count.
+ */
+function prints(page: PageGraph, price: string): boolean {
+  const amount = new Intl.NumberFormat(NUMBER_LOCALE[page.lang]).format(Number(price));
+  return [price, amount].some((written) =>
+    new RegExp(`(?<!\\d[.,]?)${written.replace('.', '\\.')}(?![.,]?\\d)`).test(page.text),
+  );
+}
+
 test('no rating, no review, and no price or claim the page does not show', () => {
   const faults: string[] = [];
   for (const page of INDEXABLE) {
@@ -302,7 +317,7 @@ test('no rating, no review, and no price or claim the page does not show', () =>
     }
     for (const node of page.nodes) {
       const offer = node['offers'] as { price?: string } | undefined;
-      if (offer?.price && !page.text.includes(offer.price)) {
+      if (offer?.price && !prints(page, offer.price)) {
         faults.push(`${page.path}: offers ${offer.price}, which the page never prints`);
       }
       // A street address is only published once the founder fills one in (F15).

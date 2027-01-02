@@ -360,7 +360,8 @@ const STATES: { name: string; path: string; open: (page: Page) => Promise<void> 
     open: async (page) => {
       await ready(page);
       await page.locator('form.contact__form button[type=submit]').click();
-      await expect(page.getByRole('alert')).toBeVisible();
+      // No summary band (bb9c389): the fields carry their own messages.
+      await expect(page.locator('#contact-name-error')).toBeVisible();
     },
   },
 ];
@@ -379,7 +380,7 @@ for (const state of STATES) {
             .join(', ')}`,
       ),
     ).toEqual([]);
-    expect(reviewLines(results.incomplete), 'needs review').toEqual([]);
+    expect(await reviewLines(page, results.incomplete), 'needs review').toEqual([]);
     const tree = await page.locator('body').ariaSnapshot();
     expect(
       tree.split('\n').filter((l) => MUST_BE_NAMED.test(l)),

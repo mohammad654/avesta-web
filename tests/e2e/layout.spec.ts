@@ -1,5 +1,5 @@
 import { Page, expect, test } from '@playwright/test';
-import { LANGS, Lang, pathIn, publishedRoutes } from './routes';
+import { LANGS, Lang, langOf, pathIn, publishedRoutes } from './routes';
 
 /**
  * Phase `layout`. The page must hold together at every width the Avesta breakpoints cross, in
@@ -16,7 +16,7 @@ import { LANGS, Lang, pathIn, publishedRoutes } from './routes';
 /** The six widths the phase asks for, plus 480, 960 and 1200, where the Avesta breakpoints change. */
 const WIDTHS = [320, 375, 480, 768, 960, 1024, 1200, 1280, 1440] as const;
 /** The 404 pages are published files but carry no sitemap entry. */
-const ROUTES = [...publishedRoutes(), '/404', '/nl/404'];
+const ROUTES = [...publishedRoutes(), '/404', '/nl/404', '/ar/404'];
 /** Phone widths: where Dutch runs out of room first. */
 const PHONE = [320, 375] as const;
 
@@ -170,18 +170,21 @@ async function faultsOnPage(page: Page): Promise<Fault[]> {
 // ---------------------------------------------------------------------------
 
 for (const width of WIDTHS) {
-  test(`every page holds together at ${width}px`, async ({ page }) => {
-    test.slow();
-    await page.setViewportSize({ width, height: 900 });
-    const found: string[] = [];
-    for (const route of ROUTES) {
-      await page.goto(route);
-      await settle(page);
-      for (const fault of await faultsOnPage(page))
-        found.push(`${route} @${width}: ${fault.kind} — ${fault.detail}`);
-    }
-    expect(found.join('\n')).toBe('');
-  });
+  // One test per language: every route in three languages is too much for one test's clock.
+  for (const lang of LANGS) {
+    test(`every ${lang} page holds together at ${width}px`, async ({ page }) => {
+      test.slow();
+      await page.setViewportSize({ width, height: 900 });
+      const found: string[] = [];
+      for (const route of ROUTES.filter((r) => langOf(r) === lang)) {
+        await page.goto(route);
+        await settle(page);
+        for (const fault of await faultsOnPage(page))
+          found.push(`${route} @${width}: ${fault.kind} — ${fault.detail}`);
+      }
+      expect(found.join('\n')).toBe('');
+    });
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -425,21 +428,21 @@ for (const route of ['/about', '/legal/privacy', '/nl/about', '/nl/legal/terms']
 // 6. Edge cases: a long title, an empty list, a page of many cards.
 // ---------------------------------------------------------------------------
 
-test('the longest title on the site fits a 320px screen', async ({ page }) => {
-  test.slow();
-  await page.setViewportSize({ width: 320, height: 900 });
-  const widths: string[] = [];
-  for (const lang of LANGS) {
-    for (const route of ROUTES.filter((r) => (lang === 'nl') === r.startsWith('/nl/'))) {
+for (const lang of LANGS) {
+  test(`the longest ${lang} title fits a 320px screen`, async ({ page }) => {
+    test.slow();
+    await page.setViewportSize({ width: 320, height: 900 });
+    const widths: string[] = [];
+    for (const route of ROUTES.filter((r) => langOf(r) === lang)) {
       await page.goto(route);
       const h1 = page.locator('main h1').first();
       if ((await h1.count()) === 0) continue;
       const box = await h1.boundingBox();
       if (box && box.width > 320) widths.push(`${route}: h1 ${Math.round(box.width)}px`);
     }
-  }
-  expect(widths.join('\n')).toBe('');
-});
+    expect(widths.join('\n')).toBe('');
+  });
+}
 
 for (const lang of LANGS) {
   test(`the standards explorer shows a finished empty state in ${lang}`, async ({ page }) => {
@@ -467,7 +470,7 @@ test('a page of many cards stacks cleanly on a phone', async ({ page }) => {
     const cards = await page.evaluate(() => {
       const list = Array.from(
         document.querySelectorAll<HTMLElement>('main .card, main .control'),
-      ).filter((el) => el.checkVisibility({ contentVisibilityAuto: true }));
+      ).filter((el) => el.checkVisibility());
       return {
         count: list.length,
         lefts: [...new Set(list.map((el) => Math.round(el.getBoundingClientRect().left)))],

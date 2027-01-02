@@ -266,11 +266,17 @@ test('no page downloads more font files than the site has', async ({ page }) => 
   await page.goto('/', { waitUntil: 'load' });
   await page.waitForTimeout(800);
   // publishedFiles() lists text files only, so count the font files on disk.
+  // The Arabic face is for /ar/ only (`arabic.spec.ts` measures what those pages download).
   const dir = join(DIST, 'assets/fonts');
-  const shipped = readdirSync(dir)
-    .filter((f) => f.endsWith('.woff2'))
-    .map((f) => join(dir, f));
+  const files = readdirSync(dir).filter((f) => f.endsWith('.woff2'));
+  const arabic = files.filter((f) => f.includes('sans-arabic'));
+  const shipped = files.filter((f) => !arabic.includes(f)).map((f) => join(dir, f));
+  expect(arabic.length, 'the three Arabic weights').toBe(3);
   expect(shipped.length, 'no font files were published').toBe(WEBFONTS.length);
+  expect(
+    [...fonts].filter((f) => f.includes('sans-arabic')),
+    'Home asks for no Arabic face',
+  ).toEqual([]);
   expect(fonts.size, `Home asked for ${[...fonts].join(', ')}`).toBeLessThanOrEqual(shipped.length);
   const total = shipped.reduce((sum, f) => sum + statSync(f).size, 0);
   expect(total, 'fonts over the 100 kB budget').toBeLessThanOrEqual(100 * 1024);

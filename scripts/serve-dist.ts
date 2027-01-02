@@ -123,6 +123,18 @@ function resolveFile(urlPath: string): { file: string; status: number } {
   return hit ? { file: hit, status: 200 } : { file: notFoundPage(urlPath), status: 404 };
 }
 
+/** Brotli at full quality is slow, and a test run asks for the same files thousands of times. */
+const compressed = new Map<string, Buffer>();
+
+function compress(file: string, encoding: 'br' | 'gzip', body: Buffer): Buffer {
+  const key = `${encoding}:${file}:${statSync(file).mtimeMs}`;
+  const cached = compressed.get(key);
+  if (cached) return cached;
+  const out = encoding === 'br' ? brotliCompressSync(body) : gzipSync(body);
+  compressed.set(key, out);
+  return out;
+}
+
 const port = Number(process.env['PORT'] ?? 4300);
 createServer((req, res) => {
   const url = new URL(req.url ?? '/', 'http://localhost');
@@ -159,12 +171,10 @@ createServer((req, res) => {
   }
   const accept = String(req.headers['accept-encoding'] ?? '');
   if (COMPRESS.has(ext)) {
-    if (accept.includes('br')) {
-      body = brotliCompressSync(body);
-      res.setHeader('Content-Encoding', 'br');
-    } else if (accept.includes('gzip')) {
-      body = gzipSync(body);
-      res.setHeader('Content-Encoding', 'gzip');
+    const encoding = accept.includes('br') ? 'br' : accept.includes('gzip') ? 'gzip' : null;
+    if (encoding) {
+      body = compress(file, encoding, body);
+      res.setHeader('Content-Encoding', encoding);
     }
     res.setHeader('Vary', 'Accept-Encoding');
   }
