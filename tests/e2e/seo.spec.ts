@@ -134,6 +134,7 @@ for (const route of routes) {
         route,
       );
       seenKeywords.set(key, route);
+      }
     }
 
     // No placeholder may reach a head tag.
@@ -175,6 +176,11 @@ for (const route of routes) {
     ).toEqual(LANGS.filter((other) => other !== lang).map((other) => OG_LOCALE[other]));
     expect(meta(source, 'property', 'og:image:alt')?.length).toBeGreaterThan(10);
     expect(meta(source, 'name', 'twitter:card')).toBe('summary_large_image');
+    for (const name of ['title', 'description', 'image', 'image:alt']) {
+      expect(meta(source, 'name', `twitter:${name}`), `twitter:${name}`).toBe(
+        meta(source, 'property', `og:${name}`),
+      );
+    }
     const image = meta(source, 'property', 'og:image') ?? '';
     expect(image.startsWith(`${ORIGIN}/og/`), `og:image must be absolute: ${image}`).toBe(true);
     const file = join(DIST, image.slice(ORIGIN.length));
