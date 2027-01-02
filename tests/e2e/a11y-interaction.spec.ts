@@ -16,6 +16,13 @@ import { LANGS, pathIn } from './routes';
 /** The page types that carry every interaction the site has. */
 const DRIVEN = ['/', '/pricing', '/contact', '/cra-readiness', '/product/sample-report', '/about'];
 
+/** The keyboard walk also covers the other page types, and Dutch and right-to-left Arabic. */
+const WALKED = LANGS.flatMap((lang) =>
+  [...DRIVEN, '/services', '/services/quality-scan', '/how-it-works', '/product'].map((path) =>
+    pathIn(path, lang),
+  ),
+);
+
 let refused: string[] = [];
 test.beforeEach(async ({ page }) => {
   refused = [];
@@ -48,9 +55,12 @@ interface Stop {
   outline: number;
 }
 
-/** Press Tab once and describe where focus landed. */
-async function step(page: Page): Promise<(Stop & { same: boolean; isFirst: boolean }) | null> {
-  await page.keyboard.press('Tab');
+/** Press Tab (or Shift+Tab) once and describe where focus landed. */
+async function step(
+  page: Page,
+  key: 'Tab' | 'Shift+Tab',
+): Promise<(Stop & { same: boolean; isFirst: boolean }) | null> {
+  await page.keyboard.press(key);
   return page.evaluate(() => {
     interface Marked extends HTMLElement {
       __a11yFirst?: boolean;
@@ -77,10 +87,17 @@ async function step(page: Page): Promise<(Stop & { same: boolean; isFirst: boole
       box.bottom > 0 &&
       box.top < window.innerHeight &&
       [0.5, 0.25, 0.75].some((f) => onTop(box.left + box.width * f, box.top + box.height * f));
-    const ring =
-      style.outlineStyle !== 'none' && style.outlineColor !== 'transparent'
-        ? parseFloat(style.outlineWidth) || 0
-        : 0;
+    // The ring may be drawn around the card a link fills, or on the one child that reads as the
+    // control (the pipeline's numbered node).
+    const ring = Math.max(
+      ...[el, el.closest('.card'), ...el.querySelectorAll('*')].map((node) => {
+        if (!node) return 0;
+        const own = getComputedStyle(node);
+        return own.outlineStyle !== 'none' && own.outlineColor !== 'transparent'
+          ? parseFloat(own.outlineWidth) || 0
+          : 0;
+      }),
+    );
     const shadow = style.boxShadow !== 'none' ? 2 : 0;
     const isFirst = el.__a11yFirst === true;
     el.__a11yFirst = true;
@@ -94,37 +111,41 @@ async function step(page: Page): Promise<(Stop & { same: boolean; isFirst: boole
   });
 }
 
-for (const path of DRIVEN) {
+for (const path of WALKED) {
   /**
-   * 2.1.1, 2.1.2, 2.4.7 and 2.4.11 in one walk: Tab round the whole page once, and at every stop
-   * check that focus is marked, that the sticky header is not hiding it, and that the walk comes
-   * back where it started instead of getting stuck.
+   * 2.1.1, 2.1.2, 2.4.7 and 2.4.11 in one walk each way: round the whole page once with Tab and
+   * once with Shift+Tab (backwards is where a sticky header covers focus), and at every stop
+   * check that focus is marked, not hidden, and that the walk comes back round.
    */
-  test(`keyboard walks ${path} without a trap, with focus always visible`, async ({ page }) => {
-    await openFully(page, path);
-    await page.evaluate(() => window.scrollTo(0, 0));
-    const stops = await focusables(page);
-    expect(stops, 'the page has something to tab to').toBeGreaterThan(5);
+  for (const key of ['Tab', 'Shift+Tab'] as const) {
+    test(`keyboard walks ${path} with ${key}, no trap, focus always visible`, async ({ page }) => {
+      await openFully(page, path);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      // It fades out over 200 ms back at the top; until then it still counts as a stop.
+      await expect(page.locator('.back-to-top')).toBeHidden();
+      const stops = await focusables(page);
+      expect(stops, 'the page has something to tab to').toBeGreaterThan(5);
 
-    const faults: string[] = [];
-    let visited = 0;
-    let wrapped = false;
-    for (let i = 0; i < stops + 8; i++) {
-      const stop = await step(page);
-      if (!stop) continue; // focus left the document for the browser's own UI: no trap
-      if (stop.same) faults.push(`focus stuck on ${stop.id}`);
-      if (!stop.visible) faults.push(`nothing of it is visible where focus landed: ${stop.id}`);
-      if (stop.outline < 2) faults.push(`no focus indicator: ${stop.id}`);
-      visited++;
-      if (stop.isFirst) {
-        wrapped = true;
-        break;
+      const faults: string[] = [];
+      let visited = 0;
+      let wrapped = false;
+      for (let i = 0; i < stops + 8; i++) {
+        const stop = await step(page, key);
+        if (!stop) continue; // focus left the document for the browser's own UI: no trap
+        if (stop.same) faults.push(`focus stuck on ${stop.id}`);
+        if (!stop.visible) faults.push(`nothing of it is visible where focus landed: ${stop.id}`);
+        if (stop.outline < 2) faults.push(`no focus indicator: ${stop.id}`);
+        visited++;
+        if (stop.isFirst) {
+          wrapped = true;
+          break;
+        }
       }
-    }
-    expect(faults).toEqual([]);
-    expect(wrapped, 'tab order came back round rather than ending in a trap').toBe(true);
-    expect(visited, 'every control was reached').toBeGreaterThanOrEqual(Math.min(stops, 10));
-  });
+      expect(faults).toEqual([]);
+      expect(wrapped, 'tab order came back round rather than ending in a trap').toBe(true);
+      expect(visited, 'every control was reached').toBeGreaterThanOrEqual(Math.min(stops, 10));
+    });
+  }
 }
 
 /**
@@ -192,6 +213,53 @@ test('the mobile menu traps focus, closes on Escape and gives focus back', async
   await expect(dialog).toHaveCount(0);
   await expect(button).toBeFocused();
 });
+
+for (const lang of LANGS) {
+  /** One tab stop per radio group, so the arrows are the only way to its other options. */
+  test(`the standards type filter is driven by the arrow keys (${lang})`, async ({ page }) => {
+    await openFully(page, pathIn('/product/sample-report', lang));
+    const options = page.locator('.explorer [role=radiogroup] [role=radio]');
+    // Arabic reads right to left: the next option is to the left.
+    const [forward, back] =
+      lang === 'ar' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft'];
+    // The explorer hydrates when it comes into view: press again until it has.
+    await expect(async () => {
+      await options.first().click();
+      await page.keyboard.press(forward!);
+      await expect(options.nth(1)).toHaveAttribute('aria-checked', 'true', { timeout: 500 });
+    }).toPass();
+    await expect(options.nth(1)).toBeFocused();
+    await page.keyboard.press(back!);
+    await expect(options.first()).toHaveAttribute('aria-checked', 'true');
+    await page.keyboard.press(back!);
+    await expect(options.nth(2), 'wraps round').toBeFocused();
+  });
+
+  test(`the tabs follow the reading direction (${lang})`, async ({ page }) => {
+    await openFully(page, pathIn('/pricing', lang));
+    const tabs = page.getByRole('tab');
+    await tabs.first().focus();
+    await page.keyboard.press(lang === 'ar' ? 'ArrowLeft' : 'ArrowRight');
+    await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+    await expect(tabs.nth(1)).toBeFocused();
+  });
+
+  test(`the WhatsApp checklist is a dialog the keyboard can leave (${lang})`, async ({ page }) => {
+    await openFully(page, pathIn('/', lang));
+    const button = page.locator('a.whatsapp');
+    await button.focus();
+    await page.keyboard.press('Enter');
+    const dialog = page.locator('dialog.prechat');
+    await expect(dialog).toBeVisible();
+    const results = await new AxeBuilder({ page }).include('dialog').withTags(AXE_TAGS).analyze();
+    expect(results.violations.map((v) => v.id)).toEqual([]);
+    for (let i = 0; i < 20; i++) await page.keyboard.press('Tab');
+    expect(await dialog.evaluate((d) => d.contains(document.activeElement))).toBe(true);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    await expect(button).toBeFocused();
+  });
+}
 
 test('the pricing billing toggle is a radio group the arrow keys drive', async ({ page }) => {
   await openFully(page, '/pricing');
@@ -287,9 +355,11 @@ for (const lang of LANGS) {
 
   test(`the language switch says which language it goes to (${lang})`, async ({ page }) => {
     await openFully(page, pathIn('/pricing', lang));
-    const other = lang === 'en' ? 'nl' : 'en';
+    const other = lang === 'en' ? 'nl' : lang === 'nl' ? 'ar' : 'en';
     const link = page.locator(`a.lang-switch__item[hreflang="${other}"]`).first();
-    await expect(link).toHaveAccessibleName(other === 'nl' ? 'Nederlands' : 'English');
+    await expect(link).toHaveAccessibleName(
+      { en: 'English', nl: 'Nederlands', ar: 'العربية' }[other],
+    );
     await expect(link).toHaveAttribute('lang', other);
     await link.focus();
     await page.keyboard.press('Enter');
@@ -459,7 +529,7 @@ async function clipped(page: Page): Promise<string[]> {
  * the page must reflow into one column: no sideways scrolling, nothing clipped, and every
  * sentence the wide page shows still on it.
  */
-for (const path of DRIVEN) {
+for (const path of [...DRIVEN, ...DRIVEN.map((p) => pathIn(p, 'ar'))]) {
   test(`zoom to 200% and 400% loses nothing on ${path}`, async ({ page }) => {
     test.slow(); // three full loads of the same page, one per zoom level
     await page.setViewportSize({ width: 1280, height: 1024 });

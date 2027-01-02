@@ -9,10 +9,10 @@ import { publishedRoutes } from './routes';
 export const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 /**
- * Every published route in both languages, plus both 404 pages, which are `noindex` and so are
+ * Every published route in every language, plus the three 404 pages, which are `noindex` and so are
  * not in the sitemap. `/404.html` is the same document under the host's error-page name.
  */
-export const A11Y_ROUTES = [...publishedRoutes(), '/404', '/nl/404'];
+export const A11Y_ROUTES = [...publishedRoutes(), '/404', '/nl/404', '/ar/404'];
 
 /** Load a page and hydrate everything that defers until it nears the viewport. */
 export async function openFully(page: Page, path: string): Promise<void> {
