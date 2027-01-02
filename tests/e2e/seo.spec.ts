@@ -381,6 +381,8 @@ test('every canonical URL is answered by the host, not redirected', async ({ req
     const rule = rules.split('\n').find((line) => line.startsWith(`${path} `));
     expect(rule, `no _redirects rule answers the canonical URL ${path}`).toBeTruthy();
     expect(rule!.split(/\s+/)[2], `${path} must be served, not redirected`).toBe('200');
+    // A target ending in index.html brings the 308 back: Pages sends that path to its folder.
+    expect(rule!.split(/\s+/)[1], `${path} must be served from its folder`).toBe(`${path}/`);
     // Cloudflare Pages serves `${path}/index.html` at `${path}/` and 308s `${path}` to it, so
     // without this rule every canonical, hreflang, og:url and sitemap entry names a URL that
     // redirects. The preview server emulates the same normalisation, so this check is real.
