@@ -30,9 +30,7 @@
       "id": "name",
       "requires": "NAME_STORY",
       "heading": "Where the name comes from.",
-      "paragraphs": [
-        "[NAME_STORY]"
-      ]
+      "paragraphs": ["[NAME_STORY]"]
     },
     {
       "kind": "featureGrid",
