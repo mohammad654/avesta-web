@@ -3,7 +3,7 @@
   "nlReview": "[NL_REVIEW] Dutch how-it-works page written during the go-live run. Mohammad: confirm the wording.",
   "seo": {
     "title": "Hoe Avesta Proof werkt, stap voor stap | Avesta Tech",
-    "description": "Van commit naar ondertekend bewijs in acht stappen: scannen, verrijken met CISA KEV en EPSS, koppelen aan maatregelen, scoren, ondertekenen en publiceren.",
+    "description": "Hoe Avesta Proof werkt: van commit naar ondertekend bewijs in acht stappen, met scannen, CISA KEV en EPSS, maatregelen, scores en ondertekening.",
     "path": "/nl/how-it-works",
     "breadcrumb": "Hoe het werkt",
     "priority": 0.8

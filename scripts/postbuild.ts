@@ -16,6 +16,8 @@ const steps: [string, string[]][] = [
   ['build-sitemap.ts', []],
   ['build-security-txt.ts', []],
   ['build-og-images.ts', []],
+  // Before the headers and the checks read the final HTML.
+  ['twitter-tags.ts', []],
   ['build-headers.ts', []],
   ['check-budgets.ts', []],
   ['check-copy-rules.ts', []],

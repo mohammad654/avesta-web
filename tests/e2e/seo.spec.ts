@@ -134,6 +134,12 @@ for (const route of routes) {
         route,
       );
       seenKeywords.set(key, route);
+      // The description names it too. Legal pages get one plain sentence and chase no keyword.
+      if (!english.startsWith('/legal/')) {
+        for (const word of normalise(keyword!).split(' ')) {
+          expect(normalise(description), `description lacks "${word}"`).toContain(word);
+        }
+      }
     }
 
     // No placeholder may reach a head tag.
@@ -175,6 +181,11 @@ for (const route of routes) {
     ).toEqual(LANGS.filter((other) => other !== lang).map((other) => OG_LOCALE[other]));
     expect(meta(source, 'property', 'og:image:alt')?.length).toBeGreaterThan(10);
     expect(meta(source, 'name', 'twitter:card')).toBe('summary_large_image');
+    for (const name of ['title', 'description', 'image', 'image:alt']) {
+      expect(meta(source, 'name', `twitter:${name}`), `twitter:${name}`).toBe(
+        meta(source, 'property', `og:${name}`),
+      );
+    }
     const image = meta(source, 'property', 'og:image') ?? '';
     expect(image.startsWith(`${ORIGIN}/og/`), `og:image must be absolute: ${image}`).toBe(true);
     const file = join(DIST, image.slice(ORIGIN.length));
@@ -233,6 +244,19 @@ for (const route of routes) {
     for (const word of normalise(keyword).split(' ')) {
       expect(heading, `h1 "${h1}" lacks "${word}" of the keyword "${keyword}"`).toContain(word);
     }
+  });
+
+  // The language switch is the only way out of a language: every other link stays in it.
+  test(`links ${route}`, () => {
+    const html = readFileSync(distFileFor(route), 'utf8');
+    const strays = [...html.matchAll(/<a\b[^>]*>/g)]
+      .map((m) => m[0])
+      .filter((a) => !/\s(hreflang|lang)=/.test(a))
+      .map((a) => /\shref="(\/[^"#?]*)/.exec(a)?.[1])
+      // A file (a download) has no language.
+      .filter((href): href is string => !!href && !/\.[a-z0-9]+$/i.test(href))
+      .filter((href) => langOf(href) !== lang);
+    expect(strays, `${lang} page links into another language`).toEqual([]);
   });
 
   test(`images ${route}`, () => {
