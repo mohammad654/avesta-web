@@ -1,6 +1,7 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
 import servicesEn from '../../content/services.json';
 import servicesNl from '../../content/nl/services.json';
+import servicesAr from '../../content/ar/services.json';
 import { LEGAL_DOCS } from './core/content/content-keys';
 import { publishedSlugs } from './core/content/slots';
 import { LANGUAGES, Locale } from './core/i18n/locale';
@@ -13,12 +14,13 @@ interface ServiceEntry {
 
 /**
  * The service list of each language, so the prerender list of `/nl/services/:slug` comes from the
- * Dutch content and not from the English. The two files agree today; disabling a service in one
+ * Dutch content and not from the English. The files agree today; disabling a service in one
  * language only, or adding one, would otherwise prerender a page its content cannot fill.
  */
 const SERVICES: Record<Locale, readonly ServiceEntry[]> = {
   en: servicesEn.services,
   nl: servicesNl.services,
+  ar: servicesAr.services,
 };
 
 const serviceSlugs = (lang: Locale) => async () =>

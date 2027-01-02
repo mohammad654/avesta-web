@@ -24,8 +24,10 @@ export function formatAmount(
 ): string | null {
   if (amount === null || !Number.isFinite(amount)) return null;
   const n = numberFormat(locale).format(amount);
-  if (style === 'table') return `EUR ${n}`;
-  return locale === 'en' ? `€${n}` : `€ ${n}`;
+  const text = style === 'table' ? `EUR ${n}` : locale === 'en' ? `€${n}` : `€ ${n}`;
+  // These prices are put into sentences; in right-to-left text the isolate marks keep the
+  // symbol on the side it belongs.
+  return languageFor(locale).dir === 'rtl' ? `\u2066${text}\u2069` : text;
 }
 
 export function formatPrice(

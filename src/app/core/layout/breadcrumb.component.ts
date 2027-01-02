@@ -34,7 +34,7 @@ import { BREADCRUMB_TRAIL } from '../seo/breadcrumb-trail.token';
       margin: 0 var(--space-3);
       border-inline-end: 1.5px solid var(--color-gold);
       border-top: 1.5px solid var(--color-gold);
-      transform: rotate(45deg);
+      transform: rotate(calc(45deg * var(--dir)));
     }
     a {
       color: var(--color-muted-on-dark);

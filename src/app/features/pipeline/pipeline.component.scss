@@ -159,7 +159,7 @@
   .pipeline__carrier {
     position: absolute;
     inset: 0;
-    transform: translateX(calc(var(--progress, 0) * 100%));
+    transform: translateX(calc(var(--progress, 0) * 100% * var(--dir)));
     transition: transform 1200ms var(--ease);
   }
 
@@ -179,7 +179,8 @@
     position: absolute;
     width: 14px;
     height: 14px;
-    margin: -7px 0 0 -7px;
+    margin-block-start: -7px;
+    margin-inline-start: -7px;
     border-radius: 50%;
     background: var(--color-cream);
     box-shadow: 0 0 0 3px var(--color-navy);

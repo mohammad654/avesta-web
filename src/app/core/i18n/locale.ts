@@ -2,15 +2,13 @@ import { InjectionToken, inject } from '@angular/core';
 import { PlatformLocation } from '@angular/common';
 
 /**
- * The languages the site publishes. English lives at `/`, Dutch at `/nl/`.
- *
- * Arabic is *prepared*, not launched (go-live phase i18n): the layout uses logical CSS
- * properties and `dir` comes from this table, so adding
- * `{ code: 'ar', prefix: '/ar', …, dir: 'rtl' }` is all the chrome needs — but `ar` stays out
- * of this list until the Arabic content exists, so no Arabic route is published.
+ * The languages the site publishes: English at `/`, Dutch at `/nl/`, Arabic at `/ar/`. This table
+ * is the language list (it is not in `site.json`): routes, prerendering, the language switch,
+ * hreflang, the sitemap and the 404 pages all follow it. `dir` is what turns a page right to left;
+ * the styles use logical properties only, so nothing else has to know.
  */
 /** The language codes the site publishes. Keep in step with `LANGUAGES`. */
-export type Locale = 'en' | 'nl';
+export type Locale = 'en' | 'nl' | 'ar';
 
 export interface Language {
   /** BCP 47 code, also the `<html lang>` value. */
@@ -46,6 +44,16 @@ export const LANGUAGES: readonly Language[] = [
     dir: 'ltr',
     intl: 'nl-NL',
     ogLocale: 'nl_NL',
+  },
+  {
+    code: 'ar',
+    prefix: '/ar',
+    label: 'العربية',
+    short: 'AR',
+    dir: 'rtl',
+    // Latin digits and the Gregorian calendar, as on cards and invoices.
+    intl: 'ar-u-nu-latn-ca-gregory',
+    ogLocale: 'ar_AR',
   },
 ];
 

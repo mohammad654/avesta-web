@@ -4,13 +4,15 @@
  *   [label](href)     → link
  *   {lang:ckb|text}   → <span lang="ckb" dir="rtl">
  *   [PLACEHOLDER]     → placeholder tag
+ * and, on a right-to-left page, every Latin name, address, number or price → <bdi>
  */
 export type InlineToken =
   | { type: 'text'; text: string }
   | { type: 'code'; text: string }
   | { type: 'link'; text: string; href: string }
   | { type: 'lang'; text: string; lang: string; dir: 'rtl' | 'ltr' }
-  | { type: 'ph'; text: string };
+  | { type: 'ph'; text: string }
+  | { type: 'bdi'; text: string };
 
 // Central Kurdish (`ckb`) is the Arabic-script variety; the `ku` macrolanguage is Latin script
 // in most voice tables, so a Sorani phrase is tagged `ckb` and reads right to left (go-live F82).
@@ -34,6 +36,28 @@ export function parseInline(source: string): InlineToken[] {
   }
   if (last < source.length) tokens.push({ type: 'text', text: source.slice(last) });
   return tokens;
+}
+
+// A run of Latin words and digits, with the signs that belong to it: `+31 6 123`, `€1,500`,
+// `C/C++`, `info@example.com`. Without isolation the bidi algorithm moves a leading `+` or a
+// trailing `++` to the other end of the run.
+const LATIN =
+  /((?:\+|€ ?)?[A-Za-z0-9](?:(?:[A-Za-z0-9@._/+#&':,€()-]| (?=[A-Za-z0-9€(+&]))*[A-Za-z0-9+#%)])?)/;
+
+/**
+ * Puts the Latin runs of an Arabic string into `bdi` tokens. A string with no Arabic in it has
+ * nothing to be isolated from and is left whole.
+ */
+export function isolateLatin(tokens: readonly InlineToken[]): InlineToken[] {
+  if (!tokens.some((token) => /\p{Script=Arabic}/u.test(token.text))) return [...tokens];
+  return tokens.flatMap((token) =>
+    token.type !== 'text'
+      ? [token]
+      : token.text
+          .split(LATIN)
+          .map((text, i): InlineToken => ({ type: i % 2 ? 'bdi' : 'text', text }))
+          .filter((part) => part.text !== ''),
+  );
 }
 
 /** Plain text for meta tags and JSON-LD: markup removed, placeholders kept. */

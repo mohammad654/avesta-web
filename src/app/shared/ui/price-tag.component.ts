@@ -19,7 +19,7 @@ import { PhTagComponent } from './ph-tag.component';
   imports: [PhTagComponent],
   host: { class: 'price-tag' },
   template: `@if (formatted(); as value) {
-      <span class="price-tag__amount">{{ value }}</span>{{ ' '
+      <bdi class="price-tag__amount">{{ value }}</bdi>{{ ' '
       }}<span class="price-tag__unit">{{ unit() }}</span>
     } @else {
       <span class="price-tag__amount">{{ micro.contactUs }}</span>
