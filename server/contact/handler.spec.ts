@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { autoReply, notification } from './emails';
 import { Env, handleContact } from './handler';
-import { allow, IP_LIMIT, memoryStore } from './rate-limit';
+import { allow, IP_LIMIT, memoryStore, RECIPIENT_LIMIT } from './rate-limit';
 import { Enquiry, parseSubmission, Submission } from './validate';
 
 const ORIGIN = 'https://avestatech.nl';
@@ -146,6 +146,29 @@ describe('the endpoint', () => {
     for (let i = 0; i < IP_LIMIT.max; i++) expect((await post({}, from, env)).status).toBe(200);
     expect((await post({}, from, env)).status).toBe(429);
     expect(send).toHaveBeenCalledTimes(IP_LIMIT.max * 2);
+  });
+
+  it('delivers an enquiry past the recipient limit, but sends that address no more mail', async () => {
+    const env = { RATE_LIMIT: memoryStore() };
+    const body = { email: 'ada@example.com' };
+    for (let i = 0; i < RECIPIENT_LIMIT.max; i++) await post(body, {}, env);
+    send.mockClear();
+    expect((await post(body, {}, env)).status).toBe(200);
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(send.mock.calls[0]![1].body).to).toBe('info@avestatech.nl');
+  });
+
+  it('refuses a CRA result past the recipient limit', async () => {
+    const env = { RATE_LIMIT: memoryStore() };
+    const body = {
+      form: 'cra-result',
+      email: 'ada@example.com',
+      percent: 50,
+      band: 'b',
+      answers: {},
+    };
+    for (let i = 0; i < RECIPIENT_LIMIT.max; i++) await post(body, {}, env);
+    expect((await post(body, {}, env)).status).toBe(429);
   });
 
   it('opens again in the next window', async () => {

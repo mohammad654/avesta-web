@@ -35,21 +35,34 @@ async function readJson(request: Request): Promise<unknown> {
   }
 }
 
-async function withinLimits(request: Request, env: Env, to: string): Promise<boolean> {
+type Verdict = 'send' | 'no-auto-reply' | 'refuse';
+
+/**
+ * The limit per recipient only keeps strangers from being flooded with auto-replies, so a real
+ * enquiry past it still reaches the inbox. A CRA result is nothing but that mail: it is refused.
+ */
+async function limitsFor(request: Request, env: Env, submission: Submission): Promise<Verdict> {
   const store = env.RATE_LIMIT ?? fallbackStore;
   const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
   const now = Date.now();
-  return (await allow(store, IP_LIMIT, ip, now)) && (await allow(store, RECIPIENT_LIMIT, to, now));
+  if (!(await allow(store, IP_LIMIT, ip, now))) return 'refuse';
+  if (await allow(store, RECIPIENT_LIMIT, submission.email, now)) return 'send';
+  return submission.form === 'contact' ? 'no-auto-reply' : 'refuse';
 }
 
 /** The enquiry must arrive; a failed auto-reply is logged but does not ask the visitor to resend. */
-async function deliver(apiKey: string, submission: Submission): Promise<Response> {
+async function deliver(
+  apiKey: string,
+  submission: Submission,
+  withReply: boolean,
+): Promise<Response> {
   try {
     await sendEmail(apiKey, notification(submission));
   } catch (error) {
     console.error('Notification not sent', error);
     return reply(502, 'Your message could not be sent. Please try again or email us.');
   }
+  if (!withReply) return reply(200);
   try {
     await sendEmail(apiKey, autoReply(submission));
   } catch (error) {
@@ -70,8 +83,7 @@ export async function handleContact(request: Request, env: Env): Promise<Respons
     console.error('RESEND_API_KEY is not set');
     return reply(503, 'The form cannot send right now. Please email us.');
   }
-  if (!(await withinLimits(request, env, parsed.value.email))) {
-    return reply(429, 'Too many messages. Please try again later.');
-  }
-  return deliver(env.RESEND_API_KEY, parsed.value);
+  const verdict = await limitsFor(request, env, parsed.value);
+  if (verdict === 'refuse') return reply(429, 'Too many messages. Please try again later.');
+  return deliver(env.RESEND_API_KEY, parsed.value, verdict === 'send');
 }

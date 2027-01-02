@@ -38,7 +38,7 @@ Done: the namespace `avesta-contact-rate` exists and `wrangler.toml` binds it as
 file now owns the bindings, so change them there, not in the dashboard. Secrets stay in the dashboard.
 
 Why KV and not Turnstile: no third-party script, no cookie or widget, no CSP change. It allows
-5 posts per IP in 10 minutes and 3 e-mails to one recipient per hour, and stores only hashes.
+5 posts per IP in 10 minutes and 3 auto-replies to one recipient per hour (a later enquiry still reaches you), and stores only hashes.
 KV is eventually consistent, so a fast burst can slip a few past; if spam gets through anyway,
 add Turnstile. Without the binding the limit is kept in memory only, which is much weaker.
 

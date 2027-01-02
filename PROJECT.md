@@ -113,14 +113,14 @@ The forms post to **`/api/contact`**, a Cloudflare Pages Function (`functions/ap
 logic in `server/contact/`). It e-mails info@avestatech.nl and sends the visitor an auto-reply,
 both through Resend. Setup and secrets: `docs/CONTACT-EMAIL.md`.
 
-|                 |                                                                                     |
-| --------------- | ----------------------------------------------------------------------------------- |
-| Secret          | `RESEND_API_KEY` in Cloudflare Pages, never in the repo                             |
-| Rate limit      | KV binding `RATE_LIMIT`: 5 posts per IP in 10 min, 3 mails per recipient per hour   |
-| Bots            | Honeypot, 2-second check, same-origin only                                          |
-| **No endpoint** | `formEndpoint` left as a token: the form does not post, it shows the e-mail address |
-| No JavaScript   | Says so plainly and offers the email + WhatsApp link                                |
-| Tests           | `npm run test:server` mocks Resend; e2e mocks `/api/contact`                        |
+|                 |                                                                                          |
+| --------------- | ---------------------------------------------------------------------------------------- |
+| Secret          | `RESEND_API_KEY` in Cloudflare Pages, never in the repo                                  |
+| Rate limit      | KV binding `RATE_LIMIT`: 5 posts per IP in 10 min, 3 auto-replies per recipient per hour |
+| Bots            | Honeypot, 2-second check, same-origin only                                               |
+| **No endpoint** | `formEndpoint` left as a token: the form does not post, it shows the e-mail address      |
+| No JavaScript   | Says so plainly and offers the email + WhatsApp link                                     |
+| Tests           | `npm run test:server` mocks Resend; e2e mocks `/api/contact`                             |
 
 ## 5. Open items
 
