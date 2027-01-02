@@ -11,7 +11,10 @@ export const COLOR = {
 export const SITE = 'https://avestatech.nl/';
 export const ADDRESS = 'info@avestatech.nl';
 export const PHONE = '+31 6 12161341';
-const LOGO = `${SITE}assets/brand/avesta-logo-512.png`;
+/** The full logo as PNG: mail clients do not show SVG. */
+const LOGO = `${SITE}assets/brand/avesta-logo-email.png`;
+/** Large enough to read the name, small enough to keep the heading on one line on a phone. */
+const LOGO_SIZE = 80;
 export const TAGLINE = 'Test Automation · Software Engineering · Consulting';
 
 const ESCAPES: Record<string, string> = {
@@ -35,12 +38,12 @@ export function row(content: string, style = ''): string {
   return `<tr><td style="background-color:#FFFFFF;padding:8px 24px;${style}">${content}</td></tr>`;
 }
 
-export function logo(size: number): string {
-  return `<img src="${LOGO}" width="${size}" height="${size}" alt="Avesta Tech" style="display:block;border:2px solid ${COLOR.gold};border-radius:10px">`;
+export function logo(): string {
+  return `<img src="${LOGO}" width="${LOGO_SIZE}" height="${LOGO_SIZE}" alt="Avesta Tech" style="display:block;border:2px solid ${COLOR.gold};border-radius:10px">`;
 }
 
 function header(): string {
-  return `<tr><td style="background-color:${COLOR.navy};padding:22px 24px;border-radius:10px 10px 0 0"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="padding-inline-end:16px;padding-right:16px">${logo(60)}</td><td><div dir="ltr" style="font-size:24px;font-weight:bold;color:#FFFFFF;letter-spacing:1px">AVESTA TECH <span style="color:${COLOR.gold}">&mdash;</span></div><div dir="ltr" style="font-size:13px;color:#C8CEDB;padding-top:4px">${TAGLINE}</div></td></tr></table></td></tr>`;
+  return `<tr><td style="background-color:${COLOR.navy};padding:22px 24px;border-radius:10px 10px 0 0"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="padding-inline-end:16px;padding-right:16px">${logo()}</td><td><div dir="ltr" style="font-size:22px;font-weight:bold;color:#FFFFFF;letter-spacing:1px">AVESTA TECH <span style="color:${COLOR.gold}">&mdash;</span></div><div dir="ltr" style="font-size:13px;color:#C8CEDB;padding-top:4px">${TAGLINE}</div></td></tr></table></td></tr>`;
 }
 
 export function page(lang: string, dir: 'ltr' | 'rtl', rows: string): string {

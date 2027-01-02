@@ -60,7 +60,7 @@ function outro(copy: ReplyCopy): string {
     ltrLink(`mailto:${ADDRESS}`, ADDRESS),
     ltrLink(SITE, HOST),
   ].join(' &nbsp;|&nbsp; ');
-  const signature = `<div>${copy.regards}</div><table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:10px"><tr><td style="padding:0 8px">${logo(72)}</td><td style="padding:0 8px"><div style="font-size:17px;font-weight:bold;color:${COLOR.navy}">${OWNER}</div><div style="color:${COLOR.gold}">AVESTA TECH</div><div dir="ltr" style="font-size:13px;color:${COLOR.muted}">${TAGLINE}</div><div style="font-size:13px">${contacts}</div></td></tr></table>`;
+  const signature = `<div>${copy.regards}</div><table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:10px"><tr><td style="padding:0 8px">${logo()}</td><td style="padding:0 8px"><div style="font-size:17px;font-weight:bold;color:${COLOR.navy}">${OWNER}</div><div style="color:${COLOR.gold}">AVESTA TECH</div><div dir="ltr" style="font-size:13px;color:${COLOR.muted}">${TAGLINE}</div><div style="font-size:13px">${contacts}</div></td></tr></table>`;
   const footer = `<tr><td style="background-color:${COLOR.cream};border:1px solid ${COLOR.line};padding:16px 24px;text-align:center;border-radius:0 0 10px 10px;font-size:12px;color:${COLOR.muted}">${ltrLink(SITE, HOST, 'font-weight:bold')}<br>&copy; Avesta Tech. ${copy.rights}</td></tr>`;
   return (
     row(button, 'text-align:center') +
