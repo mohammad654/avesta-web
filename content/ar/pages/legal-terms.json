@@ -1,11 +1,11 @@
 {
   "id": "legal-terms",
-  "arReview": "[AR_REVIEW] stub",
+  "arReview": "[AR_REVIEW]",
   "seo": {
-    "title": "Terms of service | Avesta Tech",
-    "description": "The terms that apply to Avesta Tech quotes, fixed-price services and Avesta Proof: scope, payment, permission to scan, confidentiality and liability.",
+    "title": "شروط الخدمة وأحكام التعامل | Avesta Tech",
+    "description": "شروط الخدمة لعروض Avesta Tech وخدماتها بسعر ثابت وAvesta Proof. النص الملزم هو الهولندي أو الإنجليزي.",
     "path": "/ar/legal/terms",
-    "breadcrumb": "Terms of service",
+    "breadcrumb": "شروط الخدمة",
     "priority": 0.2
   },
   "sections": [
@@ -13,8 +13,8 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "Terms of service",
-      "sub": "The terms that apply when you work with Avesta Tech.",
+      "heading": "شروط الخدمة",
+      "sub": "الشروط المطبقة عند العمل مع Avesta Tech. هذه ترجمة عربية، والنص الملزم هو الهولندي أو الإنجليزي.",
       "ctas": []
     },
     {
@@ -26,73 +26,71 @@
     {
       "kind": "richText",
       "id": "s1",
-      "heading": "Scope",
+      "heading": "النطاق",
       "paragraphs": [
-        "These terms apply to every quote, agreement and service from Avesta Tech, KvK [KVK_NUMBER], including Avesta Proof subscriptions and fixed-price engineering services."
+        "تسري هذه الشروط على كل عرض سعر واتفاقية وخدمة من Avesta Tech، KvK [KVK_NUMBER]، بما في ذلك اشتراكات Avesta Proof والخدمات الهندسية بسعر ثابت."
       ]
     },
     {
       "kind": "richText",
       "id": "s2",
-      "heading": "Quotes and fixed-price agreements",
+      "heading": "عروض الأسعار واتفاقيات السعر الثابت",
       "paragraphs": [
-        "Every service has a written scope, a fixed price and a delivery date, agreed in writing before we start. Work outside the agreed scope needs a new written agreement. All prices exclude 21% Dutch BTW."
+        "لكل خدمة نطاق مكتوب وسعر ثابت وتاريخ تسليم، يُتفق عليها كتابةً قبل البدء. وأي عمل خارج النطاق المتفق عليه يحتاج إلى اتفاق كتابي جديد. جميع الأسعار لا تشمل ضريبة BTW الهولندية بنسبة 21%."
       ]
     },
     {
       "kind": "richText",
       "id": "s3",
       "requires": "PAYMENT_TERMS",
-      "heading": "Payment",
-      "paragraphs": ["Payment terms: [PAYMENT_TERMS]."]
+      "heading": "الدفع",
+      "paragraphs": ["شروط الدفع: [PAYMENT_TERMS]."]
     },
     {
       "kind": "richText",
       "id": "s4",
-      "heading": "Permission to scan",
+      "heading": "الإذن بالفحص",
       "paragraphs": [
-        "We scan or test only systems and code for which you have given written permission, and only within the agreed scope. You confirm that you are entitled to give that permission."
+        "لا نفحص أو نختبر إلا الأنظمة والكود التي منحتنا إذنًا كتابيًا بها، وضمن النطاق المتفق عليه فقط. وأنت تؤكد أنك مخوّل بمنح هذا الإذن."
       ]
     },
     {
       "kind": "richText",
       "id": "s5",
-      "heading": "Confidentiality",
+      "heading": "السرية",
       "paragraphs": [
-        "We keep your code, findings and business information confidential and use them only to deliver the service. Avesta Proof runs in your environment; we see results, not source, unless you choose to share it."
+        "نحافظ على سرية كودك وملاحظاتك ومعلومات عملك، ولا نستخدمها إلا لتقديم الخدمة. يعمل Avesta Proof في بيئتك، فنرى النتائج لا المصدر، إلا إذا اخترت مشاركته."
       ]
     },
     {
       "kind": "richText",
       "id": "s6",
-      "heading": "Intellectual property",
+      "heading": "الملكية الفكرية",
       "paragraphs": [
-        "Once paid, the deliverables made for you (reports, test suites, configuration and documentation) are yours to use. Avesta Proof itself, our tools and our general know-how remain ours."
+        "بعد الدفع، تصبح المخرجات المُعدّة لك (التقارير وحزم الاختبار والإعدادات والتوثيق) لك لتستخدمها. ويبقى Avesta Proof وأدواتنا وخبرتنا العامة ملكًا لنا."
       ]
     },
     {
       "kind": "richText",
       "id": "s7",
-      "heading": "Audit-ready evidence, not certification",
+      "heading": "أدلة جاهزة للتدقيق، لا شهادات",
       "paragraphs": [
-        "Avesta provides audit-ready evidence. We do not certify products, we do not make conformity decisions and we do not give legal advice. Certification is issued only by accredited bodies; legal questions belong with your counsel."
+        "تقدّم Avesta أدلة جاهزة للتدقيق. لا نمنح شهادات للمنتجات، ولا نتخذ قرارات المطابقة، ولا نقدم استشارات قانونية. لا تصدر الشهادات إلا هيئات الاعتماد المخوّلة، والمسائل القانونية تعود إلى مستشارك القانوني."
       ]
     },
     {
       "kind": "richText",
       "id": "s8",
       "requires": "LIABILITY_CAP",
-      "heading": "Liability",
-      "paragraphs": [
-        "Our liability is limited to [LIABILITY_CAP], except in the case of intent or gross negligence."
-      ]
+      "heading": "المسؤولية",
+      "paragraphs": ["تقتصر مسؤوليتنا على [LIABILITY_CAP]، باستثناء حالات العمد أو الإهمال الجسيم."]
     },
     {
       "kind": "richText",
       "id": "s9",
-      "heading": "Governing law",
+      "heading": "القانون الواجب التطبيق",
       "paragraphs": [
-        "Dutch law applies. Disputes go to the competent court in Utrecht{?CONFIRM_FORUM| [CONFIRM_FORUM]}."
+        "يُطبَّق القانون الهولندي. وتُرفع النزاعات إلى المحكمة المختصة في أوترخت{?CONFIRM_FORUM| [CONFIRM_FORUM]}."
       ]
     }
   ]

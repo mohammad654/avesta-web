@@ -1,11 +1,11 @@
 {
   "id": "legal-cookies",
-  "arReview": "[AR_REVIEW] stub",
+  "arReview": "[AR_REVIEW]",
   "seo": {
-    "title": "Cookie policy and local storage | Avesta Tech",
-    "description": "This website sets no tracking cookies by default. Read which storage we use, why no cookie banner is shown, and what changes if that ever changes.",
+    "title": "سياسة ملفات تعريف الارتباط | Avesta Tech",
+    "description": "سياسة ملفات تعريف الارتباط: لا يضع الموقع ملفات تتبع افتراضيًا. اقرأ ما نخزّنه ولماذا لا تظهر لافتة موافقة.",
     "path": "/ar/legal/cookies",
-    "breadcrumb": "Cookie policy",
+    "breadcrumb": "سياسة ملفات تعريف الارتباط",
     "priority": 0.2
   },
   "sections": [
@@ -13,8 +13,8 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "Cookie policy",
-      "sub": "This website sets no tracking cookies.",
+      "heading": "سياسة ملفات تعريف الارتباط",
+      "sub": "لا يضع هذا الموقع ملفات تعريف ارتباط للتتبع. هذه ترجمة عربية للاطلاع، والنص الملزم هو الإنجليزي أو الهولندي.",
       "ctas": []
     },
     {
@@ -26,25 +26,25 @@
     {
       "kind": "richText",
       "id": "s1",
-      "heading": "What we use",
+      "heading": "ما نستخدمه",
       "paragraphs": [
-        "By default this site sets no tracking cookies and no advertising cookies. Settings you choose, such as monthly or yearly prices, are kept in the page address, not in a cookie. Your CRA readiness checker answers stay in your browser."
+        "لا يضع هذا الموقع افتراضيًا ملفات تعريف ارتباط للتتبع أو للإعلانات. تُحفظ الإعدادات التي تختارها، مثل الأسعار الشهرية أو السنوية، في عنوان الصفحة لا في ملف تعريف ارتباط. وتبقى إجاباتك في فحص الجاهزية لقانون CRA داخل متصفحك."
       ]
     },
     {
       "kind": "richText",
       "id": "s2",
-      "heading": "Analytics",
+      "heading": "التحليلات",
       "paragraphs": [
-        "Analytics tool in use: [ANALYTICS_TOOL]. If we ever add privacy-friendly analytics, it will work without cookies and without personal profiles, so no cookie banner is needed."
+        "أداة التحليلات المستخدمة: [ANALYTICS_TOOL]. وإذا أضفنا يومًا تحليلات تحترم الخصوصية فستعمل دون ملفات تعريف ارتباط ودون ملفات شخصية، فلا حاجة إلى لافتة موافقة."
       ]
     },
     {
       "kind": "richText",
       "id": "s3",
-      "heading": "If this changes",
+      "heading": "إذا تغيّر هذا",
       "paragraphs": [
-        "If we ever add a non-essential cookie, we will first ask for your consent with a banner that has equally visible \"Accept\" and \"Reject\" buttons, and update this page."
+        "إذا أضفنا يومًا ملف تعريف ارتباط غير ضروري، فسنطلب موافقتك أولًا عبر لافتة يظهر فيها زرّا «قبول» و«رفض» بالوضوح نفسه، وسنحدّث هذه الصفحة."
       ]
     }
   ]

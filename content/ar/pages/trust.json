@@ -1,11 +1,11 @@
 {
   "id": "trust",
-  "arReview": "[AR_REVIEW] stub",
+  "arReview": "[AR_REVIEW]",
   "seo": {
-    "title": "Trust and security: how we work | Avesta Tech",
-    "description": "How Avesta handles your code, our signing keys and your data. Local-first scanning, verifiable signatures and a public disclosure policy.",
+    "title": "الثقة والأمان: كيف نعمل | Avesta Tech",
+    "description": "الثقة والأمان في Avesta Tech: كيف نتعامل مع كودك ومفاتيح التوقيع وبياناتك. فحص محلي وسياسة إفصاح منشورة.",
     "path": "/ar/trust",
-    "breadcrumb": "Trust",
+    "breadcrumb": "الثقة",
     "priority": 0.7
   },
   "sections": [
@@ -13,8 +13,8 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "A compliance tool has to be trustworthy itself.",
-      "sub": "We ask you to trust our evidence, so we show you ours. Here is how we handle your code, our keys and your data.",
+      "heading": "الثقة والأمان: على أداتنا أن تستحقهما أولًا",
+      "sub": "الثقة والأمان يبدآن بنا. إليك كيف نتعامل مع كودك ومفاتيحنا وبياناتك.",
       "ctas": []
     },
     {
@@ -22,55 +22,55 @@
       "id": "sections",
       "rows": [
         {
-          "heading": "Your code stays with you.",
-          "body": "Avesta Proof runs in your CI or on your own machine, including air-gapped machines. We do not need a copy of your source code. Only signed results leave your environment, and only if you send them.",
+          "heading": "يبقى كودك لديك.",
+          "body": "يعمل Avesta Proof داخل خط التكامل لديك أو على أجهزتك، حتى المعزولة عن الشبكة. لا نحتاج إلى نسخة من الكود المصدري. لا تغادر بيئتك إلا النتائج الموقّعة، وفقط إذا أرسلتها.",
           "icon": "server"
         },
         {
-          "heading": "Evidence anyone can check.",
-          "body": "Every report has a SHA-256 fingerprint and an Ed25519 signature. Scans are linked in a hash chain. Verification works offline with the public key, so your auditor does not have to trust us.",
+          "heading": "أدلة يستطيع أي شخص التحقق منها.",
+          "body": "لكل تقرير بصمة SHA-256 وتوقيع Ed25519. وترتبط الفحوص في سلسلة تجزئة. يتم التحقق دون اتصال بالمفتاح العام، فلا يضطر مدققك إلى الوثوق بنا.",
           "icon": "check"
         },
         {
-          "heading": "Keys.",
-          "body": "Private signing keys are written with owner-only file permissions (0600). For production, we recommend keeping them in a KMS or HSM; built-in support for that is on our roadmap.",
+          "heading": "المفاتيح.",
+          "body": "تُكتب مفاتيح التوقيع الخاصة بصلاحيات للمالك فقط (0600). وفي بيئة الإنتاج نوصي بحفظها في KMS أو HSM، والدعم المدمج لذلك ضمن خارطة الطريق.",
           "icon": "key"
         },
         {
-          "heading": "We scan ourselves.",
-          "body": "Avesta Proof runs on its own code in CI. We publish our own SBOM and a SECURITY.md. {?LINK_OWN_TRUST_STATEMENT|Our own trust statement: [LINK_OWN_TRUST_STATEMENT].}",
+          "heading": "نفحص أنفسنا.",
+          "body": "يعمل Avesta Proof على كوده الخاص ضمن CI. وننشر قائمة SBOM الخاصة بنا وملف SECURITY.md. {?LINK_OWN_TRUST_STATEMENT|بيان الثقة الخاص بنا: [LINK_OWN_TRUST_STATEMENT].}",
           "icon": "refresh"
         },
         {
-          "heading": "Our roadmap to stronger proof.",
-          "body": "Signed releases · an independent pen test of Avesta Proof · KMS/HSM key support.{?TRUST_ROADMAP_STATUS| Status of each: [TRUST_ROADMAP_STATUS].} We list these as plans until they are done.",
+          "heading": "خارطة طريقنا نحو أدلة أقوى.",
+          "body": "إصدارات موقّعة · اختبار اختراق مستقل لـ Avesta Proof · دعم مفاتيح KMS/HSM.{?TRUST_ROADMAP_STATUS| حالة كل منها: [TRUST_ROADMAP_STATUS].} ونعرضها بوصفها خططًا حتى تكتمل.",
           "icon": "flag"
         },
         {
-          "heading": "Your data.",
-          "body": "We process only what we need to deliver the service. Client data and findings are {?RETENTION_PERIOD|kept for [RETENTION_PERIOD] and }deleted on request. We sign a data processing agreement on request. Full details in the [Privacy policy](/ar/legal/privacy).",
+          "heading": "بياناتك.",
+          "body": "لا نعالج إلا ما يلزم لتقديم الخدمة. بيانات العملاء والملاحظات {?RETENTION_PERIOD|تُحفظ [RETENTION_PERIOD] و}تُحذف عند الطلب. ونوقّع اتفاقية معالجة بيانات عند الطلب. التفاصيل الكاملة في [سياسة الخصوصية](/ar/legal/privacy).",
           "icon": "file"
         },
         {
-          "heading": "Report a vulnerability.",
-          "body": "Found a security issue in Avesta Proof or this website? Email [SECURITY_EMAIL]. We reply{?RESPONSE_DAYS| within [RESPONSE_DAYS] working days} and credit researchers who want credit. See our [disclosure policy](/ar/legal/disclosure) and [/.well-known/security.txt](/.well-known/security.txt).",
+          "heading": "أبلغ عن ثغرة.",
+          "body": "وجدت مشكلة أمنية في Avesta Proof أو في هذا الموقع؟ راسل [SECURITY_EMAIL]. نرد{?RESPONSE_DAYS| خلال [RESPONSE_DAYS] أيام عمل} ونذكر أسماء الباحثين الراغبين. راجع [سياسة الإفصاح](/ar/legal/disclosure) و[/.well-known/security.txt](/.well-known/security.txt).",
           "icon": "alert"
         },
         {
-          "heading": "What we will not claim.",
-          "body": "Avesta produces audit-ready evidence. We do not certify products, and we do not give legal advice. Certification is issued by accredited bodies; legal questions belong with your counsel.",
+          "heading": "ما لن ندّعيه.",
+          "body": "تقدّم Avesta أدلة جاهزة للتدقيق. لا نمنح شهادات للمنتجات ولا نقدم استشارات قانونية. تصدر الشهادات عن هيئات الاعتماد المخوّلة، والمسائل القانونية تعود إلى مستشارك القانوني.",
           "icon": "shield"
         }
       ],
       "ctas": [
         {
-          "label": "Download our trust statement",
+          "label": "نزّل بيان الثقة",
           "href": "[LINK_OWN_TRUST_STATEMENT]",
           "requires": "LINK_OWN_TRUST_STATEMENT",
           "variant": "primary"
         },
         {
-          "label": "Read the disclosure policy",
+          "label": "اقرأ سياسة الإفصاح",
           "href": "/ar/legal/disclosure",
           "variant": "ghost"
         }

@@ -1,52 +1,52 @@
 {
-  "arReview": "[AR_REVIEW] stub",
+  "arReview": "[AR_REVIEW]",
   "schema": {
-    "organizationDescription": "Software quality, security and test automation company in Utrecht. Makers of Avesta Proof.",
-    "founderJobTitle": "Founder and CEO",
-    "founderLocation": "Utrecht, Netherlands"
+    "organizationDescription": "شركة برمجيات في أوترخت تختبر البرمجيات وتبنيها وتؤتمتها. صانعة Avesta Proof.",
+    "founderJobTitle": "المؤسس والرئيس التنفيذي",
+    "founderLocation": "أوترخت، هولندا"
   },
   "utilityBar": {
-    "label": "Contact",
-    "emailLabel": "Email:",
-    "location": "Utrecht, the Netherlands"
+    "label": "التواصل",
+    "emailLabel": "البريد الإلكتروني:",
+    "location": "أوترخت، هولندا"
   },
   "whatsapp": {
-    "label": "Chat on WhatsApp",
-    "newTabHint": "(opens in a new tab)",
-    "message": "Hey Avesta Tech, I found you on [DOMAIN]. I'd like to talk about testing and code analysis for our product. Could we set up a short call?",
+    "label": "راسلنا عبر واتساب",
+    "newTabHint": "(يفتح في علامة تبويب جديدة)",
+    "message": "مرحبًا Avesta Tech، وجدتكم على [DOMAIN]. أودّ التحدث عن اختبار منتجنا وتحليل كوده. هل يمكننا ترتيب مكالمة قصيرة؟",
     "prechat": {
-      "title": "Before you message",
-      "intro": "Tick what fits and it writes the first message for you. Nothing is sent until you open WhatsApp yourself.",
-      "reasonsLabel": "Why are you writing?",
+      "title": "قبل أن تراسلنا",
+      "intro": "اختر ما يناسبك فتُكتب رسالتك الأولى تلقائيًا. لا يُرسل شيء حتى تفتح واتساب بنفسك.",
+      "reasonsLabel": "ما سبب تواصلك؟",
       "reasons": [
-        "A website or app I want tested",
-        "Code analysis or a quality scan",
-        "CRA readiness evidence",
-        "Test automation for our pipeline",
-        "Freelance engineering",
-        "Something else"
+        "موقع أو تطبيق أريد اختباره",
+        "تحليل الكود أو فحص الجودة",
+        "أدلة الجاهزية لقانون CRA",
+        "أتمتة الاختبارات لخط التكامل لدينا",
+        "عمل هندسي حر",
+        "أمر آخر"
       ],
-      "whenLabel": "When suits you?",
-      "whenOptions": ["Today", "This week", "Next week", "No rush"],
-      "preferLabel": "Do you prefer a call or a message?",
-      "preferOptions": ["A call", "A WhatsApp message", "Either is fine"],
-      "submit": "Open WhatsApp",
-      "close": "Close",
-      "greeting": "Hey Avesta Tech, I found you on [DOMAIN].",
-      "reasonsLine": "I am writing about: {list}.",
-      "whenLine": "Best for me: {when}.",
-      "preferLine": "I prefer: {prefer}.",
-      "closingLine": "Could we arrange a short meeting?"
+      "whenLabel": "متى يناسبك؟",
+      "whenOptions": ["اليوم", "هذا الأسبوع", "الأسبوع القادم", "لا عجلة"],
+      "preferLabel": "هل تفضّل مكالمة أم رسالة؟",
+      "preferOptions": ["مكالمة", "رسالة واتساب", "كلاهما مناسب"],
+      "submit": "افتح واتساب",
+      "close": "إغلاق",
+      "greeting": "مرحبًا Avesta Tech، وجدتكم على [DOMAIN].",
+      "reasonsLine": "أكتب إليكم بخصوص: {list}.",
+      "whenLine": "الأنسب لي: {when}.",
+      "preferLine": "أفضّل: {prefer}.",
+      "closingLine": "هل يمكننا ترتيب اجتماع قصير؟"
     }
   },
   "nav": {
-    "label": "Main",
-    "menu": "Menu",
-    "close": "Close menu",
-    "submenu": "{label} pages",
+    "label": "الرئيسية",
+    "menu": "القائمة",
+    "close": "إغلاق القائمة",
+    "submenu": "صفحات {label}",
     "items": [
       {
-        "label": "Product",
+        "label": "المنتج",
         "href": "/ar/product",
         "children": [
           {
@@ -54,140 +54,140 @@
             "href": "/ar/product"
           },
           {
-            "label": "Sample report",
+            "label": "تقرير نموذجي",
             "href": "/ar/product/sample-report"
           },
           {
-            "label": "How it works",
+            "label": "طريقة العمل",
             "href": "/ar/how-it-works"
           }
         ]
       },
       {
-        "label": "Services",
+        "label": "الخدمات",
         "href": "/ar/services",
         "children": [
           {
-            "label": "CRA Readiness Scan",
+            "label": "تقييم جاهزية CRA",
             "href": "/ar/services/cra-readiness-scan"
           },
           {
-            "label": "Quality & Accessibility Audit",
+            "label": "تدقيق الجودة وإمكانية الوصول",
             "href": "/ar/services/quality-scan"
           },
           {
-            "label": "Test suite in a week",
+            "label": "حزمة اختبارات في أسبوع",
             "href": "/ar/services/test-suite-in-a-week"
           },
           {
-            "label": "Keep-it-green",
+            "label": "صيانة الاختبارات (Keep-it-green)",
             "href": "/ar/services/keep-it-green"
           }
         ]
       },
       {
-        "label": "Pricing",
+        "label": "الأسعار",
         "href": "/ar/pricing"
       },
       {
-        "label": "Trust",
+        "label": "الثقة",
         "href": "/ar/trust"
       },
       {
-        "label": "About",
+        "label": "من نحن",
         "href": "/ar/about"
       }
     ],
     "ctas": [
       {
-        "label": "CRA check",
+        "label": "فحص CRA",
         "href": "/ar/cra-readiness",
         "variant": "ghost"
       },
       {
-        "label": "Book a call",
+        "label": "احجز مكالمة",
         "href": "/ar/contact",
         "variant": "primary"
       }
     ]
   },
   "footer": {
-    "brandLine": "Proof, not promises. Software quality, security and test automation from Utrecht.",
+    "brandLine": "نختبر. نبني. نؤتمت. شركة برمجيات في أوترخت.",
     "ctas": [
       {
-        "label": "Book a call",
+        "label": "احجز مكالمة",
         "href": "/ar/contact",
         "variant": "primary"
       }
     ],
     "columns": [
       {
-        "heading": "Product & services",
+        "heading": "المنتج والخدمات",
         "links": [
           {
             "label": "Avesta Proof",
             "href": "/ar/product"
           },
           {
-            "label": "Sample report",
+            "label": "تقرير نموذجي",
             "href": "/ar/product/sample-report"
           },
           {
-            "label": "CRA readiness checker",
+            "label": "أداة فحص الجاهزية لقانون CRA",
             "href": "/ar/cra-readiness"
           },
           {
-            "label": "Services",
+            "label": "الخدمات",
             "href": "/ar/services"
           },
           {
-            "label": "Pricing",
+            "label": "الأسعار",
             "href": "/ar/pricing"
           }
         ]
       },
       {
-        "heading": "Company",
+        "heading": "الشركة",
         "links": [
           {
-            "label": "About",
+            "label": "من نحن",
             "href": "/ar/about"
           },
           {
-            "label": "Trust",
+            "label": "الثقة",
             "href": "/ar/trust"
           },
           {
-            "label": "Contact",
+            "label": "التواصل",
             "href": "/ar/contact"
           },
           {
-            "label": "Vulnerability disclosure",
+            "label": "الإبلاغ عن الثغرات",
             "href": "/ar/legal/disclosure"
           }
         ]
       }
     ],
-    "bottom": "© 2026 Avesta Tech · KvK [KVK_NUMBER]{?BTW_NUMBER| · BTW [BTW_NUMBER]} · Utrecht, the Netherlands",
+    "bottom": "© 2026 Avesta Tech · KvK [KVK_NUMBER]{?BTW_NUMBER| · BTW [BTW_NUMBER]} · أوترخت، هولندا",
     "legal": [
       {
-        "label": "Privacy",
+        "label": "الخصوصية",
         "href": "/ar/legal/privacy"
       },
       {
-        "label": "Terms",
+        "label": "الشروط",
         "href": "/ar/legal/terms"
       },
       {
-        "label": "Cookies",
+        "label": "ملفات تعريف الارتباط",
         "href": "/ar/legal/cookies"
       },
       {
-        "label": "Imprint",
+        "label": "بيانات الشركة",
         "href": "/ar/legal/imprint"
       },
       {
-        "label": "Accessibility",
+        "label": "إمكانية الوصول",
         "href": "/ar/legal/accessibility"
       }
     ],
@@ -203,49 +203,49 @@
         "requires": "GITHUB_URL"
       }
     ],
-    "languageLabel": "Language",
-    "disclaimer": "Avesta Proof produces audit-ready evidence. Certification is issued only by accredited bodies.",
-    "backToTop": "Back to top",
+    "languageLabel": "اللغة",
+    "disclaimer": "يقدّم Avesta Proof أدلة جاهزة للتدقيق. أما الشهادات فلا تصدرها إلا هيئات الاعتماد المخوّلة.",
+    "backToTop": "العودة إلى الأعلى",
     "logoAlt": "Avesta Tech"
   },
   "microcopy": {
-    "skipLink": "Skip to content",
+    "skipLink": "تخطَّ إلى المحتوى",
     "craFootnote": "التواريخ والمبالغ: تحقّق منها مع مستشار قانوني.",
-    "evidenceDisclaimer": "Avesta Proof produces audit-ready evidence. Certification is issued only by accredited bodies.",
-    "demoBadge": "Demo data",
-    "copy": "Copy",
-    "copied": "Copied",
-    "copyLabel": "Copy command",
-    "comingSoon": "Coming {?ROADMAP_DATE|[ROADMAP_DATE]}{!ROADMAP_DATE|soon}",
-    "loading": "Loading…",
-    "homeLogoAlt": "Avesta Tech home",
-    "breadcrumbHome": "Home",
-    "exampleTag": "Example",
-    "excludingVat": "excl. BTW",
-    "contactUs": "Contact us",
-    "perHour": "/ hour",
-    "perMonth": "/ month",
-    "fixed": "fixed",
-    "reportScore": "Score",
-    "reportGrade": "Grade",
-    "reportFindings": "{count} findings",
-    "faqFootnoteAria": "Footnote",
-    "tableTopic": "Topic",
+    "evidenceDisclaimer": "يقدّم Avesta Proof أدلة جاهزة للتدقيق. أما الشهادات فلا تصدرها إلا هيئات الاعتماد المخوّلة.",
+    "demoBadge": "بيانات تجريبية",
+    "copy": "نسخ",
+    "copied": "تم النسخ",
+    "copyLabel": "نسخ الأمر",
+    "comingSoon": "{?ROADMAP_DATE|قريبًا: [ROADMAP_DATE]}{!ROADMAP_DATE|قريبًا}",
+    "loading": "جارٍ التحميل…",
+    "homeLogoAlt": "الصفحة الرئيسية لـ Avesta Tech",
+    "breadcrumbHome": "الرئيسية",
+    "exampleTag": "مثال",
+    "excludingVat": "دون ضريبة BTW",
+    "contactUs": "تواصل معنا",
+    "perHour": "/ ساعة",
+    "perMonth": "/ شهر",
+    "fixed": "ثابت",
+    "reportScore": "النتيجة",
+    "reportGrade": "الدرجة",
+    "reportFindings": "الملاحظات: {count}",
+    "faqFootnoteAria": "حاشية",
+    "tableTopic": "الموضوع",
     "reportStandards": {
       "ISO27001": "ISO/IEC 27001",
       "IEC62443": "IEC 62443-4-1",
       "CRA": "EU CRA"
     },
     "reportStatuses": {
-      "pass": "Pass",
-      "partial": "Partial",
-      "warn": "Warn",
-      "fail": "Fail",
-      "not-assessed": "Not assessed"
+      "pass": "ناجح",
+      "partial": "جزئي",
+      "warn": "تحذير",
+      "fail": "راسب",
+      "not-assessed": "غير مُقيَّم"
     },
-    "reportVerdicts": "Verdict per control",
-    "reportSignature": "Ed25519 signature",
+    "reportVerdicts": "حكم لكل ضابط",
+    "reportSignature": "توقيع Ed25519",
     "reportRow": "{standard}: {counts}",
-    "breadcrumbLabel": "Breadcrumb"
+    "breadcrumbLabel": "مسار التنقل"
   }
 }

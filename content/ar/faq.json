@@ -1,92 +1,102 @@
 {
-  "arReview": "[AR_REVIEW] stub",
+  "arReview": "[AR_REVIEW]",
   "items": [
     {
       "id": "G1",
-      "question": "What does Avesta Tech do?",
-      "answer": "We help software and connected-product makers prove their code is secure and tested. Our product, Avesta Proof, turns scans into signed, audit-ready evidence for ISO/IEC 27001, IEC 62443-4-1 and the EU Cyber Resilience Act. We also deliver fixed-price quality, test automation and accessibility services."
+      "question": "ماذا تقدّم Avesta Tech؟",
+      "answer": "نحن شركة برمجيات في أوترخت: نختبر البرمجيات ونبنيها ونؤتمتها، ونساعد الفرق على استخدام الذكاء الاصطناعي بشكل سليم. نساعد صانعي البرمجيات والمنتجات المتصلة على إثبات أن كودهم آمن ومختبَر. منتجنا Avesta Proof يحوّل عمليات الفحص إلى أدلة موقّعة وجاهزة للتدقيق لمعيارَي ISO/IEC 27001 وIEC 62443-4-1 ولقانون المرونة السيبرانية الأوروبي. ونقدّم أيضًا بسعر ثابت تقييمات جاهزية CRA وتدقيق جودة الكود وأتمتة الاختبارات."
     },
     {
       "id": "G2",
-      "question": "Does Avesta Proof replace an audit or a certification?",
-      "answer": "No tool can do that, and we will not pretend otherwise. Avesta Proof produces audit-ready evidence: a verdict per control, signed reports and a technical-file draft. Certification and conformity decisions come from accredited bodies and your own assessment."
+      "question": "هل يغني Avesta Proof عن التدقيق أو الشهادة؟",
+      "answer": "لا توجد أداة تفعل ذلك، ولن ندّعي العكس. يقدّم Avesta Proof أدلة جاهزة للتدقيق: حكمًا لكل ضابط، وتقارير موقّعة، ومسودة للملف الفني. أما الشهادات وقرارات المطابقة فمصدرها هيئات الاعتماد المخوّلة وتقييمك الخاص."
     },
     {
       "id": "G3",
-      "question": "Does my source code leave my company?",
-      "answer": "No. Avesta Proof runs in your CI or on your own machine, including air-gapped machines. Only the signed results move, and only if you send them."
+      "question": "هل يغادر الكود المصدري شركتي؟",
+      "answer": "لا. يعمل Avesta Proof داخل خط التكامل لديك أو على أجهزتك، حتى المعزولة عن الشبكة. النتائج الموقّعة وحدها تنتقل، وفقط إذا أرسلتها أنت."
     },
     {
       "id": "G4",
-      "question": "Which languages and stacks do you support?",
-      "answer": "Semgrep covers many languages. Python gets extra checks from Bandit, C and C++ from cppcheck. Dependency scanning works through Trivy. SBOMs are generated from Python, npm and Cargo lock files today, with Maven, Gradle, Go, yarn, pnpm and NuGet on the roadmap."
+      "question": "ما اللغات والتقنيات المدعومة؟",
+      "answer": "يغطي Semgrep لغات كثيرة. وتحصل Python على فحوص إضافية من Bandit، وC وC++‎ من cppcheck. يجري فحص التبعيات عبر Trivy. تُولَّد قوائم SBOM اليوم من ملفات قفل Python وnpm وCargo، أما Maven وGradle وGo وyarn وpnpm وNuGet فهي ضمن خارطة الطريق."
     },
     {
       "id": "G5",
-      "question": "How is this different from Snyk or SonarQube?",
-      "answer": "Those tools are good at listing issues for developers. Avesta Proof answers a different question: \"Can we prove it to an auditor?\" It maps findings to controls in three standards, signs the result, tracks expiring manual evidence and drafts the CRA technical file."
+      "question": "ما الفرق بينه وبين Snyk أو SonarQube؟",
+      "answer": "تلك الأدوات تجيد سرد المشكلات للمطورين. أما Avesta Proof فيجيب عن سؤال آخر: «هل نستطيع إثبات ذلك لمدقق؟» فهو يربط الملاحظات بضوابط ثلاثة معايير، ويوقّع النتيجة، ويتتبع انتهاء صلاحية الأدلة اليدوية، ويُعدّ مسودة الملف الفني لقانون CRA."
     },
     {
       "id": "G6",
-      "question": "Who is behind Avesta Tech?",
-      "answer": "Avesta Tech was founded in Utrecht in 2026 by Mohammad Ali Shikhi, a software and test automation engineer with high-tech industry experience. You work directly with engineers, not account managers."
+      "question": "من يقف وراء Avesta Tech؟",
+      "answer": "أسّس Avesta Tech في أوترخت عام 2026 محمد علي شيخي، وهو مهندس برمجيات وأتمتة اختبار له خبرة في الصناعات عالية التقنية. تعمل مباشرة مع المهندس، لا مع مدير حسابات."
     },
     {
       "id": "G7",
-      "question": "How can my auditor check a report?",
-      "answer": "With one command and our public key: `avesta-proof verify report.json --pubkey avesta-proof.pub`. It checks the fingerprint and the Ed25519 signature offline. `verify-ledger` checks that no earlier scan was removed or changed."
+      "question": "كيف يتحقق المدقق من التقرير؟",
+      "answer": "بأمر واحد ومفتاحنا العام: `avesta-proof verify report.json --pubkey avesta-proof.pub`. يتحقق من البصمة ومن توقيع Ed25519 دون اتصال. ويتحقق `verify-ledger` من أنه لم يُحذف أو يُغيَّر أي فحص سابق."
     },
     {
       "id": "G8",
-      "question": "What happens when a tool is not installed?",
-      "answer": "The controls that tool supports are marked partial, never pass. A scanner that does not apply, such as cppcheck on a Python-only project, is marked not-applicable and does not count against you."
+      "question": "ماذا يحدث إذا لم تكن إحدى الأدوات مثبّتة؟",
+      "answer": "تُعلَّم الضوابط التي تدعمها تلك الأداة بأنها «جزئية»، ولا تُعدّ ناجحة أبدًا. وأداة الفحص التي لا تنطبق، مثل cppcheck على مشروع Python فقط، تُعلَّم بأنها لا تنطبق ولا تُحتسب ضدك."
+    },
+    {
+      "id": "S1",
+      "question": "لمن ملكية الكود والحسابات؟",
+      "answer": "لك. أنت تملك كل حساب وكل كود نبنيه، والتقارير تحت تصرفك."
+    },
+    {
+      "id": "S2",
+      "question": "هل تعملون بأدواتنا؟",
+      "answer": "نعم. نعمل بأدواتك الحالية: مستودعك، ومنظومة اختباراتك، وخط التكامل لديك مثل GitHub Actions أو GitLab CI أو Jenkins."
     },
     {
       "id": "P1",
-      "question": "Why do you charge per product and not per developer?",
-      "answer": "Regulation applies to products. Charging per product keeps your price tied to what you need to prove, so growing your team does not raise your bill."
+      "question": "لماذا السعر لكل منتج وليس لكل مطور؟",
+      "answer": "التشريعات تنطبق على المنتجات. التسعير لكل منتج يربط السعر بما تحتاج إلى إثباته، فلا ترتفع فاتورتك بنمو فريقك."
     },
     {
       "id": "P2",
-      "question": "Is there a free option?",
-      "answer": "Yes. The Community edition gives developers the command-line tool and local reports. The CRA readiness checker on this site is free too."
+      "question": "هل يوجد خيار مجاني؟",
+      "answer": "نعم. تمنح نسخة Community المطورين أداة سطر الأوامر والتقارير المحلية. كما أن فحص الجاهزية لقانون CRA على هذا الموقع مجاني."
     },
     {
       "id": "P3",
-      "question": "Are prices including BTW?",
-      "answer": "No. All prices exclude 21% Dutch BTW. For business clients outside the Netherlands, VAT is handled according to EU rules; your invoice will show it clearly."
+      "question": "هل تشمل الأسعار ضريبة BTW؟",
+      "answer": "لا. جميع الأسعار لا تشمل ضريبة BTW الهولندية بنسبة 21%. وللعملاء من الشركات خارج هولندا تُعالَج ضريبة القيمة المضافة وفق قواعد الاتحاد الأوروبي، وستظهر بوضوح في فاتورتك."
     },
     {
       "id": "P4",
-      "question": "Can I start with a service and move to a subscription later?",
-      "answer": "Yes, and most teams do. A CRA Readiness Scan gives you a first signed report and a plan. If you want the evidence kept current every week, a Team plan picks up from there."
+      "question": "هل يمكنني البدء بخدمة ثم الانتقال إلى اشتراك لاحقًا؟",
+      "answer": "نعم، وهذا ما تفعله أغلب الفرق. يمنحك تقييم جاهزية CRA أول تقرير موقّع وخطة عمل. وإذا أردت تحديث الأدلة أسبوعيًا، تتولى باقة Team الأمر من هناك."
     },
     {
       "id": "P5",
-      "question": "Can I cancel?",
-      "answer": "{?NOTICE_PERIOD|Monthly plans can be cancelled with [NOTICE_PERIOD] notice. }Your reports and ledger stay yours; they are files you own."
+      "question": "هل يمكنني الإلغاء؟",
+      "answer": "{?NOTICE_PERIOD|يمكن إلغاء الاشتراكات الشهرية بإشعار مدته [NOTICE_PERIOD]. }تبقى تقاريرك وسجلك ملكًا لك، فهي ملفات لديك."
     },
     {
       "id": "C1",
-      "question": "When does the Cyber Resilience Act apply?",
-      "answer": "The Regulation entered into force on 10 December 2024. Reporting duties for actively exploited vulnerabilities have applied since 11 September 2026. Most other obligations apply from 11 December 2027.*",
+      "question": "متى يبدأ تطبيق قانون المرونة السيبرانية؟",
+      "answer": "دخلت اللائحة حيز النفاذ في 10 ديسمبر 2024. وتسري واجبات الإبلاغ عن الثغرات المستغَلة فعليًا منذ 11 سبتمبر 2026. أما معظم الالتزامات الأخرى فتُطبَّق من 11 ديسمبر 2027.*",
       "footnote": "* التواريخ والمبالغ: تحقّق منها مع مستشار قانوني."
     },
     {
       "id": "C2",
-      "question": "What are the penalties?",
-      "answer": "For the main obligations, fines can reach EUR 15 million or 2.5% of worldwide annual turnover.* Your counsel can tell you how this applies to you.",
+      "question": "ما العقوبات؟",
+      "answer": "في الالتزامات الرئيسية قد تصل الغرامات إلى 15 مليون يورو أو 2.5% من إجمالي المبيعات السنوية العالمية.* يمكن لمستشارك القانوني توضيح كيف ينطبق ذلك عليك.",
       "footnote": "* التواريخ والمبالغ: تحقّق منها مع مستشار قانوني."
     },
     {
       "id": "C3",
-      "question": "Does the CRA apply to my product?",
-      "answer": "It covers most products with digital elements sold in the EU, with some sector exceptions. The checker gives a first indication; confirm with counsel."
+      "question": "هل ينطبق قانون CRA على منتجي؟",
+      "answer": "يشمل معظم المنتجات ذات العناصر الرقمية المبيعة في الاتحاد الأوروبي، مع استثناءات لبعض القطاعات. يعطيك الفحص المجاني مؤشرًا أوليًا، وتأكّد منه مع مستشار قانوني."
     },
     {
       "id": "C4",
-      "question": "What is a technical file?",
-      "answer": "The technical documentation a manufacturer keeps to show how the product meets the essential requirements (Annex VII of the Regulation). Avesta Proof drafts it from real scan data; your team completes and reviews it."
+      "question": "ما الملف الفني؟",
+      "answer": "هو الوثائق الفنية التي يحتفظ بها المُصنّع ليبيّن كيف يستوفي المنتج المتطلبات الأساسية (الملحق السابع من اللائحة). يُعدّ Avesta Proof مسودته من بيانات الفحص الفعلية، ويستكملها فريقك ويراجعها."
     }
   ]
 }

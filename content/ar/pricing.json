@@ -1,29 +1,29 @@
 {
-  "arReview": "[AR_REVIEW] stub",
+  "arReview": "[AR_REVIEW]",
   "annualDiscount": "17%",
-  "launchNote": "Launch pricing: valid for the first 10 clients or until 31 March 2027.",
-  "plansNote": "14-day free trial on Team. No credit card needed.",
+  "launchNote": "أسعار الإطلاق: سارية لأول 10 عملاء أو حتى 31 مارس 2027.",
+  "plansNote": "تجربة مجانية لمدة 14 يومًا لباقة Team. لا حاجة إلى بطاقة ائتمان.",
   "businessThreshold": 4,
   "thresholdFlag": "[CONFIRM_THRESHOLD]",
   "plans": [
     {
       "id": "community",
       "name": "Community",
-      "for": "Developers",
+      "for": "المطورون",
       "includes": [
         {
-          "text": "Command-line tool"
+          "text": "أداة سطر الأوامر"
         },
         {
-          "text": "Local reports"
+          "text": "تقارير محلية"
         }
       ],
       "monthly": null,
       "yearly": null,
-      "display": "Free",
-      "note": "Open-source CLI, forever free",
+      "display": "مجانًا",
+      "note": "أداة سطر أوامر مفتوحة المصدر، مجانية دائمًا",
       "cta": {
-        "label": "Get started",
+        "label": "ابدأ الآن",
         "href": "/ar/contact?topic=demo",
         "variant": "ghost"
       }
@@ -31,35 +31,35 @@
     {
       "id": "team",
       "name": "Team",
-      "for": "One product",
+      "for": "منتج واحد",
       "includes": [
         {
-          "text": "Signed evidence"
+          "text": "أدلة موقّعة"
         },
         {
-          "text": "CRA technical-file draft"
+          "text": "مسودة الملف الفني لقانون CRA"
         },
         {
-          "text": "Trust page"
+          "text": "صفحة الثقة"
         },
         {
-          "text": "History vault",
+          "text": "خزانة السجل",
           "comingSoon": true
         },
         {
-          "text": "Email alerts for newly exploited CVEs",
+          "text": "تنبيهات بالبريد للثغرات المستغَلة حديثًا",
           "comingSoon": true
         }
       ],
       "monthly": 149,
       "yearly": 1490,
-      "note": "Launch price. Regular €199.",
-      "launchLabel": "Launch offer",
-      "unitLabel": "per product / month",
+      "note": "سعر الإطلاق. السعر المعتاد €199.",
+      "launchLabel": "عرض الإطلاق",
+      "unitLabel": "لكل منتج / شهر",
       "highlighted": true,
-      "highlightLabel": "Most teams start here",
+      "highlightLabel": "تبدأ به أغلب الفرق",
       "cta": {
-        "label": "Book a demo",
+        "label": "احجز مكالمة مجانية لمدة 30 دقيقة",
         "href": "/ar/contact?topic=demo",
         "variant": "primary"
       }
@@ -67,31 +67,31 @@
     {
       "id": "business",
       "name": "Business",
-      "for": "Up to 10 products",
+      "for": "حتى 10 منتجات",
       "includes": [
         {
-          "text": "Everything in Team"
+          "text": "كل ما في باقة Team"
         },
         {
-          "text": "Portfolio dashboard",
+          "text": "لوحة متابعة المنتجات",
           "comingSoon": true
         },
         {
-          "text": "Auditor portal",
+          "text": "بوابة المدقق",
           "comingSoon": true
         },
         {
-          "text": "Plug-ins"
+          "text": "إضافات"
         },
         {
-          "text": "SSO",
+          "text": "تسجيل دخول موحّد SSO",
           "comingSoon": true
         }
       ],
       "monthly": 499,
       "yearly": 4990,
       "cta": {
-        "label": "Book a demo",
+        "label": "اطلب عرض سعر",
         "href": "/ar/contact?topic=demo",
         "variant": "ghost"
       }
@@ -99,46 +99,46 @@
     {
       "id": "enterprise",
       "name": "Enterprise",
-      "for": "Many products",
+      "for": "منتجات كثيرة",
       "includes": [
         {
-          "text": "Air-gapped bundle"
+          "text": "حزمة للبيئات المعزولة عن الشبكة"
         },
         {
-          "text": "Custom controls"
+          "text": "ضوابط مخصصة"
         },
         {
-          "text": "Support SLA"
+          "text": "اتفاقية مستوى الدعم SLA"
         }
       ],
       "monthly": null,
       "yearly": null,
-      "display": "Custom pricing",
-      "note": "From €15,000 / year, air-gapped and on-prem",
+      "display": "سعر مخصص",
+      "note": "ابتداءً من €15,000 / سنة، للبيئات المعزولة والمحلية",
       "cta": {
-        "label": "Talk to us",
+        "label": "اطلب عرض سعر",
         "href": "/ar/contact",
         "variant": "ghost"
       }
     }
   ],
   "labels": {
-    "billingLegend": "Billing",
-    "monthly": "Monthly",
-    "yearly": "Yearly",
-    "save": "Save {discount}",
-    "viewLabel": "Price list",
-    "plansTab": "Avesta Proof plans",
-    "servicesTab": "Services",
-    "for": "For",
-    "includes": "Includes",
-    "billedYearly": "billed yearly, EUR {amount}",
-    "perMonthShort": "/ month",
-    "calculatorHeading": "Per product",
-    "calculatorLabel": "Number of products",
-    "calculatorTotal": "Team plan × {count}: {total} / month",
-    "calculatorContact": "Team plan × {count}: Contact us",
-    "calculatorSuggest": "Business is cheaper from {threshold} products.",
-    "announce": "Showing {billing} prices"
+    "billingLegend": "الفوترة",
+    "monthly": "شهريًا",
+    "yearly": "سنويًا",
+    "save": "وفّر {discount}",
+    "viewLabel": "قائمة الأسعار",
+    "plansTab": "باقات Avesta Proof",
+    "servicesTab": "الخدمات",
+    "for": "مناسبة لـ",
+    "includes": "تشمل",
+    "billedYearly": "تُحصَّل سنويًا، EUR {amount}",
+    "perMonthShort": "/ شهر",
+    "calculatorHeading": "لكل منتج",
+    "calculatorLabel": "عدد المنتجات",
+    "calculatorTotal": "باقة Team × {count}: {total} / شهر",
+    "calculatorContact": "باقة Team × {count}: تواصل معنا",
+    "calculatorSuggest": "باقة Business أوفر ابتداءً من {threshold} منتجات.",
+    "announce": "عرض الأسعار: {billing}"
   }
 }

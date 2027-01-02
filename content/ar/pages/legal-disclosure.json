@@ -1,11 +1,11 @@
 {
   "id": "legal-disclosure",
-  "arReview": "[AR_REVIEW] stub",
+  "arReview": "[AR_REVIEW]",
   "seo": {
-    "title": "Vulnerability disclosure policy | Avesta Tech",
-    "description": "How to report a security vulnerability in Avesta Proof or this website, what we promise in return, and what good-faith research must not do.",
+    "title": "الإبلاغ عن الثغرات | Avesta Tech",
+    "description": "الإبلاغ عن الثغرات في Avesta Proof أو هذا الموقع: كيف تبلّغ، وما نعد به في المقابل، وما لا يجوز للبحث حسن النية فعله.",
     "path": "/ar/legal/disclosure",
-    "breadcrumb": "Vulnerability disclosure",
+    "breadcrumb": "الإبلاغ عن الثغرات",
     "priority": 0.2
   },
   "sections": [
@@ -13,8 +13,8 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "Vulnerability disclosure policy",
-      "sub": "We practise what we sell. If you find a security issue, please tell us.",
+      "heading": "سياسة الإبلاغ عن الثغرات",
+      "sub": "نمارس ما نبيعه. إذا وجدت مشكلة أمنية فأخبرنا من فضلك. هذه ترجمة عربية للاطلاع، والنص الملزم هو الإنجليزي أو الهولندي.",
       "ctas": []
     },
     {
@@ -26,35 +26,35 @@
     {
       "kind": "richText",
       "id": "s1",
-      "heading": "Scope",
-      "paragraphs": ["This website and Avesta Proof."]
+      "heading": "النطاق",
+      "paragraphs": ["هذا الموقع وAvesta Proof."]
     },
     {
       "kind": "richText",
       "id": "s2",
-      "heading": "How to report",
+      "heading": "طريقة الإبلاغ",
       "paragraphs": [
-        "Email [SECURITY_EMAIL] with a description of the issue, the steps to reproduce it and the impact you expect. Our contact details are also in [/.well-known/security.txt](/.well-known/security.txt)."
+        "راسل [SECURITY_EMAIL] مع وصف المشكلة وخطوات إعادة إنتاجها وأثرها المتوقع. بيانات التواصل موجودة أيضًا في [/.well-known/security.txt](/.well-known/security.txt)."
       ]
     },
     {
       "kind": "richText",
       "id": "s3",
-      "heading": "What we promise",
+      "heading": "ما نعد به",
       "paragraphs": [
-        "We acknowledge your report{?RESPONSE_DAYS| within [RESPONSE_DAYS] working days} and keep you informed until it is fixed.",
-        "We take no legal action against good-faith research that follows this policy.",
-        "We credit researchers who want credit."
+        "نؤكد استلام بلاغك{?RESPONSE_DAYS| خلال [RESPONSE_DAYS] أيام عمل} ونبقيك على اطلاع حتى إصلاحه.",
+        "لا نتخذ أي إجراء قانوني ضد البحث حسن النية الذي يلتزم بهذه السياسة.",
+        "نذكر أسماء الباحثين الذين يرغبون في ذلك."
       ]
     },
     {
       "kind": "richText",
       "id": "s4",
-      "heading": "What not to do",
+      "heading": "ما لا يجوز فعله",
       "paragraphs": [
-        "Do not destroy, change or download data that is not yours.",
-        "Do not run denial-of-service tests.",
-        "Do not use social engineering, phishing or physical attacks."
+        "لا تتلف بيانات لا تخصك ولا تغيّرها ولا تنزّلها.",
+        "لا تُجرِ اختبارات حجب الخدمة.",
+        "لا تستخدم الهندسة الاجتماعية أو التصيد أو الهجمات المادية."
       ]
     }
   ]

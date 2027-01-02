@@ -1,9 +1,9 @@
 {
   "id": "not-found",
-  "arReview": "[AR_REVIEW] stub",
+  "arReview": "[AR_REVIEW]",
   "seo": {
-    "title": "Page not found (404) | Avesta Tech",
-    "description": "The link may be old or mistyped. Start again from the home page, the services or the contact page, and you will get where you were going.",
+    "title": "الصفحة غير موجودة (404) | Avesta Tech",
+    "description": "قد يكون الرابط قديمًا أو مكتوبًا بشكل خاطئ. ابدأ من جديد من الصفحة الرئيسية أو الخدمات أو صفحة التواصل، وستصل إلى وجهتك.",
     "path": "/ar/404",
     "noindex": true
   },
@@ -12,16 +12,16 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "This page took a fresh-air break.",
-      "sub": "The link may be old or mistyped. Let's get you back on track.",
+      "heading": "هذه الصفحة غير موجودة.",
+      "sub": "قد يكون الرابط قديمًا أو مكتوبًا بشكل خاطئ. لنُعِدك إلى المسار الصحيح.",
       "ctas": [
         {
-          "label": "Go to the home page",
+          "label": "اذهب إلى الصفحة الرئيسية",
           "href": "/ar/",
           "variant": "primary"
         },
         {
-          "label": "Contact us",
+          "label": "تواصل معنا",
           "href": "/ar/contact",
           "variant": "ghost"
         }

@@ -1,11 +1,11 @@
 {
   "id": "legal-privacy",
-  "arReview": "[AR_REVIEW] stub",
+  "arReview": "[AR_REVIEW]",
   "seo": {
-    "title": "Privacy policy (GDPR/AVG) | Avesta Tech",
-    "description": "How Avesta Tech collects, uses and protects personal data under the GDPR (AVG): what we collect, why, how long we keep it, and your rights.",
+    "title": "سياسة الخصوصية (GDPR/AVG) | Avesta Tech",
+    "description": "سياسة الخصوصية في Avesta Tech وفق GDPR (AVG): ما نجمعه من بيانات ولماذا، ومدة الاحتفاظ بها، وحقوقك.",
     "path": "/ar/legal/privacy",
-    "breadcrumb": "Privacy policy",
+    "breadcrumb": "سياسة الخصوصية",
     "priority": 0.2
   },
   "sections": [
@@ -13,8 +13,8 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "Privacy policy",
-      "sub": "How we handle personal data under the General Data Protection Regulation (GDPR, in Dutch: AVG).",
+      "heading": "سياسة الخصوصية",
+      "sub": "كيف نتعامل مع البيانات الشخصية وفق اللائحة العامة لحماية البيانات (GDPR، وبالهولندية AVG). هذه ترجمة عربية للاطلاع، والنص الملزم هو الإنجليزي أو الهولندي.",
       "ctas": []
     },
     {
@@ -26,78 +26,78 @@
     {
       "kind": "richText",
       "id": "s1",
-      "heading": "Who is responsible",
+      "heading": "الجهة المسؤولة",
       "paragraphs": [
-        "The controller is Avesta Tech, KvK [KVK_NUMBER], {?BUSINESS_ADDRESS|[BUSINESS_ADDRESS], }Utrecht, the Netherlands. Email: [EMAIL]."
+        "المتحكم في البيانات هو Avesta Tech، KvK [KVK_NUMBER]، {?BUSINESS_ADDRESS|[BUSINESS_ADDRESS]، }أوترخت، هولندا. البريد الإلكتروني: [EMAIL]."
       ]
     },
     {
       "kind": "richText",
       "id": "s2",
-      "heading": "What we collect",
+      "heading": "ما نجمعه",
       "paragraphs": [
-        "Contact form: your name, work email, company (optional), the service you are interested in and your message.",
-        "CRA readiness checker: your answers stay in your browser. We receive them only if you choose \"Email me this result\"; then we receive your email address and your answers.",
-        "{?BOOKING_URL|Booking a call: the details you enter in our booking tool ([BOOKING_URL]).}",
-        "Analytics: this website uses no analytics, no advertising network and no tracking cookies. Analytics tool in use: [ANALYTICS_TOOL]."
+        "نموذج التواصل: اسمك، وبريد العمل، والشركة (اختياري)، والخدمة التي تهمك، ورسالتك.",
+        "فحص الجاهزية لقانون CRA: تبقى إجاباتك في متصفحك. لا نستلمها إلا إذا اخترت «أرسل إليّ هذه النتيجة بالبريد»، وعندها نستلم بريدك وإجاباتك.",
+        "{?BOOKING_URL|حجز مكالمة: البيانات التي تدخلها في أداة الحجز لدينا ([BOOKING_URL]).}",
+        "التحليلات: لا يستخدم هذا الموقع تحليلات ولا شبكة إعلانية ولا ملفات تتبع. أداة التحليلات المستخدمة: [ANALYTICS_TOOL]."
       ]
     },
     {
       "kind": "richText",
       "id": "s3",
-      "heading": "Why we use it and our legal basis",
+      "heading": "لماذا نستخدمها وأساسنا القانوني",
       "paragraphs": [
-        "To answer your question and prepare a quote: steps at your request before a contract, and our legitimate interest in replying to business enquiries (Article 6(1)(b) and (f) GDPR).",
-        "To deliver a service you ordered: performance of a contract (Article 6(1)(b) GDPR).",
-        "To keep our administration: legal obligation (Article 6(1)(c) GDPR)."
+        "للرد على سؤالك وإعداد عرض السعر: خطوات بناءً على طلبك قبل التعاقد، ومصلحتنا المشروعة في الرد على الاستفسارات التجارية (المادة 6(1)(b) و(f) من GDPR).",
+        "لتقديم خدمة طلبتها: تنفيذ عقد (المادة 6(1)(b) من GDPR).",
+        "لمسك سجلاتنا الإدارية: التزام قانوني (المادة 6(1)(c) من GDPR)."
       ]
     },
     {
       "kind": "richText",
       "id": "s4",
-      "heading": "How long we keep it",
+      "heading": "مدة الاحتفاظ",
       "paragraphs": [
-        "{?RETENTION_PERIOD|Enquiries that do not lead to work, and client data and findings: [RETENTION_PERIOD], unless you ask us to delete them earlier. }Invoices and administration: as long as Dutch tax law requires."
+        "{?RETENTION_PERIOD|الاستفسارات التي لا تؤدي إلى عمل، وبيانات العملاء والملاحظات: [RETENTION_PERIOD]، ما لم تطلب حذفها قبل ذلك. }الفواتير والسجلات الإدارية: بالمدة التي يفرضها القانون الضريبي الهولندي."
       ]
     },
     {
       "kind": "richText",
       "id": "s5",
-      "heading": "Processors",
+      "heading": "معالِجو البيانات",
       "paragraphs": [
-        "Two parties are involved in running this website. The contact forms post to Web3Forms (api.web3forms.com), which forwards your message to us by email. The pages are served by [HOSTING_PROVIDER], which processes what any web server sees about a request, such as your IP address. We use no analytics tool, no advertising network and no tag manager.",
-        "{?PROCESSORS_LIST|We use these processors, each under a data processing agreement: [PROCESSORS_LIST].}"
+        "يشارك طرفان في تشغيل هذا الموقع. ترسل نماذج التواصل إلى Web3Forms ‏(api.web3forms.com) الذي يمرر رسالتك إلينا بالبريد. وتُقدَّم الصفحات من [HOSTING_PROVIDER] الذي يعالج ما يراه أي خادم ويب عن الطلب، مثل عنوان IP الخاص بك. لا نستخدم أداة تحليلات ولا شبكة إعلانية ولا مدير وسوم.",
+        "{?PROCESSORS_LIST|نستخدم هؤلاء المعالجين، وكل منهم بموجب اتفاقية معالجة بيانات: [PROCESSORS_LIST].}"
       ]
     },
     {
       "kind": "richText",
       "id": "s6",
-      "heading": "International transfers",
+      "heading": "النقل الدولي للبيانات",
       "paragraphs": [
-        "We prefer processors in the European Economic Area. If data is transferred outside it, we rely on an adequacy decision or standard contractual clauses, and we list it under Processors."
+        "نفضّل المعالجين داخل المنطقة الاقتصادية الأوروبية. وإذا نُقلت بيانات خارجها فإننا نستند إلى قرار كفاية أو بنود تعاقدية قياسية، ونذكر ذلك ضمن المعالجين."
       ]
     },
     {
       "kind": "richText",
       "id": "s7",
-      "heading": "Your rights",
+      "heading": "حقوقك",
       "paragraphs": [
-        "You can ask for access to, correction of, deletion of, or a copy of your personal data (portability), and you can object to processing. Email [EMAIL]. We answer within one month."
+        "يمكنك طلب الوصول إلى بياناتك الشخصية أو تصحيحها أو حذفها أو الحصول على نسخة منها (قابلية النقل)، ويمكنك الاعتراض على المعالجة. راسل [EMAIL]. نرد خلال شهر."
       ]
     },
     {
       "kind": "richText",
       "id": "s8",
-      "heading": "Complaints",
+      "heading": "الشكاوى",
       "paragraphs": [
-        "If you are not satisfied with how we handle your data, you can complain to the Dutch Data Protection Authority, the Autoriteit Persoonsgegevens (autoriteitpersoonsgegevens.nl)."
+        "إذا لم تكن راضيًا عن طريقة تعاملنا مع بياناتك، يمكنك تقديم شكوى إلى هيئة حماية البيانات الهولندية Autoriteit Persoonsgegevens ‏(autoriteitpersoonsgegevens.nl)."
       ]
     },
     {
       "kind": "richText",
       "id": "s9",
-      "heading": "Contact",
-      "paragraphs": ["Questions about this policy: [EMAIL]. Security issues: [SECURITY_EMAIL]."]
+      "heading": "التواصل",
+      "paragraphs": ["أسئلة حول هذه السياسة: [EMAIL]. المسائل الأمنية: [SECURITY_EMAIL]."]
     }
   ]
 }

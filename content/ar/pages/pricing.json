@@ -1,11 +1,11 @@
 {
   "id": "pricing",
-  "arReview": "[AR_REVIEW] stub",
+  "arReview": "[AR_REVIEW]",
   "seo": {
-    "title": "Pricing per product, not per developer | Avesta Tech",
-    "description": "Avesta Proof plans from free Community to Enterprise, priced per product. Fixed prices for readiness scans, audits and test automation.",
+    "title": "الأسعار لكل منتج وباقات الخدمات | Avesta Tech",
+    "description": "الأسعار لكل منتج لـ Avesta Proof، وأسعار ثابتة لتقييمات الجاهزية والتدقيق وأتمتة الاختبارات. قارن الباقات واختر ما يناسبك.",
     "path": "/ar/pricing",
-    "breadcrumb": "Pricing",
+    "breadcrumb": "الأسعار",
     "priority": 0.8
   },
   "sections": [
@@ -13,8 +13,8 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "Priced per product, not per developer.",
-      "sub": "Your price follows the thing that is regulated: the product. Add developers without adding cost.",
+      "heading": "الأسعار لكل منتج، بلا مفاجآت",
+      "sub": "الأسعار لكل منتج تقرؤها قبل أن تتصل: أسعار ثابتة للخدمات، وAvesta Proof يُسعَّر لكل منتج، فلا ترتفع فاتورتك بزيادة المطورين.",
       "ctas": []
     },
     {
@@ -25,20 +25,25 @@
     {
       "kind": "faq",
       "id": "faq",
-      "heading": "Frequently asked questions",
+      "heading": "أسئلة عن تكلفة أتمتة الاختبارات والباقات",
       "faqIds": ["P1", "P2", "P3", "P4", "P5"]
     },
     {
       "kind": "ctaBand",
       "id": "cta",
       "tone": "navy",
-      "heading": "Not sure which plan fits?",
-      "body": "Tell us about your product in a 20-minute call. We will tell you honestly if Community is enough.",
+      "heading": "لست متأكدًا من الباقة المناسبة؟",
+      "body": "حدّثنا عن منتجك في مكالمة مجانية لمدة 30 دقيقة، وسنخبرك بصدق إن كانت Community تكفي.",
       "ctas": [
         {
-          "label": "Book a call",
+          "label": "احجز مكالمة مجانية لمدة 30 دقيقة",
           "href": "/ar/contact?topic=call",
           "variant": "primary"
+        },
+        {
+          "label": "اطلب عرض سعر",
+          "href": "/ar/contact",
+          "variant": "ghost"
         }
       ]
     }

@@ -1,11 +1,11 @@
 {
   "id": "legal-imprint",
-  "arReview": "[AR_REVIEW] stub",
+  "arReview": "[AR_REVIEW]",
   "seo": {
-    "title": "Imprint and company details | Avesta Tech",
-    "description": "Company details for Avesta Tech, Utrecht: legal form, Chamber of Commerce (KvK) number, VAT (BTW) number, address and contact information.",
+    "title": "بيانات الشركة والمعلومات القانونية | Avesta Tech",
+    "description": "بيانات الشركة لـ Avesta Tech في أوترخت: الشكل القانوني، ورقم غرفة التجارة (KvK)، ورقم ضريبة BTW، والعنوان، وبيانات التواصل.",
     "path": "/ar/legal/imprint",
-    "breadcrumb": "Imprint",
+    "breadcrumb": "بيانات الشركة",
     "priority": 0.2
   },
   "sections": [
@@ -13,8 +13,8 @@
       "kind": "hero",
       "id": "hero",
       "tone": "navy",
-      "heading": "Imprint and company details",
-      "sub": "Who we are, officially.",
+      "heading": "بيانات الشركة والمعلومات القانونية",
+      "sub": "من نحن رسميًا. هذه ترجمة عربية للاطلاع، والنص الملزم هو الإنجليزي أو الهولندي.",
       "ctas": []
     },
     {
@@ -26,22 +26,22 @@
     {
       "kind": "richText",
       "id": "s1",
-      "heading": "Company details",
+      "heading": "بيانات الشركة",
       "paragraphs": [
         {
           "confirm": "CONFIRM_LEGAL_FORM",
-          "yes": "Avesta Tech, eenmanszaak",
+          "yes": "Avesta Tech، منشأة فردية (eenmanszaak)",
           "no": "Avesta Tech"
         },
         "KvK: [KVK_NUMBER]",
         "{?BTW_NUMBER|BTW: [BTW_NUMBER]}",
         {
           "confirm": "BUSINESS_ADDRESS",
-          "yes": "Address: [BUSINESS_ADDRESS], Utrecht, the Netherlands",
-          "no": "Address: available on request. Utrecht, the Netherlands"
+          "yes": "العنوان: [BUSINESS_ADDRESS]، أوترخت، هولندا",
+          "no": "العنوان: متاح عند الطلب. أوترخت، هولندا"
         },
-        "Email: [EMAIL]",
-        "Phone: [PHONE]"
+        "البريد الإلكتروني: [EMAIL]",
+        "الهاتف: [PHONE]"
       ]
     }
   ]

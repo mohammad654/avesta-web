@@ -1,52 +1,52 @@
 {
-  "arReview": "[AR_REVIEW] stub",
+  "arReview": "[AR_REVIEW]",
   "labels": {
-    "pause": "Pause",
-    "play": "Play",
+    "pause": "إيقاف مؤقت",
+    "play": "تشغيل",
     "kev": "KEV",
-    "diagramLabel": "The eight steps from commit to evidence. Choose a step to read what happens.",
-    "step": "Step {n}"
+    "diagramLabel": "الخطوات الثماني من الإيداع إلى الدليل. اختر خطوة لتقرأ ما يحدث.",
+    "step": "الخطوة {n}"
   },
   "steps": [
     {
-      "node": "Scan",
-      "title": "Scan.",
-      "body": "Scanners run inside your repository and write structured results. Nothing is uploaded."
+      "node": "الفحص",
+      "title": "الفحص.",
+      "body": "تعمل أدوات الفحص داخل مستودعك وتكتب نتائج منظمة. لا يُرفع شيء."
     },
     {
-      "node": "Clean up",
-      "title": "Clean up.",
-      "body": "Duplicate findings are merged and each one gets a stable ID, so \"new\" and \"fixed\" mean something."
+      "node": "التنقية",
+      "title": "التنقية.",
+      "body": "تُدمج الملاحظات المكررة ويحصل كل منها على معرّف ثابت، فيصبح لـ«جديد» و«مُصلَح» معنى."
     },
     {
-      "node": "Enrich",
-      "title": "Enrich.",
-      "body": "Each vulnerability is checked against CISA KEV and FIRST EPSS. Exploited first."
+      "node": "الإثراء",
+      "title": "الإثراء.",
+      "body": "تُقارن كل ثغرة بقائمة CISA KEV ومقياس FIRST EPSS. المستغَلة أولًا."
     },
     {
-      "node": "Decisions",
-      "title": "Apply your decisions.",
-      "body": "Accepted risks and expired attestations are applied, visibly."
+      "node": "القرارات",
+      "title": "تطبيق قراراتك.",
+      "body": "تُطبَّق المخاطر المقبولة والإقرارات المنتهية، بشكل ظاهر."
     },
     {
-      "node": "Map",
-      "title": "Map to controls.",
-      "body": "Findings are tagged with the ISO/IEC 27001, IEC 62443-4-1 and CRA controls they affect, and each control gets a verdict."
+      "node": "الربط",
+      "title": "الربط بالضوابط.",
+      "body": "تُوسَم الملاحظات بضوابط ISO/IEC 27001 وIEC 62443-4-1 وCRA التي تمسّها، ويحصل كل ضابط على حكم."
     },
     {
-      "node": "Score",
-      "title": "Score.",
-      "body": "100 minus points per severity, capped so 500 low findings cannot outweigh one critical. Grade A to F."
+      "node": "النتيجة",
+      "title": "التقييم.",
+      "body": "100 ناقص نقاط حسب الخطورة، بسقف يمنع 500 ملاحظة منخفضة من تجاوز ملاحظة حرجة واحدة. الدرجة من A إلى F."
     },
     {
-      "node": "Sign & chain",
-      "title": "Sign and chain.",
-      "body": "The report is fingerprinted, signed with Ed25519, and linked to the previous scan in the ledger."
+      "node": "التوقيع والربط",
+      "title": "التوقيع والربط.",
+      "body": "يُعطى التقرير بصمة ويُوقَّع بـ Ed25519 ويُربط بالفحص السابق في السجل."
     },
     {
-      "node": "Publish",
-      "title": "Publish.",
-      "body": "HTML, JSON, SARIF, SBOM, trust statement, badge and CRA file. Your CI can fail the build on high-severity findings."
+      "node": "النشر",
+      "title": "النشر.",
+      "body": "HTML وJSON وSARIF وSBOM وبيان ثقة وشارة وملف CRA. ويمكن لخط التكامل إيقاف البناء عند الملاحظات عالية الخطورة."
     }
   ]
 }

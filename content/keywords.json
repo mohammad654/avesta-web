@@ -9,7 +9,7 @@
     "/product": {
       "en": "CRA compliance software",
       "nl": "Cyber Resilience Act software",
-      "ar": "برنامج أدلة الجاهزية"
+      "ar": "قانون المرونة السيبرانية الأوروبي"
     },
     "/product/sample-report": {
       "en": "CRA evidence sample report",
@@ -34,7 +34,7 @@
     "/product/compare/onekey": {
       "en": "ONEKEY alternative source code",
       "nl": "ONEKEY alternatief",
-      "ar": "بديل ONEKEY للشيفرة المصدرية"
+      "ar": "بديل ONEKEY للكود المصدري"
     },
     "/services": {
       "en": "software testing and development services",
