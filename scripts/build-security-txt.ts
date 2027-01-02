@@ -11,7 +11,7 @@ const expires = new Date(Date.now() + 365 * 24 * 3600 * 1000)
 const body = [
   `Contact: mailto:${resolveValues(site.settings.securityEmail)}`,
   `Expires: ${expires}`,
-  'Preferred-Languages: en, nl',
+  'Preferred-Languages: en, nl, ar',
   `Canonical: ${origin}/.well-known/security.txt`,
   `Policy: ${origin}/legal/disclosure`,
   '',
