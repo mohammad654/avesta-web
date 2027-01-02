@@ -37,7 +37,7 @@ function walk(dir: string): string[] {
 const files = walk(DIST);
 const home = readFileSync(join(DIST, 'index.html'), 'utf8');
 const initialJs = new Set(
-  [...home.matchAll(/(?:href|src)="((?:main|chunk)-[^"]+\.js)"/g)].map((m) => join(DIST, m[1]!)),
+  [...home.matchAll(/(?:href|src)="\/?((?:main|chunk)-[^"]+\.js)"/g)].map((m) => join(DIST, m[1]!)),
 );
 const rootJs = files.filter((f) => f.endsWith('.js') && !f.includes('/assets/'));
 const lazyJs = rootJs.filter((f) => !initialJs.has(f));

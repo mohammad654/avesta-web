@@ -36,7 +36,7 @@ function gz(file: string): number {
 
 /** The scripts the document itself loads: everything else arrives later, if at all. */
 function initialScripts(html: string): string[] {
-  return [...html.matchAll(/(?:href|src)="((?:main|chunk)-[^"]+\.js)"/g)].map((m) => m[1]!);
+  return [...html.matchAll(/(?:href|src)="\/?((?:main|chunk)-[^"]+\.js)"/g)].map((m) => m[1]!);
 }
 
 // ---------------------------------------------------------------- LCP
@@ -365,6 +365,15 @@ test('the initial download is the framework and the shell, and nothing else', ()
   expect(bytes, `initial JS is ${(bytes / 1024).toFixed(1)} kB gzip`).toBeLessThanOrEqual(
     120 * 1024,
   );
+});
+
+test('every module preload is absolute, so the host can send it as a Link header', () => {
+  for (const file of htmlFiles()) {
+    const hrefs = [...readFileSync(file, 'utf8').matchAll(/rel="modulepreload" href="([^"]*)"/g)];
+    expect(hrefs.length, `${file} preloads its first chunks`).toBeGreaterThan(0);
+    // Cloudflare Pages copies these into a header that knows no <base>: on /nl/ a relative one 404s.
+    for (const [, href] of hrefs) expect(href, file).toMatch(/^\//);
+  }
 });
 
 test('no page loads a third-party script, and the site has no analytics', async ({ page }) => {
