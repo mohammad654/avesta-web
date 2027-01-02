@@ -7,7 +7,6 @@ export interface ContactCopy {
   needs: { value: string; label: string }[];
   submit: string;
   sending: string;
-  subject: string;
   success: string;
   error: string;
   noScript: { text: string; linkLabel: string };
@@ -115,7 +114,7 @@ export async function toCraEmailForm(page: Page, lang: Lang): Promise<void> {
 /**
  * The guard every suite that opens a page with a form installs first: all traffic is routed and
  * anything that is not a GET of this origin is refused, so **no test can ever reach the real form
- * service**. A test that wants the send path answers `https://api.web3forms.com/**` itself; a
+ * service**. A test that wants the send path answers `/api/contact` itself; a
  * forgotten mock shows up as a refused request and fails its test, instead of e-mailing the
  * founder. One definition, shared by `forms.spec.ts`, `forms-no-key.spec.ts` and the keyboard
  * tests of `a11y-interaction.spec.ts`.

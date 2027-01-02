@@ -2,10 +2,10 @@
 
 Front end only. Angular 22, standalone components, zoneless, signals, built-in control flow,
 strict TypeScript. Every route is prerendered to static HTML (`outputMode: "static"`) and
-hydrated incrementally on the client. There is no backend: all copy and data are typed
+hydrated incrementally on the client. The only server code is one function: all copy and data are typed
 local files in `content/`, and the only network calls are the contact and "email me this
-result" form posts to the form service in `content/site.json` (Web3Forms, which turns a post into
-an e-mail, so the site needs no backend of its own).
+result" form posts to `/api/contact`, a Cloudflare Pages Function (`functions/`, logic in
+`server/contact/`) that sends the e-mails through Resend.
 
 ## Layers
 

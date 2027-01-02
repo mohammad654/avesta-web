@@ -65,7 +65,7 @@
       "id": "s5",
       "heading": "Verwerkers",
       "paragraphs": [
-        "Bij het draaien van deze website zijn twee partijen betrokken. De contactformulieren gaan naar Web3Forms (api.web3forms.com), dat je bericht per e-mail aan ons doorgeeft. De pagina's worden geserveerd door [HOSTING_PROVIDER], dat verwerkt wat elke webserver van een verzoek ziet, zoals je IP-adres. We gebruiken geen statistiekhulpmiddel, geen advertentienetwerk en geen tagmanager.",
+        "Bij het draaien van deze website zijn drie partijen betrokken. De contactformulieren worden op deze website zelf verwerkt en per e-mail verzonden via Resend (resend.com), dat je ook een bevestiging stuurt. Tegen misbruik bewaren we maximaal een uur een eenrichtingshash van je IP-adres en e-mailadres. De pagina's worden geserveerd door [HOSTING_PROVIDER], dat verwerkt wat elke webserver van een verzoek ziet, zoals je IP-adres. We gebruiken geen statistiekhulpmiddel, geen advertentienetwerk en geen tagmanager.",
         "{?PROCESSORS_LIST|We gebruiken deze verwerkers, elk met een verwerkersovereenkomst: [PROCESSORS_LIST].}"
       ]
     },

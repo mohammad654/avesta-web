@@ -18,7 +18,7 @@ import { expectClean, watch } from './watch';
 /**
  * Phase `forms`, the branch that takes over when there is no access key. This file runs only in
  * the `no-key` project, against the second site `scripts/build-form-fixture.ts` builds: the same
- * code with `WEB3FORMS_KEY` blanked back to a placeholder, which is how the site stood before the
+ * code with the form endpoint blanked back to a placeholder, which is how the site stood before the
  * founder opened the form account and how it would stand again if the key were ever withdrawn.
  *
  * The rule it guards is the launch bar's: **a form must never pretend to send.** With no key the
@@ -145,12 +145,11 @@ for (const lang of LANGS) {
  * With no key there is nothing to connect to, so the policy must not name a form service either.
  * A `connect-src` that still listed one would be a permission the site has no use for.
  */
-test('the Content-Security-Policy of a site with no key names no form service', async ({
+test('the Content-Security-Policy of a site with no endpoint names no form service', async ({
   page,
 }) => {
   const headers = await (await page.request.get('/_headers')).text();
   const csp = /Content-Security-Policy: (.+)/.exec(headers)?.[1] ?? '';
   expect(csp).toContain("connect-src 'self';");
   expect(csp).toContain("form-action 'self';");
-  expect(csp).not.toContain('web3forms');
 });

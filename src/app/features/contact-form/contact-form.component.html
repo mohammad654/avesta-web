@@ -33,6 +33,7 @@
           type="email"
           formControlName="email"
           autocomplete="email"
+          maxlength="254"
           required
           [attr.aria-invalid]="hasError('email')"
           [attr.aria-describedby]="hasError('email') ? 'contact-email-error' : null"
@@ -48,6 +49,7 @@
           class="input"
           formControlName="company"
           autocomplete="organization"
+          maxlength="200"
         />
       </div>
       <div class="field">

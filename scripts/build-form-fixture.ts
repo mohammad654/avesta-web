@@ -1,12 +1,10 @@
 /**
- * Builds a second copy of the site into `tmp/form-fixture/browser` with the Web3Forms access key
+ * Builds a second copy of the site into `tmp/form-fixture/browser` with the form endpoint
  * blanked back to a placeholder, for `tests/e2e/forms-no-key.spec.ts`.
  *
- * Whether the site can send is decided at build time: the key is baked into the JavaScript bundle
- * and the service origin into the `connect-src` and `form-action` of `_headers`. So the only
- * honest way to drive the no-key branch in a browser — the branch the launch bar depends on, where
- * the form must offer the address instead of pretending to send — is to build a site without one.
- * Nothing in that build can post anywhere, with or without a mock.
+ * Whether the site can send is decided at build time: the endpoint is baked into the JavaScript
+ * bundle. So the only honest way to drive the cannot-send branch in a browser — where the form
+ * must offer the address instead of pretending to send — is to build a site without one.
  *
  *   npx tsx scripts/build-form-fixture.ts     (or: npm run e2e:forms)
  *
@@ -17,8 +15,8 @@ import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'no
 import { join } from 'node:path';
 import { ROOT } from './lib/site';
 
-/** What an unfilled key looks like in content: the token itself, as site.json ships it. */
-const BLANK_KEY = '[WEB3FORMS_KEY]';
+/** An unfilled endpoint looks like any open value in content: a bare token. */
+const BLANK_ENDPOINT = '[FORM_ENDPOINT]';
 const OUT = join(ROOT, 'tmp/form-fixture');
 const SITE = join(ROOT, 'content/site.json');
 const BACKUP = join(ROOT, 'tmp/site.json.before-form-fixture');
@@ -41,8 +39,8 @@ for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP'] as const) {
 }
 
 try {
-  const site = JSON.parse(readFileSync(SITE, 'utf8')) as { placeholders: Record<string, string> };
-  delete site.placeholders['WEB3FORMS_KEY'];
+  const site = JSON.parse(readFileSync(SITE, 'utf8')) as { settings: Record<string, unknown> };
+  site.settings['formEndpoint'] = BLANK_ENDPOINT;
   writeFileSync(SITE, `${JSON.stringify(site, null, 2)}\n`);
   rmSync(OUT, { recursive: true, force: true });
   execFileSync('npx', ['ng', 'build', '--output-path', OUT], { stdio: 'inherit', cwd: ROOT });
@@ -54,4 +52,4 @@ try {
 } finally {
   restore();
 }
-console.log(`\nForm fixture built in ${OUT}/browser with the access key left as ${BLANK_KEY}`);
+console.log(`\nForm fixture built in ${OUT}/browser with the endpoint left as ${BLANK_ENDPOINT}`);
