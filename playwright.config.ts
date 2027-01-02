@@ -31,15 +31,22 @@ export default defineConfig({
   /**
    * Chrome runs the whole suite. WebKit and Firefox run the main flows only (`@main` in
    * `tests/e2e/flows.spec.ts`): the second and third engine confirm the journeys, not the
-   * Chrome-only checks such as network throttling or the pixel baselines.
+   * Chrome-only checks such as network throttling or the pixel baselines. `iphone` runs the five
+   * `@iphone` flows of `tests/e2e/pages.spec.ts` in WebKit at a phone size.
    */
   projects: [
-    { name: 'chrome', testIgnore: FIXTURE_ONLY, use: { channel: 'chrome' } },
+    { name: 'chrome', testIgnore: FIXTURE_ONLY, grepInvert: /@iphone/, use: { channel: 'chrome' } },
     {
       name: 'webkit',
       grep: /@main/,
       testIgnore: FIXTURE_ONLY,
       use: { ...devices['Desktop Safari'] },
+    },
+    {
+      name: 'iphone',
+      grep: /@iphone/,
+      testIgnore: FIXTURE_ONLY,
+      use: { ...devices['iPhone 13'] },
     },
     {
       name: 'firefox',
